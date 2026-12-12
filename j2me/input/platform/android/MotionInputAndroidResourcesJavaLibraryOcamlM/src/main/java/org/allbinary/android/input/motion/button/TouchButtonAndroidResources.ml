@@ -44,7 +44,7 @@ class touchButtonAndroidResources () =
         let androidResources : AndroidResources.androidResources ref = ref (((AndroidResources.getInstance ()) :> AndroidResources.androidResources)) in ();
         let rESOURCE_STRING_ARRAY : TouchButtonResource.touchButtonResource array ref = ref ([| (TouchButtonBlankResource.getInstance ()); (TouchButtonGenericActionResource.getInstance ()); (TouchButtonStartResource.getInstance ()); (TouchButtonUpResource.getInstance ()); (TouchButtonDownResource.getInstance ()); (TouchButtonTurnLeftResource.getInstance ()); (TouchButtonTurnRightResource.getInstance ()); (TouchButtonStrafeLeftResource.getInstance ()); (TouchButtonStrafeRightResource.getInstance ()) |]) in ();
         let rESOURCE_ARRAY : int array ref = ref ((Array.make ((Array.length (!rESOURCE_STRING_ARRAY))) 0)) in ();
-        if ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE == 128) then begin
+        if ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE = 128) then begin
             !rESOURCE_ARRAY.(0) <- (!androidResources)#raw#touch_button_128_by_128;
             !rESOURCE_ARRAY.(1) <- (!androidResources)#raw#touch_button_generic_action_128_by_128;
             !rESOURCE_ARRAY.(2) <- (!androidResources)#raw#touch_button_start_128_by_128;
@@ -77,6 +77,7 @@ class touchButtonAndroidResources () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.button.TouchButtonAndroidResources"
   end
 let () = java_register_constructor "TouchButtonAndroidResources" (fun arguments -> Obj.repr (new touchButtonAndroidResources (Obj.obj arguments)))
 

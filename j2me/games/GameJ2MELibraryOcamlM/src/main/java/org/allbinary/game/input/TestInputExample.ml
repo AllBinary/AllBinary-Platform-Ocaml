@@ -74,9 +74,9 @@ class testInputExample () =
 
     initializer
       begin
-        testValue <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.TestInputExample"
   end
 let () = java_register_constructor "TestInputExample" (fun arguments -> Obj.repr (new testInputExample (Obj.obj arguments)))
 

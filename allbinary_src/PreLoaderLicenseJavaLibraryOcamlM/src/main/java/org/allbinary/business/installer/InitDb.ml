@@ -140,7 +140,6 @@ class initDb () =
 
     initializer
       begin
-        anyType <- (Obj.repr (Obj.magic 0));
         mETHOD_CALL_GET_HOST_NAME <- "getHostName";
         mETHOD_CALL_ADD_USERS <- "addUsers";
         mETHOD_CALL_ADD_DATABASES <- "addDatabases";
@@ -150,6 +149,7 @@ class initDb () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.InitDb"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_initDb_1 (jself : Obj.t) ((_dbConnectionInfo : DbConnectionInfo.dbConnectionInfo)) : unit =

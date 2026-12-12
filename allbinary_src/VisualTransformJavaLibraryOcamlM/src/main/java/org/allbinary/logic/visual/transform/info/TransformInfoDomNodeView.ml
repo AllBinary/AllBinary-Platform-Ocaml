@@ -58,6 +58,7 @@ class transformInfoDomNodeView ((transformInfoInterface_arg : TransformInfoInter
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoDomNodeView_2_TransformInfoInterface_String (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (mapping : string)) : unit =

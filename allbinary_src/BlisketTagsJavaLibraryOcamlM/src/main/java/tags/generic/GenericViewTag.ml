@@ -54,13 +54,12 @@ class genericViewTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        output <- "";
-        file <- "";
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "tags.generic.GenericViewTag"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericViewTag" (fun arguments -> Obj.repr (new genericViewTag (Obj.obj arguments)))
 

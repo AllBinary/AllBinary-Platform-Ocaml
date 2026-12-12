@@ -31,6 +31,7 @@ class noShakeAnimationListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.transition.shake.NoShakeAnimationListener"
   end
 let () = java_register_constructor "NoShakeAnimationListener" (fun arguments -> Obj.repr (new noShakeAnimationListener (Obj.obj arguments)))
 

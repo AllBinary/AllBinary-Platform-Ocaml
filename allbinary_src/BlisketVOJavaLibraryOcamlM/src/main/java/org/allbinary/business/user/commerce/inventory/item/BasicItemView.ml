@@ -100,11 +100,10 @@ class basicItemView ((itemInterface_arg : ItemInterface.itemInterface), (vector_
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        ();
-        ();
         itemInterface <- itemInterface_arg;
         vector <- vector_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.BasicItemView"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicItemView" (fun arguments -> Obj.repr (new basicItemView (Obj.obj arguments)))
 

@@ -41,6 +41,7 @@ class colorAttributePointerOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.ColorAttributePointerOpenGLProcessor"
   end
 let () = java_register_constructor "ColorAttributePointerOpenGLProcessor" (fun arguments -> Obj.repr (new colorAttributePointerOpenGLProcessor (Obj.obj arguments)))
 

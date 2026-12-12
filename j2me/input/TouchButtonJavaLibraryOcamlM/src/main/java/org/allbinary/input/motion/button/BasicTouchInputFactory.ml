@@ -135,19 +135,6 @@ class basicTouchInputFactory () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         initialized <- false;
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
@@ -166,6 +153,7 @@ class basicTouchInputFactory () =
         dOWN <- (new TouchButtonInput.touchButtonInput ((!mAX - 39), "Down Button"));
         nONE <- (new TouchButtonInput.touchButtonInput ((!mAX - 40), "No Button"))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BasicTouchInputFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTouchInputFactory" (fun arguments -> Obj.repr (new basicTouchInputFactory (Obj.obj arguments)))
 

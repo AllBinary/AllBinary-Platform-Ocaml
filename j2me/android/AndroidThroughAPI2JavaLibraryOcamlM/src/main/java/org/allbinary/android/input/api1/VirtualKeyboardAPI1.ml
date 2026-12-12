@@ -57,6 +57,7 @@ class virtualKeyboardAPI1 (_activity) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.api1.VirtualKeyboardAPI1"
   end
 let () = java_register_constructor "VirtualKeyboardAPI1" (fun arguments -> Obj.repr (new virtualKeyboardAPI1 (Obj.obj arguments)))
 

@@ -86,6 +86,7 @@ class adminUserEmailEventHandlerSingletons () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons"
   end [@@warning "-20"]
 let () = java_register_constructor "AdminUserEmailEventHandlerSingletons" (fun arguments -> Obj.repr (new adminUserEmailEventHandlerSingletons (Obj.obj arguments)))
 

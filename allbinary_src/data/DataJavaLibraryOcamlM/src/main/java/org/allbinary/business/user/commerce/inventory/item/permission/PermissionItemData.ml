@@ -42,6 +42,7 @@ class permissionItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.permission.PermissionItemData"
   end
 let () = java_register_constructor "PermissionItemData" (fun arguments -> Obj.repr (new permissionItemData (Obj.obj arguments)))
 

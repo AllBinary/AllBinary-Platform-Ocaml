@@ -41,6 +41,7 @@ class domData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.DomData"
   end
 let () = java_register_constructor "DomData" (fun arguments -> Obj.repr (new domData (Obj.obj arguments)))
 

@@ -39,14 +39,10 @@ class itemInfo () =
 
     initializer
       begin
-        type_ <- (Obj.magic 0);
-        view <- (Obj.magic 0);
-        data <- (Obj.magic 0);
-        creationDate <- (Obj.magic 0);
-        lastModified <- (Obj.magic 0);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.ItemInfo"
   end
 let () = java_register_constructor "ItemInfo" (fun arguments -> Obj.repr (new itemInfo (Obj.obj arguments)))
 

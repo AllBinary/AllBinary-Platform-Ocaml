@@ -56,6 +56,7 @@ class statusFactory () =
         sTATUS_LABEL <- "Status: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.StatusFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StatusFactory" (fun arguments -> Obj.repr (new statusFactory (Obj.obj arguments)))
 

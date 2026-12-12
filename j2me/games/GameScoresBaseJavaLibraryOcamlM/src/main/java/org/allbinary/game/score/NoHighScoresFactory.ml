@@ -57,6 +57,7 @@ class noHighScoresFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.NoHighScoresFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "NoHighScoresFactory" (fun arguments -> Obj.repr (new noHighScoresFactory (Obj.obj arguments)))
 

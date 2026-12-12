@@ -68,6 +68,7 @@ class optimizedAllBinaryCollisionLayerProcessorForCollidableLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer"
   end
 let () = java_register_constructor "OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer" (fun arguments -> Obj.repr (new optimizedAllBinaryCollisionLayerProcessorForCollidableLayer (Obj.obj arguments)))
 

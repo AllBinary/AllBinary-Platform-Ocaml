@@ -151,9 +151,9 @@ class rawKeyEventHandler () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         eventListenerInterfaceList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.RawKeyEventHandler"
   end [@@warning "-20"]
 let () = java_register_constructor "RawKeyEventHandler" (fun arguments -> Obj.repr (new rawKeyEventHandler (Obj.obj arguments)))
 

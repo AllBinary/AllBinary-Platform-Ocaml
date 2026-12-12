@@ -53,11 +53,9 @@ class scaleProperties () =
       begin
         scaleX <- 1.0;
         scaleY <- 1.0;
-        scaleWidth <- 0;
-        scaleHeight <- 0;
-        shouldScale <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.ScaleProperties"
   end
 let () = java_register_constructor "ScaleProperties" (fun arguments -> Obj.repr (new scaleProperties (Obj.obj arguments)))
 

@@ -87,7 +87,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
                 raise (Java_return (Obj.repr (false)))
             end;
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-            ignore ((self#itemInterface)#setCategory ((((!storeFrontInterface)#getCategoryPath ()) + ((self#itemInterface)#getCategory ()))));
+            ignore ((self#itemInterface)#setCategory ((((!storeFrontInterface)#getCategoryPath ()) ^ java_string_of (Obj.repr (((self#itemInterface)#getCategory ()))))));
             let fullCategory : string ref = ref ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((URLGLOBALS.getWebappPath ())))#append (((!storeFrontInterface)#getCurrentHostNamePath ())))#append (((self#itemInterface)#getCategory ())))))) in ();
             let categoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!fullCategory)))))) in ();
             if (not ((Obj.magic (!categoryFile))#isDirectory ())) then begin
@@ -368,6 +368,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.inventory.AddFileValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "AddFileValidationView" (fun arguments -> Obj.repr (new addFileValidationView (Obj.obj arguments)))
 

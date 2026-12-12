@@ -45,7 +45,7 @@ class allBinaryTiledLayerFactory () =
         begin
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let tiledLayer : Obj.t ref = ref ((Obj.repr ((new TiledLayerFactory.tiledLayerFactory ())#getMiniInstance ((Obj.magic raceTrackData))))) in ();
-        let allbinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((new AllBinaryJ2METiledLayer.allBinaryJ2METiledLayer (((!smallIntegerSingletonFactory)#getAt ((((java_int_value (Obj.repr ((Obj.magic raceTrackData)#getId ()))) + 100) + 1))), (Obj.magic !tiledLayer), ((Obj.magic raceTrackData)#getMapArray ()), (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
+        let allbinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref (((new AllBinaryJ2METiledLayer.allBinaryJ2METiledLayer (((!smallIntegerSingletonFactory)#getAt (((((Obj.magic raceTrackData)#getId ()) + 100) + 1))), (Obj.magic !tiledLayer), ((Obj.magic raceTrackData)#getMapArray ()), (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         ignore ((!allbinaryTiledLayer)#setCells (((Obj.magic raceTrackData)#getMapArray ())));
         (Obj.magic (!allbinaryTiledLayer))
         end [@@warning "-20"]
@@ -54,6 +54,7 @@ class allBinaryTiledLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AllBinaryTiledLayerFactory"
   end
 let () = java_register_constructor "AllBinaryTiledLayerFactory" (fun arguments -> Obj.repr (new allBinaryTiledLayerFactory (Obj.obj arguments)))
 

@@ -198,6 +198,7 @@ class runtimeEnvironmentVariables () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.env.RuntimeEnvironmentVariables"
   end [@@warning "-20"]
 let () = java_register_constructor "RuntimeEnvironmentVariables" (fun arguments -> Obj.repr (new runtimeEnvironmentVariables (Obj.obj arguments)))
 

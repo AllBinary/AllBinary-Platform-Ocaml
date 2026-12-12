@@ -34,6 +34,7 @@ class fallingPickupLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.FallingPickupLayerFactory"
   end
 let () = java_register_constructor "FallingPickupLayerFactory" (fun arguments -> Obj.repr (new fallingPickupLayerFactory (Obj.obj arguments)))
 

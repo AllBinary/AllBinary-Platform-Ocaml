@@ -83,6 +83,7 @@ class basicPaymentTypeUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil"
   end
 let () = java_register_constructor "BasicPaymentTypeUtil" (fun arguments -> Obj.repr (new basicPaymentTypeUtil (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class inputAutomationGenericModuleBundleActivator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "bundle.input.automation.module.generic.InputAutomationGenericModuleBundleActivator"
   end
 let () = java_register_constructor "InputAutomationGenericModuleBundleActivator" (fun arguments -> Obj.repr (new inputAutomationGenericModuleBundleActivator (Obj.obj arguments)))
 

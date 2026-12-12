@@ -203,6 +203,7 @@ class androidSystemProperties (_context) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.android.AndroidSystemProperties"
   end
 let () = java_register_constructor "AndroidSystemProperties" (fun arguments -> Obj.repr (new androidSystemProperties (Obj.obj arguments)))
 

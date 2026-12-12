@@ -36,6 +36,7 @@ class staticPagesDbInitInfo () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.StaticPagesDbInitInfo"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_staticPagesDbInitInfo_1 (jself : Obj.t) ((read : bool)) : unit =

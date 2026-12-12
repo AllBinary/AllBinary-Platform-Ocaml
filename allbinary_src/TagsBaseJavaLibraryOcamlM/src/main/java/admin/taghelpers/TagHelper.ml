@@ -30,6 +30,7 @@ class tagHelper () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.TagHelper"
   end
 let () = java_register_constructor "TagHelper" (fun arguments -> Obj.repr (new tagHelper (Obj.obj arguments)))
 

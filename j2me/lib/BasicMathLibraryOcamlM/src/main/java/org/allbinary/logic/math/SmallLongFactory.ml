@@ -51,10 +51,10 @@ class smallLongFactory () =
     method initWithRange ((value : int), (negativeValue : int)) : unit =
         begin
         for index = (value - 1) downto lastMin do
-            iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- (Obj.obj (java_new "Long" (Obj.repr (index))))
+            iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- index
         done;
         for index = (negativeValue - 1) downto lastNegativeMin do
-            iNTEGER_ARRAY.(index) <- (Obj.obj (java_new "Long" (Obj.repr ((- index)))))
+            iNTEGER_ARRAY.(index) <- (- index)
         done;
         if (lastMin < value) then begin
             lastMin <- value;
@@ -71,10 +71,10 @@ class smallLongFactory () =
         if ((Obj.repr (iNTEGER_ARRAY.(0))) == (Obj.repr ((Obj.magic 0)))) then begin
             if ((lastMin < pOSITIVE_MAX) || (lastNegativeMin < nEGATIVE_MAX)) then begin
                 for index = (pOSITIVE_MAX - 1) downto lastMin do
-                    iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- (Obj.obj (java_new "Long" (Obj.repr (index))))
+                    iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- index
                 done;
                 for index = (nEGATIVE_MAX - 1) downto lastNegativeMin do
-                    iNTEGER_ARRAY.(index) <- (Obj.obj (java_new "Long" (Obj.repr ((- index)))))
+                    iNTEGER_ARRAY.(index) <- (- index)
                 done;
                 lastMin <- pOSITIVE_MAX;
                 lastNegativeMin <- nEGATIVE_MAX
@@ -116,6 +116,7 @@ class smallLongFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.SmallLongFactory"
   end
 let () = java_register_constructor "SmallLongFactory" (fun arguments -> Obj.repr (new smallLongFactory (Obj.obj arguments)))
 

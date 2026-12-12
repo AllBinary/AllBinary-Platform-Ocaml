@@ -85,14 +85,13 @@ class storeWorkFlowTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        viewName <- "";
-        viewFile <- "";
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "tags.StoreWorkFlowTag"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreWorkFlowTag" (fun arguments -> Obj.repr (new storeWorkFlowTag (Obj.obj arguments)))
 

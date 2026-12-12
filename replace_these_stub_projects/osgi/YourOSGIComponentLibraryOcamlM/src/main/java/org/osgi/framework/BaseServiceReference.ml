@@ -42,6 +42,7 @@ class baseServiceReference () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.osgi.framework.BaseServiceReference"
   end
 let () = java_register_constructor "BaseServiceReference" (fun arguments -> Obj.repr (new baseServiceReference (Obj.obj arguments)))
 

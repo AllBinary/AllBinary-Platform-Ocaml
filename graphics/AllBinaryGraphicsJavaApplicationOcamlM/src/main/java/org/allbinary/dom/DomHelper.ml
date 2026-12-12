@@ -218,6 +218,7 @@ class domHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.dom.DomHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "DomHelper" (fun arguments -> Obj.repr (new domHelper (Obj.obj arguments)))
 

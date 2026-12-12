@@ -29,6 +29,7 @@ class logTag () =
         ignore (self#setTagHelperFactory ((new LogHelperFactory.logHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new LogHelperFactory.logHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.LogTag"
   end
 let () = java_register_constructor "LogTag" (fun arguments -> Obj.repr (new logTag (Obj.obj arguments)))
 

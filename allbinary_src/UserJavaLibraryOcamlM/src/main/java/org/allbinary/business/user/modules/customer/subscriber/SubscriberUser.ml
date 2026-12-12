@@ -57,12 +57,12 @@ class subscriberUser () =
       begin
         let jskip = !jskip_subscriberUser in jskip_subscriberUser := false;
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         subscription <- (new Subscription.subscription ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.customer.subscriber.SubscriberUser"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_subscriberUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =

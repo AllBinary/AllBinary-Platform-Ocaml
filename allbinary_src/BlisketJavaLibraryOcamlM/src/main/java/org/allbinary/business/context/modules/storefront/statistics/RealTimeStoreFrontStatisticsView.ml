@@ -66,11 +66,10 @@ class realTimeStoreFrontStatisticsView ((storeFrontStatisticsInterface_arg : Sto
     initializer
       begin
         ();
-        ();
-        ();
         storeFrontStatisticsInterface <- storeFrontStatisticsInterface_arg;
         userRole <- userRole_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatisticsView"
   end
 let () = java_register_constructor "RealTimeStoreFrontStatisticsView" (fun arguments -> Obj.repr (new realTimeStoreFrontStatisticsView (Obj.obj arguments)))
 

@@ -74,6 +74,7 @@ class lazyProgressCanvas ((title_arg : string), (backgroundBasicColor_arg : Basi
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.LazyProgressCanvas"
   end
 let () = java_register_constructor "LazyProgressCanvas" (fun arguments -> Obj.repr (new lazyProgressCanvas (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class checkType () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.CheckType"
   end
 let () = java_register_constructor "CheckType" (fun arguments -> Obj.repr (new checkType (Obj.obj arguments)))
 

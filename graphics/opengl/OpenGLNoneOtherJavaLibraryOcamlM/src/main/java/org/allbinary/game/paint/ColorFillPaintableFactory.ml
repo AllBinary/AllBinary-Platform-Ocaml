@@ -47,6 +47,7 @@ class colorFillPaintableFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.ColorFillPaintableFactory"
   end
 let () = java_register_constructor "ColorFillPaintableFactory" (fun arguments -> Obj.repr (new colorFillPaintableFactory (Obj.obj arguments)))
 

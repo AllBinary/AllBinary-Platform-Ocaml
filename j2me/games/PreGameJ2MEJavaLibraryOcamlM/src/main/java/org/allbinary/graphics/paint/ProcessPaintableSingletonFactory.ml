@@ -18,16 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-let sINGLETON : ProcessPaintable.processPaintable = ((new ProcessPaintable.processPaintable ()) :> ProcessPaintable.processPaintable)
-let get_sINGLETON () = sINGLETON
+let sINGLETON_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_sINGLETON : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !sINGLETON_cell with Lazy.Undefined -> java_null)
+let set_sINGLETON value' = sINGLETON_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "ProcessPaintableSingletonFactory.get_sINGLETON" (fun _ -> Obj.repr (get_sINGLETON ()))
-
-let getInstance : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic (sINGLETON))
-        end
-
-let () = java_register_static "ProcessPaintableSingletonFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "ProcessPaintableSingletonFactory.set_sINGLETON" (fun value' -> set_sINGLETON value'; Obj.repr ())
 class processPaintableSingletonFactory () =
   object
     
@@ -37,7 +32,16 @@ class processPaintableSingletonFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.ProcessPaintableSingletonFactory"
   end
 let () = java_register_constructor "ProcessPaintableSingletonFactory" (fun arguments -> Obj.repr (new processPaintableSingletonFactory (Obj.obj arguments)))
+
+let getInstance : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (get_sINGLETON ()) : ProcessPaintable.processPaintable)))
+        end
+let () = java_register_static "ProcessPaintableSingletonFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = sINGLETON_cell := lazy (Obj.repr ((new ProcessPaintable.processPaintable ())))
 
 

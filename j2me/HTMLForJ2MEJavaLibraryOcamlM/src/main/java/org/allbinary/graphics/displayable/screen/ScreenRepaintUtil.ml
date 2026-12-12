@@ -33,6 +33,7 @@ class screenRepaintUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.ScreenRepaintUtil"
   end
 let () = java_register_constructor "ScreenRepaintUtil" (fun arguments -> Obj.repr (new screenRepaintUtil (Obj.obj arguments)))
 

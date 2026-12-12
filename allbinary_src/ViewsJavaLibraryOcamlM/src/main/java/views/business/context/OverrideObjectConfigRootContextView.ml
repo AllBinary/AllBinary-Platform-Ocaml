@@ -93,6 +93,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "OverrideObjectRootContextView()"))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.OverrideObjectConfigRootContextView"
   end [@@warning "-20"]
 let () = java_register_constructor "OverrideObjectConfigRootContextView" (fun arguments -> Obj.repr (new overrideObjectConfigRootContextView (Obj.obj arguments)))
 

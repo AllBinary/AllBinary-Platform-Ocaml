@@ -34,6 +34,7 @@ class abFileNativeUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.AbFileNativeUtil"
   end
 let () = java_register_constructor "AbFileNativeUtil" (fun arguments -> Obj.repr (new abFileNativeUtil (Obj.obj arguments)))
 

@@ -80,12 +80,12 @@ class adminConfiguration () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         if not jskip then begin ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         contextConfigurationInterface <- ((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ((AdminConfigurationData.get_cONTEXTNAME ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.configuration.AdminConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_adminConfiguration_1_HttpServletRequest (jself : Obj.t) (request) : unit =

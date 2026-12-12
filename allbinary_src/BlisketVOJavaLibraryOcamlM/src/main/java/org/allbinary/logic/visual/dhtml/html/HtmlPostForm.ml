@@ -28,6 +28,7 @@ class htmlPostForm ((action_arg : string)) =
         (* super(...) is the inherit clause *) ();
         ignore (self#setPost ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlPostForm"
   end
 let () = java_register_constructor "HtmlPostForm" (fun arguments -> Obj.repr (new htmlPostForm (Obj.obj arguments)))
 

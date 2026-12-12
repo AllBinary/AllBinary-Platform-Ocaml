@@ -33,6 +33,7 @@ class timedVectorAnimationFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.TimedVectorAnimationFactory"
   end
 let () = java_register_constructor "TimedVectorAnimationFactory" (fun arguments -> Obj.repr (new timedVectorAnimationFactory (Obj.obj arguments)))
 

@@ -102,6 +102,7 @@ class operatingSystemFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.OperatingSystemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OperatingSystemFactory" (fun arguments -> Obj.repr (new operatingSystemFactory (Obj.obj arguments)))
 

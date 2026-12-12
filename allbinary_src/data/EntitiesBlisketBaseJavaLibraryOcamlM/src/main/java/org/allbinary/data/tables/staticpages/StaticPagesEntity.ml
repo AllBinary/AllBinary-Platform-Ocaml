@@ -114,6 +114,7 @@ class staticPagesEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tABLENAME))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.staticpages.StaticPagesEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesEntity" (fun arguments -> Obj.repr (new staticPagesEntity (Obj.obj arguments)))
 

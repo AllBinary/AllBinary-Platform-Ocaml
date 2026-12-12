@@ -34,6 +34,7 @@ class windowsOS () =
         ();
         (self#set_scalable) (true)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.windows.WindowsOS"
   end
 let () = java_register_constructor "WindowsOS" (fun arguments -> Obj.repr (new windowsOS (Obj.obj arguments)))
 

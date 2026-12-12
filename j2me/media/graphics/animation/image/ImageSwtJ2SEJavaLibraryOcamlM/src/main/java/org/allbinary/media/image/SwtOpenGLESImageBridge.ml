@@ -55,6 +55,7 @@ class swtOpenGLESImageBridge () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.SwtOpenGLESImageBridge"
   end
 let () = java_register_constructor "SwtOpenGLESImageBridge" (fun arguments -> Obj.repr (new swtOpenGLESImageBridge (Obj.obj arguments)))
 

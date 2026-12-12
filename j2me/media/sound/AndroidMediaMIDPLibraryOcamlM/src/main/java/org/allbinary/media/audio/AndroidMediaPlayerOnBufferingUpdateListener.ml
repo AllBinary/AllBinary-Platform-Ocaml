@@ -33,9 +33,9 @@ class androidMediaPlayerOnBufferingUpdateListener (jouter : Obj.t) (androidMedia
       begin
         oN_BUFFERING_UPDATE <- "onBufferingUpdate()";
         ();
-        ();
         androidMediaPlayerWrapperListener <- Obj.repr (androidMediaPlayerWrapperListener_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$AndroidMediaPlayerOnBufferingUpdateListener"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidMediaPlayerOnBufferingUpdateListener" (fun arguments -> Obj.repr (new androidMediaPlayerOnBufferingUpdateListener (Obj.repr 0) (Obj.obj arguments)))
 

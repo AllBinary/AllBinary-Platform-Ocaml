@@ -250,10 +250,6 @@ class keyboardActionScriptInput () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         keyArray <- [| (KeySingletonFactory.getInstance ((KeyEvent.get_vK_0 ()))) |];
         ();
-        press <- false;
-        release <- false;
-        delayBetweenKeys <- 0;
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         if ((not (self#isPress ())) && (not (self#isRelease ()))) then begin
@@ -264,6 +260,7 @@ class keyboardActionScriptInput () =
         keyboardActionScriptInputJPanel <- (new KeyboardActionScriptInputJPanel.keyboardActionScriptInputJPanel ((Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_keyboardActionScriptInput_1 (jself : Obj.t) (node) : unit =

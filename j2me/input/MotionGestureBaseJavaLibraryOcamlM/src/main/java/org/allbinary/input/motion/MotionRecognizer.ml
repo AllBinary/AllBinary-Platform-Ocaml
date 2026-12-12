@@ -42,6 +42,7 @@ class motionRecognizer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.MotionRecognizer"
   end
 let () = java_register_constructor "MotionRecognizer" (fun arguments -> Obj.repr (new motionRecognizer (Obj.obj arguments)))
 

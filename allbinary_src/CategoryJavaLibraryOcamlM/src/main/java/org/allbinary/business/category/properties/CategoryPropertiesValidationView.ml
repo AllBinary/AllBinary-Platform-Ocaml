@@ -72,6 +72,7 @@ class categoryPropertiesValidationView ((categoryPropertiesInterface_arg : Categ
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.CategoryPropertiesValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryPropertiesValidationView" (fun arguments -> Obj.repr (new categoryPropertiesValidationView (Obj.obj arguments)))
 

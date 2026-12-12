@@ -36,10 +36,10 @@ class geologicalGeographicMapCellPosition ((column_arg : int), (row_arg : int), 
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         geologicalResource <- geologicalResource_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition"
   end
 let () = java_register_constructor "GeologicalGeographicMapCellPosition" (fun arguments -> Obj.repr (new geologicalGeographicMapCellPosition (Obj.obj arguments)))
 

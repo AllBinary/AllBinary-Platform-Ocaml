@@ -78,6 +78,7 @@ class completeMotionGestureInputEvent ((name_arg : string), (motionGestureInput_
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "InputToGameKeyEventAction", e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.CompleteMotionGestureInputEvent"
   end [@@warning "-20"]
 let () = java_register_constructor "CompleteMotionGestureInputEvent" (fun arguments -> Obj.repr (new completeMotionGestureInputEvent (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class newInputAutomationModulesData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.NewInputAutomationModulesData"
   end
 let () = java_register_constructor "NewInputAutomationModulesData" (fun arguments -> Obj.repr (new newInputAutomationModulesData (Obj.obj arguments)))
 

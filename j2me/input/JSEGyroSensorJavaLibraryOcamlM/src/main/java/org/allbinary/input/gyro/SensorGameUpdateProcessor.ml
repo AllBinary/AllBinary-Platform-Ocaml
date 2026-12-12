@@ -75,9 +75,9 @@ class sensorGameUpdateProcessor () =
 
     initializer
       begin
-        inputSensor <- ((Obj.magic 0) :> AllBinarySensor.allBinarySensor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.SensorGameUpdateProcessor"
   end
 let () = java_register_constructor "SensorGameUpdateProcessor" (fun arguments -> Obj.repr (new sensorGameUpdateProcessor (Obj.obj arguments)))
 

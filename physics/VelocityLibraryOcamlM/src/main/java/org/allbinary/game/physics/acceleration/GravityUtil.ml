@@ -46,6 +46,7 @@ class gravityUtil () =
         mAX_GAME_VELOCITY <- 18000;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.acceleration.GravityUtil"
   end
 let () = java_register_constructor "GravityUtil" (fun arguments -> Obj.repr (new gravityUtil (Obj.obj arguments)))
 

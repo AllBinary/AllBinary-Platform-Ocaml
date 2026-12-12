@@ -170,11 +170,11 @@ class replace ((hashMap_arg : java_hash_map)) =
         aLL <- "all";
         fOUND_KEY <- "found key total: ";
         ();
-        ();
         if not jskip then begin ();
         hashMap <- hashMap_arg
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.regex.replace.Replace"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_replace_2_String_String (jself : Obj.t) ((key : string), (value : string)) : unit =

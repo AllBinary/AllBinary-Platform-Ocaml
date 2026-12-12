@@ -94,9 +94,9 @@ class resourceRelativeRelationshipFactory () =
       begin
         basicArrayListUtil <- ((BasicArrayListUtil.getInstance ()) :> BasicArrayListUtil.basicArrayListUtil);
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
-        initialized <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.ResourceRelativeRelationshipFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ResourceRelativeRelationshipFactory" (fun arguments -> Obj.repr (new resourceRelativeRelationshipFactory (Obj.obj arguments)))
 

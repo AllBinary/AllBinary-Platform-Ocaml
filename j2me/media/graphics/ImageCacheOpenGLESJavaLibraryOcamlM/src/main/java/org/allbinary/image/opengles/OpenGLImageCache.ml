@@ -147,6 +147,7 @@ class openGLImageCache () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLImageCache"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLImageCache" (fun arguments -> Obj.repr (new openGLImageCache (Obj.obj arguments)))
 

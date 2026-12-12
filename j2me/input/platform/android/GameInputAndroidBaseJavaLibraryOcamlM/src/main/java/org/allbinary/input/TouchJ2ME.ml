@@ -44,6 +44,7 @@ class touchJ2ME () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.TouchJ2ME"
   end
 let () = java_register_constructor "TouchJ2ME" (fun arguments -> Obj.repr (new touchJ2ME (Obj.obj arguments)))
 

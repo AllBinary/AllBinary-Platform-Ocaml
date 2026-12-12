@@ -150,19 +150,11 @@ class upgradableRTSLayerHudPaintable () =
       begin
         pERCENT <- "%";
         rtsLayer <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
-        costY <- 0;
-        costY1 <- 0;
-        percentCompleteX2 <- 0;
-        rtsLayerCompositePaintableLateInit <- (Obj.repr (Obj.magic 0));
-        charHeight <- 0;
-        charWidth <- 0;
-        percentComplete <- 0;
-        percentCompleteX <- 0;
         percentCompleteArray <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());
-        currentTotalDigits <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.UpgradableRTSLayerHudPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "UpgradableRTSLayerHudPaintable" (fun arguments -> Obj.repr (new upgradableRTSLayerHudPaintable (Obj.obj arguments)))
 

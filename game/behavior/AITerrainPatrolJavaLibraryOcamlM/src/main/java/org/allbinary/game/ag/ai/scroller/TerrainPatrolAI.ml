@@ -79,6 +79,7 @@ class terrainPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allB
         ignore ((TerrainEventHandler.getInstance (ownerLayerInterface_arg))#addListener (terrainEventListener));
         ignore (terrainEventListener#onTerrainEvent (((TerrainEventCircularStaticPool.getInstance ())#getNext (cLIFF))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.TerrainPatrolAI"
   end
 let () = java_register_constructor "TerrainPatrolAI" (fun arguments -> Obj.repr (new terrainPatrolAI (Obj.obj arguments)))
 

@@ -61,9 +61,9 @@ class ftpConfigurationMapping ((ftpConfigurationInterface_arg : FtpConfiguration
     initializer
       begin
         ();
-        ();
         ftpConfigurationInterface <- ftpConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping"
   end
 let () = java_register_constructor "FtpConfigurationMapping" (fun arguments -> Obj.repr (new ftpConfigurationMapping (Obj.obj arguments)))
 

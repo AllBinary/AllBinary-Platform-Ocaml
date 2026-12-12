@@ -33,6 +33,7 @@ class tracking () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tracking.Tracking"
   end
 let () = java_register_constructor "Tracking" (fun arguments -> Obj.repr (new tracking (Obj.obj arguments)))
 

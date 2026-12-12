@@ -190,10 +190,10 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         ownerLayer <- ownerLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.MultipassNoCacheWaypoint"
   end [@@warning "-20"]
 let () = java_register_constructor "MultipassNoCacheWaypoint" (fun arguments -> Obj.repr (new multipassNoCacheWaypoint (Obj.obj arguments)))
 

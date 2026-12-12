@@ -169,13 +169,11 @@ class animation () =
       begin
         basicSetColorUtil <- ((BasicColorSetUtil.getInstance ()) :> BasicColorSetUtil.basicColorSetUtil);
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
-        colorP <- 0;
         changeBasicColorP <- ((BasicColorFactory.getInstance ())#nULL_COLOR :> BasicColor.basicColor);
-        changeColorP <- 0;
-        alphaP <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.Animation"
   end
 let () = java_register_constructor "Animation" (fun arguments -> Obj.repr (new animation (Obj.obj arguments)))
 

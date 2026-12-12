@@ -36,6 +36,7 @@ class threedResources () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ThreedResources"
   end
 let () = java_register_constructor "ThreedResources" (fun arguments -> Obj.repr (new threedResources (Obj.obj arguments)))
 

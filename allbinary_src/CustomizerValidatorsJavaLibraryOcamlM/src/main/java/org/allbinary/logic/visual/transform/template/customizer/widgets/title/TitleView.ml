@@ -91,11 +91,11 @@ class titleView () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         if not jskip then begin ();
         title <- nAME
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_titleView_1_Node (jself : Obj.t) (node) : unit =

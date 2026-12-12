@@ -44,6 +44,7 @@ class linePathRelativeAnimation () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LinePathRelativeAnimation"
   end
 let () = java_register_constructor "LinePathRelativeAnimation" (fun arguments -> Obj.repr (new linePathRelativeAnimation (Obj.obj arguments)))
 

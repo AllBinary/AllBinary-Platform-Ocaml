@@ -53,9 +53,9 @@ class runnableCanvasSingleThreadStartRunnable ((demoCanvas : RunnableCanvas.runn
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         runnableCanvas <- demoCanvas
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.RunnableCanvasSingleThreadStartRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "RunnableCanvasSingleThreadStartRunnable" (fun arguments -> Obj.repr (new runnableCanvasSingleThreadStartRunnable (Obj.obj arguments)))
 

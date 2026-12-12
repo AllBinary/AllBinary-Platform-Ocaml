@@ -44,6 +44,7 @@ class platformRecordIdUtil () =
         pLATFORM_SHORT_NAME <- "JSE";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.persistance.PlatformRecordIdUtil"
   end
 let () = java_register_constructor "PlatformRecordIdUtil" (fun arguments -> Obj.repr (new platformRecordIdUtil (Obj.obj arguments)))
 

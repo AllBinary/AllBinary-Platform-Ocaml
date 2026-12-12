@@ -49,6 +49,7 @@ class consolidatedMotionRectanglesResultsCacheSingleton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "ConsolidatedMotionRectanglesResultsCacheSingleton" (fun arguments -> Obj.repr (new consolidatedMotionRectanglesResultsCacheSingleton (Obj.obj arguments)))
 

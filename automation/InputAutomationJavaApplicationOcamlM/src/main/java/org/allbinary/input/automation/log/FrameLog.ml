@@ -105,19 +105,19 @@ class frameLog ((frame_arg : int)) =
 
     initializer
       begin
-        ();
         infoStringBuffer <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
         actionsStringBuffer <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
         ();
         frame <- frame_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.log.FrameLog"
   end
 let () = java_register_constructor "FrameLog" (fun arguments -> Obj.repr (new frameLog (Obj.obj arguments)))
 
-let () = frameBytes_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Frame: ")))))))
+let () = frameBytes_cell := lazy (Obj.repr ((java_string_get_bytes (java_string_of (Obj.repr ("Frame: "))))))
 
-let () = info_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Info: \n")))))))
+let () = info_cell := lazy (Obj.repr ((java_string_get_bytes (java_string_of (Obj.repr ("Info: \n"))))))
 
-let () = actions_cell := lazy (Obj.repr ((java_string_get_bytes (Obj.obj (java_new "String" (Obj.repr ("Actions: \n")))))))
+let () = actions_cell := lazy (Obj.repr ((java_string_get_bytes (java_string_of (Obj.repr ("Actions: \n"))))))
 
 

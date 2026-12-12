@@ -40,10 +40,10 @@ class inputAutomationModuleService ((inputAutomationModuleInterfaceArray_arg : I
 
     initializer
       begin
-        inputAutomationModuleInterfaceArray <- (Obj.magic 0);
         ();
         (self#setInputAutomationModuleInterfaceArray (inputAutomationModuleInterfaceArray_arg))
       end
+    method jvmBinaryClassName () = "bundle.input.automation.module.InputAutomationModuleService"
   end
 let () = java_register_constructor "InputAutomationModuleService" (fun arguments -> Obj.repr (new inputAutomationModuleService (Obj.obj arguments)))
 

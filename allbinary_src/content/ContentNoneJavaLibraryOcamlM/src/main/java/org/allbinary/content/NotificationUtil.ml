@@ -37,6 +37,7 @@ class notificationUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.content.NotificationUtil"
   end
 let () = java_register_constructor "NotificationUtil" (fun arguments -> Obj.repr (new notificationUtil (Obj.obj arguments)))
 

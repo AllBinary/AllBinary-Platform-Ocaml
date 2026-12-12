@@ -59,11 +59,11 @@ class analogControllerConfigurationFactory () =
       begin
         sCALE_FACTOR <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_FACTOR;
         sCALE_VALUE <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_VALUE;
-        available <- false;
         analogControllerConfigurationEvent <- ((new AnalogControllerConfigurationEvent.analogControllerConfigurationEvent ((Obj.magic self))) :> AnalogControllerConfigurationEvent.analogControllerConfigurationEvent);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.AnalogControllerConfigurationFactory"
   end
 let () = java_register_constructor "AnalogControllerConfigurationFactory" (fun arguments -> Obj.repr (new analogControllerConfigurationFactory (Obj.obj arguments)))
 

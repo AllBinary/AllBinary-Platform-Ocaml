@@ -62,14 +62,11 @@ class xYOscillateVelocityMovement ((speedBasicDecimal_arg : BasicDecimal.basicDe
     initializer
       begin
         ();
-        ();
-        oscillate <- 0;
-        oscillatePositive <- false;
-        ();
         (* super(...) is the inherit clause *) ();
         oscillateMin <- oscillateMin_arg;
         oscillateMax <- oscillateMax_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.XYOscillateVelocityMovement"
   end
 let () = java_register_constructor "XYOscillateVelocityMovement" (fun arguments -> Obj.repr (new xYOscillateVelocityMovement (Obj.obj arguments)))
 

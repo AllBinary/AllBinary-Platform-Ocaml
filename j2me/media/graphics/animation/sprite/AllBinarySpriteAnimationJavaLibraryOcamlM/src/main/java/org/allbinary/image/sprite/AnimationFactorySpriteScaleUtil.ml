@@ -103,6 +103,7 @@ class animationFactorySpriteScaleUtil () =
         openGLESImageExclusionUtil <- (Obj.repr (Obj.magic (java_call_static "OpenGLESImageExclusionUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AnimationFactorySpriteScaleUtil" (fun arguments -> Obj.repr (new animationFactorySpriteScaleUtil (Obj.obj arguments)))
 

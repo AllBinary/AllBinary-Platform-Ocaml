@@ -69,6 +69,7 @@ class userConfigurationInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory"
   end
 let () = java_register_constructor "UserConfigurationInterfaceFactory" (fun arguments -> Obj.repr (new userConfigurationInterfaceFactory (Obj.obj arguments)))
 

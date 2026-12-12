@@ -80,6 +80,7 @@ class touchButtonInput ((id_arg : int), (name_arg : string)) =
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
         ignore ((!inputFactory)#add ((self#getId ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonInput"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButtonInput" (fun arguments -> Obj.repr (new touchButtonInput (Obj.obj arguments)))
 

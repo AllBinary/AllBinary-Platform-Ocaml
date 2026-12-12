@@ -45,6 +45,7 @@ class localPlayerBuildingEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler"
   end
 let () = java_register_constructor "LocalPlayerBuildingEventHandler" (fun arguments -> Obj.repr (new localPlayerBuildingEventHandler (Obj.obj arguments)))
 

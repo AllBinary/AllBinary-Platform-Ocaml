@@ -31,6 +31,7 @@ class basicArrayListCacheableInterfaceFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BasicArrayListCacheableInterfaceFactory"
   end
 let () = java_register_constructor "BasicArrayListCacheableInterfaceFactory" (fun arguments -> Obj.repr (new basicArrayListCacheableInterfaceFactory (Obj.obj arguments)))
 

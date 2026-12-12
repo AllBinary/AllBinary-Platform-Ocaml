@@ -76,9 +76,9 @@ class openGLBitmap ((bitmap : Obj.t)) =
     initializer
       begin
         ();
-        ();
         image <- Obj.repr ((Obj.magic bitmap))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.OpenGLBitmap"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLBitmap" (fun arguments -> Obj.repr (new openGLBitmap (Obj.obj arguments)))
 

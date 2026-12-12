@@ -38,6 +38,7 @@ class scaleFactorFactory () =
         dEFAULT_SCALE_VALUE <- 1024;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.ScaleFactorFactory"
   end
 let () = java_register_constructor "ScaleFactorFactory" (fun arguments -> Obj.repr (new scaleFactorFactory (Obj.obj arguments)))
 

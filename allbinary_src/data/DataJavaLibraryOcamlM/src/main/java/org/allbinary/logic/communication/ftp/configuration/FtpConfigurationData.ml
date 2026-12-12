@@ -41,6 +41,7 @@ class ftpConfigurationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData"
   end
 let () = java_register_constructor "FtpConfigurationData" (fun arguments -> Obj.repr (new ftpConfigurationData (Obj.obj arguments)))
 

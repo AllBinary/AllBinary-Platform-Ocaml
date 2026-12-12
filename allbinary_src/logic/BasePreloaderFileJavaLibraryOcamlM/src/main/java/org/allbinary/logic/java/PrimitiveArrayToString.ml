@@ -36,6 +36,7 @@ class primitiveArrayToString () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.PrimitiveArrayToString"
   end
 let () = java_register_constructor "PrimitiveArrayToString" (fun arguments -> Obj.repr (new primitiveArrayToString (Obj.obj arguments)))
 

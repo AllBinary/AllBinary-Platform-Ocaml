@@ -50,6 +50,7 @@ class sideScrollerAnimation () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.SideScrollerAnimation"
   end
 let () = java_register_constructor "SideScrollerAnimation" (fun arguments -> Obj.repr (new sideScrollerAnimation (Obj.obj arguments)))
 

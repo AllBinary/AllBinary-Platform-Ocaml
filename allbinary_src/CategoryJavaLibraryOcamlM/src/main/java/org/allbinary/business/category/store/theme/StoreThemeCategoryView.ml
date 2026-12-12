@@ -50,6 +50,7 @@ class storeThemeCategoryView ((categoryInterface_arg : StoreThemeCategoryInterfa
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.StoreThemeCategoryView"
   end
 let () = java_register_constructor "StoreThemeCategoryView" (fun arguments -> Obj.repr (new storeThemeCategoryView (Obj.obj arguments)))
 

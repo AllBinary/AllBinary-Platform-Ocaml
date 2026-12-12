@@ -110,6 +110,7 @@ class basicGroupItemsEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.groups.BasicGroupItemsEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGroupItemsEntity" (fun arguments -> Obj.repr (new basicGroupItemsEntity (Obj.obj arguments)))
 

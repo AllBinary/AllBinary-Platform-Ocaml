@@ -41,6 +41,7 @@ class urlGlobalsData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.UrlGlobalsData"
   end
 let () = java_register_constructor "UrlGlobalsData" (fun arguments -> Obj.repr (new urlGlobalsData (Obj.obj arguments)))
 

@@ -123,9 +123,6 @@ class life ((lives_arg : int), (maxlives_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         maxlives <- maxlives_arg;
         if (lives_arg > maxlives) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("To Many Lives")))
@@ -133,6 +130,7 @@ class life ((lives_arg : int), (maxlives_arg : int)) =
         lives <- lives_arg;
         startLives <- lives_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.life.Life"
   end
 let () = java_register_constructor "Life" (fun arguments -> Obj.repr (new life (Obj.obj arguments)))
 

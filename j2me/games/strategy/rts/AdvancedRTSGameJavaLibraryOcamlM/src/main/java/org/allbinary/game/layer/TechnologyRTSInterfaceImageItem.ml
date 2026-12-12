@@ -127,26 +127,19 @@ class technologyRTSInterfaceImageItem ((label : string), img, (layout : int), (a
 
     initializer
       begin
-        ();
         primitiveLongUtil <- ((PrimitiveLongUtil.createPowerOfTen (10000)) :> PrimitiveLongUtil.primitiveLongUtil);
         lEVEL <- "Level";
         cOST <- "Cost";
         dOLLAR <- "$";
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         costString <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());
-        costLength <- 0;
         levelString <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());
-        levelLength <- 0;
-        adjustedCostLabelY <- 0;
-        adjustedCostX <- 0;
-        adjustedCostY <- 0;
-        adjustedLevelX <- 0;
-        adjustedLevelY <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         rtsInterface <- rtsInterface_arg;
         (self#update ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.TechnologyRTSInterfaceImageItem"
   end
 let () = java_register_constructor "TechnologyRTSInterfaceImageItem" (fun arguments -> Obj.repr (new technologyRTSInterfaceImageItem (Obj.obj arguments)))
 

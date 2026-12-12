@@ -65,6 +65,7 @@ class directionUtil () =
         directionArray2.(((!directionFactory)#uP#getValue ())) <- ((!angleFactory)#uP :> Angle.angle);
         directionArray2.(((!directionFactory)#dOWN#getValue ())) <- ((!angleFactory)#dOWN :> Angle.angle)
       end
+    method jvmBinaryClassName () = "org.allbinary.direction.DirectionUtil"
   end
 let () = java_register_constructor "DirectionUtil" (fun arguments -> Obj.repr (new directionUtil (Obj.obj arguments)))
 

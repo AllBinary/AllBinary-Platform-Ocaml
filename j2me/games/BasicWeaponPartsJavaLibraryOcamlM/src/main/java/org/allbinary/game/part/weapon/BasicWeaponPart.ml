@@ -146,6 +146,7 @@ class basicWeaponPart ((animationInterface_arg : Animation.animation), (sourceLa
         (self#init (sourceLayerInterface, weaponProperties_arg, scoreableInterface_arg, relativeRelationship_arg));
         (self#setAnimationInterface (animationInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.weapon.BasicWeaponPart"
   end
 let () = java_register_constructor "BasicWeaponPart" (fun arguments -> Obj.repr (new basicWeaponPart (Obj.obj arguments)))
 

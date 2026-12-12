@@ -32,6 +32,7 @@ class customTextBox2 (cmdListener, (label : string), (text : string), (maxSize :
         (* super(...) is the inherit clause *) ();
         ignore ((self#getTextFieldItem ())#setFocus (true))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.CustomTextBox2"
   end
 let () = java_register_constructor "CustomTextBox2" (fun arguments -> Obj.repr (new customTextBox2 (Obj.obj arguments)))
 

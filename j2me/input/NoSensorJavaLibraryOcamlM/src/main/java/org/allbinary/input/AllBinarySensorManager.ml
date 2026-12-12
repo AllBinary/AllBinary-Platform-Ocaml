@@ -82,6 +82,7 @@ class allBinarySensorManager () =
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.AllBinarySensorManager"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinarySensorManager" (fun arguments -> Obj.repr (new allBinarySensorManager (Obj.obj arguments)))
 

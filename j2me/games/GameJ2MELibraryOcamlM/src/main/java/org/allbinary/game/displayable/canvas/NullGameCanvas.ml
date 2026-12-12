@@ -120,6 +120,7 @@ class nullGameCanvas ((gameLayerManager_arg : AllBinaryGameLayerManager.allBinar
         (* super(...) is the inherit clause *) ();
         ignore (super#setWait (1200))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullGameCanvas"
   end
 let () = java_register_constructor "NullGameCanvas" (fun arguments -> Obj.repr (new nullGameCanvas (Obj.obj arguments)))
 

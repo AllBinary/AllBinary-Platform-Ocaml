@@ -57,6 +57,7 @@ class cryptServiceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bundle.logic.system.loader.CryptServiceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CryptServiceFactory" (fun arguments -> Obj.repr (new cryptServiceFactory (Obj.obj arguments)))
 

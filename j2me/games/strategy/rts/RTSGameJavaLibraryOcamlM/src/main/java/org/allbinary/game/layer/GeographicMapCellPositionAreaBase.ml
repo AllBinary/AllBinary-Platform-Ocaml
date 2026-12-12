@@ -57,6 +57,7 @@ class geographicMapCellPositionAreaBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.GeographicMapCellPositionAreaBase"
   end
 let () = java_register_constructor "GeographicMapCellPositionAreaBase" (fun arguments -> Obj.repr (new geographicMapCellPositionAreaBase (Obj.obj arguments)))
 

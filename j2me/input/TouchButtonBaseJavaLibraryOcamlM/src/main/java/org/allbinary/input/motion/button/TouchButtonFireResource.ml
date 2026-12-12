@@ -33,6 +33,7 @@ class touchButtonFireResource () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonFireResource"
   end
 let () = java_register_constructor "TouchButtonFireResource" (fun arguments -> Obj.repr (new touchButtonFireResource (Obj.obj arguments)))
 

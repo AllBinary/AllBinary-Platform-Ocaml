@@ -58,6 +58,7 @@ class canvasExpandUtil () =
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.CanvasExpandUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "CanvasExpandUtil" (fun arguments -> Obj.repr (new canvasExpandUtil (Obj.obj arguments)))
 

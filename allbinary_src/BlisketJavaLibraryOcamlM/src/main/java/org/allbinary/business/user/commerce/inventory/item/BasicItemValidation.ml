@@ -225,9 +225,9 @@ class basicItemValidation ((itemInterface_arg : ItemInterface.itemInterface)) =
         mAXWEIGHT <- 14;
         mAXPRICE <- 14;
         ();
-        ();
         itemInterface <- itemInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.BasicItemValidation"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicItemValidation" (fun arguments -> Obj.repr (new basicItemValidation (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class validatorFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.validate.ValidatorFactory"
   end
 let () = java_register_constructor "ValidatorFactory" (fun arguments -> Obj.repr (new validatorFactory (Obj.obj arguments)))
 

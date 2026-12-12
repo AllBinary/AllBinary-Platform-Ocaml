@@ -67,6 +67,7 @@ class documentToNode () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.document.DocumentToNode"
   end
 let () = java_register_constructor "DocumentToNode" (fun arguments -> Obj.repr (new documentToNode (Obj.obj arguments)))
 

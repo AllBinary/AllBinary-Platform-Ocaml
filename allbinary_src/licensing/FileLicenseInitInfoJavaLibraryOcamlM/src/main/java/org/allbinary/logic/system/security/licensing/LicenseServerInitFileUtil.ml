@@ -94,6 +94,7 @@ class licenseServerInitFileUtil () =
         nULL_OUTPUT_STREAM <- (Obj.repr (SimpleFileUtil.nullOutputStream ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "LicenseServerInitFileUtil" (fun arguments -> Obj.repr (new licenseServerInitFileUtil (Obj.obj arguments)))
 

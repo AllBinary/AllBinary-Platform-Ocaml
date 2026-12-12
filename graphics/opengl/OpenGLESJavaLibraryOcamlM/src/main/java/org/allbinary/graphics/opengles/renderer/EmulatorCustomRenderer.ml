@@ -61,6 +61,7 @@ class emulatorCustomRenderer () =
         renderStrings <- ((RendererStrings.getInstance ()) :> RendererStrings.rendererStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer"
   end [@@warning "-20"]
 let () = java_register_constructor "EmulatorCustomRenderer" (fun arguments -> Obj.repr (new emulatorCustomRenderer (Obj.obj arguments)))
 

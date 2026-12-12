@@ -31,6 +31,7 @@ class nullHighScoresSingletonFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.NullHighScoresSingletonFactory"
   end
 let () = java_register_constructor "NullHighScoresSingletonFactory" (fun arguments -> Obj.repr (new nullHighScoresSingletonFactory (Obj.obj arguments)))
 

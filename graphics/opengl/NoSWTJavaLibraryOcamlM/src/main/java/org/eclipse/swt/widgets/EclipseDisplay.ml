@@ -30,6 +30,7 @@ class eclipseDisplay () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.eclipse.swt.widgets.Display"
   end
 let () = java_register_constructor "EclipseDisplay" (fun arguments -> Obj.repr (new eclipseDisplay (Obj.obj arguments)))
 

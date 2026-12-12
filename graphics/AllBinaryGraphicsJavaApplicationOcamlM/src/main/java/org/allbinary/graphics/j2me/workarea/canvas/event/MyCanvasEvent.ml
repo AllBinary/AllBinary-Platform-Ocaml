@@ -63,6 +63,7 @@ class myCanvasEvent ((source : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent"
   end
 let () = java_register_constructor "MyCanvasEvent" (fun arguments -> Obj.repr (new myCanvasEvent (Obj.obj arguments)))
 

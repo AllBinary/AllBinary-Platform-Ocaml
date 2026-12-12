@@ -18,16 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-let instance : StupidTimer.stupidTimer = ((new StupidTimer.stupidTimer ()) :> StupidTimer.stupidTimer)
-let get_instance () = instance
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LicenseStupidTimerFactory.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic (instance))
-        end
-
-let () = java_register_static "LicenseStupidTimerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "LicenseStupidTimerFactory.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class licenseStupidTimerFactory () =
   object
 
@@ -35,7 +30,16 @@ class licenseStupidTimerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.LicenseStupidTimerFactory"
   end
 let () = java_register_constructor "LicenseStupidTimerFactory" (fun arguments -> Obj.repr (new licenseStupidTimerFactory (Obj.obj arguments)))
+
+let getInstance : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (get_instance ()) : StupidTimer.stupidTimer)))
+        end
+let () = java_register_static "LicenseStupidTimerFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new StupidTimer.stupidTimer ())))
 
 

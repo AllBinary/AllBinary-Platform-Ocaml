@@ -55,6 +55,7 @@ class scrollOverAtHalfAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLay
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ScrollOverAtHalfAI"
   end
 let () = java_register_constructor "ScrollOverAtHalfAI" (fun arguments -> Obj.repr (new scrollOverAtHalfAI (Obj.obj arguments)))
 

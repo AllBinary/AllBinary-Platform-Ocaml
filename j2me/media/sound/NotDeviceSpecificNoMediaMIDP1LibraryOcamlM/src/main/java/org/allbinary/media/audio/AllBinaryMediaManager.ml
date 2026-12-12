@@ -92,6 +92,7 @@ class allBinaryMediaManager () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AllBinaryMediaManager"
   end
 let () = java_register_constructor "AllBinaryMediaManager" (fun arguments -> Obj.repr (new allBinaryMediaManager (Obj.obj arguments)))
 

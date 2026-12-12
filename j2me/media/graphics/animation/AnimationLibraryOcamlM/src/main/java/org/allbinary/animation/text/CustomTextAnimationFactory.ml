@@ -91,14 +91,9 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
-        ();
-        ();
         dx <- 0;
         dy <- 0;
-        ();
-        ();
         ();
         scaleProperties <- Obj.repr ((Obj.obj (java_new "ScaleProperties" (Obj.repr ()))));
         text <- text_arg;
@@ -107,6 +102,7 @@ class customTextAnimationFactory ((text_arg : string), (fontSize : int), (animat
         animationBehaviorFactory <- animationBehaviorFactory_arg;
         font <- Obj.repr ((Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), initScaleHeight)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.CustomTextAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomTextAnimationFactory" (fun arguments -> Obj.repr (new customTextAnimationFactory (Obj.obj arguments)))
 

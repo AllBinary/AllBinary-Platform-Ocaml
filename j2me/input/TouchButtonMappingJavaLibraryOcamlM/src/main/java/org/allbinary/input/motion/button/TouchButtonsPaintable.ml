@@ -61,14 +61,13 @@ class touchButtonsPaintable ((basicColor : BasicColor.basicColor)) =
 
     initializer
       begin
-        ();
-        ();
         basicSetColorUtil <- ((BasicColorSetUtil.getInstance ()) :> BasicColorSetUtil.basicColorSetUtil);
         touchButtonFactory <- ((TouchButtonFactory.getInstance ()) :> TouchButtonFactory.touchButtonFactory);
         ();
         foregroundBasicColor <- basicColor;
         foregroundColor <- ((Obj.magic basicColor)#intValue ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsPaintable"
   end
 let () = java_register_constructor "TouchButtonsPaintable" (fun arguments -> Obj.repr (new touchButtonsPaintable (Obj.obj arguments)))
 

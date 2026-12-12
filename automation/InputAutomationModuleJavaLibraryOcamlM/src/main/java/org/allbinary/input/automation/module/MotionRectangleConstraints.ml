@@ -134,13 +134,10 @@ class motionRectangleConstraints () =
 
     initializer
       begin
-        minDimension <- (Obj.repr (Obj.magic 0));
-        maxDimension <- (Obj.repr (Obj.magic 0));
-        maxMotionRectangles <- 0;
-        minArea <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.MotionRectangleConstraints"
   end [@@warning "-20"]
 let () = java_register_constructor "MotionRectangleConstraints" (fun arguments -> Obj.repr (new motionRectangleConstraints (Obj.obj arguments)))
 

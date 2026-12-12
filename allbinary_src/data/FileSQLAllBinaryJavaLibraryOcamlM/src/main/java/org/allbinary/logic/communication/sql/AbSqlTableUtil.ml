@@ -157,7 +157,7 @@ class abSqlTableUtil () =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let timeLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ())))))) in ();
+            let timeLong : int ref = ref (((!calendar)#getTimeInMillis ())) in ();
             let time : string ref = ref ((string_of_int (!timeLong))) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             let fileName : string ref = ref ((tableName ^ eXTENSION)) in ();
@@ -176,7 +176,7 @@ class abSqlTableUtil () =
             ignore (Directory.create (!backupAbPath));
             let backupFileBak : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((!backupAbPath)#toFileSystemString ()))))))) in ();
             ignore ((Obj.magic (!backupFileBak))#createNewFile ());
-            ignore ((FileUtil.getInstance ())#copy ((Obj.magic path), !backupAbPath));
+            ignore ((FileUtil.getInstance ())#copy_j2_AbPath_AbPath ((Obj.magic path), !backupAbPath));
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
@@ -263,7 +263,7 @@ class abSqlTableUtil () =
         let tableName : string ref = ref (((Obj.magic abSqlTable)#getTableName ())) in ();
         (try
             let path : string ref = ref (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
-            let current : int ref = ref ((java_int_value (Obj.repr ((Obj.magic portion)#getCurrent ())))) in ();
+            let current : int ref = ref (((Obj.magic portion)#getCurrent ())) in ();
             if (!current = 0) then begin
                 if (Directory.create ((new AbPath.abPath (!path)))) then begin
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
@@ -274,7 +274,7 @@ class abSqlTableUtil () =
             let backupFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!path, (!tableName ^ eXTENSION))))))) in ();
             let bufferedLineReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "BufferedLineReader" (Obj.repr ((Obj.magic !backupFile))))))) in ();
             let size : int ref = ref (((Obj.magic (!bufferedLineReader))#getSize ())) in ();
-            let section : int ref = ref (((!size / (java_int_value (Obj.repr ((Obj.magic portion)#getTotal ())))) + 1)) in ();
+            let section : int ref = ref (((!size / ((Obj.magic portion)#getTotal ())) + 1)) in ();
             let start : int ref = ref ((!section * !current)) in ();
             let end_ : int ref = ref ((!start + !section)) in ();
             if (!end_ > !size) then begin
@@ -345,6 +345,7 @@ class abSqlTableUtil () =
         sqlStrings <- ((SqlStrings.getInstance ()) :> SqlStrings.sqlStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlTableUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlTableUtil" (fun arguments -> Obj.repr (new abSqlTableUtil (Obj.obj arguments)))
 

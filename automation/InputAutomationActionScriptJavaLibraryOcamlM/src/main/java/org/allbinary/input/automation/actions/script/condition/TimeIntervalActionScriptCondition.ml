@@ -113,8 +113,6 @@ class timeIntervalActionScriptCondition () =
       begin
         let jskip = !jskip_timeIntervalActionScriptCondition in jskip_timeIntervalActionScriptCondition := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        timeIntervalActionScriptConditionJPanel <- ((Obj.magic 0) :> TimeIntervalActionScriptConditionJPanel.timeIntervalActionScriptConditionJPanel);
-        timeHelper <- ((Obj.magic 0) :> TimeDelayHelper.timeDelayHelper);
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
@@ -122,6 +120,7 @@ class timeIntervalActionScriptCondition () =
         (self#init ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_timeIntervalActionScriptCondition_1 (jself : Obj.t) (node) : unit =

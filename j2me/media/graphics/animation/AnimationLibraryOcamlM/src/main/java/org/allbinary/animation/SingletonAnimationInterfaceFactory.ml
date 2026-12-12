@@ -47,9 +47,9 @@ class singletonAnimationInterfaceFactory ((animationInterface_arg : Animation.an
     initializer
       begin
         ();
-        ();
         animationInterface <- animationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.SingletonAnimationInterfaceFactory"
   end
 let () = java_register_constructor "SingletonAnimationInterfaceFactory" (fun arguments -> Obj.repr (new singletonAnimationInterfaceFactory (Obj.obj arguments)))
 

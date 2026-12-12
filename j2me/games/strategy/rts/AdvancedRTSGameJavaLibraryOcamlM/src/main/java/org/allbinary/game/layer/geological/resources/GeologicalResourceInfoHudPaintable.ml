@@ -72,11 +72,11 @@ class geologicalResourceInfoHudPaintable () =
 
     initializer
       begin
-        ();
         fontHeight <- 0;
         ();
         keyvalueDrawString_h <- (new KeyValueDrawCharArray.keyValueDrawCharArray (rESOURCES, (self#textX)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintable"
   end
 let () = java_register_constructor "GeologicalResourceInfoHudPaintable" (fun arguments -> Obj.repr (new geologicalResourceInfoHudPaintable (Obj.obj arguments)))
 

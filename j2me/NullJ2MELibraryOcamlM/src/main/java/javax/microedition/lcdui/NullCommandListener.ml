@@ -22,6 +22,7 @@ class nullCommandListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.NullCommandListener"
   end
 let () = java_register_constructor "NullCommandListener" (fun arguments -> Obj.repr (new nullCommandListener (Obj.obj arguments)))
 

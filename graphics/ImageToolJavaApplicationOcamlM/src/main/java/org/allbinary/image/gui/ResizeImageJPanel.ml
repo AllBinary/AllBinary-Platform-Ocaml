@@ -326,18 +326,6 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        aboveJButton <- (Obj.repr (Obj.magic 0));
-        adjustFor16AboveJButton <- (Obj.repr (Obj.magic 0));
-        adjustFor16BelowJButton <- (Obj.repr (Obj.magic 0));
-        floatPercentJTextField <- (Obj.repr (Obj.magic 0));
-        jComboBox1 <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jTextField1 <- (Obj.repr (Obj.magic 0));
-        jTextField2 <- (Obj.repr (Obj.magic 0));
-        updateJButton <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg;
@@ -354,6 +342,7 @@ class resizeImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
             (print_endline (java_string_of (Obj.repr ("Alpha channel found !"))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ResizeImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ResizeImageJPanel" (fun arguments -> Obj.repr (new resizeImageJPanel (Obj.obj arguments)))
 

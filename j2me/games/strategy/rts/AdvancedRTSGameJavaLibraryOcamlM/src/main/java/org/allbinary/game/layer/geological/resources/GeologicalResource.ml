@@ -68,12 +68,11 @@ class geologicalResource ((initTotal_arg : int)) =
 
     initializer
       begin
-        total <- 0;
-        ();
         ();
         initTotal <- initTotal_arg;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalResource"
   end
 let () = java_register_constructor "GeologicalResource" (fun arguments -> Obj.repr (new geologicalResource (Obj.obj arguments)))
 

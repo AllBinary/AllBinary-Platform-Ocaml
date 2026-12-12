@@ -35,6 +35,7 @@ class specialLeftGameInputProcessor ((collidableDestroyableDamageableLayer_arg :
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialLeftGameInputProcessor"
   end
 let () = java_register_constructor "SpecialLeftGameInputProcessor" (fun arguments -> Obj.repr (new specialLeftGameInputProcessor (Obj.obj arguments)))
 

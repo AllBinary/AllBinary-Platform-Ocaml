@@ -55,9 +55,6 @@ class storeFrontHelper ((hashMap : java_hash_map), _pageContext) =
 
     initializer
       begin
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        currentLocation <- "";
-        currentHomeLocation <- "";
         ();
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -71,6 +68,7 @@ class storeFrontHelper ((hashMap : java_hash_map), _pageContext) =
             currentHomeLocation <- (!stringUtil)#eMPTY_STRING
         end
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StoreFrontHelper"
   end
 let () = java_register_constructor "StoreFrontHelper" (fun arguments -> Obj.repr (new storeFrontHelper (Obj.obj arguments)))
 

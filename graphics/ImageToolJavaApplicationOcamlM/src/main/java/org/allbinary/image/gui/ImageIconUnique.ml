@@ -41,11 +41,11 @@ class imageIconUnique (bufferedImage, (index : int)) =
 
     initializer
       begin
-        id <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#setId (index))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ImageIconUnique"
   end
 let () = java_register_constructor "ImageIconUnique" (fun arguments -> Obj.repr (new imageIconUnique (Obj.obj arguments)))
 

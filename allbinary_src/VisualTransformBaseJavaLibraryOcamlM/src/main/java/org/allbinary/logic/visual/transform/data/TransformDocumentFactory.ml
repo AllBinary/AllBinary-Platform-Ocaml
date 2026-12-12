@@ -34,6 +34,7 @@ class transformDocumentFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.data.TransformDocumentFactory"
   end
 let () = java_register_constructor "TransformDocumentFactory" (fun arguments -> Obj.repr (new transformDocumentFactory (Obj.obj arguments)))
 

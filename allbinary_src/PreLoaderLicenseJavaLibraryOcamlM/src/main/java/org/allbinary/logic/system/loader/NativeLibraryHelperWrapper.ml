@@ -79,12 +79,10 @@ class nativeLibraryHelperWrapper ((libraryName_arg : string)) =
 
     initializer
       begin
-        libraryName <- "";
-        loader <- (Obj.repr (Obj.magic 0));
-        anyType <- (Obj.repr (Obj.magic 0));
         ();
         (self#setLibraryName (libraryName_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.NativeLibraryHelperWrapper"
   end [@@warning "-20"]
 let () = java_register_constructor "NativeLibraryHelperWrapper" (fun arguments -> Obj.repr (new nativeLibraryHelperWrapper (Obj.obj arguments)))
 

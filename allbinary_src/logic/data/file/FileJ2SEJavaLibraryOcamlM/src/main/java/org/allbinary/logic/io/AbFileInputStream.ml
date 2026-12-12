@@ -33,6 +33,7 @@ class abFileInputStream ((name : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.AbFileInputStream"
   end
 let () = java_register_constructor "AbFileInputStream" (fun arguments -> Obj.repr (new abFileInputStream (Obj.obj arguments)))
 

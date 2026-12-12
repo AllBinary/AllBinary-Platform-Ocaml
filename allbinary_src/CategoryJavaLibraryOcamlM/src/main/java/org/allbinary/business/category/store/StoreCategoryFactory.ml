@@ -107,12 +107,12 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)"))
         end;
         transformInfoInterface <- transformInfoInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.StoreCategoryFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreCategoryFactory" (fun arguments -> Obj.repr (new storeCategoryFactory (Obj.obj arguments)))
 

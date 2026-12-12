@@ -62,9 +62,9 @@ class layerProcessor ((layerManager_arg : LayerManager.layerManager)) =
       begin
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         layerManager <- layerManager_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerProcessor"
   end
 let () = java_register_constructor "LayerProcessor" (fun arguments -> Obj.repr (new layerProcessor (Obj.obj arguments)))
 

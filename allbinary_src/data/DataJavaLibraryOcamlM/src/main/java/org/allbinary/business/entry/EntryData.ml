@@ -68,6 +68,7 @@ class entryData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.entry.EntryData"
   end
 let () = java_register_constructor "EntryData" (fun arguments -> Obj.repr (new entryData (Obj.obj arguments)))
 

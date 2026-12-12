@@ -58,6 +58,7 @@ class aBRunnable () =
         running <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ABRunnable"
   end
 let () = java_register_constructor "ABRunnable" (fun arguments -> Obj.repr (new aBRunnable (Obj.obj arguments)))
 

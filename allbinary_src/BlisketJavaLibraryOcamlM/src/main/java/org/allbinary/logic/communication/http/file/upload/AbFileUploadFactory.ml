@@ -87,6 +87,7 @@ class abFileUploadFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AbFileUploadFactory" (fun arguments -> Obj.repr (new abFileUploadFactory (Obj.obj arguments)))
 

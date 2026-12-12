@@ -80,6 +80,7 @@ class weakCrypt ((key : int)) =
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "SuperCrypt(key)", e))))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.WeakCrypt"
   end [@@warning "-20"]
 let () = java_register_constructor "WeakCrypt" (fun arguments -> Obj.repr (new weakCrypt (Obj.obj arguments)))
 

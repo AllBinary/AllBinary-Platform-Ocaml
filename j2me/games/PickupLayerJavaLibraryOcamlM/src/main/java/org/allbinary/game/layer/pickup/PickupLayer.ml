@@ -130,7 +130,6 @@ class pickupLayer ((name_arg : string), remoteInfo, (_total : int), (pickedUpLay
     initializer
       begin
         pickedUpLayerInterfaceFactoryInterface <- ((CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()) :> PickedUpLayerInterfaceFactoryInterface.pickedUpLayerInterfaceFactoryInterface);
-        destroyed <- false;
         animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
         ();
         (* super(...) is the inherit clause *) ();
@@ -139,6 +138,7 @@ class pickupLayer ((name_arg : string), remoteInfo, (_total : int), (pickedUpLay
         ignore (self#setLayerHeight (10));
         (self#init (pickedUpLayerInterfaceFactoryInterface_arg, animationInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickupLayer"
   end
 let () = java_register_constructor "PickupLayer" (fun arguments -> Obj.repr (new pickupLayer (Obj.obj arguments)))
 

@@ -61,6 +61,7 @@ class basicProfileActionScriptProcessor ((label : string)) =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicProfileActionScriptProcessor_2 (jself : Obj.t) ((label : string), node) : unit =

@@ -40,12 +40,12 @@ class openGLFeatureUtil () =
     initializer
       begin
         ();
-        ();
         let openGLConfiguration : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLConfiguration.getInstance" (Obj.repr ()))))) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let openGLFeatureFactory : OpenGLFeatureFactory.openGLFeatureFactory ref = ref (((OpenGLFeatureFactory.getInstance ()) :> OpenGLFeatureFactory.openGLFeatureFactory)) in ();
         anyThreed <- (((Obj.magic (!openGLConfiguration))#isOpenGL ()) && ((((!features)#isFeature ((!openGLFeatureFactory)#oPENGL_2D_AND_3D)) || ((!features)#isFeature ((!openGLFeatureFactory)#oPENGL_3D)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLFeatureUtil"
   end
 let () = java_register_constructor "OpenGLFeatureUtil" (fun arguments -> Obj.repr (new openGLFeatureUtil (Obj.obj arguments)))
 

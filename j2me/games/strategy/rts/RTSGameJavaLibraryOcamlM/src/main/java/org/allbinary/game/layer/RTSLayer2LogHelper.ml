@@ -90,6 +90,7 @@ class rTSLayer2LogHelper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayer2LogHelper"
   end
 let () = java_register_constructor "RTSLayer2LogHelper" (fun arguments -> Obj.repr (new rTSLayer2LogHelper (Obj.obj arguments)))
 

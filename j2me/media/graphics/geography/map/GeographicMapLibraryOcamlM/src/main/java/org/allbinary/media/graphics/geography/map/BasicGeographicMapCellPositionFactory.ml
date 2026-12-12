@@ -124,12 +124,6 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         geographicMapInterface <- Obj.repr (geographicMapInterface_arg);
         geographicMapCellPositionFactoryInterface <- Obj.repr (((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactoryInterface ()));
         tiledLayer <- ((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ());
@@ -138,6 +132,7 @@ class basicGeographicMapCellPositionFactory (geographicMapInterface_arg) =
         geographicMapCellPositionArray <- (Array.make_matrix (rows) (columns) (Obj.magic 0));
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGeographicMapCellPositionFactory" (fun arguments -> Obj.repr (new basicGeographicMapCellPositionFactory (Obj.obj arguments)))
 

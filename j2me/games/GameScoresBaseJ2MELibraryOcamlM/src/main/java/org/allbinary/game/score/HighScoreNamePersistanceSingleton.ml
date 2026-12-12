@@ -203,6 +203,7 @@ class highScoreNamePersistanceSingleton () =
         nameBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoreNamePersistanceSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreNamePersistanceSingleton" (fun arguments -> Obj.repr (new highScoreNamePersistanceSingleton (Obj.obj arguments)))
 

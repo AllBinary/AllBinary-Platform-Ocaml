@@ -110,13 +110,11 @@ class genericProfile () =
       begin
         let jskip = !jskip_genericProfile in jskip_genericProfile := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        name <- "";
-        ();
-        genericProfileActions <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericProfile_1_Node (jself : Obj.t) (node) : unit =

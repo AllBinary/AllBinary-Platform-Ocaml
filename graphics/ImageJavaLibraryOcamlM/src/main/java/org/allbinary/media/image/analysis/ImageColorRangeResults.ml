@@ -88,12 +88,10 @@ class imageColorRangeResults () =
 
     initializer
       begin
-        colorRangeInterface <- ((Obj.magic 0) :> ColorRangeInterface.colorRangeInterface);
-        matchingPixelsChecked <- 0;
-        totalPixelsChecked <- 0;
         ();
         (self#setColorRangeInterface ((Obj.magic (new ColorRange.colorRange ()))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ImageColorRangeResults"
   end
 let () = java_register_constructor "ImageColorRangeResults" (fun arguments -> Obj.repr (new imageColorRangeResults (Obj.obj arguments)))
 

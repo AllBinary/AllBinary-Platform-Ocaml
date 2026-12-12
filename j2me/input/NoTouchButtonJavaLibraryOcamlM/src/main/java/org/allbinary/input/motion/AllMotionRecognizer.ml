@@ -68,9 +68,9 @@ class allMotionRecognizer () =
     initializer
       begin
         ();
-        ();
         id <- (let value = !index in index := !index + 1; value)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.AllMotionRecognizer"
   end
 let () = java_register_constructor "AllMotionRecognizer" (fun arguments -> Obj.repr (new allMotionRecognizer (Obj.obj arguments)))
 

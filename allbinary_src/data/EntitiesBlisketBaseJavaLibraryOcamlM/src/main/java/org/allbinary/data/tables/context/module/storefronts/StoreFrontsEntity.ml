@@ -189,6 +189,7 @@ class storeFrontsEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontsEntity" (fun arguments -> Obj.repr (new storeFrontsEntity (Obj.obj arguments)))
 

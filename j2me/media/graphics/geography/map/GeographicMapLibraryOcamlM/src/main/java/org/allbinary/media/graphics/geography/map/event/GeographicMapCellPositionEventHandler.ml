@@ -121,6 +121,7 @@ class geographicMapCellPositionEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler"
   end
 let () = java_register_constructor "GeographicMapCellPositionEventHandler" (fun arguments -> Obj.repr (new geographicMapCellPositionEventHandler (Obj.obj arguments)))
 

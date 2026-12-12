@@ -50,10 +50,10 @@ class limitCommandsVisitor () =
     initializer
       begin
         ();
-        ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         isNotSmallDisplay <- (((((!displayInfo)#isPortrait ()) && (((!displayInfo)#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_WIDTH))) || (((not ((!displayInfo)#isPortrait ())) && (((!displayInfo)#getLastHeight ()) > (ScreenInfo.getInstance ())#sMALL_HEIGHT))))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.LimitCommandsVisitor"
   end
 let () = java_register_constructor "LimitCommandsVisitor" (fun arguments -> Obj.repr (new limitCommandsVisitor (Obj.obj arguments)))
 

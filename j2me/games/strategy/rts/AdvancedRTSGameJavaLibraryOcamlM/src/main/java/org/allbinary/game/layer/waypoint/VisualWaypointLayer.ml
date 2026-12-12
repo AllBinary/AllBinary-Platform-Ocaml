@@ -50,6 +50,7 @@ class visualWaypointLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.VisualWaypointLayer"
   end
 let () = java_register_constructor "VisualWaypointLayer" (fun arguments -> Obj.repr (new visualWaypointLayer (Obj.obj arguments)))
 

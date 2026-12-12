@@ -65,12 +65,11 @@ class adjustCustomTextAnimation ((text : string), (fontSize_arg : int), (dx_arg 
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.AdjustCustomTextAnimation"
   end
 let () = java_register_constructor "AdjustCustomTextAnimation" (fun arguments -> Obj.repr (new adjustCustomTextAnimation (Obj.obj arguments)))
 

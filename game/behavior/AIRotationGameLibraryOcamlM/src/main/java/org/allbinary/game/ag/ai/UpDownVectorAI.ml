@@ -59,7 +59,6 @@ class upDownVectorAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer),
 
     initializer
       begin
-        ();
         index <- 0;
         ();
         (* super(...) is the inherit clause *) ();
@@ -67,6 +66,7 @@ class upDownVectorAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer),
         velocityInterface <- ((!velocityInterfaceCompositeInterface)#getVelocityProperties ());
         ignore ((velocityInterface#getVelocityYBasicDecimalP ())#setint (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.UpDownVectorAI"
   end
 let () = java_register_constructor "UpDownVectorAI" (fun arguments -> Obj.repr (new upDownVectorAI (Obj.obj arguments)))
 

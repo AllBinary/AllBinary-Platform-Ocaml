@@ -31,6 +31,7 @@ class tileMapPlacementVisitor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor"
   end
 let () = java_register_constructor "TileMapPlacementVisitor" (fun arguments -> Obj.repr (new tileMapPlacementVisitor (Obj.obj arguments)))
 

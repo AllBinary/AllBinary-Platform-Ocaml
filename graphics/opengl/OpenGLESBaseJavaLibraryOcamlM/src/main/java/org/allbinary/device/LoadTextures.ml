@@ -31,6 +31,7 @@ class loadTextures () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.device.LoadTextures"
   end
 let () = java_register_constructor "LoadTextures" (fun arguments -> Obj.repr (new loadTextures (Obj.obj arguments)))
 

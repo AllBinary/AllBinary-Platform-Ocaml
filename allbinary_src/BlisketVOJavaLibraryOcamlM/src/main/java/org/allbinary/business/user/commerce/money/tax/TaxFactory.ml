@@ -111,6 +111,7 @@ class taxFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.tax.TaxFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TaxFactory" (fun arguments -> Obj.repr (new taxFactory (Obj.obj arguments)))
 

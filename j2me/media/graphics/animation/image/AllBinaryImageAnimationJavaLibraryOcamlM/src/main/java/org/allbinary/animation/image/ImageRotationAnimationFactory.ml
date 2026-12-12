@@ -55,12 +55,12 @@ class imageRotationAnimationFactory (image_arg, (width : int), (height : int), (
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleIncrement <- angleIncrement_arg;
         (self#animationFactoryInitializationVisitor)#set_dx (dx);
         (self#animationFactoryInitializationVisitor)#set_dy (dy)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageRotationAnimationFactory"
   end
 let () = java_register_constructor "ImageRotationAnimationFactory" (fun arguments -> Obj.repr (new imageRotationAnimationFactory (Obj.obj arguments)))
 

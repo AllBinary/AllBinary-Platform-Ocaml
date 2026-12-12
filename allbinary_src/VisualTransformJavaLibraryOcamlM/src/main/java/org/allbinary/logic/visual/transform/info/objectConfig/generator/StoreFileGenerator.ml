@@ -73,7 +73,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         end;
         if ((Obj.magic file)#exists ()) then begin
             let inputStream : Obj.t ref = ref ((Obj.repr (new java_byte_array_input_stream ((java_string_get_bytes input))))) in ();
-            ignore ((FileUtil.getInstance ())#write ((Obj.magic !inputStream), (Obj.magic file)))
+            ignore ((FileUtil.getInstance ())#write_j2_InputStream_AbFile ((Obj.magic !inputStream), (Obj.magic file)))
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Create: " ^ (java_string_of (Obj.repr fileAbPath))))))
         end;
@@ -87,9 +87,6 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
-        ();
         ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         let weblisketSession : WeblisketSession.weblisketSession ref = ref (((WeblisketSession.new_weblisketSession_2_HashMap_PageContext (((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> WeblisketSession.weblisketSession)) in ();
@@ -132,6 +129,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
             ignore ((Obj.magic logUtil)#putF (("File: " ^ (java_string_of (Obj.repr fileAbPath))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFileGenerator" (fun arguments -> Obj.repr (new storeFileGenerator (Obj.obj arguments)))
 

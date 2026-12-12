@@ -34,9 +34,9 @@ class androidMediaPlayerOnPreparedListener (jouter : Obj.t) (androidMediaPlayerW
       begin
         oN_PREPARE <- "onPrepare()";
         ();
-        ();
         androidMediaPlayerWrapperListener <- Obj.repr (androidMediaPlayerWrapperListener_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$AndroidMediaPlayerOnPreparedListener"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidMediaPlayerOnPreparedListener" (fun arguments -> Obj.repr (new androidMediaPlayerOnPreparedListener (Obj.repr 0) (Obj.obj arguments)))
 

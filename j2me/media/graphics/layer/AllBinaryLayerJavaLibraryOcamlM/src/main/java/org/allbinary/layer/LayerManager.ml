@@ -155,13 +155,13 @@ class layerManager (layerManagerLogging_arg) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         systemWrapper <- ((ABSystemWrapper.getInstance ()) :> ABSystemWrapper.aBSystemWrapper);
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
-        ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         anyType <- ((new SynchObject.synchObject ()) :> SynchObject.synchObject);
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         layerManagerLogging <- Obj.repr (layerManagerLogging_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerManager"
   end [@@warning "-20"]
 let () = java_register_constructor "LayerManager" (fun arguments -> Obj.repr (new layerManager (Obj.obj arguments)))
 

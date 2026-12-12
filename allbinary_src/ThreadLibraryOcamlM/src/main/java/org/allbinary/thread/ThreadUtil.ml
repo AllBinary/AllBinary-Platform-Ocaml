@@ -60,6 +60,7 @@ class threadUtil () =
         jOIN <- "join";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ThreadUtil" (fun arguments -> Obj.repr (new threadUtil (Obj.obj arguments)))
 

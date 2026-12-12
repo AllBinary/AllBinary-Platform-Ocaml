@@ -97,7 +97,7 @@ class insertGenericBodyValidationView ((transformInfoInterface_arg : TransformIn
     method view () : string =
         begin
         (try
-            ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
+            ((StoreCustomizerComponentUtil.getInstance ())#generate_j2 ((self#abeClientInformation), (self#getTransformInfoInterface ())))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
@@ -117,9 +117,10 @@ class insertGenericBodyValidationView ((transformInfoInterface_arg : TransformIn
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_PageContext ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
         (self#set_body) (Obj.magic ((GenericBodyValidation.new_genericBodyValidation_1_HashMap (!requestHashMap))))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.InsertGenericBodyValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertGenericBodyValidationView" (fun arguments -> Obj.repr (new insertGenericBodyValidationView (Obj.obj arguments)))
 

@@ -312,9 +312,6 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
 
     initializer
       begin
-        ();
-        ();
-        ();
         parentLayer <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
         waypointBehaviorBase <- ((NullTickable.getInstance ()) :> TickableInterface.tickableInterface);
         ();
@@ -326,6 +323,7 @@ class advancedRTSGameLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInter
         duration <- (Obj.magic (Obj.magic advancedRTSProperties))#duration;
         (self#setParentLayer (parentLayer_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AdvancedRTSGameLayer"
   end
 let () = java_register_constructor "AdvancedRTSGameLayer" (fun arguments -> Obj.repr (new advancedRTSGameLayer (Obj.obj arguments)))
 

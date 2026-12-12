@@ -49,11 +49,11 @@ class scoreableAddOnlyForHud ((scoreVectorGraphic : ScoreHudWidget.scoreHudWidge
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         scoreHudWidget <- scoreVectorGraphic;
         ignore ((self#getScoreHudWidget ())#set (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud"
   end
 let () = java_register_constructor "ScoreableAddOnlyForHud" (fun arguments -> Obj.repr (new scoreableAddOnlyForHud (Obj.obj arguments)))
 

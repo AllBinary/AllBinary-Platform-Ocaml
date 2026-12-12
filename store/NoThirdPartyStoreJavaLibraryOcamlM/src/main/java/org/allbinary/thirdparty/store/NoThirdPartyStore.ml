@@ -35,6 +35,7 @@ class noThirdPartyStore () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thirdparty.store.NoThirdPartyStore"
   end
 let () = java_register_constructor "NoThirdPartyStore" (fun arguments -> Obj.repr (new noThirdPartyStore (Obj.obj arguments)))
 

@@ -105,6 +105,7 @@ class staticPathGenerator () =
         ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Static Path Finding", (Obj.magic self), (CommonStrings.getInstance ())#cONSTRUCTOR))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.StaticPathGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPathGenerator" (fun arguments -> Obj.repr (new staticPathGenerator (Obj.obj arguments)))
 

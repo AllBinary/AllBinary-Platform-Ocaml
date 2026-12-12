@@ -48,6 +48,7 @@ class gLHolder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.threed.GLHolder"
   end
 let () = java_register_constructor "GLHolder" (fun arguments -> Obj.repr (new gLHolder (Obj.obj arguments)))
 

@@ -160,11 +160,10 @@ class inputAutomationModuleBundleActivator () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        inputAutomationModuleInterface <- (Obj.magic 0);
-        serviceFactory <- (Obj.repr (Obj.magic 0));
         ();
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.osgi.InputAutomationModuleBundleActivator"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationModuleBundleActivator" (fun arguments -> Obj.repr (new inputAutomationModuleBundleActivator (Obj.obj arguments)))
 

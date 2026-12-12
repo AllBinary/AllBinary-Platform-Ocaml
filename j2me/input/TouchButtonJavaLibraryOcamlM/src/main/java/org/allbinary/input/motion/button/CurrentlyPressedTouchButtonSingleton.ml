@@ -77,6 +77,7 @@ class currentlyPressedTouchButtonSingleton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton"
   end
 let () = java_register_constructor "CurrentlyPressedTouchButtonSingleton" (fun arguments -> Obj.repr (new currentlyPressedTouchButtonSingleton (Obj.obj arguments)))
 

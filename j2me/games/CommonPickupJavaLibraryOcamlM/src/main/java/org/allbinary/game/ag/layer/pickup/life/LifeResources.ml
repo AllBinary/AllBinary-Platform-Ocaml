@@ -36,6 +36,7 @@ class lifeResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.life.LifeResources"
   end
 let () = java_register_constructor "LifeResources" (fun arguments -> Obj.repr (new lifeResources (Obj.obj arguments)))
 

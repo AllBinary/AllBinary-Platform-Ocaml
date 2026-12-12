@@ -78,9 +78,9 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         categoryInterface <- categoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.CategoryView"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryView" (fun arguments -> Obj.repr (new categoryView (Obj.obj arguments)))
 

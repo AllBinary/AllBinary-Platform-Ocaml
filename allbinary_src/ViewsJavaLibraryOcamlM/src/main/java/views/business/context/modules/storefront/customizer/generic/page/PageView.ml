@@ -53,6 +53,7 @@ class pageView ((transformInfoInterface_arg : TransformInfoInterface.transformIn
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.generic.page.PageView"
   end [@@warning "-20"]
 let () = java_register_constructor "PageView" (fun arguments -> Obj.repr (new pageView (Obj.obj arguments)))
 

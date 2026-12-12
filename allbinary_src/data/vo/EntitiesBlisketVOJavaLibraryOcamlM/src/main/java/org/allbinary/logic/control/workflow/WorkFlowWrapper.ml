@@ -98,9 +98,9 @@ class workFlowWrapper ((anyType_arg : Obj.t)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         anyType <- (Obj.repr (anyType_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.WorkFlowWrapper"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowWrapper" (fun arguments -> Obj.repr (new workFlowWrapper (Obj.obj arguments)))
 

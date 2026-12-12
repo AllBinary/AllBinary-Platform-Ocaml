@@ -68,6 +68,7 @@ class imageArrayRotationUtil () =
         tOTAL_ANGLE <- "totalAngle: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageArrayRotationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageArrayRotationUtil" (fun arguments -> Obj.repr (new imageArrayRotationUtil (Obj.obj arguments)))
 

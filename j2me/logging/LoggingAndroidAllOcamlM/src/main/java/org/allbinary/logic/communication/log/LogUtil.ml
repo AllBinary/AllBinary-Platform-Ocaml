@@ -70,7 +70,7 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref (lABEL) in ();
-        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))));
+        className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (lABEL, !message))))
         end
@@ -80,7 +80,7 @@ class logUtil () =
         let exception_ = Obj.repr exception_ in
         begin
         let className : string ref = ref (lABEL) in ();
-        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (string))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (string)))))))))))));
+        className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (string))#append (commonSeps#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (string))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (lABEL, !message))))
         end
@@ -93,6 +93,7 @@ class logUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "LogUtil" (fun arguments -> Obj.repr (new logUtil (Obj.obj arguments)))
 

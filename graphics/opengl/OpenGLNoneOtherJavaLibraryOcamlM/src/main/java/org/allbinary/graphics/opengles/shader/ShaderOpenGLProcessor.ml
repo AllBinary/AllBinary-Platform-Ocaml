@@ -45,6 +45,7 @@ class shaderOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor"
   end
 let () = java_register_constructor "ShaderOpenGLProcessor" (fun arguments -> Obj.repr (new shaderOpenGLProcessor (Obj.obj arguments)))
 

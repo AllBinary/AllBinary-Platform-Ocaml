@@ -38,6 +38,7 @@ class upDownVectorAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.UpDownVectorAIFactory"
   end
 let () = java_register_constructor "UpDownVectorAIFactory" (fun arguments -> Obj.repr (new upDownVectorAIFactory (Obj.obj arguments)))
 

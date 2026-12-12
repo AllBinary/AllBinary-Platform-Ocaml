@@ -113,6 +113,7 @@ class registrationConfiguration () =
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration"
   end [@@warning "-20"]
 let () = java_register_constructor "RegistrationConfiguration" (fun arguments -> Obj.repr (new registrationConfiguration (Obj.obj arguments)))
 

@@ -69,6 +69,7 @@ class inventoryTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.inventory.InventoryTag"
   end
 let () = java_register_constructor "InventoryTag" (fun arguments -> Obj.repr (new inventoryTag (Obj.obj arguments)))
 

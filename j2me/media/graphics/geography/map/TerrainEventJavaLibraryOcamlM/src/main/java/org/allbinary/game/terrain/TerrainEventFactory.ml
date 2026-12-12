@@ -36,6 +36,7 @@ class terrainEventFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.TerrainEventFactory"
   end
 let () = java_register_constructor "TerrainEventFactory" (fun arguments -> Obj.repr (new terrainEventFactory (Obj.obj arguments)))
 

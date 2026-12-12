@@ -29,6 +29,7 @@ class healthVectorData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ag.game.vector.HealthVectorData"
   end
 let () = java_register_constructor "HealthVectorData" (fun arguments -> Obj.repr (new healthVectorData (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class viewEditorWebStoreAdminUser () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.store.web.view.editor.ViewEditorWebStoreAdminUser"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_viewEditorWebStoreAdminUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =

@@ -102,12 +102,10 @@ class rTSLayerHudPaintable () =
       begin
         weaponProperties <- ((StringUtil.getInstance ())#getArrayInstance ());
         rtsLayer <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
-        costY <- 0;
-        costY1 <- 0;
-        fontHeight <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerHudPaintable"
   end
 let () = java_register_constructor "RTSLayerHudPaintable" (fun arguments -> Obj.repr (new rTSLayerHudPaintable (Obj.obj arguments)))
 

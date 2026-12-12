@@ -122,6 +122,7 @@ class interfaceUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.InterfaceUtil"
   end
 let () = java_register_constructor "InterfaceUtil" (fun arguments -> Obj.repr (new interfaceUtil (Obj.obj arguments)))
 

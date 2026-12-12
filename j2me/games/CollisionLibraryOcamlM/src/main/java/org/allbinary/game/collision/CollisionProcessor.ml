@@ -17,6 +17,7 @@ class collisionProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollisionProcessor"
   end
 let () = java_register_constructor "CollisionProcessor" (fun arguments -> Obj.repr (new collisionProcessor (Obj.obj arguments)))
 

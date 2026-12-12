@@ -62,6 +62,7 @@ class autoValidationInventoryView ((transformInfoInterface_arg : TransformInfoIn
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.AutoValidationInventoryView"
   end
 let () = java_register_constructor "AutoValidationInventoryView" (fun arguments -> Obj.repr (new autoValidationInventoryView (Obj.obj arguments)))
 

@@ -69,6 +69,7 @@ class nullAllBinaryGameCanvas () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullAllBinaryGameCanvas"
   end
 let () = java_register_constructor "NullAllBinaryGameCanvas" (fun arguments -> Obj.repr (new nullAllBinaryGameCanvas (Obj.obj arguments)))
 

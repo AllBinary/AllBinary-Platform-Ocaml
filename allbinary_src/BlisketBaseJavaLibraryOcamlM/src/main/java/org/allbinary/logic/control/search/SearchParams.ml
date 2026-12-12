@@ -113,9 +113,9 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (listLength)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (listLength)))))))
+            raise (Java_return (Obj.repr (listLength)))
         end else begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
+            raise (Java_return (Obj.repr (0)))
         end
         end
         with Java_return value -> Obj.obj value
@@ -137,9 +137,9 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (startPage)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (startPage)))))))
+            raise (Java_return (Obj.repr (startPage)))
         end else begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
+            raise (Java_return (Obj.repr (0)))
         end
         end
         with Java_return value -> Obj.obj value
@@ -149,9 +149,9 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (endPage)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (endPage)))))))
+            raise (Java_return (Obj.repr (endPage)))
         end else begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (0)))))))
+            raise (Java_return (Obj.repr (0)))
         end
         end
         with Java_return value -> Obj.obj value
@@ -172,7 +172,7 @@ class searchParams (request) =
     method getFieldsNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let fieldsNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_fIELDS ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((columnsAndSearchValues#size ())))))))))) in ();
+        let fieldsNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_fIELDS ()), (string_of_int (columnsAndSearchValues#size ())))))) in ();
         let set : Obj.t ref = ref ((Obj.repr (columnsAndSearchValues#keySet ()))) in ();
         let searchValueArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!searchValueArray))) in ();
@@ -208,12 +208,6 @@ class searchParams (request) =
     initializer
       begin
         ();
-        order <- "";
-        sortBy <- "";
-        listLength <- "";
-        startPage <- "";
-        endPage <- "";
-        ();
         columnsAndSearchValues <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         (self#setLength (((Obj.magic request)#getParameter ((SearchData.get_lENGTH ())))));
         (self#setOrder (((Obj.magic request)#getParameter ((SearchData.get_oRDER ())))));
@@ -231,6 +225,7 @@ class searchParams (request) =
             columnValue := ((Obj.magic request)#getParameter (((((SearchData.get_cOLUMNVALUE ()) ^ "[") ^ java_string_of (Obj.repr (!index))) ^ "]")))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.search.SearchParams"
   end
 let () = java_register_constructor "SearchParams" (fun arguments -> Obj.repr (new searchParams (Obj.obj arguments)))
 

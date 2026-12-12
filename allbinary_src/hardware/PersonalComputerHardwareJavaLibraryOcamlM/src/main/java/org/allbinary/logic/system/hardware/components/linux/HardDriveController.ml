@@ -41,9 +41,9 @@ class hardDriveController ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.HardDriveController"
   end
 let () = java_register_constructor "HardDriveController" (fun arguments -> Obj.repr (new hardDriveController (Obj.obj arguments)))
 

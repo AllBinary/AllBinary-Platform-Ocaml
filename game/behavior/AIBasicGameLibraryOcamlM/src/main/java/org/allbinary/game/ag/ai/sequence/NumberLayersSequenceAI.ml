@@ -45,10 +45,10 @@ class numberLayersSequenceAI ((numberOfEnemiesLeft : int), (artificialIntelligen
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         numberOfLayersLeft <- numberOfEnemiesLeft
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAI"
   end
 let () = java_register_constructor "NumberLayersSequenceAI" (fun arguments -> Obj.repr (new numberLayersSequenceAI (Obj.obj arguments)))
 

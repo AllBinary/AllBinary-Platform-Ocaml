@@ -93,11 +93,9 @@ class userEmailEventHandler () =
     initializer
       begin
         ();
-        emailInfo <- ((Obj.magic 0) :> EmailInfo.emailInfo);
-        userEmailEventNameData <- ((Obj.magic 0) :> UserEmailEventNameData.userEmailEventNameData);
-        ();
         emailVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler"
   end
 let () = java_register_constructor "UserEmailEventHandler" (fun arguments -> Obj.repr (new userEmailEventHandler (Obj.obj arguments)))
 

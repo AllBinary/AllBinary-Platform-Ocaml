@@ -33,9 +33,9 @@ class lockableFeature ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LockableFeature"
   end
 let () = java_register_constructor "LockableFeature" (fun arguments -> Obj.repr (new lockableFeature (Obj.obj arguments)))
 

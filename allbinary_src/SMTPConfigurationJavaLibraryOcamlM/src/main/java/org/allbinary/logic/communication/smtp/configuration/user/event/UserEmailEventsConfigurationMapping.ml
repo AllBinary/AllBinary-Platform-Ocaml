@@ -53,9 +53,9 @@ class userEmailEventsConfigurationMapping ((userEmailEventsConfigurationInterfac
     initializer
       begin
         ();
-        ();
         userEmailEventsConfigurationInterface <- userEmailEventsConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationMapping"
   end
 let () = java_register_constructor "UserEmailEventsConfigurationMapping" (fun arguments -> Obj.repr (new userEmailEventsConfigurationMapping (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class diagonalUpLeftTouchInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.touch.action.DiagonalUpLeftTouchInputToGameKeyEventAction"
   end
 let () = java_register_constructor "DiagonalUpLeftTouchInputToGameKeyEventAction" (fun arguments -> Obj.repr (new diagonalUpLeftTouchInputToGameKeyEventAction (Obj.obj arguments)))
 

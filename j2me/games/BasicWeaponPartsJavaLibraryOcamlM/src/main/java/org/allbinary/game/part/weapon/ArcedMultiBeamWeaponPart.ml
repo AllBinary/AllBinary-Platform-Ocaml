@@ -60,14 +60,13 @@ class arcedMultiBeamWeaponPart ((animationInterface_arg : Animation.animation), 
 
     initializer
       begin
-        ();
-        ();
-        tOTAL_ANGLE <- (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)));
+        tOTAL_ANGLE <- (AngleFactory.getInstance ())#tOTAL_ANGLE;
         ();
         (* super(...) is the inherit clause *) ();
         total <- total_arg;
         weaponLayerCircularStaticPool <- weaponLayerCircularStaticPool_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.weapon.ArcedMultiBeamWeaponPart"
   end
 let () = java_register_constructor "ArcedMultiBeamWeaponPart" (fun arguments -> Obj.repr (new arcedMultiBeamWeaponPart (Obj.obj arguments)))
 

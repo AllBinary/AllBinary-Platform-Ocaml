@@ -35,6 +35,7 @@ class noSound () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setPlayerP ((NoPlayer.get_nO_PLAYER ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.NoSound"
   end
 let () = java_register_constructor "NoSound" (fun arguments -> Obj.repr (new noSound (Obj.obj arguments)))
 

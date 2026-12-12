@@ -106,11 +106,10 @@ class smallInsert ((fileName_arg : string)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         fileName <- fileName_arg;
-        string <- ((Obj.magic (java_call_static "AbFileSystem.getInstance" (Obj.repr ())))#readAsString (fileName_arg))
+        string <- ((Obj.magic (java_call_static "AbFileSystem.getInstance" (Obj.repr ())))#readAsString_j1 (fileName_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.SmallInsert"
   end [@@warning "-20"]
 let () = java_register_constructor "SmallInsert" (fun arguments -> Obj.repr (new smallInsert (Obj.obj arguments)))
 

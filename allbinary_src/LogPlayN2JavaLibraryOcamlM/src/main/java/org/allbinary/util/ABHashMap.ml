@@ -125,6 +125,7 @@ class aBHashMap () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABHashMap"
   end
 let () = java_register_constructor "ABHashMap" (fun arguments -> Obj.repr (new aBHashMap (Obj.obj arguments)))
 

@@ -73,6 +73,7 @@ class specialAnimation ((animationBehavior : AnimationBehavior.animationBehavior
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.special.SpecialAnimation"
   end
 let () = java_register_constructor "SpecialAnimation" (fun arguments -> Obj.repr (new specialAnimation (Obj.obj arguments)))
 

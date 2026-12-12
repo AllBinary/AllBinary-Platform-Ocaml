@@ -46,6 +46,7 @@ class movement () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.Movement"
   end
 let () = java_register_constructor "Movement" (fun arguments -> Obj.repr (new movement (Obj.obj arguments)))
 

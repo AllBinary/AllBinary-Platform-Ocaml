@@ -139,10 +139,10 @@ class highScoresPaintable () =
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
         highScores <- (Obj.repr (NullHighScoresSingletonFactory.getInstance ()));
         anchor <- (Anchor.get_tOP_LEFT ());
-        charHeight <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoresPaintable" (fun arguments -> Obj.repr (new highScoresPaintable (Obj.obj arguments)))
 

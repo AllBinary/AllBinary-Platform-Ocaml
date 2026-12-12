@@ -27,6 +27,7 @@ class aBCustomImageItem ((label : string), _image, (_layout : int), (_altText : 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABCustomImageItem"
   end
 let () = java_register_constructor "ABCustomImageItem" (fun arguments -> Obj.repr (new aBCustomImageItem (Obj.obj arguments)))
 

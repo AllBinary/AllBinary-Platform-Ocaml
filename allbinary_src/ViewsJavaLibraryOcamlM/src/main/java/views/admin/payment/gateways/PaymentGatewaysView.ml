@@ -95,10 +95,10 @@ class paymentGatewaysView ((transformInfoInterface_arg : TransformInfoInterface.
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         paymentGatewayVector <- gatewayVector
       end
+    method jvmBinaryClassName () = "views.admin.payment.gateways.PaymentGatewaysView"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewaysView" (fun arguments -> Obj.repr (new paymentGatewaysView (Obj.obj arguments)))
 

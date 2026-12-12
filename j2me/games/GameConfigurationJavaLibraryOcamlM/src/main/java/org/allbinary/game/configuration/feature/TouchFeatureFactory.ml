@@ -48,6 +48,7 @@ class touchFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.TouchFeatureFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchFeatureFactory" (fun arguments -> Obj.repr (new touchFeatureFactory (Obj.obj arguments)))
 

@@ -69,6 +69,7 @@ class appUrlGlobals () =
         path <- (StringUtil.getInstance ())#eMPTY_STRING;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.AppUrlGlobals"
   end
 let () = java_register_constructor "AppUrlGlobals" (fun arguments -> Obj.repr (new appUrlGlobals (Obj.obj arguments)))
 

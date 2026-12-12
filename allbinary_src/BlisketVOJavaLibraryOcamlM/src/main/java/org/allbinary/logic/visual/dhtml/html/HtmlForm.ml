@@ -120,13 +120,11 @@ class htmlForm ((action_arg : string)) =
         pOST <- "POST\"";
         mETHODS <- [| gET; pOST |];
         mETHOD <- "METHOD=\"";
-        method_ <- "";
-        ();
-        ();
         ();
         action <- action_arg;
         inputs <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlForm"
   end
 let () = java_register_constructor "HtmlForm" (fun arguments -> Obj.repr (new htmlForm (Obj.obj arguments)))
 

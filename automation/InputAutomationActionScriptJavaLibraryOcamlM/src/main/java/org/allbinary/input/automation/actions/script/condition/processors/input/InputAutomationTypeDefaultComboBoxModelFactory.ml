@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
         let defaultComboBoxModel : Obj.t ref = ref ((Obj.repr (new DefaultComboBoxModel.defaultComboBoxModel ()))) in ();
-        let set : Obj.t ref = ref ((Obj.repr (((InputRobotFactory.getInstance ())#get ())#keySet ()))) in ();
+        let set : Obj.t ref = ref ((Obj.repr (((InputRobotFactory.getInstance ())#get_j0 ())#keySet ()))) in ();
         let nameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
@@ -44,6 +44,7 @@ class inputAutomationTypeDefaultComboBoxModelFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeDefaultComboBoxModelFactory"
   end
 let () = java_register_constructor "InputAutomationTypeDefaultComboBoxModelFactory" (fun arguments -> Obj.repr (new inputAutomationTypeDefaultComboBoxModelFactory (Obj.obj arguments)))
 

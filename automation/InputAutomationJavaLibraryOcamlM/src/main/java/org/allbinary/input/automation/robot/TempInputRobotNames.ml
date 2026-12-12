@@ -35,6 +35,7 @@ class tempInputRobotNames () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.TempInputRobotNames"
   end
 let () = java_register_constructor "TempInputRobotNames" (fun arguments -> Obj.repr (new tempInputRobotNames (Obj.obj arguments)))
 

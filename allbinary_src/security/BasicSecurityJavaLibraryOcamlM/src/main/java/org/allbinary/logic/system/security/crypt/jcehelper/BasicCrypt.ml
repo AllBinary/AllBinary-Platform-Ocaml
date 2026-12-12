@@ -72,7 +72,6 @@ class basicCrypt ((keyAsString : string)) =
       begin
         byteUtil <- ((ByteUtil.getInstance ()) :> ByteUtil.byteUtil);
         ();
-        ();
         let key_arg : int array ref = ref ((NullUtil.getInstance ())#nULL_BYTE_ARRAY) in ();
         (try
             key_arg := ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getByteArray (keyAsString))
@@ -82,6 +81,7 @@ class basicCrypt ((keyAsString : string)) =
         end);
         key <- !key_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt"
   end
 let () = java_register_constructor "BasicCrypt" (fun arguments -> Obj.repr (new basicCrypt (Obj.obj arguments)))
 

@@ -230,24 +230,12 @@ class mirrorImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         ();
-        result <- (Obj.repr (Obj.magic 0));
-        buttonGroup <- (Obj.repr (Obj.magic 0));
-        generateJButton <- (Obj.repr (Obj.magic 0));
-        horizontalJCheckBox <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLayeredPane1 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jPanel2 <- (Obj.repr (Obj.magic 0));
-        jPanel3 <- (Obj.repr (Obj.magic 0));
-        renameJRadioButton <- (Obj.repr (Obj.magic 0));
-        verticleJCheckBox <- (Obj.repr (Obj.magic 0));
-        writeOverOriginalJRadioButton <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.MirrorImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "MirrorImageJPanel" (fun arguments -> Obj.repr (new mirrorImageJPanel (Obj.obj arguments)))
 

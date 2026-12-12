@@ -36,6 +36,7 @@ class cssPropertyValueData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValueData"
   end
 let () = java_register_constructor "CssPropertyValueData" (fun arguments -> Obj.repr (new cssPropertyValueData (Obj.obj arguments)))
 

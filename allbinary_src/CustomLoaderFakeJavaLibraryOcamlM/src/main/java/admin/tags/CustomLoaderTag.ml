@@ -90,11 +90,10 @@ class customLoaderTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        command <- "";
-        webappPath <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.CustomLoaderTag"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomLoaderTag" (fun arguments -> Obj.repr (new customLoaderTag (Obj.obj arguments)))
 

@@ -51,11 +51,10 @@ class vehicleProperties ((velocityProperties_arg : VelocityProperties.velocityPr
     initializer
       begin
         ();
-        ();
-        ();
         velocityProperties <- velocityProperties_arg;
         vehicleFrictionProperties <- vehicleFrictionProperties_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.VehicleProperties"
   end
 let () = java_register_constructor "VehicleProperties" (fun arguments -> Obj.repr (new vehicleProperties (Obj.obj arguments)))
 

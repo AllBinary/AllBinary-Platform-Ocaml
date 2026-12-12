@@ -327,15 +327,14 @@ class selectionTool (canvasJPanel_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         active <- true;
-        controlIdDown <- false;
         rectColor <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))))));
         startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         endPoint <- (startPoint :> GPoint.gPoint);
         ();
         canvasJPanel <- Obj.repr (canvasJPanel_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.SelectionTool"
   end [@@warning "-20"]
 let () = java_register_constructor "SelectionTool" (fun arguments -> Obj.repr (new selectionTool (Obj.obj arguments)))
 

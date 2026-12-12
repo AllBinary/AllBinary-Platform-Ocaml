@@ -28,6 +28,7 @@ class displayChangeEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.event.DisplayChangeEvent"
   end
 let () = java_register_constructor "DisplayChangeEvent" (fun arguments -> Obj.repr (new displayChangeEvent (Obj.obj arguments)))
 

@@ -271,11 +271,9 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         basicColorFactory <- ((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory);
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
-        ();
         keyMappingArray <- (Array.make (0) (Obj.magic 0));
         actionBasicColor <- (BasicColorUtil.getInstance ())#zERO_ARRAY;
         inputBasicColorArray <- (Array.make_matrix (0) (0) (Obj.magic 0));
-        selectedBasicColor <- ((Obj.magic 0) :> BasicColor.basicColor);
         updateMyFontProperties <- ((new UpdateMyFontProperties.updateMyFontProperties ()) :> UpdateMyFontProperties.updateMyFontProperties);
         ();
         (* super(...) is the inherit clause *) ();
@@ -287,6 +285,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
             selectedBasicColor <- basicColorFactory#wHITE
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.help.InputMappingHelpPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "InputMappingHelpPaintable" (fun arguments -> Obj.repr (new inputMappingHelpPaintable (Obj.obj arguments)))
 

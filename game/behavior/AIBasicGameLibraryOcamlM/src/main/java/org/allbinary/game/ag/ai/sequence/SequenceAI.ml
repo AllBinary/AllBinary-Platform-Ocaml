@@ -92,10 +92,10 @@ class sequenceAI ((artificialIntelligenceInterfaceArray_arg : ArtificialIntellig
 
     initializer
       begin
-        index <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.sequence.SequenceAI"
   end
 let () = java_register_constructor "SequenceAI" (fun arguments -> Obj.repr (new sequenceAI (Obj.obj arguments)))
 

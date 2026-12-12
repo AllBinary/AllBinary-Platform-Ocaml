@@ -33,6 +33,7 @@ class nullImage () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.NullImage"
   end
 let () = java_register_constructor "NullImage" (fun arguments -> Obj.repr (new nullImage (Obj.obj arguments)))
 

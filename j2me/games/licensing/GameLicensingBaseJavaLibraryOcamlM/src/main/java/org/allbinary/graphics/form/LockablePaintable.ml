@@ -59,9 +59,9 @@ class lockablePaintable ((lockedIndex_arg : int)) =
       begin
         animation <- ((((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ())#get ((LockedResources.getInstance ())#lOCKED_DEMO_GAME_FEATURE_RESOURCE))#getInstance (0)) :> Animation.animation);
         ();
-        ();
         lockedIndex <- lockedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.LockablePaintable"
   end
 let () = java_register_constructor "LockablePaintable" (fun arguments -> Obj.repr (new lockablePaintable (Obj.obj arguments)))
 

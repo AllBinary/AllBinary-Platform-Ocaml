@@ -33,6 +33,7 @@ class imageArraySingletonAnimationInterfaceFactory (imageArray) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory"
   end
 let () = java_register_constructor "ImageArraySingletonAnimationInterfaceFactory" (fun arguments -> Obj.repr (new imageArraySingletonAnimationInterfaceFactory (Obj.obj arguments)))
 

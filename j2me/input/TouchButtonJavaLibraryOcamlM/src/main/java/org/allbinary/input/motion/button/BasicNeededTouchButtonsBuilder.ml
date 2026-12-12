@@ -61,6 +61,7 @@ class basicNeededTouchButtonsBuilder () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BasicNeededTouchButtonsBuilder"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicNeededTouchButtonsBuilder" (fun arguments -> Obj.repr (new basicNeededTouchButtonsBuilder (Obj.obj arguments)))
 

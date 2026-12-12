@@ -118,11 +118,6 @@ class healthHudWidget ((animationInterface_arg : Animation.animation), (healthIn
 
     initializer
       begin
-        ();
-        ();
-        ();
-        max <- 0;
-        ();
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         timeDelayHelper <- ((NoTimeDelayHelper.get_sINGLETON ()) :> TimeDelayHelper.timeDelayHelper);
         slowBeatTimeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (1280)) :> TimeDelayHelper.timeDelayHelper);
@@ -140,6 +135,7 @@ class healthHudWidget ((animationInterface_arg : Animation.animation), (healthIn
         xArray <- (Array.make (30) 0);
         (self#update ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.health.HealthHudWidget"
   end
 let () = java_register_constructor "HealthHudWidget" (fun arguments -> Obj.repr (new healthHudWidget (Obj.obj arguments)))
 

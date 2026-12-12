@@ -91,6 +91,7 @@ class emailEventHandlerUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "EmailEventHandlerUtil" (fun arguments -> Obj.repr (new emailEventHandlerUtil (Obj.obj arguments)))
 

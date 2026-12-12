@@ -79,13 +79,12 @@ class constantVelocityNotifyViewChangeMovement () =
 
     initializer
       begin
-        ();
-        ();
         axisMathVectorUtil <- ((AxisMathVectorUtil.getInstance ()) :> AxisMathVectorUtil.axisMathVectorUtil);
         ();
         speedBasicDecimal <- (BasicDecimal.get_zERO_BIGDECIMAL ());
         basicVelocityProperties <- (new BasicVelocityProperties.basicVelocityProperties ())
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.ConstantVelocityNotifyViewChangeMovement"
   end
 let () = java_register_constructor "ConstantVelocityNotifyViewChangeMovement" (fun arguments -> Obj.repr (new constantVelocityNotifyViewChangeMovement (Obj.obj arguments)))
 

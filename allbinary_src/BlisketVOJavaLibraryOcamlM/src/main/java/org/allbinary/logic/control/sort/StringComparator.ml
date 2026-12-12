@@ -38,6 +38,7 @@ class stringComparator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.sort.StringComparator"
   end
 let () = java_register_constructor "StringComparator" (fun arguments -> Obj.repr (new stringComparator (Obj.obj arguments)))
 

@@ -62,7 +62,7 @@ class userEmailEventsConfiguration () =
         let userEmailEventConfigurationInterface = Obj.repr userEmailEventConfigurationInterface in
         begin
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Adding: " ^ java_string_of (Obj.repr (((Obj.magic userEmailEventConfigurationInterface)#log ())))), (Obj.magic self), "addUserEmailEventConfiguration"))
+            ignore ((Obj.magic logUtil)#putF (("Adding: " ^ ((Obj.magic userEmailEventConfigurationInterface)#log ())), (Obj.magic self), "addUserEmailEventConfiguration"))
         end;
         ignore (emailEventHashMap#put (((Obj.magic userEmailEventConfigurationInterface)#getName ()), (Obj.magic userEmailEventConfigurationInterface)))
         end [@@warning "-20"]
@@ -81,10 +81,10 @@ class userEmailEventsConfiguration () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        emailEventHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailEventsConfiguration_1 (jself : Obj.t) ((_hashMap : java_hash_map)) : unit =

@@ -152,6 +152,7 @@ class androidOS () =
         ignore (stringBuffer#append (((!properties)#getVoiceMailNumber ())));
         ignore (stringBuffer#append ((!commonStrings)#sPACE))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.android.AndroidOS"
   end
 let () = java_register_constructor "AndroidOS" (fun arguments -> Obj.repr (new androidOS (Obj.obj arguments)))
 

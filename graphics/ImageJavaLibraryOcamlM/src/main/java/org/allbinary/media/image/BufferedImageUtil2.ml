@@ -52,6 +52,7 @@ class bufferedImageUtil2 () =
         imageUtil <- (Obj.repr (Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.BufferedImageUtil2"
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedImageUtil2" (fun arguments -> Obj.repr (new bufferedImageUtil2 (Obj.obj arguments)))
 

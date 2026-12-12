@@ -29,6 +29,7 @@ class userEmailConfigurationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationData"
   end
 let () = java_register_constructor "UserEmailConfigurationData" (fun arguments -> Obj.repr (new userEmailConfigurationData (Obj.obj arguments)))
 

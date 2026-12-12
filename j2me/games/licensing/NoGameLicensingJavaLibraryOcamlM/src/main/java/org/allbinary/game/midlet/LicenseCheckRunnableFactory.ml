@@ -33,6 +33,7 @@ class licenseCheckRunnableFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.LicenseCheckRunnableFactory"
   end
 let () = java_register_constructor "LicenseCheckRunnableFactory" (fun arguments -> Obj.repr (new licenseCheckRunnableFactory (Obj.obj arguments)))
 

@@ -43,6 +43,7 @@ class platformTextureBaseFactory () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.platform.opengles.PlatformTextureBaseFactory"
   end
 let () = java_register_constructor "PlatformTextureBaseFactory" (fun arguments -> Obj.repr (new platformTextureBaseFactory (Obj.obj arguments)))
 

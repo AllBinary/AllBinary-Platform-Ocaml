@@ -129,6 +129,7 @@ class upKeyEventHandlerBase () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.UpKeyEventHandlerBase"
   end
 let () = java_register_constructor "UpKeyEventHandlerBase" (fun arguments -> Obj.repr (new upKeyEventHandlerBase (Obj.obj arguments)))
 

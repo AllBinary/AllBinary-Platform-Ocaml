@@ -149,6 +149,7 @@ class dropCellPositionHistory () =
         layerList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory"
   end
 let () = java_register_constructor "DropCellPositionHistory" (fun arguments -> Obj.repr (new dropCellPositionHistory (Obj.obj arguments)))
 

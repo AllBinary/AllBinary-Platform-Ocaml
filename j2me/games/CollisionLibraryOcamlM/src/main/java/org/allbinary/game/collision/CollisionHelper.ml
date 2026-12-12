@@ -49,9 +49,9 @@ class collisionHelper ((sourceLayerInterface_arg : AllBinaryLayer.allBinaryLayer
     initializer
       begin
         ();
-        ();
         sourceLayerInterface <- sourceLayerInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollisionHelper"
   end
 let () = java_register_constructor "CollisionHelper" (fun arguments -> Obj.repr (new collisionHelper (Obj.obj arguments)))
 

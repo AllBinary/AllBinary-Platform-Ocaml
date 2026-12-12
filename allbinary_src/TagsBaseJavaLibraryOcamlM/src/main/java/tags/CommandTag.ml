@@ -44,10 +44,10 @@ class commandTag () =
     initializer
       begin
         tagStrings <- ((TagStrings.getInstance ()) :> TagStrings.tagStrings);
-        command <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.CommandTag"
   end
 let () = java_register_constructor "CommandTag" (fun arguments -> Obj.repr (new commandTag (Obj.obj arguments)))
 

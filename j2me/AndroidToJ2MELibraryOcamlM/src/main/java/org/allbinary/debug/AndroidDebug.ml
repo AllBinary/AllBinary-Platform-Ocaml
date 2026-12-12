@@ -83,6 +83,7 @@ class androidDebug () =
         bufferSize <- ((32 * 1024) * 1024);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.debug.AndroidDebug"
   end
 let () = java_register_constructor "AndroidDebug" (fun arguments -> Obj.repr (new androidDebug (Obj.obj arguments)))
 

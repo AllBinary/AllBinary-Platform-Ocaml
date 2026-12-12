@@ -39,10 +39,10 @@ class colorChooser () =
 
     initializer
       begin
-        jColorChooser1 <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.color.ColorChooser"
   end [@@warning "-20"]
 let () = java_register_constructor "ColorChooser" (fun arguments -> Obj.repr (new colorChooser (Obj.obj arguments)))
 

@@ -236,6 +236,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         (self#initAnimations ());
         (self#addAll (items))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.CommandCurrentSelectionForm"
   end
 let () = java_register_constructor "CommandCurrentSelectionForm" (fun arguments -> Obj.repr (new commandCurrentSelectionForm (Obj.obj arguments)))
 

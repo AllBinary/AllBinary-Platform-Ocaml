@@ -29,6 +29,7 @@ class customizerTransformInfoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData"
   end
 let () = java_register_constructor "CustomizerTransformInfoData" (fun arguments -> Obj.repr (new customizerTransformInfoData (Obj.obj arguments)))
 

@@ -10,6 +10,7 @@ class deprecated () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "java.lang.Deprecated"
   end
 let () = java_register_constructor "Deprecated" (fun arguments -> Obj.repr (new deprecated (Obj.obj arguments)))
 

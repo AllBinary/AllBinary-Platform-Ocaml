@@ -97,7 +97,7 @@ class bufferedWriterUtil () =
         let abFile = Obj.repr abFile in
         begin
         if ((Obj.magic abFile)#exists ()) then begin
-            ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ java_string_of (Obj.repr (((Obj.magic abFile)#getPath ())))), (Obj.magic self), commonStrings#cREATE));
+            ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ ((Obj.magic abFile)#getPath ())), (Obj.magic self), commonStrings#cREATE));
             ignore ((Obj.magic abFile)#delete ())
         end else begin
             let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (((Obj.magic abFile)#getAbsolutePath ())))) in ();
@@ -133,6 +133,7 @@ class bufferedWriterUtil () =
         rEMOVING_OLD <- "Remove old for overwriting: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.BufferedWriterUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedWriterUtil" (fun arguments -> Obj.repr (new bufferedWriterUtil (Obj.obj arguments)))
 

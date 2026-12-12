@@ -77,6 +77,7 @@ class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory"
   end
 let () = java_register_constructor "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" (fun arguments -> Obj.repr (new touchButtonResourceAnimationInterfaceFactoryInterfaceFactory (Obj.obj arguments)))
 

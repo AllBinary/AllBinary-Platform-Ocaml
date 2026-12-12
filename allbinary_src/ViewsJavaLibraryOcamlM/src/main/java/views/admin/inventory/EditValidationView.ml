@@ -104,11 +104,11 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
     initializer
       begin
         ignore (InventoryItemView.jinit_inventoryItemView_2 (Obj.repr self) (Obj.magic (transformInfoInterface_arg, (StringUtil.getInstance ())#eMPTY_STRING)));
-        id <- "";
         ();
         (* super(...) is the inherit clause *) ();
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "views.admin.inventory.EditValidationView"
   end
 let () = java_register_constructor "EditValidationView" (fun arguments -> Obj.repr (new editValidationView (Obj.obj arguments)))
 

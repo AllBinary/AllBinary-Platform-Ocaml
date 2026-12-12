@@ -203,11 +203,11 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         streamUtil <- ((StreamUtil.getInstance ()) :> StreamUtil.streamUtil);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         abeClientInformation <- abeClientInformation_arg;
         (self#setTemplateAsInputStream ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.BasicTransformer"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTransformer" (fun arguments -> Obj.repr (new basicTransformer (Obj.obj arguments)))
 

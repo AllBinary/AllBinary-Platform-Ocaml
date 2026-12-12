@@ -128,16 +128,13 @@ class allBinaryFlickerAndroidImageRotationAnimation (originalImage_arg, image_ar
         androidImageUtil <- ((AndroidImageUtil.getInstance ()) :> AndroidImageUtil.androidImageUtil);
         matrix <- (Obj.repr (new Matrix.matrix ()));
         ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         originalImage <- Obj.repr (originalImage_arg);
         halfWidth <- ((((Obj.magic image_arg)#getWidth ()) asr 1));
         halfHeight <- ((((Obj.magic image_arg)#getHeight ()) asr 1));
         increment <- (java_to_int (Obj.repr (((((self#angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryFlickerAndroidImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryFlickerAndroidImageRotationAnimation (Obj.obj arguments)))
 

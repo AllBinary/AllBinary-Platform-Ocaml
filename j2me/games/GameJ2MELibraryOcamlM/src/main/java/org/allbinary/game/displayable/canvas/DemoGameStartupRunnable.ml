@@ -61,9 +61,9 @@ class demoGameStartupRunnable (demoCanvas_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         demoCanvas <- Obj.repr (demoCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoGameStartupRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "DemoGameStartupRunnable" (fun arguments -> Obj.repr (new demoGameStartupRunnable (Obj.obj arguments)))
 

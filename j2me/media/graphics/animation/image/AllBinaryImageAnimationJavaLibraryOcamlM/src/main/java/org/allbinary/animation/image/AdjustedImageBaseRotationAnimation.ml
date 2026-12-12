@@ -49,12 +49,11 @@ class adjustedImageBaseRotationAnimation (image_arg, (angleInfo_arg : AngleInfo.
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#init (dx_arg, dy_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AdjustedImageBaseRotationAnimation"
   end
 let () = java_register_constructor "AdjustedImageBaseRotationAnimation" (fun arguments -> Obj.repr (new adjustedImageBaseRotationAnimation (Obj.obj arguments)))
 

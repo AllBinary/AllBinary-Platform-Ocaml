@@ -45,12 +45,11 @@ class imageProcessorInput ((files_arg : java_file array), bufferedImageArray_arg
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         bufferedImageArray <- Obj.repr (bufferedImageArray_arg);
         files <- files_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageProcessorInput"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageProcessorInput" (fun arguments -> Obj.repr (new imageProcessorInput (Obj.obj arguments)))
 

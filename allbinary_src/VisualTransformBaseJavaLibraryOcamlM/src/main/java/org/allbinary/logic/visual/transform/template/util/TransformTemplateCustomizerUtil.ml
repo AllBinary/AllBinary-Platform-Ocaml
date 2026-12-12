@@ -95,14 +95,6 @@ class transformTemplateCustomizerUtil () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         let sPACE : string ref = ref ((CommonSeps.getInstance ())#sPACE) in ();
         cUSTOMIZER_NAME <- (!sPACE ^ (CustomizerTransformInfoData.get_nAME ()));
@@ -114,6 +106,7 @@ class transformTemplateCustomizerUtil () =
         gLOBALS_EDIT <- ((GLOBALS2.get_eDIT ()) ^ !sPACE);
         gLOBALS_UPDATE <- ((!commonStrings)#uPDATE ^ !sPACE)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformTemplateCustomizerUtil" (fun arguments -> Obj.repr (new transformTemplateCustomizerUtil (Obj.obj arguments)))
 

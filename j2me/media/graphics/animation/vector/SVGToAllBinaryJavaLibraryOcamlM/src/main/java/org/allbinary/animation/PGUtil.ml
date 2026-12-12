@@ -38,6 +38,7 @@ class pGUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.PGUtil"
   end
 let () = java_register_constructor "PGUtil" (fun arguments -> Obj.repr (new pGUtil (Obj.obj arguments)))
 

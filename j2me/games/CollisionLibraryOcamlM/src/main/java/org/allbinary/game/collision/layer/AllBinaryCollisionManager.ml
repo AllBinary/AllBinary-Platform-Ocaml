@@ -63,6 +63,7 @@ class allBinaryCollisionManager () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.layer.AllBinaryCollisionManager"
   end
 let () = java_register_constructor "AllBinaryCollisionManager" (fun arguments -> Obj.repr (new allBinaryCollisionManager (Obj.obj arguments)))
 

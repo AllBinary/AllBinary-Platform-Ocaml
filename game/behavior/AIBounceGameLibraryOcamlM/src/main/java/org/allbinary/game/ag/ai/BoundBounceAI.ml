@@ -58,12 +58,11 @@ class boundBounceAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), 
       begin
         currentRelativeAngle <- 0;
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         layerBounds <- layerBounds_arg;
         boundsVisitorInterface <- boundsVisitorInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.BoundBounceAI"
   end
 let () = java_register_constructor "BoundBounceAI" (fun arguments -> Obj.repr (new boundBounceAI (Obj.obj arguments)))
 

@@ -62,6 +62,7 @@ class streetAddress () =
     method country = country
     method set_country value' = country <- value'
     val mutable isDefault : bool = false
+    method jfield_isDefault = isDefault
     method set_isDefault value' = isDefault <- value'
     
     
@@ -284,19 +285,13 @@ class streetAddress () =
       begin
         let jskip = !jskip_streetAddress in jskip_streetAddress := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         isDefault <- false;
         ();
         if not jskip then begin ();
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.address.StreetAddress"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_streetAddress_6 (jself : Obj.t) ((name_arg : string), (street_arg : string), (city_arg : string), (state_arg : string), (code_arg : string), (country_arg : string)) : unit =

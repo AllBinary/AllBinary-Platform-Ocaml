@@ -101,13 +101,11 @@ class htmlRow ((before_arg : string), (after_arg : string)) =
         eNDTAG <- "</tr>";
         numberOfColumns <- 0;
         ();
-        ();
-        ();
-        ();
-        before <- (Obj.obj (java_new "String" (Obj.repr (before_arg))));
-        after <- (Obj.obj (java_new "String" (Obj.repr (after_arg))));
+        before <- (java_string_of (Obj.repr (before_arg)));
+        after <- (java_string_of (Obj.repr (after_arg)));
         htmlCellsVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.table.HtmlRow"
   end
 let () = java_register_constructor "HtmlRow" (fun arguments -> Obj.repr (new htmlRow (Obj.obj arguments)))
 

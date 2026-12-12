@@ -80,9 +80,9 @@ class pathFindingNodeCostInfoFactory ((max : int)) =
     initializer
       begin
         ();
-        ();
         pathFindingNodeCostInfoAdjacencyList <- (Array.make_matrix (max) (max) (Obj.magic 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory"
   end
 let () = java_register_constructor "PathFindingNodeCostInfoFactory" (fun arguments -> Obj.repr (new pathFindingNodeCostInfoFactory (Obj.obj arguments)))
 

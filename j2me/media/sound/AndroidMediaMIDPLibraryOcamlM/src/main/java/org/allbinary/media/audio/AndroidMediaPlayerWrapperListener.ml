@@ -57,6 +57,7 @@ class androidMediaPlayerWrapperListener ((androidMediaPlayerWrapper_arg : Androi
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidMediaPlayerWrapperListener" (fun arguments -> Obj.repr (new androidMediaPlayerWrapperListener (Obj.obj arguments)))
 

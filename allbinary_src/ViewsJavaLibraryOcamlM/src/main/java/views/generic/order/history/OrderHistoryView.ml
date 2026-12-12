@@ -118,12 +118,6 @@ class orderHistoryView ((transformInfoInterface_arg : TransformInfoInterface.tra
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         preprocessing <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_pREPROCESSINGNAME ())));
@@ -132,6 +126,7 @@ class orderHistoryView ((transformInfoInterface_arg : TransformInfoInterface.tra
         processing <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_pROCESSINGNAME ())));
         cancelled <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_cANCELLEDNAME ())))
       end
+    method jvmBinaryClassName () = "views.generic.order.history.OrderHistoryView"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryView" (fun arguments -> Obj.repr (new orderHistoryView (Obj.obj arguments)))
 

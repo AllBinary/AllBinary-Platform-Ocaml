@@ -43,6 +43,7 @@ class idGeneratorEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.generator.IdGeneratorEntityFactory"
   end
 let () = java_register_constructor "IdGeneratorEntityFactory" (fun arguments -> Obj.repr (new idGeneratorEntityFactory (Obj.obj arguments)))
 

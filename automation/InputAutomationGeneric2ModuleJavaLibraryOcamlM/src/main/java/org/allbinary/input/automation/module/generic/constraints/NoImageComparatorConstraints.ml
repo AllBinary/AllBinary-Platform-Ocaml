@@ -44,6 +44,7 @@ class noImageComparatorConstraints () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setMaxNonMatchingPixelDeltas (2147483647))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints"
   end
 let () = java_register_constructor "NoImageComparatorConstraints" (fun arguments -> Obj.repr (new noImageComparatorConstraints (Obj.obj arguments)))
 

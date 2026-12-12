@@ -232,6 +232,7 @@ class advancedPlayerOwnedRTSLayers () =
         factoryList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers"
   end
 let () = java_register_constructor "AdvancedPlayerOwnedRTSLayers" (fun arguments -> Obj.repr (new advancedPlayerOwnedRTSLayers (Obj.obj arguments)))
 

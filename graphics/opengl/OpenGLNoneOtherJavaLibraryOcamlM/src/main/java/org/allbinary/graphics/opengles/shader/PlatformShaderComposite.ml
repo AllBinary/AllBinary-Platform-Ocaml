@@ -29,6 +29,7 @@ class platformShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArra
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.PlatformShaderComposite"
   end
 let () = java_register_constructor "PlatformShaderComposite" (fun arguments -> Obj.repr (new platformShaderComposite (Obj.obj arguments)))
 

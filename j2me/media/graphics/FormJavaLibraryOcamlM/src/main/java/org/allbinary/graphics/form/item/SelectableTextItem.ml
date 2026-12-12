@@ -38,7 +38,7 @@ class selectableTextItem ((label : string), (layout : int), (altText : string), 
         ignore ((self#myFontProcessor)#process ((Obj.magic graphics)));
         let stringComponent : Obj.t ref = ref ((Obj.repr (self#getLabelStringComponent ()))) in ();
         if ((Obj.repr ((Obj.magic !stringComponent))) != (Obj.repr ((Obj.magic 0)))) then begin
-            ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr ((Obj.magic (!stringComponent))#getForegroundBasicColor ())))))
+            ignore ((Obj.magic graphics)#setColor ((((Obj.magic (!stringComponent))#getForegroundBasicColor ())#intValue ())))
         end;
         ignore ((Obj.magic graphics)#drawString ((self#getLabel ()), (x + 2), y, 0))
         end [@@warning "-7-20"]
@@ -48,6 +48,7 @@ class selectableTextItem ((label : string), (layout : int), (altText : string), 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.SelectableTextItem"
   end
 let () = java_register_constructor "SelectableTextItem" (fun arguments -> Obj.repr (new selectableTextItem (Obj.obj arguments)))
 

@@ -65,6 +65,7 @@ class healPickedUpLayerInterfaceFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.health.HealPickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "HealPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new healPickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

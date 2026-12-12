@@ -62,9 +62,6 @@ class independentVectorExplosionRotationAnimationFactory ((vectorInfo_arg : Vect
     initializer
       begin
         framePoints <- (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY_ARRAY;
-        ();
-        ();
-        ();
         vectorExplosionGenerator <- ((VectorExplosionGenerator.getInstance ()) :> VectorExplosionGenerator.vectorExplosionGenerator);
         ();
         vectorInfo <- vectorInfo_arg;
@@ -72,6 +69,7 @@ class independentVectorExplosionRotationAnimationFactory ((vectorInfo_arg : Vect
         vectorAnimationFactoryInterface <- vectorAnimationFactoryInterface_arg;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.IndependentVectorExplosionRotationAnimationFactory"
   end
 let () = java_register_constructor "IndependentVectorExplosionRotationAnimationFactory" (fun arguments -> Obj.repr (new independentVectorExplosionRotationAnimationFactory (Obj.obj arguments)))
 

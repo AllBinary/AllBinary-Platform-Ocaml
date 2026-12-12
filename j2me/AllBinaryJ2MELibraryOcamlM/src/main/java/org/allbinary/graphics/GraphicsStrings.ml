@@ -62,6 +62,7 @@ class graphicsStrings () =
         hEIGHT <- "height";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.GraphicsStrings"
   end
 let () = java_register_constructor "GraphicsStrings" (fun arguments -> Obj.repr (new graphicsStrings (Obj.obj arguments)))
 

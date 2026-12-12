@@ -32,12 +32,12 @@ class dragVelocityBehavior () =
     method reduce : 'any1. 'any1 * int * int -> unit = fun (velocityProperties, (nominator : int), (denominator : int)) ->
         let velocityProperties = Obj.repr velocityProperties in
         begin
-        if ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ()) != 0) then begin
+        if ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ()) <> 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityXBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
             ignore ((!basicDecimal)#multiplyint (nominator));
             ignore ((!basicDecimal)#divideint (denominator))
         end;
-        if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) != 0) then begin
+        if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) <> 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
             ignore ((!basicDecimal)#multiplyint (nominator));
             ignore ((!basicDecimal)#divideint (denominator))
@@ -59,7 +59,7 @@ class dragVelocityBehavior () =
     method reduceY : 'any1. 'any1 * int * int -> unit = fun (velocityProperties, (nominator : int), (denominator : int)) ->
         let velocityProperties = Obj.repr velocityProperties in
         begin
-        if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) != 0) then begin
+        if ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ()) <> 0) then begin
             let basicDecimal : BasicDecimal.basicDecimal ref = ref ((((Obj.magic velocityProperties)#getVelocityYBasicDecimalP ()) :> BasicDecimal.basicDecimal)) in ();
             ignore ((!basicDecimal)#multiplyint (nominator));
             ignore ((!basicDecimal)#divideint (denominator))
@@ -70,6 +70,7 @@ class dragVelocityBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.velocity.DragVelocityBehavior"
   end
 let () = java_register_constructor "DragVelocityBehavior" (fun arguments -> Obj.repr (new dragVelocityBehavior (Obj.obj arguments)))
 

@@ -43,9 +43,9 @@ class releaseHelper (touchButtonRecognizer_arg) =
     initializer
       begin
         ();
-        ();
         touchButtonRecognizer <- Obj.repr (touchButtonRecognizer_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.ReleaseHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "ReleaseHelper" (fun arguments -> Obj.repr (new releaseHelper (Obj.obj arguments)))
 

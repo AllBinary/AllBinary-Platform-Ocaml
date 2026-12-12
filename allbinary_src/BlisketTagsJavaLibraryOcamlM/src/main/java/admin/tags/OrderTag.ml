@@ -117,12 +117,10 @@ class orderTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        command <- "";
-        storeName <- "";
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.OrderTag"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderTag" (fun arguments -> Obj.repr (new orderTag (Obj.obj arguments)))
 

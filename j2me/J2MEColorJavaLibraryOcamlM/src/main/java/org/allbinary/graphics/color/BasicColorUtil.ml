@@ -79,6 +79,7 @@ class basicColorUtil () =
         ffOpaque <- true;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicColorUtil" (fun arguments -> Obj.repr (new basicColorUtil (Obj.obj arguments)))
 

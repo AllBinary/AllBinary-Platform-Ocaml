@@ -51,6 +51,7 @@ class trackingEventCircularStaticPool () =
         eVENT_POOL <- ((new AllBinaryEventCircularPool.allBinaryEventCircularPool (20)) :> AllBinaryEventCircularPool.allBinaryEventCircularPool);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tracking.TrackingEventCircularStaticPool"
   end
 let () = java_register_constructor "TrackingEventCircularStaticPool" (fun arguments -> Obj.repr (new trackingEventCircularStaticPool (Obj.obj arguments)))
 

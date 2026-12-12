@@ -33,6 +33,7 @@ class normalJ2MEGameInputMapping () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.NormalJ2MEGameInputMapping"
   end
 let () = java_register_constructor "NormalJ2MEGameInputMapping" (fun arguments -> Obj.repr (new normalJ2MEGameInputMapping (Obj.obj arguments)))
 

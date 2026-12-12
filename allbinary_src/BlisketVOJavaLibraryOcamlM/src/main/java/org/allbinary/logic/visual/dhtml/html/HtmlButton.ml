@@ -26,6 +26,7 @@ class htmlButton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlButton"
   end
 let () = java_register_constructor "HtmlButton" (fun arguments -> Obj.repr (new htmlButton (Obj.obj arguments)))
 

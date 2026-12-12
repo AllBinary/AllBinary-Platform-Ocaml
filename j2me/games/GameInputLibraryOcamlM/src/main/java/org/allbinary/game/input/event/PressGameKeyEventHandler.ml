@@ -94,6 +94,7 @@ class pressGameKeyEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.PressGameKeyEventHandler"
   end
 let () = java_register_constructor "PressGameKeyEventHandler" (fun arguments -> Obj.repr (new pressGameKeyEventHandler (Obj.obj arguments)))
 

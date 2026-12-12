@@ -91,6 +91,7 @@ class allBinaryPreloaderActivator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bundle.logic.preloader.AllBinaryPreloaderActivator"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryPreloaderActivator" (fun arguments -> Obj.repr (new allBinaryPreloaderActivator (Obj.obj arguments)))
 

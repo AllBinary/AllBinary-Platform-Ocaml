@@ -44,10 +44,10 @@ class capital () =
 
     initializer
       begin
-        value <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.capital.Capital"
   end
 let () = java_register_constructor "Capital" (fun arguments -> Obj.repr (new capital (Obj.obj arguments)))
 

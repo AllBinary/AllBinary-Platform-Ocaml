@@ -205,10 +205,10 @@ class timeDelayHelper ((delay_arg : int)) =
         startTime <- (- 1);
         elapsedTimeAtPause <- min_int;
         ();
-        ();
         delay <- delay_arg;
         (self#setStartTimeTNT ())
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeDelayHelper"
   end
 let () = java_register_constructor "TimeDelayHelper" (fun arguments -> Obj.repr (new timeDelayHelper (Obj.obj arguments)))
 

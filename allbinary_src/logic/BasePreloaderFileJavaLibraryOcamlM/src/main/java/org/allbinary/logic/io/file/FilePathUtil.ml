@@ -46,6 +46,7 @@ class filePathUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FilePathUtil"
   end
 let () = java_register_constructor "FilePathUtil" (fun arguments -> Obj.repr (new filePathUtil (Obj.obj arguments)))
 

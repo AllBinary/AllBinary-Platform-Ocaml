@@ -29,6 +29,7 @@ class profileActionScriptConditionFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory"
   end
 let () = java_register_constructor "ProfileActionScriptConditionFactory" (fun arguments -> Obj.repr (new profileActionScriptConditionFactory (Obj.obj arguments)))
 

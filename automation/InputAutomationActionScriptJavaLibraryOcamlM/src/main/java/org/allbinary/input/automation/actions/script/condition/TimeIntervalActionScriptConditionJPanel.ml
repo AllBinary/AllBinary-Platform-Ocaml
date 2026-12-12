@@ -170,19 +170,12 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        timeIntervalActionJButton <- (Obj.repr (Obj.magic 0));
-        timeIntervalActionJDialog <- (Obj.repr (Obj.magic 0));
-        timeIntervalJTextField <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         timeIntervalActionScriptConditionInterface <- timeIntervalActionScriptConditionInterface_arg;
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "TimeIntervalActionScriptConditionJPanel" (fun arguments -> Obj.repr (new timeIntervalActionScriptConditionJPanel (Obj.obj arguments)))
 

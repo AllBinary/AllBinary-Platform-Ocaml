@@ -40,10 +40,10 @@ class inputAutomationRobotService ((inputRobotInterfaceArray_arg : InputRobotInt
 
     initializer
       begin
-        inputRobotInterfaceArray <- (Obj.magic 0);
         ();
         (self#setInputRobotInterfaceArray (inputRobotInterfaceArray_arg))
       end
+    method jvmBinaryClassName () = "bundle.input.automation.robot.InputAutomationRobotService"
   end
 let () = java_register_constructor "InputAutomationRobotService" (fun arguments -> Obj.repr (new inputAutomationRobotService (Obj.obj arguments)))
 

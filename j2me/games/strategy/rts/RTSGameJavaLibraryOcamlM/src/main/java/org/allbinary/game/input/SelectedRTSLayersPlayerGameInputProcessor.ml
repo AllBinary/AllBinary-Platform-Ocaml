@@ -29,9 +29,9 @@ class selectedRTSLayersPlayerGameInputProcessor (selectedRTSLayersPlayerGameInpu
     initializer
       begin
         ();
-        ();
         selectedRTSLayersPlayerGameInput <- Obj.repr (selectedRTSLayersPlayerGameInput_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "SelectedRTSLayersPlayerGameInputProcessor" (fun arguments -> Obj.repr (new selectedRTSLayersPlayerGameInputProcessor (Obj.obj arguments)))
 

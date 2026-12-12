@@ -95,6 +95,7 @@ class rootContextView ((transformInfoInterface_arg : TransformInfoInterface.tran
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "RootContextView()"))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.RootContextView"
   end [@@warning "-20"]
 let () = java_register_constructor "RootContextView" (fun arguments -> Obj.repr (new rootContextView (Obj.obj arguments)))
 

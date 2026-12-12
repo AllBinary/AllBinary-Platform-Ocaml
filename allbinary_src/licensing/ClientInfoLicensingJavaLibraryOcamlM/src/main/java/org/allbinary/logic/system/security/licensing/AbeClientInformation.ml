@@ -62,6 +62,7 @@ class abeClientInformation ((name_arg : string), (version_arg : string), (specia
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.AbeClientInformation"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClientInformation" (fun arguments -> Obj.repr (new abeClientInformation (Obj.obj arguments)))
 

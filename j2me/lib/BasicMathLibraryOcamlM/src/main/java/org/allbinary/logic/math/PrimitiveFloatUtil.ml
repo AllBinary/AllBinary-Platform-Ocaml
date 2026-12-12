@@ -33,6 +33,7 @@ class primitiveFloatUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.PrimitiveFloatUtil"
   end
 let () = java_register_constructor "PrimitiveFloatUtil" (fun arguments -> Obj.repr (new primitiveFloatUtil (Obj.obj arguments)))
 

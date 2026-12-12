@@ -144,9 +144,6 @@ class mouseActionScriptInput () =
         let jskip = !jskip_mouseActionScriptInput in jskip_mouseActionScriptInput := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        buttons <- 0;
-        ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         point <- Obj.repr ((new Point.point ()));
@@ -154,6 +151,7 @@ class mouseActionScriptInput () =
         mouseActionScriptInputJPanel <- Obj.repr ((new MouseActionScriptInputJPanel.mouseActionScriptInputJPanel ((Obj.magic self))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_mouseActionScriptInput_1 (jself : Obj.t) (node) : unit =

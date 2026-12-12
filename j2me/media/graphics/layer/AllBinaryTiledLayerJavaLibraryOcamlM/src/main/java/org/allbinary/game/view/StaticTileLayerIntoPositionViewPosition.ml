@@ -69,6 +69,7 @@ class staticTileLayerIntoPositionViewPosition () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition"
   end
 let () = java_register_constructor "StaticTileLayerIntoPositionViewPosition" (fun arguments -> Obj.repr (new staticTileLayerIntoPositionViewPosition (Obj.obj arguments)))
 

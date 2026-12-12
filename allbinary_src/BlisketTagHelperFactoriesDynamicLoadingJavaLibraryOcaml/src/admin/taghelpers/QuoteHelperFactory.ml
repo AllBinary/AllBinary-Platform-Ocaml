@@ -43,6 +43,7 @@ class quoteHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.QuoteHelperFactory"
   end
 let () = java_register_constructor "QuoteHelperFactory" (fun arguments -> Obj.repr (new quoteHelperFactory (Obj.obj arguments)))
 

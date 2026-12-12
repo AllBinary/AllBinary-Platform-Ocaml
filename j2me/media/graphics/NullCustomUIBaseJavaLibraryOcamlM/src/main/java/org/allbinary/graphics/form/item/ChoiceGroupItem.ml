@@ -10,6 +10,7 @@ class choiceGroupItem () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ChoiceGroupItem"
   end
 let () = java_register_constructor "ChoiceGroupItem" (fun arguments -> Obj.repr (new choiceGroupItem (Obj.obj arguments)))
 

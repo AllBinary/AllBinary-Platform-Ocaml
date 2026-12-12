@@ -29,6 +29,7 @@ class multiPlayerGameFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory"
   end
 let () = java_register_constructor "MultiPlayerGameFeatureFactory" (fun arguments -> Obj.repr (new multiPlayerGameFeatureFactory (Obj.obj arguments)))
 

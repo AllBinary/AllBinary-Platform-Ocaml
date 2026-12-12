@@ -55,14 +55,13 @@ class gameInputProcessorComposite ((name_arg : string), (gameInputProcessorInter
 
     initializer
       begin
-        ();
-        ();
         nAME_LABEL <- " GameInputProcessorInterface: ";
         ();
         (* super(...) is the inherit clause *) ();
         name <- name_arg;
         gameInputProcessorInterface <- gameInputProcessorInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameInputProcessorComposite"
   end
 let () = java_register_constructor "GameInputProcessorComposite" (fun arguments -> Obj.repr (new gameInputProcessorComposite (Obj.obj arguments)))
 

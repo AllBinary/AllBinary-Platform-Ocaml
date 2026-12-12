@@ -33,6 +33,7 @@ class healLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.health.HealLayerFactory"
   end
 let () = java_register_constructor "HealLayerFactory" (fun arguments -> Obj.repr (new healLayerFactory (Obj.obj arguments)))
 

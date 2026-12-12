@@ -179,54 +179,29 @@ class imageAnalysisResultsJPanel ((imageAnalysisResultsArray : ImageAnalysisResu
         let imageAnalysisResults = Obj.repr imageAnalysisResults in
         begin
         let imageColorRangeResults : ImageColorRangeResults.imageColorRangeResults ref = ref ((((Obj.magic imageAnalysisResults)#getImageColorRangeResults ()) :> ImageColorRangeResults.imageColorRangeResults)) in ();
-        ignore ((Obj.magic matchingPixelsJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!imageColorRangeResults)#getMatchingPixelsChecked ()))))))));
-        ignore ((Obj.magic totalPixelsJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!imageColorRangeResults)#getTotalPixelsChecked ()))))))));
+        ignore ((Obj.magic matchingPixelsJTextField)#setText ((string_of_int ((!imageColorRangeResults)#getMatchingPixelsChecked ()))));
+        ignore ((Obj.magic totalPixelsJTextField)#setText ((string_of_int ((!imageColorRangeResults)#getTotalPixelsChecked ()))));
         ignore ((Obj.magic percentMatchingJTextField)#setText ((java_float_string ((!imageColorRangeResults)#getPercent ()))));
         let imageColorResults : ImageColorResults.imageColorResults ref = ref ((((Obj.magic imageAnalysisResults)#getImageColorResults ()) :> ImageColorResults.imageColorResults)) in ();
         ignore ((Obj.magic avgRedJTextField)#setText ((java_float_string (((!imageColorResults)#getColorAverage ())#getAvgRed ()))));
         ignore ((Obj.magic avgGreenJTextField)#setText ((java_float_string (((!imageColorResults)#getColorAverage ())#getAvgGreen ()))));
         ignore ((Obj.magic avgBlueJTextField)#setText ((java_float_string (((!imageColorResults)#getColorAverage ())#getAvgBlue ()))));
-        ignore ((Obj.magic minRedJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMinRed ()))))))));
-        ignore ((Obj.magic minGreenJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMinGreen ()))))))));
-        ignore ((Obj.magic minBlueJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMinBlue ()))))))));
-        ignore ((Obj.magic maxRedJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMaxRed ()))))))));
-        ignore ((Obj.magic maxGreenJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMaxGreen ()))))))));
-        ignore ((Obj.magic maxBlueJTextField)#setText ((string_of_int (Obj.obj (java_new "Long" (Obj.repr ((((!imageColorResults)#getColorRange ())#getMaxBlue ()))))))))
+        ignore ((Obj.magic minRedJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMinRed ()))));
+        ignore ((Obj.magic minGreenJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMinGreen ()))));
+        ignore ((Obj.magic minBlueJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMinBlue ()))));
+        ignore ((Obj.magic maxRedJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMaxRed ()))));
+        ignore ((Obj.magic maxGreenJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMaxGreen ()))));
+        ignore ((Obj.magic maxBlueJTextField)#setText ((string_of_int (((!imageColorResults)#getColorRange ())#getMaxBlue ()))))
         end [@@warning "-7-20"]
 
     initializer
       begin
-        avgBlueJTextField <- (Obj.repr (Obj.magic 0));
-        avgGreenJTextField <- (Obj.repr (Obj.magic 0));
-        avgRedJTextField <- (Obj.repr (Obj.magic 0));
-        jComboBox1 <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel10 <- (Obj.repr (Obj.magic 0));
-        jLabel11 <- (Obj.repr (Obj.magic 0));
-        jLabel12 <- (Obj.repr (Obj.magic 0));
-        jLabel13 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jLabel4 <- (Obj.repr (Obj.magic 0));
-        jLabel5 <- (Obj.repr (Obj.magic 0));
-        jLabel6 <- (Obj.repr (Obj.magic 0));
-        jLabel7 <- (Obj.repr (Obj.magic 0));
-        jLabel8 <- (Obj.repr (Obj.magic 0));
-        jLabel9 <- (Obj.repr (Obj.magic 0));
-        matchingPixelsJTextField <- (Obj.repr (Obj.magic 0));
-        maxBlueJTextField <- (Obj.repr (Obj.magic 0));
-        maxGreenJTextField <- (Obj.repr (Obj.magic 0));
-        maxRedJTextField <- (Obj.repr (Obj.magic 0));
-        minBlueJTextField <- (Obj.repr (Obj.magic 0));
-        minGreenJTextField <- (Obj.repr (Obj.magic 0));
-        minRedJTextField <- (Obj.repr (Obj.magic 0));
-        percentMatchingJTextField <- (Obj.repr (Obj.magic 0));
-        totalPixelsJTextField <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ());
         let imageAnalysisResults : ImageAnalysisResults.imageAnalysisResults ref = ref ((imageAnalysisResultsArray.(0) :> ImageAnalysisResults.imageAnalysisResults)) in ();
         (self#updateImageColorRangeResults (!imageAnalysisResults))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ImageAnalysisResultsJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageAnalysisResultsJPanel" (fun arguments -> Obj.repr (new imageAnalysisResultsJPanel (Obj.obj arguments)))
 

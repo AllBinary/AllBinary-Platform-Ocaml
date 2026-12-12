@@ -119,9 +119,9 @@ class inventorySearchUtil () =
         (try
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let searchParams : SearchParams.searchParams ref = ref ((((Obj.magic searchRequest)#getParams ()) :> SearchParams.searchParams)) in ();
-            let startPage : int ref = ref ((java_int_value (Obj.repr ((!searchParams)#getStartPageInt ())))) in ();
-            let endPage : int ref = ref ((java_int_value (Obj.repr ((!searchParams)#getEndPageInt ())))) in ();
-            let pageLength : int ref = ref ((java_int_value (Obj.repr ((!searchParams)#getLengthInt ())))) in ();
+            let startPage : int ref = ref (((!searchParams)#getStartPageInt ())) in ();
+            let endPage : int ref = ref (((!searchParams)#getEndPageInt ())) in ();
+            let pageLength : int ref = ref (((!searchParams)#getLengthInt ())) in ();
             let savedPagesInRange : int ref = ref (0) in ();
             let columnValueHashMap : java_hash_map ref = ref ((((!searchParams)#get ()) :> java_hash_map)) in ();
             let keyword : string ref = ref (((Replace.new_replace_2_String_String (Obj.magic ("-", (CommonSeps.getInstance ())#sPACE)))#all ((Obj.magic ((!columnValueHashMap)#get (basicItemData#kEYWORDS)))))) in ();
@@ -144,14 +144,14 @@ class inventorySearchUtil () =
                 let viewDocumentInterface : TransformDocumentInterface.transformDocumentInterface ref = ref (((TransformStoreDocumentFactory.getInstance_j1 ((Obj.magic searchRequest))) :> TransformDocumentInterface.transformDocumentInterface)) in ();
                 let inventoryNode : Obj.t ref = ref ((Obj.repr (((!viewDocumentInterface)#getDoc ())#createElement ((InventoryData.get_iNVENTORY ()))))) in ();
                 ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild ((Obj.magic !inventoryNode)));
-                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!startPage)))))))));
+                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int !startPage)))));
                 if ((Obj.repr (((Obj.magic searchRequest)#getFileBaseName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic (!inventoryNode))#appendChild (((Obj.magic searchRequest)#getFileBaseNameNode (((!viewDocumentInterface)#getDoc ())))))
                 end;
                 let currentPage : int ref = ref ((- 1)) in ();
                 let size : int ref = ref (((Obj.magic column)#size ())) in ();
                 (try for index = 0 to !size - 1 do
-                    let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic ((Obj.magic column)#get (index)))))))) in ();
+                    let product : string ref = ref ((java_string_of (Obj.repr ((Obj.magic ((Obj.magic column)#get (index))))))) in ();
                     let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntityInterface)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
                     let keywords : string ref = ref (((!itemInterface)#getKeywords ())) in ();
                     keywords := (String.uppercase_ascii (!keywords));
@@ -165,14 +165,14 @@ class inventorySearchUtil () =
                         numberOfResultsOnCurrentPage := !numberOfResultsOnCurrentPage + 1;
                         if (!lastPage < !currentPage) then begin
                             if ((!currentPage >= !startPage) && (!currentPage <= !endPage)) then begin
-                                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!numberOfResultsOnCurrentPage)))))))));
+                                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int !numberOfResultsOnCurrentPage)))));
                                 (Obj.magic !documents).(!currentPage) <- ((!viewDocumentInterface)#getDoc ());
                                 (Obj.magic !inventoryNodes).(!currentPage) <- (Obj.magic !inventoryNode);
                                 savedPagesInRange := !savedPagesInRange + 1;
                                 viewDocumentInterface := (TransformStoreDocumentFactory.getInstance_j1 ((Obj.magic searchRequest)));
                                 inventoryNode := Obj.repr ((((!viewDocumentInterface)#getDoc ())#createElement ((InventoryData.get_iNVENTORY ()))));
                                 ignore (((!viewDocumentInterface)#getBaseNode ())#appendChild ((Obj.magic !inventoryNode)));
-                                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((!currentPage + 1))))))))));
+                                ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_pAGE ()), (string_of_int (!currentPage + 1))))));
                                 if ((Obj.repr (((Obj.magic searchRequest)#getFileBaseName ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                                     ignore ((Obj.magic (!inventoryNode))#appendChild (((Obj.magic searchRequest)#getFileBaseNameNode (((!viewDocumentInterface)#getDoc ())))))
                                 end
@@ -187,7 +187,7 @@ class inventorySearchUtil () =
                     end
                 done with Java_break -> ());
                 if ((!numberOfResultsOnCurrentPage > 0) && ((((!currentPage + 1) >= !startPage) && ((!currentPage + 1) <= !endPage)))) then begin
-                    ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((!numberOfResultsOnCurrentPage - 1))))))))));
+                    ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((!viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int (!numberOfResultsOnCurrentPage - 1))))));
                     (Obj.magic !documents).((!lastPage + 1)) <- ((!viewDocumentInterface)#getDoc ());
                     (Obj.magic !inventoryNodes).((!lastPage + 1)) <- (Obj.magic !inventoryNode);
                     savedPagesInRange := !savedPagesInRange + 1
@@ -201,8 +201,8 @@ class inventorySearchUtil () =
                 for index = !startPage to !endPage do
                     if (index <= !lastPage) then begin
                         let tempDocument : Obj.t ref = ref ((Obj.repr (Obj.magic !documents).(index))) in ();
-                        ignore ((Obj.magic !inventoryNodes).(index)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic !tempDocument), (SearchData.get_tOTAL_NUMBER_PAGES ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((!lastPage + 1))))))))));
-                        ignore ((Obj.magic !inventoryNodes).(index)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic !tempDocument), (SearchData.get_tOTAL_NUMBER_ITEMS ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!numberOfResults)))))))));
+                        ignore ((Obj.magic !inventoryNodes).(index)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic !tempDocument), (SearchData.get_tOTAL_NUMBER_PAGES ()), (string_of_int (!lastPage + 1))))));
+                        ignore ((Obj.magic !inventoryNodes).(index)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic !tempDocument), (SearchData.get_tOTAL_NUMBER_ITEMS ()), (string_of_int !numberOfResults)))));
                         for pageIndex = 0 to !lastPage do
                             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                             ignore ((!stringBuffer)#append (((Obj.magic searchRequest)#getFileBaseName ())));
@@ -244,6 +244,7 @@ class inventorySearchUtil () =
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventorySearchUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "InventorySearchUtil" (fun arguments -> Obj.repr (new inventorySearchUtil (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class colorLessVectorAnimation ((currentPoints_arg : int array array array), (an
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.ColorLessVectorAnimation"
   end
 let () = java_register_constructor "ColorLessVectorAnimation" (fun arguments -> Obj.repr (new colorLessVectorAnimation (Obj.obj arguments)))
 

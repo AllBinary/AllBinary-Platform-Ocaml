@@ -27,6 +27,7 @@ class singleLayerLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.SingleLayerLayerManager"
   end
 let () = java_register_constructor "SingleLayerLayerManager" (fun arguments -> Obj.repr (new singleLayerLayerManager (Obj.obj arguments)))
 

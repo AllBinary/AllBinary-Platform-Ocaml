@@ -27,6 +27,7 @@ class adminConfigurationData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData"
   end
 let () = java_register_constructor "AdminConfigurationData" (fun arguments -> Obj.repr (new adminConfigurationData (Obj.obj arguments)))
 

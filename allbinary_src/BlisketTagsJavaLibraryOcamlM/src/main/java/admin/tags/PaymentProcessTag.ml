@@ -81,6 +81,7 @@ class paymentProcessTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.PaymentProcessTag"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentProcessTag" (fun arguments -> Obj.repr (new paymentProcessTag (Obj.obj arguments)))
 

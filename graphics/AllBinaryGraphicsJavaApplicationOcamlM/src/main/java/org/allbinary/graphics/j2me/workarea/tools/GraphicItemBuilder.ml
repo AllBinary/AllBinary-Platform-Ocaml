@@ -28,6 +28,7 @@ class graphicItemBuilder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.GraphicItemBuilder"
   end
 let () = java_register_constructor "GraphicItemBuilder" (fun arguments -> Obj.repr (new graphicItemBuilder (Obj.obj arguments)))
 

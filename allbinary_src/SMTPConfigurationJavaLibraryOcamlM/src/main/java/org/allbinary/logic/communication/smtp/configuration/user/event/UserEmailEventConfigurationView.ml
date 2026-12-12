@@ -61,11 +61,11 @@ class userEmailEventConfigurationView () =
     initializer
       begin
         let jskip = !jskip_userEmailEventConfigurationView in jskip_userEmailEventConfigurationView := false;
-        userEmailEventConfigurationInterface <- ((Obj.magic 0) :> UserEmailEventConfigurationInterface.userEmailEventConfigurationInterface);
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailEventConfigurationView_1_Node (jself : Obj.t) (node) : unit =

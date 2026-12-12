@@ -225,7 +225,6 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
         httpData <- ((HttpData.getInstance ()) :> HttpData.httpData);
         gET_URL <- "getUrl";
         pACKAGE <- (FREEBLISKET_PATH_GLOBALS.getInstance ())#dBINITPATH;
-        ();
         hasRead <- false;
         ();
         (* super(...) is the inherit clause *) ();
@@ -236,6 +235,7 @@ class dbInitInfo ((initFileName_arg : string), (read : bool)) =
             (self#setHasRead (true))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.DbInitInfo"
   end
 let () = java_register_constructor "DbInitInfo" (fun arguments -> Obj.repr (new dbInitInfo (Obj.obj arguments)))
 

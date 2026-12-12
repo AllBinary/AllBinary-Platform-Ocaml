@@ -56,6 +56,7 @@ class colorTemperatureUtil () =
         basicColorFactory <- ((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorTemperatureUtil"
   end
 let () = java_register_constructor "ColorTemperatureUtil" (fun arguments -> Obj.repr (new colorTemperatureUtil (Obj.obj arguments)))
 

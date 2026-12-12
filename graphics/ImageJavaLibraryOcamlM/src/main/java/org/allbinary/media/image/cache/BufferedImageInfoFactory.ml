@@ -35,6 +35,7 @@ class bufferedImageInfoFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.cache.BufferedImageInfoFactory"
   end
 let () = java_register_constructor "BufferedImageInfoFactory" (fun arguments -> Obj.repr (new bufferedImageInfoFactory (Obj.obj arguments)))
 

@@ -81,6 +81,7 @@ class validationView ((transformInfoInterface_arg : TransformInfoInterface.trans
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.ValidationView"
   end
 let () = java_register_constructor "ValidationView" (fun arguments -> Obj.repr (new validationView (Obj.obj arguments)))
 

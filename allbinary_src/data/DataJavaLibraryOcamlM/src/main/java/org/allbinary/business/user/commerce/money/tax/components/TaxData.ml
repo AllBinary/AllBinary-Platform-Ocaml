@@ -32,6 +32,7 @@ class taxData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.tax.components.TaxData"
   end
 let () = java_register_constructor "TaxData" (fun arguments -> Obj.repr (new taxData (Obj.obj arguments)))
 

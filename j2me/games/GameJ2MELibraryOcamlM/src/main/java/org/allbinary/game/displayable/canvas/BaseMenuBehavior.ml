@@ -69,6 +69,7 @@ class baseMenuBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BaseMenuBehavior"
   end
 let () = java_register_constructor "BaseMenuBehavior" (fun arguments -> Obj.repr (new baseMenuBehavior (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class fullTouchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.FullTouchButton"
   end
 let () = java_register_constructor "FullTouchButton" (fun arguments -> Obj.repr (new fullTouchButton (Obj.obj arguments)))
 

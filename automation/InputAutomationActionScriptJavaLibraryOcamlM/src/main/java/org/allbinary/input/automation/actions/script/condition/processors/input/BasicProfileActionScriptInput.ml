@@ -113,8 +113,6 @@ class basicProfileActionScriptInput ((label : string)) =
       begin
         let jskip = !jskip_basicProfileActionScriptInput in jskip_basicProfileActionScriptInput := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        inputRobotInterface <- ((Obj.magic 0) :> InputRobotInterface.inputRobotInterface);
-        time <- 0;
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
@@ -127,6 +125,7 @@ class basicProfileActionScriptInput ((label : string)) =
         (self#setTime (0))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicProfileActionScriptInput_2 (jself : Obj.t) ((label : string), node) : unit =
@@ -142,7 +141,7 @@ let jinit_basicProfileActionScriptInput_2 (jself : Obj.t) ((label : string), nod
         end else begin
             (self#setTime (0))
         end;
-        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!inputTypeString))));
+        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get_j1 (!inputTypeString))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "BasicProfileActionScriptInput" (fun arguments -> Obj.repr (new basicProfileActionScriptInput (Obj.obj arguments)))
 let new_basicProfileActionScriptInput_2 ((label : string), node) =
@@ -159,7 +158,7 @@ let new_basicProfileActionScriptInput_2 ((label : string), node) =
         end else begin
             (self#setTime (0))
         end;
-        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!inputTypeString))));
+        (self#setInputRobotInterface (((InputRobotFactory.getInstance ())#get_j1 (!inputTypeString))));
   self [@@warning "-26-27"]
 let () = java_register_constructor "BasicProfileActionScriptInput:2" (fun arguments -> Obj.repr (new_basicProfileActionScriptInput_2 (Obj.obj arguments)))
 

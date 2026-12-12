@@ -31,6 +31,7 @@ class licensedDemoSetupFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.LicensedDemoSetupFactory"
   end
 let () = java_register_constructor "LicensedDemoSetupFactory" (fun arguments -> Obj.repr (new licensedDemoSetupFactory (Obj.obj arguments)))
 

@@ -52,6 +52,7 @@ class baseDropCellPositionGenerator () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator"
   end
 let () = java_register_constructor "BaseDropCellPositionGenerator" (fun arguments -> Obj.repr (new baseDropCellPositionGenerator (Obj.obj arguments)))
 

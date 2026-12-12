@@ -99,11 +99,6 @@ class primitiveLongUtil ((powerOfTen_arg : int), (_unused : Obj.t)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
-        currentTotalDigits <- 0;
         primitiveLongSingleton <- ((PrimitiveLongSingleton.getInstance ()) :> PrimitiveLongSingleton.primitiveLongSingleton);
         ();
         maxDigits <- ((MathUtil.getInstance ())#getTotalDigits (powerOfTen_arg));
@@ -111,6 +106,7 @@ class primitiveLongUtil ((powerOfTen_arg : int), (_unused : Obj.t)) =
         maxValue <- (((powerOfTen_arg * 10)) - 1);
         charArray <- (Array.make (maxDigits) '\000')
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.PrimitiveLongUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "PrimitiveLongUtil" (fun arguments -> Obj.repr (new primitiveLongUtil (Obj.obj arguments)))
 

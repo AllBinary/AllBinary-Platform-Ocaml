@@ -118,6 +118,7 @@ class gitProcessHelper () =
         let tHIS_IS_SLOW : string ref = ref ("This is slow consider path exclusion instead") in ();
         ignore ((Obj.magic (!logUtil))#putF (!tHIS_IS_SLOW, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.java.runtime.process.git.GitProcessHelper"
   end
 let () = java_register_constructor "GitProcessHelper" (fun arguments -> Obj.repr (new gitProcessHelper (Obj.obj arguments)))
 

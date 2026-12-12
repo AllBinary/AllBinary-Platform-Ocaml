@@ -34,6 +34,7 @@ class buildingSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.BuildingSound"
   end
 let () = java_register_constructor "BuildingSound" (fun arguments -> Obj.repr (new buildingSound (Obj.obj arguments)))
 

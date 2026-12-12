@@ -72,7 +72,7 @@ class layerManagerLogging () =
         let layerInterface = Obj.repr layerInterface in
         begin
         ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (aPPEND_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), aPPEND))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (aPPEND_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), aPPEND))
         end [@@warning "-7-20"]
     
 
@@ -80,7 +80,7 @@ class layerManagerLogging () =
         let layerInterface = Obj.repr layerInterface in
         begin
         ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (aPPEND_))#append (((Obj.magic layerInterface)#getName ())))#append (_AT_))#appendint (index)))), (Obj.magic self), aPPEND))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (aPPEND_))#append (((Obj.magic layerInterface)#getName ())))#append (_AT_))#appendint (index)))), (Obj.magic self), aPPEND))
         end [@@warning "-7-20"]
     
 
@@ -89,10 +89,10 @@ class layerManagerLogging () =
         begin
         if ((Obj.repr ((Obj.magic layerInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (aTTEMPT_REMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (aTTEMPT_REMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
         end else begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (aTTEMPT_REMOVE_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (aTTEMPT_REMOVE_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE))
         end
         end [@@warning "-7-20"]
     
@@ -102,15 +102,15 @@ class layerManagerLogging () =
         begin
         if ((Obj.repr ((Obj.magic layerInterface))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (rEMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (rEMOVE_))#append (((StringUtil.getInstance ())#toString ((Obj.magic layerInterface))))))), (Obj.magic self), rEMOVE))
         end else if result then begin
             if !removeFailed then begin
                 ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (rEMOVE_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE))
+                ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (rEMOVE_))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE))
             end
         end else begin
             ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (dID_NOT_REMOVE))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (dID_NOT_REMOVE))#append (((Obj.magic layerInterface)#getName ()))))), (Obj.magic self), rEMOVE));
             removeFailed := true
         end
         end [@@warning "-7-20"]
@@ -136,7 +136,7 @@ class layerManagerLogging () =
     method clear () : unit =
         begin
         ignore (stringBuilder#delete (0, (stringBuilder#length ())));
-        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((stringBuilder#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))#append (cLEAR)))), (Obj.magic self), cLEAR))
+        ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((stringBuilder#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))))#append (cLEAR)))), (Obj.magic self), cLEAR))
         end [@@warning "-7"]
 
     initializer
@@ -153,6 +153,7 @@ class layerManagerLogging () =
         cLEAR <- " Clear List";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerManagerLogging"
   end [@@warning "-20"]
 let () = java_register_constructor "LayerManagerLogging" (fun arguments -> Obj.repr (new layerManagerLogging (Obj.obj arguments)))
 

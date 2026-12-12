@@ -42,6 +42,7 @@ class allBinaryRenderer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.view.AllBinaryRenderer"
   end
 let () = java_register_constructor "AllBinaryRenderer" (fun arguments -> Obj.repr (new allBinaryRenderer (Obj.obj arguments)))
 

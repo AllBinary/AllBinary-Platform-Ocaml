@@ -67,9 +67,9 @@ class highScoreRunnable (highScoresCanvas_arg) =
     initializer
       begin
         ();
-        ();
         highScoresCanvas <- Obj.repr (highScoresCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.displayable.HighScoreRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreRunnable" (fun arguments -> Obj.repr (new highScoreRunnable (Obj.obj arguments)))
 

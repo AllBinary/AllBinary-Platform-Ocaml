@@ -34,6 +34,7 @@ class iconLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.IconLayerFactory"
   end
 let () = java_register_constructor "IconLayerFactory" (fun arguments -> Obj.repr (new iconLayerFactory (Obj.obj arguments)))
 

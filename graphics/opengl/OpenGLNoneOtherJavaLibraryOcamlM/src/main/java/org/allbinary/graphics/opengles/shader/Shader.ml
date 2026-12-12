@@ -41,9 +41,9 @@ class shader () =
         shaderName <- (StringUtil.getInstance ())#eMPTY_STRING;
         shaderStringList <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         shaderAsString <- (StringUtil.getInstance ())#eMPTY_STRING;
-        shaderHandle <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.Shader"
   end
 let () = java_register_constructor "Shader" (fun arguments -> Obj.repr (new shader (Obj.obj arguments)))
 

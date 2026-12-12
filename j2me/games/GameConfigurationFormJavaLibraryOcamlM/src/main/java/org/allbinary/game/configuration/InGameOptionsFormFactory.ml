@@ -69,6 +69,7 @@ class inGameOptionsFormFactory () =
         sINGLETON <- (Obj.repr (Obj.magic (java_call_static "CommandForm.getNullCommandForm" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.InGameOptionsFormFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InGameOptionsFormFactory" (fun arguments -> Obj.repr (new inGameOptionsFormFactory (Obj.obj arguments)))
 

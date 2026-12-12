@@ -60,6 +60,7 @@ class acceptableResponseUtil () =
         tagNameVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.AcceptableResponseUtil"
   end
 let () = java_register_constructor "AcceptableResponseUtil" (fun arguments -> Obj.repr (new acceptableResponseUtil (Obj.obj arguments)))
 

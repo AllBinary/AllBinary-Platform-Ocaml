@@ -86,13 +86,11 @@ class bufferedImageInfo ((width_arg : int), (height_arg : int), (type__arg : int
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         width <- width_arg;
         height <- height_arg;
         type_ <- type__arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.cache.BufferedImageInfo"
   end
 let () = java_register_constructor "BufferedImageInfo" (fun arguments -> Obj.repr (new bufferedImageInfo (Obj.obj arguments)))
 

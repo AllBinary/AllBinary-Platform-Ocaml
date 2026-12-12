@@ -97,9 +97,9 @@ class rTSLayerCompositePaintable (upgradableRTSLayerHudPaintable_arg) =
         uPGRADE <- "Up: $";
         dOWNGRADE <- "Down: $-";
         ();
-        ();
         upgradableRTSLayerHudPaintable <- Obj.repr (upgradableRTSLayerHudPaintable_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerCompositePaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerCompositePaintable" (fun arguments -> Obj.repr (new rTSLayerCompositePaintable (Obj.obj arguments)))
 

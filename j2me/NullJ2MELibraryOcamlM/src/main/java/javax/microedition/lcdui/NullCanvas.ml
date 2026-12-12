@@ -140,6 +140,7 @@ class nullCanvas () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.NullCanvas"
   end
 let () = java_register_constructor "NullCanvas" (fun arguments -> Obj.repr (new nullCanvas (Obj.obj arguments)))
 

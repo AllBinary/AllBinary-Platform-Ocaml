@@ -120,8 +120,6 @@ class touchButtonsPaintableComposite ((inputMappingInterface_arg : InputMappingI
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
         timeHelper <- ((new TimeDelayHelper.timeDelayHelper (250)) :> TimeDelayHelper.timeDelayHelper);
         released <- true;
         mETHOD_NAME <- "onCompleteMotionGestureInputEvent";
@@ -133,6 +131,7 @@ class touchButtonsPaintableComposite ((inputMappingInterface_arg : InputMappingI
         ignore ((CompleteMotionGestureInputEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
         touchButtonsPaintable <- (new TouchButtonsMappingPaintable.touchButtonsMappingPaintable (basicColor))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsPaintableComposite"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButtonsPaintableComposite" (fun arguments -> Obj.repr (new touchButtonsPaintableComposite (Obj.obj arguments)))
 

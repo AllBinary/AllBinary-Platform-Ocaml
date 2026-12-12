@@ -29,6 +29,7 @@ class collidableInterfaceLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.layer.CollidableInterfaceLayerManager"
   end
 let () = java_register_constructor "CollidableInterfaceLayerManager" (fun arguments -> Obj.repr (new collidableInterfaceLayerManager (Obj.obj arguments)))
 

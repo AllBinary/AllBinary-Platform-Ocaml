@@ -42,7 +42,7 @@ class basicOptionItemsHelper ((hashMap : java_hash_map), _pageContext) =
     method create () : string =
         begin
         (try
-            let success : string ref = ref ((((BasicOptionItemsEntityFactory.getInstance ())#getBasicOptionItemsEntityInstance ())#createTable ())) in ();
+            let success : string ref = ref ((((BasicOptionItemsEntityFactory.getInstance ())#getBasicOptionItemsEntityInstance ())#createTable_j0 ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
@@ -117,9 +117,9 @@ class basicOptionItemsHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicOptionItemsHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicOptionItemsHelper" (fun arguments -> Obj.repr (new basicOptionItemsHelper (Obj.obj arguments)))
 

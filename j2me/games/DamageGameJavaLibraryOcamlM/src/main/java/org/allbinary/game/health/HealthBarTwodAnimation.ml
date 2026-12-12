@@ -39,6 +39,7 @@ class healthBarTwodAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBarTwodAnimation"
   end
 let () = java_register_constructor "HealthBarTwodAnimation" (fun arguments -> Obj.repr (new healthBarTwodAnimation (Obj.obj arguments)))
 

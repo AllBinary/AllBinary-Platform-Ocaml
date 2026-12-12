@@ -101,6 +101,7 @@ class vectorRotationGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorRotationGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "VectorRotationGenerator" (fun arguments -> Obj.repr (new vectorRotationGenerator (Obj.obj arguments)))
 

@@ -58,6 +58,7 @@ class storeFrontsData () =
         fORUM <- "STOREFRONTS_FORUM";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.StoreFrontsData"
   end
 let () = java_register_constructor "StoreFrontsData" (fun arguments -> Obj.repr (new storeFrontsData (Obj.obj arguments)))
 

@@ -29,6 +29,7 @@ class transformInfoTableTag () =
         ();
         ignore (self#setTagHelperFactory ((new TransformInfoHelperFactory.transformInfoHelperFactory ())))
       end
+    method jvmBinaryClassName () = "tags.transform.info.TransformInfoTableTag"
   end
 let () = java_register_constructor "TransformInfoTableTag" (fun arguments -> Obj.repr (new transformInfoTableTag (Obj.obj arguments)))
 

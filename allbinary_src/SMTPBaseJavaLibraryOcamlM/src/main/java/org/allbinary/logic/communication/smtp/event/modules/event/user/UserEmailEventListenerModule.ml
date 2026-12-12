@@ -62,9 +62,9 @@ class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInter
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         userInterface <- userInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.modules.event.user.UserEmailEventListenerModule"
   end [@@warning "-20"]
 let () = java_register_constructor "UserEmailEventListenerModule" (fun arguments -> Obj.repr (new userEmailEventListenerModule (Obj.obj arguments)))
 

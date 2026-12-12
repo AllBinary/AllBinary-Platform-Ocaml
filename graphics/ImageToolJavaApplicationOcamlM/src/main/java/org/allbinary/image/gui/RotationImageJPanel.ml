@@ -221,21 +221,11 @@ class rotationImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageP
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         ();
-        result <- (Obj.repr (Obj.magic 0));
-        generateJButton <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jPanel2 <- (Obj.repr (Obj.magic 0));
-        jPanel3 <- (Obj.repr (Obj.magic 0));
-        totalAngleJComboBox <- (Obj.repr (Obj.magic 0));
-        writeOverOriginalJCheckBox <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.RotationImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "RotationImageJPanel" (fun arguments -> Obj.repr (new rotationImageJPanel (Obj.obj arguments)))
 

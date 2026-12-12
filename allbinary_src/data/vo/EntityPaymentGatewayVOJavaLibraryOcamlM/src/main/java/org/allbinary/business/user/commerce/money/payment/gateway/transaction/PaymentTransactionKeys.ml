@@ -33,9 +33,9 @@ class paymentTransactionKeys ((value : string)) =
     initializer
       begin
         ();
-        ();
         key <- value
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeys"
   end
 let () = java_register_constructor "PaymentTransactionKeys" (fun arguments -> Obj.repr (new paymentTransactionKeys (Obj.obj arguments)))
 

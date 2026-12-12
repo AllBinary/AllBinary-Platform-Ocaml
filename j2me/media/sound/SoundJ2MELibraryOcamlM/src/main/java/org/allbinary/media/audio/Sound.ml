@@ -75,11 +75,11 @@ class sound ((resource_arg : string)) =
 
     initializer
       begin
-        ();
         player <- (Obj.repr (NoPlayer.get_nO_PLAYER ()));
         ();
         resource <- resource_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.Sound"
   end [@@warning "-20"]
 let () = java_register_constructor "Sound" (fun arguments -> Obj.repr (new sound (Obj.obj arguments)))
 

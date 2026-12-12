@@ -46,6 +46,7 @@ class licenseLoadingTypeFactory () =
         oTHER <- (Obj.repr (Obj.obj (java_new "LicenseLoadingType" (Obj.repr ("Other/Usually The First Non Demo Level")))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.LicenseLoadingTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LicenseLoadingTypeFactory" (fun arguments -> Obj.repr (new licenseLoadingTypeFactory (Obj.obj arguments)))
 

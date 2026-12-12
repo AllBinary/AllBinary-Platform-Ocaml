@@ -85,11 +85,11 @@ class captionAnimationHelper ((captionAnimation_arg : Animation.animation), (cap
       begin
         timeHelper <- ((new TimeDelayHelper.timeDelayHelper (620)) :> TimeDelayHelper.timeDelayHelper);
         textAnimation <- ((new TextAnimation.textAnimation ((StringUtil.getInstance ())#eMPTY_STRING, (AnimationBehavior.getInstance ()))) :> TextAnimation.textAnimation);
-        ();
         animation <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
         ();
         captionAnimation <- ((new CaptionAnimation.captionAnimation (captionAnimation_arg, (textAnimation : TextAnimation.textAnimation :> Animation.animation), captionDx, captionDy, dx, dy)) :> Animation.animation)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.caption.CaptionAnimationHelper"
   end
 let () = java_register_constructor "CaptionAnimationHelper" (fun arguments -> Obj.repr (new captionAnimationHelper (Obj.obj arguments)))
 

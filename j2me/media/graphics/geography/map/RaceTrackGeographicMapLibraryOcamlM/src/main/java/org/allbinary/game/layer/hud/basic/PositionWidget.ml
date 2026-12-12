@@ -74,13 +74,13 @@ class positionWidget ((_position_arg : int), (location_arg : int), (direction_ar
 
     initializer
       begin
-        position <- 0;
         positionString <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         (* super(...) is the inherit clause *) ();
         (self#set_updateMaxHeight) (10);
         (self#set_updateMaxWidth) (40)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.basic.PositionWidget"
   end
 let () = java_register_constructor "PositionWidget" (fun arguments -> Obj.repr (new positionWidget (Obj.obj arguments)))
 

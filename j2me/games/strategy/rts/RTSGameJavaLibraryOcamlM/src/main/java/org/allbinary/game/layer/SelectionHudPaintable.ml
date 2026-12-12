@@ -210,16 +210,9 @@ class selectionHudPaintable () =
     initializer
       begin
         y <- ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE + 17);
-        ();
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
-        x <- 0;
-        textX <- 0;
-        imageX <- 0;
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
-        color <- 0;
-        width <- 0;
-        height <- 0;
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
         animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
         backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
@@ -227,6 +220,7 @@ class selectionHudPaintable () =
         (self#update ());
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (10000))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SelectionHudPaintable"
   end
 let () = java_register_constructor "SelectionHudPaintable" (fun arguments -> Obj.repr (new selectionHudPaintable (Obj.obj arguments)))
 

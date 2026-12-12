@@ -130,7 +130,6 @@ class touchButtonRecognizer () =
         downGameKeyEventHandler <- ((DownGameKeyEventHandler.getInstance ()) :> DownGameKeyEventHandler.downGameKeyEventHandler);
         lastPressedTouchButtonInput <- ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#nONE :> TouchButtonInput.touchButtonInput);
         currentlyPressedTouchButtonSingleton <- ((CurrentlyPressedTouchButtonSingleton.getInstance ()) :> CurrentlyPressedTouchButtonSingleton.currentlyPressedTouchButtonSingleton);
-        releaseHelper <- (Obj.repr (Obj.magic 0));
         ();
         if ((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isMultiTouch ()) then begin
             releaseHelper <- Obj.repr ((Obj.obj (java_new "MultitouchReleaseHelper" (Obj.repr ((Obj.magic self))))))
@@ -138,6 +137,7 @@ class touchButtonRecognizer () =
             releaseHelper <- Obj.repr ((Obj.obj (java_new "ReleaseHelper" (Obj.repr ((Obj.magic self))))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonRecognizer"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButtonRecognizer" (fun arguments -> Obj.repr (new touchButtonRecognizer (Obj.obj arguments)))
 

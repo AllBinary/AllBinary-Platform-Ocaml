@@ -121,12 +121,12 @@ class transformInfoHttp (parentViewOfThisTransformInfoInterface) =
         let jskip = !jskip_transformInfoHttp in jskip_transformInfoHttp := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         abContext <- (new AbContext.abContext (((Obj.magic parentViewOfThisTransformInfoInterface)#getPropertiesHashMap ()), ((Obj.magic parentViewOfThisTransformInfoInterface)#getPageContext ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttp"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoHttp_3_HashMap_PageContext_boolean (jself : Obj.t) ((propertiesHashMap : java_hash_map), pageContext, (_crud : bool)) : unit =

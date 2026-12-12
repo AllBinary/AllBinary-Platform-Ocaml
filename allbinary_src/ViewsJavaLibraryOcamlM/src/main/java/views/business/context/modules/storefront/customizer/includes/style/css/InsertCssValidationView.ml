@@ -93,7 +93,7 @@ class insertCssValidationView ((transformInfoInterface_arg : TransformInfoInterf
     method view () : string =
         begin
         (try
-            ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
+            ((StoreCustomizerComponentUtil.getInstance ())#generate_j2 ((self#abeClientInformation), (self#getTransformInfoInterface ())))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
@@ -114,6 +114,7 @@ class insertCssValidationView ((transformInfoInterface_arg : TransformInfoInterf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.css.InsertCssValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertCssValidationView" (fun arguments -> Obj.repr (new insertCssValidationView (Obj.obj arguments)))
 

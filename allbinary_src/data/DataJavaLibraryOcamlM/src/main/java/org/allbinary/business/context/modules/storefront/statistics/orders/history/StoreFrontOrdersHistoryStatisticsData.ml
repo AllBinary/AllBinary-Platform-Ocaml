@@ -56,6 +56,7 @@ class storeFrontOrdersHistoryStatisticsData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsData"
   end
 let () = java_register_constructor "StoreFrontOrdersHistoryStatisticsData" (fun arguments -> Obj.repr (new storeFrontOrdersHistoryStatisticsData (Obj.obj arguments)))
 

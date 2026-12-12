@@ -78,7 +78,6 @@ class topToBottomImageAnimation (image_arg, (sequenceArray_arg : int array), (an
 
     initializer
       begin
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
@@ -87,6 +86,7 @@ class topToBottomImageAnimation (image_arg, (sequenceArray_arg : int array), (an
             (self#setFrame (((self#getSize ()) - 1)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.TopToBottomImageAnimation"
   end
 let () = java_register_constructor "TopToBottomImageAnimation" (fun arguments -> Obj.repr (new topToBottomImageAnimation (Obj.obj arguments)))
 

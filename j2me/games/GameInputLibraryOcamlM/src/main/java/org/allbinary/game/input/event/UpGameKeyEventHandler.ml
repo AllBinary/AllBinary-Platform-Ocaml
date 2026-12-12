@@ -25,9 +25,11 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "UpGameKeyEventHandler.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "UpGameKeyEventHandler.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-let instanceArray : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array = [| (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()) |]
-let get_instanceArray () = instanceArray
+let instanceArray_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instanceArray : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanceArray_cell with Lazy.Undefined -> java_null)
+let set_instanceArray value' = instanceArray_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "UpGameKeyEventHandler.get_instanceArray" (fun _ -> Obj.repr (get_instanceArray ()))
+let () = java_register_static "UpGameKeyEventHandler.set_instanceArray" (fun value' -> set_instanceArray value'; Obj.repr ())
 class upGameKeyEventHandler () =
   object
     inherit UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase () as super
@@ -39,13 +41,13 @@ class upGameKeyEventHandler () =
     method getInstanceForDevice : 'return. int -> 'return = fun ((deviceId : int)) ->
         begin
         let playerInputId : int ref = ref ((playerInputIdFactory#getPlayerForDevice (deviceId))) in ();
-        (Obj.magic (instanceArray.(!playerInputId)))
+        (Obj.magic ((Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array).(!playerInputId)))
         end [@@warning "-7"]
     
 
     method getInstanceForPlayer : 'return. int -> 'return = fun ((playerInputId : int)) ->
         begin
-        (Obj.magic (instanceArray.(playerInputId)))
+        (Obj.magic ((Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array).(playerInputId)))
         end [@@warning "-7"]
     
     
@@ -53,8 +55,8 @@ class upGameKeyEventHandler () =
     method removeAllListeners () : unit =
         begin
         ignore (super#removeAllListeners ());
-        for index = ((Array.length instanceArray) - 1) downto 0 do
-            ignore (instanceArray.(index)#removeAllListeners ())
+        for index = ((Array.length (Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array)) - 1) downto 0 do
+            ignore ((Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array).(index)#removeAllListeners ())
         done
         end [@@warning "-7"]
     
@@ -63,8 +65,8 @@ class upGameKeyEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         ignore (super#removeListenerSingleThreaded ((Obj.magic eventListenerInterface)));
-        for index = ((Array.length instanceArray) - 1) downto 0 do
-            ignore (instanceArray.(index)#removeListenerSingleThreaded ((Obj.magic eventListenerInterface)))
+        for index = ((Array.length (Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array)) - 1) downto 0 do
+            ignore ((Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array).(index)#removeListenerSingleThreaded ((Obj.magic eventListenerInterface)))
         done
         end [@@warning "-7-20"]
     
@@ -73,8 +75,8 @@ class upGameKeyEventHandler () =
         let eventListenerInterface = Obj.repr eventListenerInterface in
         begin
         ignore (super#removeListener ((Obj.magic eventListenerInterface)));
-        for index = ((Array.length instanceArray) - 1) downto 0 do
-            ignore (instanceArray.(index)#removeListener ((Obj.magic eventListenerInterface)))
+        for index = ((Array.length (Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array)) - 1) downto 0 do
+            ignore ((Obj.obj (get_instanceArray ()) : UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase array).(index)#removeListener ((Obj.magic eventListenerInterface)))
         done
         end [@@warning "-7-20"]
 
@@ -84,6 +86,7 @@ class upGameKeyEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.UpGameKeyEventHandler"
   end
 let () = java_register_constructor "UpGameKeyEventHandler" (fun arguments -> Obj.repr (new upGameKeyEventHandler (Obj.obj arguments)))
 
@@ -94,5 +97,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
 let () = java_register_static "UpGameKeyEventHandler.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 let () = instance_cell := lazy (Obj.repr ((new upGameKeyEventHandler ())))
+
+let () = instanceArray_cell := lazy (Obj.repr ([| (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()); (new UpGameKeyEventHandlerBase.upGameKeyEventHandlerBase ()) |]))
 
 

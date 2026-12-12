@@ -43,6 +43,7 @@ class keyUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.KeyUtil"
   end
 let () = java_register_constructor "KeyUtil" (fun arguments -> Obj.repr (new keyUtil (Obj.obj arguments)))
 

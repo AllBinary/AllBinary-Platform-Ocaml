@@ -17,6 +17,7 @@ class r () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R"
   end
 let () = java_register_constructor "R" (fun arguments -> Obj.repr (new r (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class gameInfoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameInfoData"
   end
 let () = java_register_constructor "GameInfoData" (fun arguments -> Obj.repr (new gameInfoData (Obj.obj arguments)))
 

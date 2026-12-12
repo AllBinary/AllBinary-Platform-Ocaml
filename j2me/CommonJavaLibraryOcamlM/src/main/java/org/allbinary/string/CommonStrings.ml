@@ -241,6 +241,7 @@ class commonStrings () =
         sIZE <- "size";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.string.CommonStrings"
   end
 let () = java_register_constructor "CommonStrings" (fun arguments -> Obj.repr (new commonStrings (Obj.obj arguments)))
 

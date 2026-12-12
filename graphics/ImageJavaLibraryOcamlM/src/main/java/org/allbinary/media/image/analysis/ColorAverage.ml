@@ -86,14 +86,12 @@ class colorAverage () =
 
     initializer
       begin
-        avgRed <- 0.0;
-        avgGreen <- 0.0;
-        avgBlue <- 0.0;
         ();
         (self#setAvgRed (0.));
         (self#setAvgGreen (0.));
         (self#setAvgBlue (0.))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ColorAverage"
   end
 let () = java_register_constructor "ColorAverage" (fun arguments -> Obj.repr (new colorAverage (Obj.obj arguments)))
 

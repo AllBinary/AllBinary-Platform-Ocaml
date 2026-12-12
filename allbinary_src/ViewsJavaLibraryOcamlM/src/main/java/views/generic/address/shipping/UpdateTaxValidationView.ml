@@ -39,7 +39,7 @@ class updateTaxValidationView ((transformInfoInterface_arg : TransformInfoInterf
     method isValid () : bool =
         try
         begin
-        (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
+        (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_HttpServletRequest ((self#getRequest ())))));
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
         if ((Obj.repr (((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface))#isValid ((self#streetAddress), !storeFrontInterface))) == (Obj.repr false)) then begin
             raise (Java_return (Obj.repr (false)))
@@ -93,6 +93,7 @@ class updateTaxValidationView ((transformInfoInterface_arg : TransformInfoInterf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.UpdateTaxValidationView"
   end
 let () = java_register_constructor "UpdateTaxValidationView" (fun arguments -> Obj.repr (new updateTaxValidationView (Obj.obj arguments)))
 

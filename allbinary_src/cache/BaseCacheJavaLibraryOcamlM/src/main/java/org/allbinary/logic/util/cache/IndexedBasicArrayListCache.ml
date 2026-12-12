@@ -95,6 +95,7 @@ class indexedBasicArrayListCache () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.IndexedBasicArrayListCache"
   end
 let () = java_register_constructor "IndexedBasicArrayListCache" (fun arguments -> Obj.repr (new indexedBasicArrayListCache (Obj.obj arguments)))
 

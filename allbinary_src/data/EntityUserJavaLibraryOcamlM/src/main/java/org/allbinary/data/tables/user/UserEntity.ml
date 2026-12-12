@@ -209,7 +209,7 @@ class userEntity () =
             let result : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (UserData.get_pASSWORD ())))) in ();
             let encryption : string ref = ref ((super#getField_j3 ((UserData.get_uSERNAME ()), userName, (EntryData.getInstance ())#eNCRYPTION))) in ();
             if (((Obj.repr (!encryption)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!encryption) ((self#stringUtil)#eMPTY_STRING)) != 0)) then begin
-                isUserNameAndPasswordCorrect := (String.compare (!result) (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))#encrypt (password))))
+                isUserNameAndPasswordCorrect := (String.compare (!result) (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!encryption))))#encrypt (password))))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((("Command Success but login failed for user: " ^ userName) ^ " because user did not exist"), (Obj.magic self), "login"))
@@ -234,7 +234,7 @@ class userEntity () =
                     ignore ((!stringBuffer)#append (cOMMAND_SUCCESS_BUT_LOGIN_FAILED));
                     ignore ((!stringBuffer)#append (userName));
                     ignore ((!stringBuffer)#append (iNVALID_PASSWORD_LABEL));
-                    ignore ((!stringBuffer)#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (!encryption))))))))#encrypt (password))));
+                    ignore ((!stringBuffer)#append (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!encryption))))#encrypt (password))));
                     ignore ((!stringBuffer)#append (nOT_EQUAL));
                     ignore ((!stringBuffer)#append (!result));
                     ignore ((!stringBuffer)#append (eND_QUOTES));
@@ -299,6 +299,7 @@ class userEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.UserEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "UserEntity" (fun arguments -> Obj.repr (new userEntity (Obj.obj arguments)))
 

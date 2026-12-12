@@ -62,7 +62,7 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let themeNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((((Obj.magic (!themeNode))#getNodeName ())#compareTo ((ThemeData.getInstance ())#nAME)) == 0) then begin
-                ignore (themeVector#add ((Obj.obj (java_new "ThemeValidation" (Obj.repr ((Obj.magic self), (Obj.magic !themeNode)))))))
+                ignore (themeVector#add ((Obj.obj (java_new "ThemeValidation:2_TransformInfoInterface_HashMap" (Obj.repr ((Obj.magic self), (Obj.magic !themeNode)))))))
             end
         done
         end [@@warning "-7-20"]
@@ -112,14 +112,13 @@ class storeThemeCategory ((transformInfoInterface_arg : TransformInfoInterface.t
         if not jskip then begin
         ignore (Category.jinit_category_2 (Obj.repr self) (Obj.magic (categoryPropertiesFactoryInterface, level))); () end;
         ();
-        ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         transformInfoInterface <- transformInfoInterface_arg;
         themeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.StoreThemeCategory"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_storeThemeCategory_4_TransformInfoInterface_CategoryInterface_CategoryInterface_CategoryPropertiesFactoryInterface (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (rootCategoryInterface : CategoryInterface.categoryInterface), (parentCategoryInterface : CategoryInterface.categoryInterface), (categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) : unit =

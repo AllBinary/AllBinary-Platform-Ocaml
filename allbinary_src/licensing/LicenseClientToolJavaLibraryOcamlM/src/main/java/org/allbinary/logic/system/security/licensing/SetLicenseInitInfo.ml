@@ -87,6 +87,7 @@ class setLicenseInitInfo ((options : string array)) =
             ignore (vector#add (options.(index)))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.SetLicenseInitInfo"
   end
 let () = java_register_constructor "SetLicenseInitInfo" (fun arguments -> Obj.repr (new setLicenseInitInfo (Obj.obj arguments)))
 

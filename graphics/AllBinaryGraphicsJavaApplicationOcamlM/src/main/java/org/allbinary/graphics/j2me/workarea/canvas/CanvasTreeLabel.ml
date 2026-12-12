@@ -33,9 +33,9 @@ class canvasTreeLabel ((str : string)) =
     initializer
       begin
         ();
-        ();
         label <- str
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel"
   end
 let () = java_register_constructor "CanvasTreeLabel" (fun arguments -> Obj.repr (new canvasTreeLabel (Obj.obj arguments)))
 

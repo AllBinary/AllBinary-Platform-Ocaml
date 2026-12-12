@@ -27,9 +27,11 @@ let get_hashMap : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !hashMap_
 let set_hashMap value' = hashMap_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "InputImageType.get_hashMap" (fun _ -> Obj.repr (get_hashMap ()))
 let () = java_register_static "InputImageType.set_hashMap" (fun value' -> set_hashMap value'; Obj.repr ())
-let tYPE_VECTOR : BasicArrayList.basicArrayList = ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
-let get_tYPE_VECTOR () = tYPE_VECTOR
+let tYPE_VECTOR_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_tYPE_VECTOR : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !tYPE_VECTOR_cell with Lazy.Undefined -> java_null)
+let set_tYPE_VECTOR value' = tYPE_VECTOR_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "InputImageType.get_tYPE_VECTOR" (fun _ -> Obj.repr (get_tYPE_VECTOR ()))
+let () = java_register_static "InputImageType.set_tYPE_VECTOR" (fun value' -> set_tYPE_VECTOR value'; Obj.repr ())
 let cAPTURE_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
 let get_cAPTURE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !cAPTURE_cell with Lazy.Undefined -> java_null)
 let set_cAPTURE value' = cAPTURE_cell := Lazy.from_val (Obj.repr value')
@@ -45,13 +47,6 @@ let get_mOTION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !mOTION_ce
 let set_mOTION value' = mOTION_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "InputImageType.get_mOTION" (fun _ -> Obj.repr (get_mOTION ()))
 let () = java_register_static "InputImageType.set_mOTION" (fun value' -> set_mOTION value'; Obj.repr ())
-
-let getAllAsVector : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic (tYPE_VECTOR))
-        end
-
-let () = java_register_static "InputImageType.getAllAsVector" (fun arguments -> Obj.repr (getAllAsVector (Obj.obj arguments)))
 class inputImageType ((name_arg : string), (index_arg : int)) =
   object (self)
     val mutable name : string = ""
@@ -83,13 +78,12 @@ class inputImageType ((name_arg : string), (index_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
         name <- name_arg;
         index <- index_arg;
-        ignore (tYPE_VECTOR#add ((Obj.magic self)));
+        ignore ((Obj.obj (get_tYPE_VECTOR ()) : BasicArrayList.basicArrayList)#add ((Obj.magic self)));
         ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((self#getName ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.InputImageType"
   end
 let () = java_register_constructor "InputImageType" (fun arguments -> Obj.repr (new inputImageType (Obj.obj arguments)))
 
@@ -97,9 +91,17 @@ let getInstance : 'return. string -> 'return = fun ((imageTypeString : string)) 
         begin
         (Obj.magic ((Obj.magic ((Obj.obj (get_hashMap ()) : java_hash_map)#get (imageTypeString)))))
         end
+
+and getAllAsVector : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (get_tYPE_VECTOR ()) : BasicArrayList.basicArrayList)))
+        end
 let () = java_register_static "InputImageType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "InputImageType.getAllAsVector" (fun arguments -> Obj.repr (getAllAsVector (Obj.obj arguments)))
 
 let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+
+let () = tYPE_VECTOR_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 let () = cAPTURE_cell := lazy (Obj.repr ((new inputImageType ("Capture", 0))))
 

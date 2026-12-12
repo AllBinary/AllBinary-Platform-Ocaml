@@ -23,9 +23,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.string.StringUtil *)
 (* import org.allbinary.string.CommonStrings *)
 
-let stringBuffer : StringMaker.stringMaker = ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)
-let get_stringBuffer () = stringBuffer
+let stringBuffer_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_stringBuffer : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !stringBuffer_cell with Lazy.Undefined -> java_null)
+let set_stringBuffer value' = stringBuffer_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "BasicGameResources.get_stringBuffer" (fun _ -> Obj.repr (get_stringBuffer ()))
+let () = java_register_static "BasicGameResources.set_stringBuffer" (fun value' -> set_stringBuffer value'; Obj.repr ())
 class basicGameResources () =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -60,17 +62,17 @@ class basicGameResources () =
         begin
         let dESTROY : string ref = ref ("_destroy") in ();
         let string : string ref = ref ((self#getString ())) in ();
-        ignore (stringBuffer#delete (0, (stringBuffer#length ())));
-        ignore (stringBuffer#append (rOOT));
-        ignore (stringBuffer#append (!string));
-        ignore (stringBuffer#append (sizeString));
-        rESOURCE <- (java_string_of (Obj.repr stringBuffer));
-        ignore (stringBuffer#delete (0, (stringBuffer#length ())));
-        ignore (stringBuffer#append (rOOT));
-        ignore (stringBuffer#append (!dESTROY));
-        ignore (stringBuffer#append (!string));
-        ignore (stringBuffer#append (sizeString));
-        rESOURCE_DESTROY <- (java_string_of (Obj.repr stringBuffer))
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#delete (0, ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#length ())));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (rOOT));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (!string));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (sizeString));
+        rESOURCE <- (java_string_of (Obj.repr (Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#delete (0, ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#length ())));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (rOOT));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (!dESTROY));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (!string));
+        ignore ((Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)#append (sizeString));
+        rESOURCE_DESTROY <- (java_string_of (Obj.repr (Obj.obj (get_stringBuffer ()) : StringMaker.stringMaker)))
         end
     
 
@@ -87,7 +89,10 @@ class basicGameResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.resources.BasicGameResources"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGameResources" (fun arguments -> Obj.repr (new basicGameResources (Obj.obj arguments)))
+
+let () = stringBuffer_cell := lazy (Obj.repr ((new StringMaker.stringMaker ())))
 
 

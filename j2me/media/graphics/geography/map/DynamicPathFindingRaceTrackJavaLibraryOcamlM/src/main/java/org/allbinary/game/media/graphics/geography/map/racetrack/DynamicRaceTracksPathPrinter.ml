@@ -58,6 +58,7 @@ class dynamicRaceTracksPathPrinter () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.DynamicRaceTracksPathPrinter"
   end [@@warning "-20"]
 let () = java_register_constructor "DynamicRaceTracksPathPrinter" (fun arguments -> Obj.repr (new dynamicRaceTracksPathPrinter (Obj.obj arguments)))
 

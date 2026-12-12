@@ -40,6 +40,7 @@ class sensorActionFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SensorActionFactory"
   end
 let () = java_register_constructor "SensorActionFactory" (fun arguments -> Obj.repr (new sensorActionFactory (Obj.obj arguments)))
 

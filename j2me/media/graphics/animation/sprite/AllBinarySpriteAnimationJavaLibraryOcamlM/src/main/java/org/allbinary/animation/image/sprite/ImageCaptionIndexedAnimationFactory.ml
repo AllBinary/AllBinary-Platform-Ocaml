@@ -104,18 +104,7 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
       begin
         animationFactoryImageScaleUtil <- ((AnimationFactoryImageScaleUtil.getInstance ()) :> AnimationFactoryImageScaleUtil.animationFactoryImageScaleUtil);
         animationFactorySpriteScaleUtil <- ((AnimationFactorySpriteScaleUtil.getInstance ()) :> AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
-        ();
         ();
         if ((Obj.repr animationBehaviorFactory_arg) == (Obj.repr (AnimationBehaviorFactory.getInstance ()))) then begin
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
@@ -132,6 +121,7 @@ class imageCaptionIndexedAnimationFactory (captionImage_arg, spriteMovieImage_ar
         soundInterface <- soundInterface_arg;
         animationBehaviorFactory <- animationBehaviorFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCaptionIndexedAnimationFactory" (fun arguments -> Obj.repr (new imageCaptionIndexedAnimationFactory (Obj.obj arguments)))
 

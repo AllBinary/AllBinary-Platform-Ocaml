@@ -65,14 +65,13 @@ class abContext ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.AbContext"
   end [@@warning "-20"]
 let () = java_register_constructor "AbContext" (fun arguments -> Obj.repr (new abContext (Obj.obj arguments)))
 

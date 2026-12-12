@@ -221,11 +221,10 @@ class inventoryUploadMediaUtil ((storeFrontInterface_arg : StoreFrontInterface.s
         mEDIUM <- "Medium";
         lARGE <- "Large";
         ();
-        ();
-        ();
         storeFrontInterface <- storeFrontInterface_arg;
         itemInterface <- itemInterface_arg
       end
+    method jvmBinaryClassName () = "views.admin.inventory.InventoryUploadMediaUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryUploadMediaUtil" (fun arguments -> Obj.repr (new inventoryUploadMediaUtil (Obj.obj arguments)))
 

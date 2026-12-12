@@ -93,6 +93,7 @@ class mathUtil () =
         aCCURACY <- 100;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.MathUtil"
   end
 let () = java_register_constructor "MathUtil" (fun arguments -> Obj.repr (new mathUtil (Obj.obj arguments)))
 

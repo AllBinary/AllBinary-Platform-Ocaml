@@ -59,6 +59,7 @@ class fakeLayerManager ((gameInfo_arg : GameInfo.gameInfo)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.FakeLayerManager"
   end
 let () = java_register_constructor "FakeLayerManager" (fun arguments -> Obj.repr (new fakeLayerManager (Obj.obj arguments)))
 

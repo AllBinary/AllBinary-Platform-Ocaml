@@ -25,6 +25,7 @@ class nullControl () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.NullControl"
   end
 let () = java_register_constructor "NullControl" (fun arguments -> Obj.repr (new nullControl (Obj.obj arguments)))
 

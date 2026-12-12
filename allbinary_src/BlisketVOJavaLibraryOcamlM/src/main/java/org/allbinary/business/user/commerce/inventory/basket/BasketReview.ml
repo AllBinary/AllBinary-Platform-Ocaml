@@ -95,7 +95,7 @@ class basketReview () =
 
     method getNumberOfItems () : int =
         begin
-        (Obj.obj (java_new "Integer" (Obj.repr ((items#size ())))))
+        (items#size ())
         end
     
 
@@ -120,10 +120,10 @@ class basketReview () =
         for index = 0 to !size - 1 do
             let item : Item.item ref = ref (((Obj.magic !itemArray.(index)) :> Item.item)) in ();
             if ((((!item)#getId ())#compareTo (id)) == 0) then begin
-                raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (((!item)#getNumber ()))))))))
+                raise (Java_return (Obj.repr (((!item)#getNumber ()))))
             end
         done;
-        (Obj.obj (java_new "Integer" (Obj.repr (0))))
+        0
         end
         with Java_return value -> Obj.obj value
     
@@ -147,6 +147,7 @@ class basketReview () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.basket.BasketReview"
   end
 let () = java_register_constructor "BasketReview" (fun arguments -> Obj.repr (new basketReview (Obj.obj arguments)))
 

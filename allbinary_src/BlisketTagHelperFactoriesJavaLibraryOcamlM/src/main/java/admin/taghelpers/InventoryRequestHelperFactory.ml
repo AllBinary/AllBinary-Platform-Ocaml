@@ -52,6 +52,7 @@ class inventoryRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.InventoryRequestHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryRequestHelperFactory" (fun arguments -> Obj.repr (new inventoryRequestHelperFactory (Obj.obj arguments)))
 

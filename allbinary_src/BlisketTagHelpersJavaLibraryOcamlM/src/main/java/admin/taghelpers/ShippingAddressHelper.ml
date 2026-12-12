@@ -209,7 +209,7 @@ class shippingAddressHelper ((hashMap : java_hash_map), pageContext) =
         begin
         (try
             let success : string ref = ref ("Successfully Removed Shipping Address") in ();
-            ignore (((ShippingAddressesEntityFactory.getInstance ())#getInstance ((weblisketSession#getUserName ())))#remove ((Obj.obj (java_new "Integer" (Obj.repr ((streetAddress#getId ())))))));
+            ignore (((ShippingAddressesEntityFactory.getInstance ())#getInstance ((weblisketSession#getUserName ())))#remove ((streetAddress#getId ())));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "remove()"))
             end;
@@ -247,16 +247,12 @@ class shippingAddressHelper ((hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         ();
-        ();
-        userName <- "";
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        ();
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap));
         (self#getAddressForm ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.ShippingAddressHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingAddressHelper" (fun arguments -> Obj.repr (new shippingAddressHelper (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class bouncyCastleProvider () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.bouncycastle.jce.provider.BouncyCastleProvider"
   end
 let () = java_register_constructor "BouncyCastleProvider" (fun arguments -> Obj.repr (new bouncyCastleProvider (Obj.obj arguments)))
 

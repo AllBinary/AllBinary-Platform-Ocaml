@@ -42,7 +42,7 @@ class exceptionUtil () =
         ignore (prerr_endline (Allbinary_java_exception.java_exception_string e));
         let output : string ref = ref ((java_string_of (Obj.repr (!bs)))) in ();
         if ((Obj.repr (!output)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (!output)))))))
+            raise (Java_return (Obj.repr ((java_string_of (Obj.repr (!output))))))
         end;
         nONE
         end
@@ -55,6 +55,7 @@ class exceptionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.exception.ExceptionUtil"
   end
 let () = java_register_constructor "ExceptionUtil" (fun arguments -> Obj.repr (new exceptionUtil (Obj.obj arguments)))
 

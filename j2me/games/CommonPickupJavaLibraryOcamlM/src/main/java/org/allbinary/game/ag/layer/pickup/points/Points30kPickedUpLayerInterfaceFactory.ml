@@ -66,6 +66,7 @@ class points30kPickedUpLayerInterfaceFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.points.Points30kPickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "Points30kPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new points30kPickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

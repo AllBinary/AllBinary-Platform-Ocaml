@@ -32,6 +32,7 @@ class subscription () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.subscription.Subscription"
   end
 let () = java_register_constructor "Subscription" (fun arguments -> Obj.repr (new subscription (Obj.obj arguments)))
 

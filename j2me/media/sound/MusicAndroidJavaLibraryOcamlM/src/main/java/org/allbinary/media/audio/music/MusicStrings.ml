@@ -42,6 +42,7 @@ class musicStrings () =
         rIGHT_VOLUME <- "RIGHT_VOLUME";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicStrings"
   end
 let () = java_register_constructor "MusicStrings" (fun arguments -> Obj.repr (new musicStrings (Obj.obj arguments)))
 

@@ -54,6 +54,7 @@ class dropLayerProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.drop.DropLayerProcessor"
   end
 let () = java_register_constructor "DropLayerProcessor" (fun arguments -> Obj.repr (new dropLayerProcessor (Obj.obj arguments)))
 

@@ -27,6 +27,7 @@ class titleResource () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.TitleResource"
   end
 let () = java_register_constructor "TitleResource" (fun arguments -> Obj.repr (new titleResource (Obj.obj arguments)))
 

@@ -198,10 +198,10 @@ class simultaneousCompoundRotationAnimation ((animationInterfaceArray_arg : Rota
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterfaceArray <- animationInterfaceArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.SimultaneousCompoundRotationAnimation"
   end
 let () = java_register_constructor "SimultaneousCompoundRotationAnimation" (fun arguments -> Obj.repr (new simultaneousCompoundRotationAnimation (Obj.obj arguments)))
 

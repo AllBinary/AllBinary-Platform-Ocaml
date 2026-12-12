@@ -75,12 +75,11 @@ class rectangleAnimation ((width_arg : int), (height_arg : int), (basicColor_arg
     initializer
       begin
         ();
-        ();
-        ();
         width <- width_arg;
         height <- height_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.RectangleAnimation"
   end
 let () = java_register_constructor "RectangleAnimation" (fun arguments -> Obj.repr (new rectangleAnimation (Obj.obj arguments)))
 

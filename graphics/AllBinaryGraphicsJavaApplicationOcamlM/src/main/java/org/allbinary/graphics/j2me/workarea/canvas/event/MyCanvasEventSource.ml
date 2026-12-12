@@ -61,8 +61,6 @@ class myCanvasEventSource ((command_arg : string), treeNode_arg) =
     initializer
       begin
         let jskip = !jskip_myCanvasEventSource in jskip_myCanvasEventSource := false;
-        ();
-        ();
         angle <- 0.;
         ();
         if not jskip then begin ();
@@ -70,6 +68,7 @@ class myCanvasEventSource ((command_arg : string), treeNode_arg) =
         treeNode <- Obj.repr (treeNode_arg)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_myCanvasEventSource_3 (jself : Obj.t) ((command_arg : string), (angle_arg : float), treeNode_arg) : unit =

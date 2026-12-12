@@ -98,6 +98,7 @@ class collidableCompositeLayer ((name_arg : string), (layerInfo : Rectangle.rect
             (self#setCollidableInferface (((Obj.magic collidableBaseBehaviorFactory)#createBehavior ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.CollidableCompositeLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "CollidableCompositeLayer" (fun arguments -> Obj.repr (new collidableCompositeLayer (Obj.obj arguments)))
 

@@ -84,13 +84,13 @@ class touchButtonsMappingPaintable ((basicColor : BasicColor.basicColor)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         paintableTable <- (Array.make_matrix (0) (0) (Obj.magic 0));
         touchButtonLocationHelper <- ((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper);
         ();
         foregroundColor <- ((Obj.magic basicColor)#intValue ());
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsMappingPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButtonsMappingPaintable" (fun arguments -> Obj.repr (new touchButtonsMappingPaintable (Obj.obj arguments)))
 

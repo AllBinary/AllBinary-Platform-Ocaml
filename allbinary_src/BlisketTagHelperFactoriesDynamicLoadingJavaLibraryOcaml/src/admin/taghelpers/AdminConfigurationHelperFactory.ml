@@ -43,6 +43,7 @@ class adminConfigurationHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AdminConfigurationHelperFactory"
   end
 let () = java_register_constructor "AdminConfigurationHelperFactory" (fun arguments -> Obj.repr (new adminConfigurationHelperFactory (Obj.obj arguments)))
 

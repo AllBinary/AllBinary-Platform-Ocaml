@@ -66,14 +66,9 @@ class animationFactoryInitializationVisitor () =
 
     initializer
       begin
-        width <- 0;
-        height <- 0;
-        dx <- 0;
-        dy <- 0;
-        originalDx <- 0;
-        originalDy <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AnimationFactoryInitializationVisitor"
   end
 let () = java_register_constructor "AnimationFactoryInitializationVisitor" (fun arguments -> Obj.repr (new animationFactoryInitializationVisitor (Obj.obj arguments)))
 

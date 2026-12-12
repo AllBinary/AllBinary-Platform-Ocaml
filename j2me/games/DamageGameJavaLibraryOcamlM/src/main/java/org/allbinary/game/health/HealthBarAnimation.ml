@@ -79,10 +79,6 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
     initializer
       begin
         basicColorFactory <- ((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory);
-        x2 <- 0;
-        thickness <- 0;
-        ();
-        ();
         ();
         allbinaryLayer <- layerInterface;
         location <- location_arg;
@@ -98,6 +94,7 @@ class healthBarAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer), (loc
             thickness <- 1
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBarAnimation"
   end
 let () = java_register_constructor "HealthBarAnimation" (fun arguments -> Obj.repr (new healthBarAnimation (Obj.obj arguments)))
 

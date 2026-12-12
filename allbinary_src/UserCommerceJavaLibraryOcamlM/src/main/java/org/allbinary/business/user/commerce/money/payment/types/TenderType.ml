@@ -47,9 +47,9 @@ class tenderType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.TenderType"
   end
 let () = java_register_constructor "TenderType" (fun arguments -> Obj.repr (new tenderType (Obj.obj arguments)))
 

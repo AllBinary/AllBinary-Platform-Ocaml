@@ -57,11 +57,10 @@ class twoDimensionalConstraint (_node) =
 
     initializer
       begin
-        widthSizeConstraintInterface <- ((Obj.magic 0) :> SizeConstraintInterface.sizeConstraintInterface);
-        heightSizeConstraintInterface <- ((Obj.magic 0) :> SizeConstraintInterface.sizeConstraintInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.contraints.size.TwoDimensionalConstraint"
   end
 let () = java_register_constructor "TwoDimensionalConstraint" (fun arguments -> Obj.repr (new twoDimensionalConstraint (Obj.obj arguments)))
 

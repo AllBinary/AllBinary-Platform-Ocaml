@@ -34,6 +34,7 @@ class timeLastModified ((time : string)) =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.time.modified.TimeLastModified"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_timeLastModified_1_long (jself : Obj.t) ((time : int)) : unit =

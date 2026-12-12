@@ -79,9 +79,7 @@ class gameNotificationEvent ((anyType : Obj.t), (string_arg : string), (seconds_
     initializer
       begin
         string <- (StringUtil.getInstance ())#eMPTY_STRING;
-        ();
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         (self#setString (string_arg));
@@ -89,6 +87,7 @@ class gameNotificationEvent ((anyType : Obj.t), (string_arg : string), (seconds_
         (self#setBasicColorP (basicColor_arg));
         removeable <- permanent
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.event.GameNotificationEvent"
   end
 let () = java_register_constructor "GameNotificationEvent" (fun arguments -> Obj.repr (new gameNotificationEvent (Obj.obj arguments)))
 

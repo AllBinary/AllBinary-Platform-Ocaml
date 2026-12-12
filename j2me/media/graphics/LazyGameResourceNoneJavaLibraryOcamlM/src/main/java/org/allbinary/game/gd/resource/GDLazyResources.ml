@@ -42,6 +42,7 @@ class gDLazyResources () =
         requiredResourcesBeforeLoadingArray <- [|  |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.gd.resource.GDLazyResources"
   end
 let () = java_register_constructor "GDLazyResources" (fun arguments -> Obj.repr (new gDLazyResources (Obj.obj arguments)))
 

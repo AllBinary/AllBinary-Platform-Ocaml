@@ -55,6 +55,7 @@ class orderTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.order.OrderTag"
   end
 let () = java_register_constructor "OrderTag" (fun arguments -> Obj.repr (new orderTag (Obj.obj arguments)))
 

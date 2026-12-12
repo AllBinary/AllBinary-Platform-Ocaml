@@ -115,8 +115,6 @@ class pathAnimation ((pathFindingLayer_arg : PathFindingLayerInterface.pathFindi
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
         allBinaryGameLayerManagerP <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         startColor <- ((BasicColorFactory.getInstance ())#rED :> BasicColor.basicColor);
         middleColor <- ((BasicColorFactory.getInstance ())#bLUE :> BasicColor.basicColor);
@@ -125,6 +123,7 @@ class pathAnimation ((pathFindingLayer_arg : PathFindingLayerInterface.pathFindi
         pathFindingLayer <- pathFindingLayer_arg;
         linePathAnimation <- linePathAnimation_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.PathAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "PathAnimation" (fun arguments -> Obj.repr (new pathAnimation (Obj.obj arguments)))
 

@@ -195,6 +195,7 @@ class workFlowEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.workflow.WorkFlowEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowEntity" (fun arguments -> Obj.repr (new workFlowEntity (Obj.obj arguments)))
 

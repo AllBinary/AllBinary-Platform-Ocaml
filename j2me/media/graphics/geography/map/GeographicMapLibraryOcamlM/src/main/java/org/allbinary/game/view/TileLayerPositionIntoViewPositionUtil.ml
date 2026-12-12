@@ -42,6 +42,7 @@ class tileLayerPositionIntoViewPositionUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.view.TileLayerPositionIntoViewPositionUtil"
   end
 let () = java_register_constructor "TileLayerPositionIntoViewPositionUtil" (fun arguments -> Obj.repr (new tileLayerPositionIntoViewPositionUtil (Obj.obj arguments)))
 

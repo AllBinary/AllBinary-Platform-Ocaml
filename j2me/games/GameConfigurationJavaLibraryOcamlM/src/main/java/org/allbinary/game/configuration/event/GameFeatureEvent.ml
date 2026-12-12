@@ -41,10 +41,10 @@ class gameFeatureEvent ((anyType : Obj.t), (whatChanged_arg : string)) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         whatChanged <- whatChanged_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.GameFeatureEvent"
   end
 let () = java_register_constructor "GameFeatureEvent" (fun arguments -> Obj.repr (new gameFeatureEvent (Obj.obj arguments)))
 

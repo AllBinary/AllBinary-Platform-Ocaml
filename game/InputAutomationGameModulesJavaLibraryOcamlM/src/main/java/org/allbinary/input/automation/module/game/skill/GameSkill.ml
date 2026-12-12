@@ -122,10 +122,6 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
 
     initializer
       begin
-        gameSkillType <- ((Obj.magic 0) :> GameSkillType.gameSkillType);
-        extra <- "";
-        time <- 0;
-        ();
         gAME_SKILL_LABEL <- "GameSkill: ";
         eXTRA_LABEL <- "Extra: ";
         tIME_LABEL <- "Time: ";
@@ -136,6 +132,7 @@ class gameSkill ((gameSkillType_arg : GameSkillType.gameSkillType), (extra_arg :
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (((self#getGameSkillType ())#getName ())))#append ((CommonSeps.getInstance ())#sPACE))#append (extra_arg)))), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.skill.GameSkill"
   end
 let () = java_register_constructor "GameSkill" (fun arguments -> Obj.repr (new gameSkill (Obj.obj arguments)))
 

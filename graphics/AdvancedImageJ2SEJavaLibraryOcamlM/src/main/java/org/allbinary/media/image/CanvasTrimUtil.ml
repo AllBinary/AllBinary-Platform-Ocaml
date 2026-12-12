@@ -58,6 +58,7 @@ class canvasTrimUtil () =
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.CanvasTrimUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "CanvasTrimUtil" (fun arguments -> Obj.repr (new canvasTrimUtil (Obj.obj arguments)))
 

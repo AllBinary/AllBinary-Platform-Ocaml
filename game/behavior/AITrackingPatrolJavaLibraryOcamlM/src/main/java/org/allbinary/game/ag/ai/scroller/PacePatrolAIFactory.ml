@@ -41,6 +41,7 @@ class pacePatrolAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.PacePatrolAIFactory"
   end
 let () = java_register_constructor "PacePatrolAIFactory" (fun arguments -> Obj.repr (new pacePatrolAIFactory (Obj.obj arguments)))
 

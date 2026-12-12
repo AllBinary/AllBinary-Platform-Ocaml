@@ -59,6 +59,7 @@ class aBTextItem ((label : string), (_layout : int), (_altText : string), (backg
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABTextItem"
   end
 let () = java_register_constructor "ABTextItem" (fun arguments -> Obj.repr (new aBTextItem (Obj.obj arguments)))
 

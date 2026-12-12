@@ -75,6 +75,7 @@ class inGameMenuBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.InGameMenuBehavior"
   end
 let () = java_register_constructor "InGameMenuBehavior" (fun arguments -> Obj.repr (new inGameMenuBehavior (Obj.obj arguments)))
 

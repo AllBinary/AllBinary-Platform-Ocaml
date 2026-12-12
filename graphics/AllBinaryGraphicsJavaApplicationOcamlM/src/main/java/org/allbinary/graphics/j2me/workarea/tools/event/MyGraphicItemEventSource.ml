@@ -61,8 +61,6 @@ class myGraphicItemEventSource ((command_arg : string), treeNode_arg) =
     initializer
       begin
         let jskip = !jskip_myGraphicItemEventSource in jskip_myGraphicItemEventSource := false;
-        ();
-        ();
         angle <- 0.;
         ();
         if not jskip then begin ();
@@ -70,6 +68,7 @@ class myGraphicItemEventSource ((command_arg : string), treeNode_arg) =
         treeNode <- Obj.repr (treeNode_arg)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_myGraphicItemEventSource_3 (jself : Obj.t) ((command_arg : string), (angle_arg : float), treeNode_arg) : unit =

@@ -54,6 +54,7 @@ class layerManagerLoggingBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerManagerLoggingBase"
   end
 let () = java_register_constructor "LayerManagerLoggingBase" (fun arguments -> Obj.repr (new layerManagerLoggingBase (Obj.obj arguments)))
 

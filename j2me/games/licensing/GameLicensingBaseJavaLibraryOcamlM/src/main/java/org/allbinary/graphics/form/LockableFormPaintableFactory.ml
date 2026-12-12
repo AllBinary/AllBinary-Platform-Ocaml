@@ -35,9 +35,9 @@ class lockableFormPaintableFactory ((lockedIndex_arg : int)) =
     initializer
       begin
         ();
-        ();
         lockedIndex <- lockedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.LockableFormPaintableFactory"
   end
 let () = java_register_constructor "LockableFormPaintableFactory" (fun arguments -> Obj.repr (new lockableFormPaintableFactory (Obj.obj arguments)))
 

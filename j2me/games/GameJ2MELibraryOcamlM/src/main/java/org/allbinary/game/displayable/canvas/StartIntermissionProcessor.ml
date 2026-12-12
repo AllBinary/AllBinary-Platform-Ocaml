@@ -51,11 +51,11 @@ class startIntermissionProcessor (gameCanvas_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         wAIT <- 5000;
         ();
         gameCanvas <- Obj.repr (gameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.StartIntermissionProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "StartIntermissionProcessor" (fun arguments -> Obj.repr (new startIntermissionProcessor (Obj.obj arguments)))
 

@@ -160,13 +160,12 @@ class health ((maxHealth_arg : int)) =
 
     initializer
       begin
-        health <- 0;
-        maxHealth <- 0;
         healthListenerInterface <- ((NullHealthListener.get_nULL_HEALTH_LISTENER ()) :> HealthListenerInterface.healthListenerInterface);
         ();
         (self#setMaxHealth (maxHealth_arg));
         (self#setHealth (maxHealth_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.Health"
   end
 let () = java_register_constructor "Health" (fun arguments -> Obj.repr (new health (Obj.obj arguments)))
 

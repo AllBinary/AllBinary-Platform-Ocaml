@@ -23,6 +23,7 @@ class drawable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$drawable"
   end
 let () = java_register_constructor "drawable" (fun arguments -> Obj.repr (new drawable (Obj.obj arguments)))
 

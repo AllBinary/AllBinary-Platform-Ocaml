@@ -171,6 +171,7 @@ class motionGestureConfiguration () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration"
   end
 let () = java_register_constructor "MotionGestureConfiguration" (fun arguments -> Obj.repr (new motionGestureConfiguration (Obj.obj arguments)))
 

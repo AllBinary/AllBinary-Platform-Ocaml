@@ -177,12 +177,11 @@ class basicWeblisketSession (pageContext_arg) =
     initializer
       begin
         ();
-        ();
-        ();
         pageContext <- Obj.repr (pageContext_arg);
         let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic pageContext_arg)#getRequest ())))) in ();
         session <- Obj.repr (((Obj.magic (!request))#getSession (true)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.session.BasicWeblisketSession"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicWeblisketSession" (fun arguments -> Obj.repr (new basicWeblisketSession (Obj.obj arguments)))
 

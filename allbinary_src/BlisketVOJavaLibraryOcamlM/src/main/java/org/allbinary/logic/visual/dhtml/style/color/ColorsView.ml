@@ -153,6 +153,7 @@ class colorsView () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.color.ColorsView"
   end
 let () = java_register_constructor "ColorsView" (fun arguments -> Obj.repr (new colorsView (Obj.obj arguments)))
 

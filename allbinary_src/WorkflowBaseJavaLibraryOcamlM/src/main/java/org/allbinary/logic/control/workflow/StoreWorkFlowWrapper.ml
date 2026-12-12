@@ -55,6 +55,7 @@ class storeWorkFlowWrapper ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.StoreWorkFlowWrapper"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreWorkFlowWrapper" (fun arguments -> Obj.repr (new storeWorkFlowWrapper (Obj.obj arguments)))
 

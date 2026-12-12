@@ -121,18 +121,15 @@ class rTSLayerCostAnimation (image_arg, (layerInterfaceFactoryInterface_arg : Co
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         primitiveLongUtil <- ((PrimitiveLongUtil.createPowerOfTen (10000)) :> PrimitiveLongUtil.primitiveLongUtil);
         dOLLAR <- "$";
-        ();
-        ();
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         costString <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
-        len <- 0;
-        adjustedCostX <- 0;
         fontHeight <- 0;
         ();
         image <- Obj.repr (image_arg);
         layerInterfaceFactoryInterface <- layerInterfaceFactoryInterface_arg;
         (self#update ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.item.RTSLayerCostAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerCostAnimation" (fun arguments -> Obj.repr (new rTSLayerCostAnimation (Obj.obj arguments)))
 

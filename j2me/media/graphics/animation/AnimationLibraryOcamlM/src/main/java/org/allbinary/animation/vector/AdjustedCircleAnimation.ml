@@ -62,11 +62,10 @@ class adjustedCircleAnimation ((width_arg : int), (height_arg : int), (basicColo
 
     initializer
       begin
-        xAdjustment <- 0;
-        yAdjustment <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.AdjustedCircleAnimation"
   end
 let () = java_register_constructor "AdjustedCircleAnimation" (fun arguments -> Obj.repr (new adjustedCircleAnimation (Obj.obj arguments)))
 

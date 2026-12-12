@@ -115,9 +115,9 @@ class orderItemsHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderItemsHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderItemsHelper" (fun arguments -> Obj.repr (new orderItemsHelper (Obj.obj arguments)))
 

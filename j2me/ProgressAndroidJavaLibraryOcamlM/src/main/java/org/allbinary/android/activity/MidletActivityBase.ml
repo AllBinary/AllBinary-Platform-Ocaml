@@ -94,6 +94,7 @@ class midletActivityBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.activity.MidletActivityBase"
   end
 let () = java_register_constructor "MidletActivityBase" (fun arguments -> Obj.repr (new midletActivityBase (Obj.obj arguments)))
 

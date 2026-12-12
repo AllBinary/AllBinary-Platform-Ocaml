@@ -55,9 +55,9 @@ class imageCacheRunnable (jouter : Obj.t) (imageCache_arg) =
     initializer
       begin
         ();
-        ();
         imageCache <- Obj.repr (imageCache_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ConcurrentImageLoadingProcessor$ImageCacheRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCacheRunnable" (fun arguments -> Obj.repr (new imageCacheRunnable (Obj.repr 0) (Obj.obj arguments)))
 

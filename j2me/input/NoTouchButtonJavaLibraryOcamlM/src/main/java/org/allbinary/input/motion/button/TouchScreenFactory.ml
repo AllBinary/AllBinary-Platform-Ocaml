@@ -62,12 +62,11 @@ class touchScreenFactory () =
 
     initializer
       begin
-        multiTouch <- false;
-        touch <- false;
         touchScreenType <- ((TouchScreenTypesFactory.getInstance ())#nOTOUCH :> TouchScreenType.touchScreenType);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchScreenFactory"
   end
 let () = java_register_constructor "TouchScreenFactory" (fun arguments -> Obj.repr (new touchScreenFactory (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class gameDifficultyFactory () =
         level <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.GameDifficultyFactory"
   end
 let () = java_register_constructor "GameDifficultyFactory" (fun arguments -> Obj.repr (new gameDifficultyFactory (Obj.obj arguments)))
 

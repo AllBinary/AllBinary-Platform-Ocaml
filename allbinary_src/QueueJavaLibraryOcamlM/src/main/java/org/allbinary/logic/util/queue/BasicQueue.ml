@@ -56,6 +56,7 @@ class basicQueue () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.queue.BasicQueue"
   end
 let () = java_register_constructor "BasicQueue" (fun arguments -> Obj.repr (new basicQueue (Obj.obj arguments)))
 

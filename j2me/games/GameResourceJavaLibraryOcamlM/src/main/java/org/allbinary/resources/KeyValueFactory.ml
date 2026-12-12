@@ -47,6 +47,7 @@ class keyValueFactory () =
         mAP <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.resources.KeyValueFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "KeyValueFactory" (fun arguments -> Obj.repr (new keyValueFactory (Obj.obj arguments)))
 

@@ -82,12 +82,10 @@ class imageUnifierProperties () =
 
     initializer
       begin
-        rows <- (Obj.magic 0);
-        columns <- (Obj.magic 0);
-        imageUnifierCell <- ((Obj.magic 0) :> ImageUnifierCell.imageUnifierCell);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageUnifierProperties"
   end
 let () = java_register_constructor "ImageUnifierProperties" (fun arguments -> Obj.repr (new imageUnifierProperties (Obj.obj arguments)))
 

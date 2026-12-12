@@ -53,12 +53,11 @@ class basicAccelerationProperties ((forward_arg : int), (reverse_arg : int)) =
 
     initializer
       begin
-        forward <- 0;
-        reverse <- 0;
         ();
         (self#setForward (forward_arg));
         (self#setReverse (reverse_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.acceleration.BasicAccelerationProperties"
   end
 let () = java_register_constructor "BasicAccelerationProperties" (fun arguments -> Obj.repr (new basicAccelerationProperties (Obj.obj arguments)))
 

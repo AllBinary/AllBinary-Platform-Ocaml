@@ -78,6 +78,7 @@ class allBinarySpriteRotationAnimationFactory (image_arg, (sequenceArray_arg : i
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimationFactory"
   end
 let () = java_register_constructor "AllBinarySpriteRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinarySpriteRotationAnimationFactory (Obj.obj arguments)))
 

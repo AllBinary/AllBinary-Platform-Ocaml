@@ -32,11 +32,10 @@ class aRectangleFilledAnimation () =
 
     initializer
       begin
-        x <- 0;
-        y <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.ARectangleFilledAnimation"
   end
 let () = java_register_constructor "ARectangleFilledAnimation" (fun arguments -> Obj.repr (new aRectangleFilledAnimation (Obj.obj arguments)))
 

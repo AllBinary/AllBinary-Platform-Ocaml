@@ -20,6 +20,7 @@ class androidAPI1KeyFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.AndroidAPI1KeyFactory"
   end
 let () = java_register_constructor "AndroidAPI1KeyFactory" (fun arguments -> Obj.repr (new androidAPI1KeyFactory (Obj.obj arguments)))
 

@@ -30,6 +30,7 @@ class artificialIntelligenceFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ai.ArtificialIntelligenceFactory"
   end
 let () = java_register_constructor "ArtificialIntelligenceFactory" (fun arguments -> Obj.repr (new artificialIntelligenceFactory (Obj.obj arguments)))
 

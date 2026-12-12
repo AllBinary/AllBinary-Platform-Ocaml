@@ -230,11 +230,11 @@ class abeClassLoader (parent, (key_arg : string)) =
         lOAD_CLASS <- "loadClass";
         eNCRYPTED_EXTENSION <- ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP ^ "abc");
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         key <- key_arg;
         pATH := ((URLGLOBALS.getWebappPath ()) ^ "WEB-INF/classes/")
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.AbeClassLoader"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClassLoader" (fun arguments -> Obj.repr (new abeClassLoader (Obj.obj arguments)))
 

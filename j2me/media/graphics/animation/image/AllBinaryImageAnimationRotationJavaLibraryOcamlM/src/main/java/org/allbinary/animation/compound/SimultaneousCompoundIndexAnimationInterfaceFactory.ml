@@ -66,11 +66,10 @@ class simultaneousCompoundIndexAnimationInterfaceFactory ((basicAnimationInterfa
     initializer
       begin
         ();
-        ();
-        ();
         basicAnimationInterfaceFactoryInterfaceArray <- basicAnimationInterfaceFactoryInterfaceArray_arg;
         animationBehaviorFactory <- animationBehaviorFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.SimultaneousCompoundIndexAnimationInterfaceFactory"
   end
 let () = java_register_constructor "SimultaneousCompoundIndexAnimationInterfaceFactory" (fun arguments -> Obj.repr (new simultaneousCompoundIndexAnimationInterfaceFactory (Obj.obj arguments)))
 

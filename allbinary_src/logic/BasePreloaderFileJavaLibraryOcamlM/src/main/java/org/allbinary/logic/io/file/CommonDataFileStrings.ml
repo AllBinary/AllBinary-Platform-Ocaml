@@ -786,6 +786,7 @@ class commonDataFileStrings () =
         eNCRYPTED_EXTENSION <- "abd";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.CommonDataFileStrings"
   end
 let () = java_register_constructor "CommonDataFileStrings" (fun arguments -> Obj.repr (new commonDataFileStrings (Obj.obj arguments)))
 

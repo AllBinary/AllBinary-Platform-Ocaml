@@ -66,9 +66,9 @@ class abstractArrayListPool ((cacheableInterfaceFactoryInterface_arg : Cacheable
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         buffers <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
         cacheableInterfaceFactoryInterface <- cacheableInterfaceFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.AbstractArrayListPool"
   end
 let () = java_register_constructor "AbstractArrayListPool" (fun arguments -> Obj.repr (new abstractArrayListPool (Obj.obj arguments)))
 

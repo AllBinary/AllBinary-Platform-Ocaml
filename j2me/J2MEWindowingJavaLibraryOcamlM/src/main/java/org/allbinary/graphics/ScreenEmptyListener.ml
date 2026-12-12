@@ -36,6 +36,7 @@ class screenEmptyListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ScreenEmptyListener"
   end
 let () = java_register_constructor "ScreenEmptyListener" (fun arguments -> Obj.repr (new screenEmptyListener (Obj.obj arguments)))
 

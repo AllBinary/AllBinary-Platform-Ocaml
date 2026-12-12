@@ -57,6 +57,7 @@ class noTimeDelayHelper () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.NoTimeDelayHelper"
   end
 let () = java_register_constructor "NoTimeDelayHelper" (fun arguments -> Obj.repr (new noTimeDelayHelper (Obj.obj arguments)))
 

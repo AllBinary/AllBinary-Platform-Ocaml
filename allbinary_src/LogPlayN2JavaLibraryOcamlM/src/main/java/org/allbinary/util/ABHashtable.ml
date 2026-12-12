@@ -108,6 +108,7 @@ class aBHashtable () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABHashtable"
   end
 let () = java_register_constructor "ABHashtable" (fun arguments -> Obj.repr (new aBHashtable (Obj.obj arguments)))
 

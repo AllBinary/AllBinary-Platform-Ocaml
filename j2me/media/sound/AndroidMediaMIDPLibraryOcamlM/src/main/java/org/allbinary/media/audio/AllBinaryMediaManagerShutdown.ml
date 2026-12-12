@@ -31,6 +31,7 @@ class allBinaryMediaManagerShutdown () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AllBinaryMediaManagerShutdown"
   end
 let () = java_register_constructor "AllBinaryMediaManagerShutdown" (fun arguments -> Obj.repr (new allBinaryMediaManagerShutdown (Obj.obj arguments)))
 

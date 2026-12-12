@@ -184,13 +184,13 @@ class playerComposite (player_arg, (repeatTime : int)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         timeElapsedHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         ();
         player <- Obj.repr (player_arg);
         timeElapsedHelper#set_delay (repeatTime)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.PlayerComposite"
   end [@@warning "-20"]
 let () = java_register_constructor "PlayerComposite" (fun arguments -> Obj.repr (new playerComposite (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class comparableObject () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.permutations.ComparableObject"
   end
 let () = java_register_constructor "ComparableObject" (fun arguments -> Obj.repr (new comparableObject (Obj.obj arguments)))
 

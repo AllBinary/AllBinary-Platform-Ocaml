@@ -127,9 +127,9 @@ class userName () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.username.UserName"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userName_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

@@ -41,7 +41,7 @@ class basicWeightShippingModule () =
         begin
         let basket : BasketInterface.basketInterface ref = ref ((((Obj.magic order)#getBasket ()) :> BasketInterface.basketInterface)) in ();
         let money : Money.money ref = ref (((new Money.money ()) :> Money.money)) in ();
-        ignore ((!money)#add (((!basket)#getTotalWeight ())));
+        ignore ((!money)#add_j1_String (((!basket)#getTotalWeight ())));
         ignore ((!money)#multiply_j1_int (1));
         ignore ((!money)#add_j1_String ("3.50"));
         (Obj.magic (!money))
@@ -67,6 +67,7 @@ class basicWeightShippingModule () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModule"
   end
 let () = java_register_constructor "BasicWeightShippingModule" (fun arguments -> Obj.repr (new basicWeightShippingModule (Obj.obj arguments)))
 

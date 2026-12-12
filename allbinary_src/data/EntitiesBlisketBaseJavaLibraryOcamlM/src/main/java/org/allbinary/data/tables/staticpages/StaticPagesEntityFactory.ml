@@ -54,6 +54,7 @@ class staticPagesEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.staticpages.StaticPagesEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesEntityFactory" (fun arguments -> Obj.repr (new staticPagesEntityFactory (Obj.obj arguments)))
 

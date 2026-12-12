@@ -42,6 +42,7 @@ class abFileUpload (fileItemFactory) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.AbFileUpload"
   end
 let () = java_register_constructor "AbFileUpload" (fun arguments -> Obj.repr (new abFileUpload (Obj.obj arguments)))
 

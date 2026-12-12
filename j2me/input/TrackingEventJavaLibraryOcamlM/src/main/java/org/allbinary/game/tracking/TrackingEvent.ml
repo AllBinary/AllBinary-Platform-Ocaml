@@ -75,6 +75,7 @@ class trackingEvent ((allBinaryLayerInterface : Obj.t)) =
             (self#setLayerInterface ((Obj.magic allBinaryLayerInterface)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tracking.TrackingEvent"
   end
 let () = java_register_constructor "TrackingEvent" (fun arguments -> Obj.repr (new trackingEvent (Obj.obj arguments)))
 

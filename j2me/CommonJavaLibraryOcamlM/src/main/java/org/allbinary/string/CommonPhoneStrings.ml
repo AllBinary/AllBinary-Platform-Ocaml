@@ -99,6 +99,7 @@ class commonPhoneStrings () =
         fIRE <- "FIRE";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.string.CommonPhoneStrings"
   end
 let () = java_register_constructor "CommonPhoneStrings" (fun arguments -> Obj.repr (new commonPhoneStrings (Obj.obj arguments)))
 

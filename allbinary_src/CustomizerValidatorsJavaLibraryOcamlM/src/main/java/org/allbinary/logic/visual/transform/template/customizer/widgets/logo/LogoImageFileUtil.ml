@@ -49,18 +49,17 @@ class logoImageFileUtil ((imageAbPath : AbPath.abPath), (imageFile : string)) =
         end;
         let originalImageFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((java_string_of (Obj.repr imageFileAbPath)) ^ fileName))))))) in ();
         ignore ((Obj.magic (!originalImageFile))#createNewFile ());
-        ignore ((FileUtil.getInstance ())#write ((new java_byte_array_input_stream (((Obj.magic fileItem)#get ()))), (Obj.magic !originalImageFile)))
+        ignore ((FileUtil.getInstance ())#write_j2 ((new java_byte_array_input_stream (((Obj.magic fileItem)#get ()))), (Obj.magic !originalImageFile)))
         end [@@warning "-20"]
 
     initializer
       begin
         directory <- ((Directory.getInstance ()) :> Directory.directory);
         ();
-        ();
-        ();
         fileName <- imageFile;
         imageFileAbPath <- imageAbPath
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoImageFileUtil"
   end
 let () = java_register_constructor "LogoImageFileUtil" (fun arguments -> Obj.repr (new logoImageFileUtil (Obj.obj arguments)))
 

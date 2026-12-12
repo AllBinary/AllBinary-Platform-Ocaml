@@ -61,9 +61,9 @@ class selectAdvancedRTSLayerVisitor ((selectedRTSLayersPlayerGameInput_arg : Sel
     initializer
       begin
         ();
-        ();
         selectedRTSLayersPlayerGameInput <- selectedRTSLayersPlayerGameInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.SelectAdvancedRTSLayerVisitor"
   end
 let () = java_register_constructor "SelectAdvancedRTSLayerVisitor" (fun arguments -> Obj.repr (new selectAdvancedRTSLayerVisitor (Obj.obj arguments)))
 

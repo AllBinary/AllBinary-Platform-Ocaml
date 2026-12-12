@@ -29,6 +29,7 @@ class dynamicObjectData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.DynamicObjectData"
   end
 let () = java_register_constructor "DynamicObjectData" (fun arguments -> Obj.repr (new dynamicObjectData (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class fixedPoint () =
         oNE <- (1 lsl 16);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.FixedPoint"
   end
 let () = java_register_constructor "FixedPoint" (fun arguments -> Obj.repr (new fixedPoint (Obj.obj arguments)))
 

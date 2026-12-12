@@ -90,6 +90,7 @@ class tiledLayerUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.TiledLayerUtil"
   end
 let () = java_register_constructor "TiledLayerUtil" (fun arguments -> Obj.repr (new tiledLayerUtil (Obj.obj arguments)))
 

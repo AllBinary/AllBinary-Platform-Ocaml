@@ -41,9 +41,9 @@ class poolType (cacheType_arg) =
     initializer
       begin
         ();
-        ();
         cacheType <- Obj.repr (cacheType_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.PoolType"
   end [@@warning "-20"]
 let () = java_register_constructor "PoolType" (fun arguments -> Obj.repr (new poolType (Obj.obj arguments)))
 

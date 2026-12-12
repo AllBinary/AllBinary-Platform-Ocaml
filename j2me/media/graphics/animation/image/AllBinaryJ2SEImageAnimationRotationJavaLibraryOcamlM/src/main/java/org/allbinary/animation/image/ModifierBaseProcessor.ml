@@ -45,6 +45,7 @@ class modifierBaseProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ModifierBaseProcessor"
   end
 let () = java_register_constructor "ModifierBaseProcessor" (fun arguments -> Obj.repr (new modifierBaseProcessor (Obj.obj arguments)))
 

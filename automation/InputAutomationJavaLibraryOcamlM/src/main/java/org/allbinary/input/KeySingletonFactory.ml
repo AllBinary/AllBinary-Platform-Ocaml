@@ -59,6 +59,7 @@ class keySingletonFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.KeySingletonFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "KeySingletonFactory" (fun arguments -> Obj.repr (new keySingletonFactory (Obj.obj arguments)))
 

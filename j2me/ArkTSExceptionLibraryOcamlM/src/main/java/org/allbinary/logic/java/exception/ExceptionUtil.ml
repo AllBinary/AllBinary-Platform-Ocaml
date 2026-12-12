@@ -58,6 +58,7 @@ class exceptionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.exception.ExceptionUtil"
   end
 let () = java_register_constructor "ExceptionUtil" (fun arguments -> Obj.repr (new exceptionUtil (Obj.obj arguments)))
 

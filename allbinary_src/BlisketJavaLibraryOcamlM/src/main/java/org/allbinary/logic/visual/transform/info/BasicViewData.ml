@@ -200,6 +200,7 @@ class basicViewData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.BasicViewData"
   end
 let () = java_register_constructor "BasicViewData" (fun arguments -> Obj.repr (new basicViewData (Obj.obj arguments)))
 

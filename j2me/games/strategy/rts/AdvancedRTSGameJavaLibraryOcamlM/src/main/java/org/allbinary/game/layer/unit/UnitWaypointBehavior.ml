@@ -423,20 +423,13 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         unitWaypointStrings <- ((UnitWaypointStrings.getInstance ()) :> UnitWaypointStrings.unitWaypointStrings);
         longWeaponRange <- 0;
         sensorAction <- ((SensorActionFactory.getInstance ())#aTTACK :> SensorAction.sensorAction);
-        ();
-        ();
         lastPathGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         currentPathGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
-        ();
-        ();
-        ();
-        ();
         moving <- false;
         movingFromStopped <- false;
         waypointPathsListP <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         currentTargetDistance <- 2147483647;
         currentTargetLayerInterfaceP <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
-        trackingWaypoint <- false;
         repeatedToLong <- ((new TimeDelayHelper.timeDelayHelper (22000)) :> TimeDelayHelper.timeDelayHelper);
         ();
         associatedAdvancedRTSGameLayer <- Obj.repr (associatedAdvancedRTSGameLayer_arg);
@@ -447,6 +440,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
         currentGeographicMapCellHistoryP <- (new GeographicMapCellHistory.geographicMapCellHistory ());
         fAKE_WAYPOINT_LAYER <- fakeWaypoint
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitWaypointBehavior"
   end [@@warning "-20"]
 let () = java_register_constructor "UnitWaypointBehavior" (fun arguments -> Obj.repr (new unitWaypointBehavior (Obj.obj arguments)))
 

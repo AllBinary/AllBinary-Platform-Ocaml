@@ -61,6 +61,7 @@ class nullOutputStream () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.NullOutputStream"
   end
 let () = java_register_constructor "NullOutputStream" (fun arguments -> Obj.repr (new nullOutputStream (Obj.obj arguments)))
 

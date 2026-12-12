@@ -157,6 +157,7 @@ class sqlStrings () =
         fIELD_VALUE <- "\nField Value: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.SqlStrings"
   end
 let () = java_register_constructor "SqlStrings" (fun arguments -> Obj.repr (new sqlStrings (Obj.obj arguments)))
 

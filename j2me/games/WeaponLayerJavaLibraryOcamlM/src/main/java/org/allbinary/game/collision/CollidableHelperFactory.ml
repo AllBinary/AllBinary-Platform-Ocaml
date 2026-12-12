@@ -40,6 +40,7 @@ class collidableHelperFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableHelperFactory"
   end
 let () = java_register_constructor "CollidableHelperFactory" (fun arguments -> Obj.repr (new collidableHelperFactory (Obj.obj arguments)))
 

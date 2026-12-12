@@ -54,6 +54,7 @@ class viewTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.payment.gateway.ViewTag"
   end
 let () = java_register_constructor "ViewTag" (fun arguments -> Obj.repr (new viewTag (Obj.obj arguments)))
 

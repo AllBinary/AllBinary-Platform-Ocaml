@@ -126,11 +126,11 @@ class inventoryRequestHelper ((propertiesHashMap : java_hash_map), _pageContext)
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        ();
         let inventoryTag : Obj.t ref = ref ((Obj.repr (Obj.magic (propertiesHashMap#get ((AbTagData.get_pARENT ())))))) in ();
         let itemView : Obj.t ref = ref ((Obj.repr ((InventoryItemViewParentTagHelper.getInstance ())#getInventoryItemView ((Obj.magic !inventoryTag))))) in ();
         itemInterface <- ((Obj.magic (!itemView))#getItemInterface ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.InventoryRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryRequestHelper" (fun arguments -> Obj.repr (new inventoryRequestHelper (Obj.obj arguments)))
 

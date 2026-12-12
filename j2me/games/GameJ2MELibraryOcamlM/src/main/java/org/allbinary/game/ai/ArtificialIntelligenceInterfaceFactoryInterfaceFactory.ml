@@ -61,6 +61,7 @@ class artificialIntelligenceInterfaceFactoryInterfaceFactory () =
         list <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory"
   end
 let () = java_register_constructor "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" (fun arguments -> Obj.repr (new artificialIntelligenceInterfaceFactoryInterfaceFactory (Obj.obj arguments)))
 

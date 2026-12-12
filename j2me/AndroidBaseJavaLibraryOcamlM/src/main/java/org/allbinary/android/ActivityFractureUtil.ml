@@ -37,6 +37,7 @@ class activityFractureUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.ActivityFractureUtil"
   end
 let () = java_register_constructor "ActivityFractureUtil" (fun arguments -> Obj.repr (new activityFractureUtil (Obj.obj arguments)))
 

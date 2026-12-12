@@ -101,6 +101,7 @@ class timeTypeTest () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeTypeTest"
   end
 let () = java_register_constructor "TimeTypeTest" (fun arguments -> Obj.repr (new timeTypeTest (Obj.obj arguments)))
 

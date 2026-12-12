@@ -30,6 +30,7 @@ class ratioProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.threed.RatioProcessor"
   end
 let () = java_register_constructor "RatioProcessor" (fun arguments -> Obj.repr (new ratioProcessor (Obj.obj arguments)))
 

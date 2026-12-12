@@ -55,6 +55,7 @@ class colorFromEventUtil () =
         cOLOR_INT <- (yELLOW#intValue ());
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.ColorFromEventUtil"
   end
 let () = java_register_constructor "ColorFromEventUtil" (fun arguments -> Obj.repr (new colorFromEventUtil (Obj.obj arguments)))
 

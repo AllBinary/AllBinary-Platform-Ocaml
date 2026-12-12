@@ -109,11 +109,11 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (self#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         workFlowName <- ((((!httpTransformInfoInterface)#getPageContext ())#getRequest ())#getParameter ((WorkFlowData.getInstance ())#nAME))
       end
+    method jvmBinaryClassName () = "views.admin.workflow.EditValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditValidationView" (fun arguments -> Obj.repr (new editValidationView (Obj.obj arguments)))
 

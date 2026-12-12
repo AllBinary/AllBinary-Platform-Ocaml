@@ -45,9 +45,9 @@ class xmlRpcClient ((url_arg : string)) =
     initializer
       begin
         ();
-        ();
         url <- (new java_uri (url_arg))
       end
+    method jvmBinaryClassName () = "org.apache.xmlrpc.XmlRpcClient"
   end
 let () = java_register_constructor "XmlRpcClient" (fun arguments -> Obj.repr (new xmlRpcClient (Obj.obj arguments)))
 

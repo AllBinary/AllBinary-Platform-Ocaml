@@ -37,9 +37,9 @@ class mineLayerFactory ((viewPositionFactoryInterface_arg : ViewPositionFactoryI
     initializer
       begin
         ();
-        ();
         viewPositionFactoryInterface <- viewPositionFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.weapon.mine.MineLayerFactory"
   end
 let () = java_register_constructor "MineLayerFactory" (fun arguments -> Obj.repr (new mineLayerFactory (Obj.obj arguments)))
 

@@ -49,7 +49,7 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
-            (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
+            (Obj.magic ((self#getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
@@ -65,7 +65,7 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
-            (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
+            (Obj.magic ((self#getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
@@ -81,7 +81,7 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         begin
         (try
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get ((Obj.magic objectConfigFileAbPath)))) in ();
-            (Obj.magic ((self#getInstance_j3 ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
+            (Obj.magic ((self#getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document ((Obj.magic abeClientInformation), (Obj.magic transformInfoInterface), (DomDocumentHelper.create_j1_String (!data))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Could Not Load Object Config", (Obj.magic (java_call_static "TransformInfoObjectConfigAndManipulatorFactory.getInstance" (Obj.repr ()))), (self#commonStrings)#gET_INSTANCE, e))
@@ -149,6 +149,7 @@ class transformInfoObjectConfigAndManipulatorFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoObjectConfigAndManipulatorFactory" (fun arguments -> Obj.repr (new transformInfoObjectConfigAndManipulatorFactory (Obj.obj arguments)))
 

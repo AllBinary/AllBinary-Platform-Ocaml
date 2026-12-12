@@ -86,6 +86,7 @@ class includeFileExtensionsBooleanFileVisitor ((filterStringBasicArrayList_arg :
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor"
   end
 let () = java_register_constructor "IncludeFileExtensionsBooleanFileVisitor" (fun arguments -> Obj.repr (new includeFileExtensionsBooleanFileVisitor (Obj.obj arguments)))
 

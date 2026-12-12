@@ -128,12 +128,7 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
         inputTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (650)) :> TimeDelayHelper.timeDelayHelper);
-        ();
-        ();
         abRunnable <- ((new MapSelectionRunnable.mapSelectionRunnable (Obj.repr self) ((Obj.magic self))) :> ABRunnable.aBRunnable);
         ();
         gameCanvas <- gameCanvas_arg;
@@ -142,6 +137,7 @@ class mapSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allB
         playerGameInput <- ((new GameInputProcessorComposite.gameInputProcessorComposite ("Map Selection", (Obj.magic self))) :> PlayerGameInput.playerGameInput);
         lockedIndex <- lockedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.MapSelectionGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "MapSelectionGameInputProcessor" (fun arguments -> Obj.repr (new mapSelectionGameInputProcessor (Obj.obj arguments)))
 

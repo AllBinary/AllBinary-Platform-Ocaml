@@ -48,6 +48,7 @@ class logoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData"
   end
 let () = java_register_constructor "LogoData" (fun arguments -> Obj.repr (new logoData (Obj.obj arguments)))
 

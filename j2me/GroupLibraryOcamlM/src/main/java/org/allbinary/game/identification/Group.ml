@@ -66,12 +66,12 @@ class group ((teamName : string), (teamId_arg : int)) =
     initializer
       begin
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
-        ();
         string <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         teamId <- teamId_arg;
         (self#setName (teamName))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.identification.Group"
   end
 let () = java_register_constructor "Group" (fun arguments -> Obj.repr (new group (Obj.obj arguments)))
 

@@ -34,6 +34,7 @@ class solarisOS () =
         ();
         (self#set_scalable) (true)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.solaris.SolarisOS"
   end
 let () = java_register_constructor "SolarisOS" (fun arguments -> Obj.repr (new solarisOS (Obj.obj arguments)))
 

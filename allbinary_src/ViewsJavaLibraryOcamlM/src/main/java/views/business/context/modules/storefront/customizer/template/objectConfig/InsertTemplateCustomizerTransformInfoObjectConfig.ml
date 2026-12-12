@@ -77,6 +77,7 @@ class insertTemplateCustomizerTransformInfoObjectConfig ((transformInfoInterface
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_insertTemplateCustomizerTransformInfoObjectConfig_2 (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

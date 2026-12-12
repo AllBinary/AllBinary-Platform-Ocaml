@@ -128,13 +128,11 @@ class gameInput ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (remova
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         gameKeyEventList <- gameKeyEventList_arg;
         removalGameKeyEventList <- removalGameKeyEventList_arg;
         isRemoveDuplicateKeyPresses <- ((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#rEMOVE_DUPLICATE_KEY_PRESSES))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameInput"
   end [@@warning "-20"]
 let () = java_register_constructor "GameInput" (fun arguments -> Obj.repr (new gameInput (Obj.obj arguments)))
 

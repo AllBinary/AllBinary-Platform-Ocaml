@@ -43,6 +43,7 @@ class demoCanvasProgressUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoCanvasProgressUtil"
   end
 let () = java_register_constructor "DemoCanvasProgressUtil" (fun arguments -> Obj.repr (new demoCanvasProgressUtil (Obj.obj arguments)))
 

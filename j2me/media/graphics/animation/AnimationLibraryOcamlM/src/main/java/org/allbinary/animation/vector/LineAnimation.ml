@@ -98,6 +98,7 @@ class lineAnimation ((basicColor_arg : BasicColor.basicColor)) =
         ();
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.LineAnimation"
   end
 let () = java_register_constructor "LineAnimation" (fun arguments -> Obj.repr (new lineAnimation (Obj.obj arguments)))
 

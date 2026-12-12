@@ -44,6 +44,7 @@ class fileUnamedUtil () =
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileUnamedUtil"
   end
 let () = java_register_constructor "FileUnamedUtil" (fun arguments -> Obj.repr (new fileUnamedUtil (Obj.obj arguments)))
 

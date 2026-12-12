@@ -93,16 +93,16 @@ class basicEmailQueue () =
         begin
         (try
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Sending: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#log ())))), (Obj.magic self), "send"))
+                ignore ((Obj.magic logUtil)#putF (("Sending: " ^ ((Obj.magic emailInterface)#log ())), (Obj.magic self), "send"))
             end;
             ignore (Transport.send (((Obj.magic emailInterface)#getMimeMessage ())));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#putF (("Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), (Obj.magic self), "send"))
+                ignore ((Obj.magic logUtil)#putF (("Email Send Debug: " ^ ((Obj.magic emailInterface)#getDebugInfo ())), (Obj.magic self), "send"))
             end;
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
-                ignore ((Obj.magic logUtil)#put (("Failed Email Send Debug: " ^ java_string_of (Obj.repr (((Obj.magic emailInterface)#getDebugInfo ())))), (Obj.magic self), "send", e))
+                ignore ((Obj.magic logUtil)#put (("Failed Email Send Debug: " ^ ((Obj.magic emailInterface)#getDebugInfo ())), (Obj.magic self), "send", e))
             end;
             false
         end)
@@ -114,6 +114,7 @@ class basicEmailQueue () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.queue.BasicEmailQueue"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicEmailQueue" (fun arguments -> Obj.repr (new basicEmailQueue (Obj.obj arguments)))
 

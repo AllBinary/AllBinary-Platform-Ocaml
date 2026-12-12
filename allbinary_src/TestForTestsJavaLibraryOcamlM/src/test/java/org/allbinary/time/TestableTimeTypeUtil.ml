@@ -29,9 +29,9 @@ class testableTimeTypeUtil ((hour_arg : int)) =
     initializer
       begin
         ();
-        ();
         hour <- hour_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeTypeTest$TestableTimeTypeUtil"
   end
 let () = java_register_constructor "TestableTimeTypeUtil" (fun arguments -> Obj.repr (new testableTimeTypeUtil (Obj.obj arguments)))
 

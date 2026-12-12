@@ -42,6 +42,7 @@ class httpFilePermissionsUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.HttpFilePermissionsUtil"
   end
 let () = java_register_constructor "HttpFilePermissionsUtil" (fun arguments -> Obj.repr (new httpFilePermissionsUtil (Obj.obj arguments)))
 

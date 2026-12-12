@@ -35,6 +35,7 @@ class selectedRTSLayersPlayerUpgradeGameInputProcessor (selectedRTSLayersPlayerG
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.SelectedRTSLayersPlayerUpgradeGameInputProcessor"
   end
 let () = java_register_constructor "SelectedRTSLayersPlayerUpgradeGameInputProcessor" (fun arguments -> Obj.repr (new selectedRTSLayersPlayerUpgradeGameInputProcessor (Obj.obj arguments)))
 

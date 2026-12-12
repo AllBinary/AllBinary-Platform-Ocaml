@@ -38,6 +38,7 @@ class openGLESGL10ImageFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESGL10ImageFactory"
   end
 let () = java_register_constructor "OpenGLESGL10ImageFactory" (fun arguments -> Obj.repr (new openGLESGL10ImageFactory (Obj.obj arguments)))
 

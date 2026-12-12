@@ -33,6 +33,7 @@ class allBinaryCustomCustomItem ((label : string), (backgroundBasicColor : Basic
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.CustomCustomItem"
   end
 let () = java_register_constructor "AllBinaryCustomCustomItem" (fun arguments -> Obj.repr (new allBinaryCustomCustomItem (Obj.obj arguments)))
 

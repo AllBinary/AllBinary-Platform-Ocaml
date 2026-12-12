@@ -212,10 +212,6 @@ class clientInformation ((name_arg : string), (version_arg : string), (specialNa
       begin
         operatingSystemInterface <- ((NoOperatingSystem.get_nO_OPERATING_SYSTEM ()) :> GenericOperatingSystem.genericOperatingSystem);
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
         hardSale <- true;
         licenseId <- (StringUtil.getInstance ())#eMPTY_STRING;
         licenseServers <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
@@ -226,6 +222,7 @@ class clientInformation ((name_arg : string), (version_arg : string), (specialNa
         shortName <- (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (shortName_arg))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append (version_arg))));
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.ClientInformation"
   end [@@warning "-20"]
 let () = java_register_constructor "ClientInformation" (fun arguments -> Obj.repr (new clientInformation (Obj.obj arguments)))
 

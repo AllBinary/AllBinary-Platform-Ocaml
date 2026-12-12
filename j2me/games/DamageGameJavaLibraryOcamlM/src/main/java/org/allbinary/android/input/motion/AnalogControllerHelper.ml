@@ -84,7 +84,6 @@ class analogControllerHelper ((reduceTimeFactor_arg : int)) =
 
     initializer
       begin
-        ();
         sCALE_VALUE <- (AnalogControllerConfigurationFactory.getInstance ())#sCALE_VALUE;
         rightTimeElapsedHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         leftTimeElapsedHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
@@ -93,6 +92,7 @@ class analogControllerHelper ((reduceTimeFactor_arg : int)) =
         ();
         reduceTimeFactor <- reduceTimeFactor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.AnalogControllerHelper"
   end
 let () = java_register_constructor "AnalogControllerHelper" (fun arguments -> Obj.repr (new analogControllerHelper (Obj.obj arguments)))
 

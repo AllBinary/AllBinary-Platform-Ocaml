@@ -65,6 +65,7 @@ class primitiveLongSingleton () =
         zERO <- [| nUMBER_CHAR_ARRAY.(0) |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.PrimitiveLongSingleton"
   end
 let () = java_register_constructor "PrimitiveLongSingleton" (fun arguments -> Obj.repr (new primitiveLongSingleton (Obj.obj arguments)))
 

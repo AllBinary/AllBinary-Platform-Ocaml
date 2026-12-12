@@ -33,9 +33,9 @@ class gameType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameType"
   end
 let () = java_register_constructor "GameType" (fun arguments -> Obj.repr (new gameType (Obj.obj arguments)))
 

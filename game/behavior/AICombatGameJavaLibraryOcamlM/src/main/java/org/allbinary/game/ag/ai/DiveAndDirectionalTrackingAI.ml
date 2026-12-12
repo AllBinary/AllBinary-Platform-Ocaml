@@ -375,16 +375,10 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface_arg : AllBinaryLayer.al
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (500)) :> TimeDelayHelper.timeDelayHelper);
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ();
-        ();
         directionToKeyMap <- [| (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ()))) |];
-        initialDropped <- false;
-        diveP <- false;
         directionOfTarget <- ((Direction.getInstance (0)) :> Direction.direction);
         mIN_DISTANCE <- 40;
         lastTrackingLayerInterface <- ((AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()) :> AllBinaryLayer.allBinaryLayer);
-        ();
-        ();
         lastDirection <- ((DirectionFactory.getInstance ())#nO_DIRECTION :> Direction.direction);
         ();
         (* super(...) is the inherit clause *) ();
@@ -397,6 +391,7 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface_arg : AllBinaryLayer.al
         ignore ((DestroyedEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI"
   end
 let () = java_register_constructor "DiveAndDirectionalTrackingAI" (fun arguments -> Obj.repr (new diveAndDirectionalTrackingAI (Obj.obj arguments)))
 

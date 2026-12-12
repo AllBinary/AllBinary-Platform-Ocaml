@@ -37,9 +37,9 @@ class allBinaryLayerFactory ((rectangle_arg : Rectangle.rectangle)) =
     initializer
       begin
         ();
-        ();
         rectangle <- rectangle_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.AllBinaryLayerFactory"
   end
 let () = java_register_constructor "AllBinaryLayerFactory" (fun arguments -> Obj.repr (new allBinaryLayerFactory (Obj.obj arguments)))
 

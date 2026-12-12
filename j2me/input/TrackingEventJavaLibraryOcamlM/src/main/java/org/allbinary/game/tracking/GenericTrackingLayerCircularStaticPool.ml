@@ -34,6 +34,7 @@ class genericTrackingLayerCircularStaticPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool"
   end
 let () = java_register_constructor "GenericTrackingLayerCircularStaticPool" (fun arguments -> Obj.repr (new genericTrackingLayerCircularStaticPool (Obj.obj arguments)))
 

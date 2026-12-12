@@ -33,6 +33,7 @@ class damageWeaponLayer ((name_arg : string), remoteInfo, (movement_arg : Moveme
         (* super(...) is the inherit clause *) ();
         ignore (self#setCollidableInferface ((new CollidableDamageWeaponBehavior.collidableDamageWeaponBehavior (true))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.DamageWeaponLayer"
   end
 let () = java_register_constructor "DamageWeaponLayer" (fun arguments -> Obj.repr (new damageWeaponLayer (Obj.obj arguments)))
 

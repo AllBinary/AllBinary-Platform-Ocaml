@@ -220,6 +220,7 @@ class imageUtil () =
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageUtil" (fun arguments -> Obj.repr (new imageUtil (Obj.obj arguments)))
 

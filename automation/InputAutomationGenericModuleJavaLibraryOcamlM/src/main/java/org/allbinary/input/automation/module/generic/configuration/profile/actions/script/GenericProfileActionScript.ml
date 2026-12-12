@@ -115,13 +115,12 @@ class genericProfileActionScript (genericProfileActionJPanel_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        profileActionConditionInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        ();
         if not jskip then begin ();
         genericProfileActionJPanel <- Obj.repr (genericProfileActionJPanel_arg);
         (self#setProfileActionConditionInterfaceVector ((new BasicArrayListD.basicArrayListD ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericProfileActionScript_2 (jself : Obj.t) (genericProfileActionJPanel_arg, node) : unit =

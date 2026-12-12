@@ -81,6 +81,7 @@ class abeNoLicense () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.AbeNoLicense"
   end
 let () = java_register_constructor "AbeNoLicense" (fun arguments -> Obj.repr (new abeNoLicense (Obj.obj arguments)))
 

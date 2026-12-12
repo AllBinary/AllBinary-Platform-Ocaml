@@ -39,6 +39,7 @@ class openGLImageFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLImageFactory"
   end
 let () = java_register_constructor "OpenGLImageFactory" (fun arguments -> Obj.repr (new openGLImageFactory (Obj.obj arguments)))
 

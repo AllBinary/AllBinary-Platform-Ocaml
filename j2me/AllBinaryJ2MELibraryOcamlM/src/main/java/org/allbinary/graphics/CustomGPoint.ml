@@ -75,12 +75,10 @@ class customGPoint ((x_arg : int), (y_arg : int), (z_arg : int)) =
 
     initializer
       begin
-        cx <- 0;
-        cy <- 0;
-        cz <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.CustomGPoint"
   end
 let () = java_register_constructor "CustomGPoint" (fun arguments -> Obj.repr (new customGPoint (Obj.obj arguments)))
 

@@ -48,6 +48,7 @@ class basicArrayListResetablePool ((cacheableInterfaceFactoryInterface_arg : Cac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BasicArrayListResetablePool"
   end
 let () = java_register_constructor "BasicArrayListResetablePool" (fun arguments -> Obj.repr (new basicArrayListResetablePool (Obj.obj arguments)))
 

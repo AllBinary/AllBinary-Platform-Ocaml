@@ -40,6 +40,7 @@ class allBinaryAndroidGameInitializationUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AllBinaryAndroidGameInitializationUtil"
   end
 let () = java_register_constructor "AllBinaryAndroidGameInitializationUtil" (fun arguments -> Obj.repr (new allBinaryAndroidGameInitializationUtil (Obj.obj arguments)))
 

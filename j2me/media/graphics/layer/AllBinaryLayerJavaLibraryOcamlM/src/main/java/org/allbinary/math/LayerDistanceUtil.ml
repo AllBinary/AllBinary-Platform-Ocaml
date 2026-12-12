@@ -68,6 +68,7 @@ class layerDistanceUtil () =
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.math.LayerDistanceUtil"
   end
 let () = java_register_constructor "LayerDistanceUtil" (fun arguments -> Obj.repr (new layerDistanceUtil (Obj.obj arguments)))
 

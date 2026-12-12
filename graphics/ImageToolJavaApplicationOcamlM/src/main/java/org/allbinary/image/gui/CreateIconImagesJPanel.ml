@@ -150,8 +150,6 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        aboveJButton <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg;
@@ -167,6 +165,7 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
             (print_endline (java_string_of (Obj.repr ("Alpha channel found !"))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.CreateIconImagesJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "CreateIconImagesJPanel" (fun arguments -> Obj.repr (new createIconImagesJPanel (Obj.obj arguments)))
 

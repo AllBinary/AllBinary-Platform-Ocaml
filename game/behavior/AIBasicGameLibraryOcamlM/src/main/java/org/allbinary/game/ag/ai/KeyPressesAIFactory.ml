@@ -47,6 +47,7 @@ class keyPressesAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.KeyPressesAIFactory"
   end
 let () = java_register_constructor "KeyPressesAIFactory" (fun arguments -> Obj.repr (new keyPressesAIFactory (Obj.obj arguments)))
 

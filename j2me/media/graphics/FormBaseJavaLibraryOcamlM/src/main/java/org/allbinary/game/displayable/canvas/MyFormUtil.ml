@@ -78,6 +78,7 @@ class myFormUtil () =
         popupMenuRectangle <- ((RectangleFactory.get_sINGLETON ()) :> Rectangle.rectangle);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.MyFormUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "MyFormUtil" (fun arguments -> Obj.repr (new myFormUtil (Obj.obj arguments)))
 

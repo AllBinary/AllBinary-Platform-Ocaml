@@ -79,6 +79,7 @@ class mineCountedPickedUpLayerInterfaceFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "MineCountedPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new mineCountedPickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

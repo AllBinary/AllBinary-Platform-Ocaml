@@ -63,11 +63,10 @@ class userRole ((aBasicUserRole : BasicUserRole.basicUserRole), aUserFactoryInte
     initializer
       begin
         ();
-        ();
-        ();
         basicUserRole <- aBasicUserRole;
         userFactoryInterface <- Obj.repr (aUserFactoryInterface)
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.UserRole"
   end [@@warning "-20"]
 let () = java_register_constructor "UserRole" (fun arguments -> Obj.repr (new userRole (Obj.obj arguments)))
 

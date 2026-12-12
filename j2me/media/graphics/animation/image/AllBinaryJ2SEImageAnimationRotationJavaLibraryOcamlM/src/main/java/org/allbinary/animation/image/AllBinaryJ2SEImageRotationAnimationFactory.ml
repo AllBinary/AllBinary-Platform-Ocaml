@@ -80,12 +80,11 @@ class allBinaryJ2SEImageRotationAnimationFactory (image_arg, (width : int), (hei
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleIncrementP <- angleIncrement;
         resizeCanvasForRotation <- resizeCanvasForRotation_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory"
   end
 let () = java_register_constructor "AllBinaryJ2SEImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryJ2SEImageRotationAnimationFactory (Obj.obj arguments)))
 

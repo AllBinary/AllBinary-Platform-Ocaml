@@ -62,6 +62,7 @@ class levelLayersFinder () =
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LevelLayersFinder"
   end
 let () = java_register_constructor "LevelLayersFinder" (fun arguments -> Obj.repr (new levelLayersFinder (Obj.obj arguments)))
 

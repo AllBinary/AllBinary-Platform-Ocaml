@@ -322,16 +322,10 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
     initializer
       begin
         inputProcessorArray <- (Array.make ((InputFactory.getInstance ())#mAX) (Obj.magic 0));
-        ();
         isSingleKeyProcessing <- (((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS)) || ((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_PRESS)));
         selectedRTSLayersList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         preSelectedRTSLayersList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         paintSelectedRTSLayersList <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
-        ();
-        ();
-        ();
-        ();
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         (self#initInputProcessors ());
@@ -344,6 +338,7 @@ class selectedRTSLayersPlayerGameInput ((_towerInfoPaintable : RTSLayerInfoPaint
         noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
         downgradeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#dOWNGRADE, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.SelectedRTSLayersPlayerGameInput"
   end
 let () = java_register_constructor "SelectedRTSLayersPlayerGameInput" (fun arguments -> Obj.repr (new selectedRTSLayersPlayerGameInput (Obj.obj arguments)))
 

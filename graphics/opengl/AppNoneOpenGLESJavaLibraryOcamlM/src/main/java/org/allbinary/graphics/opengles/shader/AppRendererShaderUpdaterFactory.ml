@@ -55,6 +55,7 @@ class appRendererShaderUpdaterFactory () =
         shaderOpenGLProcessorArray <- (Array.make (0) (Obj.magic 0));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.AppRendererShaderUpdaterFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AppRendererShaderUpdaterFactory" (fun arguments -> Obj.repr (new appRendererShaderUpdaterFactory (Obj.obj arguments)))
 

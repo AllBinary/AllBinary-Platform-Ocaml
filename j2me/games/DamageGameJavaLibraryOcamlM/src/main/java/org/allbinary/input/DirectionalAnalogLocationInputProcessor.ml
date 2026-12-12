@@ -104,7 +104,6 @@ class directionalAnalogLocationInputProcessor ((inputProcessorArray_arg : GameIn
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         gameKeyFactory <- ((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory);
         leftGameKeyEvent <- ((GameKeyEvent.get_nONE ()) :> GameKeyEvent.gameKeyEvent);
         rightGameKeyEvent <- ((GameKeyEvent.get_nONE ()) :> GameKeyEvent.gameKeyEvent);
@@ -126,6 +125,7 @@ class directionalAnalogLocationInputProcessor ((inputProcessorArray_arg : GameIn
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.DirectionalAnalogLocationInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "DirectionalAnalogLocationInputProcessor" (fun arguments -> Obj.repr (new directionalAnalogLocationInputProcessor (Obj.obj arguments)))
 

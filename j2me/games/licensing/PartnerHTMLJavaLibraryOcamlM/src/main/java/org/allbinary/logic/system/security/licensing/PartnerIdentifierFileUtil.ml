@@ -56,6 +56,7 @@ class partnerIdentifierFileUtil () =
         fILE_NAME <- "partner.txt";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "PartnerIdentifierFileUtil" (fun arguments -> Obj.repr (new partnerIdentifierFileUtil (Obj.obj arguments)))
 

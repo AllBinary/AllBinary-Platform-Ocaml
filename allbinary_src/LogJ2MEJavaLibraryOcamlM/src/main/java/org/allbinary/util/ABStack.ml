@@ -26,6 +26,7 @@ class aBStack () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABStack"
   end
 let () = java_register_constructor "ABStack" (fun arguments -> Obj.repr (new aBStack (Obj.obj arguments)))
 

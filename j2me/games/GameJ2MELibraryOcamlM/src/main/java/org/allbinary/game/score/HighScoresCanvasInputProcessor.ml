@@ -83,10 +83,10 @@ class highScoresCanvasInputProcessor (highScoresCanvas_arg) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         highScoresCanvas <- Obj.repr (highScoresCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresCanvasInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoresCanvasInputProcessor" (fun arguments -> Obj.repr (new highScoresCanvasInputProcessor (Obj.obj arguments)))
 

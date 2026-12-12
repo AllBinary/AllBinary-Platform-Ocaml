@@ -122,16 +122,11 @@ class rotateJDialog (parent, (modal : bool)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         hashMap <- (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map);
-        angleIncrementJTextField <- (Obj.repr (Obj.magic 0));
-        jButton1 <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        totalRotationJTextField <- (Obj.repr (Obj.magic 0));
         ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.dialog.RotateJDialog"
   end [@@warning "-20"]
 let () = java_register_constructor "RotateJDialog" (fun arguments -> Obj.repr (new rotateJDialog (Obj.obj arguments)))
 

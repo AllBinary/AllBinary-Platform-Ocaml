@@ -237,11 +237,10 @@ class transactionResult () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transactionResult_1_String (jself : Obj.t) ((result_arg : string)) : unit =

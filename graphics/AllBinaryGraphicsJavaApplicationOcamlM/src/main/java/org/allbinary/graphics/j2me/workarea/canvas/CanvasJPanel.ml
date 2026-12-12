@@ -118,7 +118,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
 
     method initMyComponents () : unit =
         begin
-        frameLabel <- Obj.repr ((new CanvasTreeLabel.canvasTreeLabel (("FrameLabel" ^ (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!frame)))))))));
+        frameLabel <- Obj.repr ((new CanvasTreeLabel.canvasTreeLabel (("FrameLabel" ^ (string_of_int !frame)))));
         canvasTreeNode <- Obj.repr ((new DefaultMutableTreeNode.defaultMutableTreeNode ((Obj.magic frameLabel))));
         frame := !frame + 1;
         ignore (workAreaJTreeJPanel#add ((self#getTreeNode ())));
@@ -426,7 +426,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
             if (self#getGrid ())#isChanged then begin
                 ignore ((Obj.magic graphics)#setColor ((Obj.magic (get_backgroundColor ()))));
                 ignore ((Obj.magic graphics)#fillRect (0, 0, (self#getWidth ()), (self#getHeight ())));
-                if (((((self#getGrid ())#getZoom ()) > 2) && (self#getGrid ())#isGridOn) && (self#getGrid ())#isGridPossible) then begin
+                if (((((self#getGrid ())#getZoom ()) > 2) && (java_read_instance_field (Obj.repr ((self#getGrid ()))) "isGridOn")) && (java_read_instance_field (Obj.repr ((self#getGrid ()))) "isGridPossible")) then begin
                     (self#setDefaultGrid ());
                     (self#drawGrid ((Obj.magic graphics)))
                 end;
@@ -451,7 +451,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
 
     method toDom : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.obj (java_new "CanvasDom" (Obj.repr ((Obj.magic self)))))#toDom ())))
+        (Obj.magic (((Obj.obj (java_new "CanvasDom:1_Node" (Obj.repr ((Obj.magic self)))))#toDom ())))
         end [@@warning "-7"]
     
 
@@ -725,13 +725,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         guiLog <- ((GuiLog.getInstance ()) :> GuiLog.guiLog);
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
         selectedTool <- (Obj.repr (Obj.magic 0));
-        graphicItemHashMap <- ((Obj.magic 0) :> java_hash_map);
-        canvasDimension <- (Obj.repr (Obj.magic 0));
         angle <- 0.;
-        canvasTreeNode <- (Obj.repr (Obj.magic 0));
-        frameLabel <- (Obj.repr (Obj.magic 0));
-        workAreaJTreeJPanel <- ((Obj.magic 0) :> WorkAreaJTreeJPanel.workAreaJTreeJPanel);
-        ();
         ();
         if not jskip then begin ();
         grid <- Obj.repr ((Grid.new_grid_1 (((Obj.magic canvasDom)#getGrid ()))));
@@ -760,6 +754,7 @@ class canvasJPanel ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTree
         end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_canvasJPanel_4 (jself : Obj.t) ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJTreeJPanel), dimension, (x : int), (y : int)) : unit =

@@ -29,6 +29,7 @@ class testRemoteHighScoresNotFinished () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.TestRemoteHighScoresNotFinished"
   end
 let () = java_register_constructor "TestRemoteHighScoresNotFinished" (fun arguments -> Obj.repr (new testRemoteHighScoresNotFinished (Obj.obj arguments)))
 

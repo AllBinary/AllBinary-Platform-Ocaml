@@ -42,9 +42,9 @@ class storeFrontInventoryStatisticsView ((storeFrontInventoryStatisticsInterface
     initializer
       begin
         ();
-        ();
         storeFrontInventoryStatisticsInterface <- storeFrontInventoryStatisticsInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsView"
   end
 let () = java_register_constructor "StoreFrontInventoryStatisticsView" (fun arguments -> Obj.repr (new storeFrontInventoryStatisticsView (Obj.obj arguments)))
 

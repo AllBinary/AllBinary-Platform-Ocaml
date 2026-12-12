@@ -41,10 +41,10 @@ class inputAutomationConfigurationModuleChangeEvent ((inputAutomationModuleConfi
 
     initializer
       begin
-        inputAutomationModuleConfiguration <- ((Obj.magic 0) :> InputAutomationModuleConfiguration.inputAutomationModuleConfiguration);
         ();
         (self#setInputAutomationModuleConfiguration (inputAutomationModuleConfiguration_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent"
   end
 let () = java_register_constructor "InputAutomationConfigurationModuleChangeEvent" (fun arguments -> Obj.repr (new inputAutomationConfigurationModuleChangeEvent (Obj.obj arguments)))
 

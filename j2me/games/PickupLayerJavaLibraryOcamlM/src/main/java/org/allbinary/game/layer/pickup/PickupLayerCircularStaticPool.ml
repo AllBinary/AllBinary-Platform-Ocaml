@@ -44,6 +44,7 @@ class pickupLayerCircularStaticPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool"
   end
 let () = java_register_constructor "PickupLayerCircularStaticPool" (fun arguments -> Obj.repr (new pickupLayerCircularStaticPool (Obj.obj arguments)))
 

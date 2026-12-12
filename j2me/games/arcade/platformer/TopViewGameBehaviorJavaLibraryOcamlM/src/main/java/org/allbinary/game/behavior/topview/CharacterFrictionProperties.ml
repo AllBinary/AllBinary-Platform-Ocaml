@@ -54,13 +54,11 @@ class characterFrictionProperties ((airFriction : int), (waterFriction : int), (
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         aIR_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - airFriction);
         cOLLISION_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - collisionFriction);
         wATER_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - waterFriction)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.CharacterFrictionProperties"
   end
 let () = java_register_constructor "CharacterFrictionProperties" (fun arguments -> Obj.repr (new characterFrictionProperties (Obj.obj arguments)))
 

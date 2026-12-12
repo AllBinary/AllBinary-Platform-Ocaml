@@ -61,11 +61,11 @@ class onlyTouchButtonRecognizer () =
 
     initializer
       begin
-        ();
         touchButtonProcessing <- false;
         ();
         touchButtonRecognizer <- (new TouchButtonRecognizer.touchButtonRecognizer ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.OnlyTouchButtonRecognizer"
   end
 let () = java_register_constructor "OnlyTouchButtonRecognizer" (fun arguments -> Obj.repr (new onlyTouchButtonRecognizer (Obj.obj arguments)))
 

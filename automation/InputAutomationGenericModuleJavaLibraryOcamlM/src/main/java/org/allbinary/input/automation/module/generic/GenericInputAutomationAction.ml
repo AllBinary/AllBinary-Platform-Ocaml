@@ -41,6 +41,7 @@ class genericInputAutomationAction () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.GenericInputAutomationAction"
   end
 let () = java_register_constructor "GenericInputAutomationAction" (fun arguments -> Obj.repr (new genericInputAutomationAction (Obj.obj arguments)))
 

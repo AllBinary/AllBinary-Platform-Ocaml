@@ -78,6 +78,7 @@ class textNotificationUtil () =
         gameNotificationEventHandler <- ((GameNotificationEventHandler.getInstance ()) :> GameNotificationEventHandler.gameNotificationEventHandler);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.TextNotificationUtil"
   end
 let () = java_register_constructor "TextNotificationUtil" (fun arguments -> Obj.repr (new textNotificationUtil (Obj.obj arguments)))
 

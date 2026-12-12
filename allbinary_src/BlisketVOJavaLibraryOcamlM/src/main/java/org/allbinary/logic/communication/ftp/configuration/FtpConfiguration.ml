@@ -87,12 +87,9 @@ class ftpConfiguration () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.ftp.configuration.FtpConfiguration"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_ftpConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

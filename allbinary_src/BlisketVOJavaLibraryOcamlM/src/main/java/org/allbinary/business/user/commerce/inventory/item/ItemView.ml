@@ -63,11 +63,10 @@ class itemView ((itemInterface_arg : OrderItemInterface.orderItemInterface), (ve
     initializer
       begin
         ();
-        ();
-        ();
         itemInterface <- itemInterface_arg;
         vector <- vector_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.ItemView"
   end
 let () = java_register_constructor "ItemView" (fun arguments -> Obj.repr (new itemView (Obj.obj arguments)))
 

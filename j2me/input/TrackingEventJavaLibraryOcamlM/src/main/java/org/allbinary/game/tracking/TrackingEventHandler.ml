@@ -45,6 +45,7 @@ class trackingEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tracking.TrackingEventHandler"
   end
 let () = java_register_constructor "TrackingEventHandler" (fun arguments -> Obj.repr (new trackingEventHandler (Obj.obj arguments)))
 

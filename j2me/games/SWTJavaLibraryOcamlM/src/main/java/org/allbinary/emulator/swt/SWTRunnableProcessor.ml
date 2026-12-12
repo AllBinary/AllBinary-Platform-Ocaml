@@ -40,6 +40,7 @@ class sWTRunnableProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.swt.SWTRunnableProcessor"
   end
 let () = java_register_constructor "SWTRunnableProcessor" (fun arguments -> Obj.repr (new sWTRunnableProcessor (Obj.obj arguments)))
 

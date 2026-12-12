@@ -34,6 +34,7 @@ class abPathUtil () =
         nO_ABPATH <- ((AbPath.createAbPath ()) :> AbPath.abPath);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.path.AbPathUtil"
   end
 let () = java_register_constructor "AbPathUtil" (fun arguments -> Obj.repr (new abPathUtil (Obj.obj arguments)))
 

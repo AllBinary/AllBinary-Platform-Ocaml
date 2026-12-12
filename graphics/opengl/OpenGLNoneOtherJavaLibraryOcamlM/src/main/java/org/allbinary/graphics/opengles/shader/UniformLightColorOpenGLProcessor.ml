@@ -39,6 +39,7 @@ class uniformLightColorOpenGLProcessor (_shaderComposite, (_handleIndex : int)) 
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.UniformLightColorOpenGLProcessor"
   end
 let () = java_register_constructor "UniformLightColorOpenGLProcessor" (fun arguments -> Obj.repr (new uniformLightColorOpenGLProcessor (Obj.obj arguments)))
 

@@ -71,6 +71,7 @@ class mouseStrings () =
         mOUSE_MOVED_LABEL <- ("MouseMoved" ^ (CommonSeps.getInstance ())#cOLON_SEP);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.MouseStrings"
   end
 let () = java_register_constructor "MouseStrings" (fun arguments -> Obj.repr (new mouseStrings (Obj.obj arguments)))
 

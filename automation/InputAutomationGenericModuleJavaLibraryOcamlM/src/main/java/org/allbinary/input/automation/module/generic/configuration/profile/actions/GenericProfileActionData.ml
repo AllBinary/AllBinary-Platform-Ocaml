@@ -36,6 +36,7 @@ class genericProfileActionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData"
   end
 let () = java_register_constructor "GenericProfileActionData" (fun arguments -> Obj.repr (new genericProfileActionData (Obj.obj arguments)))
 

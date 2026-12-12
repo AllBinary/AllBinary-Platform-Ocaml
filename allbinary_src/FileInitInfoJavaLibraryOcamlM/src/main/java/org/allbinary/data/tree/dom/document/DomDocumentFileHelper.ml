@@ -74,6 +74,7 @@ class domDocumentFileHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.document.DomDocumentFileHelper"
   end
 let () = java_register_constructor "DomDocumentFileHelper" (fun arguments -> Obj.repr (new domDocumentFileHelper (Obj.obj arguments)))
 

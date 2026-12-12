@@ -46,6 +46,7 @@ class collisionTypeFactory () =
         cOLLISION <- ((new CollisionType.collisionType ("Collision")) :> CollisionType.collisionType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollisionTypeFactory"
   end
 let () = java_register_constructor "CollisionTypeFactory" (fun arguments -> Obj.repr (new collisionTypeFactory (Obj.obj arguments)))
 

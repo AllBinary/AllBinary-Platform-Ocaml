@@ -47,6 +47,7 @@ class postGameCommandFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.PostGameCommandFactory"
   end
 let () = java_register_constructor "PostGameCommandFactory" (fun arguments -> Obj.repr (new postGameCommandFactory (Obj.obj arguments)))
 

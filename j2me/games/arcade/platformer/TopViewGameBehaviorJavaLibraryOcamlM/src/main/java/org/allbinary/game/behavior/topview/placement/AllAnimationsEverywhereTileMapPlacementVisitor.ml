@@ -46,6 +46,7 @@ class allAnimationsEverywhereTileMapPlacementVisitor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.placement.AllAnimationsEverywhereTileMapPlacementVisitor"
   end
 let () = java_register_constructor "AllAnimationsEverywhereTileMapPlacementVisitor" (fun arguments -> Obj.repr (new allAnimationsEverywhereTileMapPlacementVisitor (Obj.obj arguments)))
 

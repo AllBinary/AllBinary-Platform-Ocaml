@@ -233,6 +233,7 @@ class inventoryEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryEntity" (fun arguments -> Obj.repr (new inventoryEntity (Obj.obj arguments)))
 

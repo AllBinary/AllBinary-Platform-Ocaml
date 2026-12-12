@@ -106,16 +106,13 @@ class helpPaintable ((title_arg : string), (_backgroundBasicColor : BasicColor.b
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         anchor <- (Anchor.get_tOP_LEFT ());
-        ();
         inputInfo <- ((StringUtil.getInstance ())#getArrayInstance ());
-        ();
-        titleBeginWidth <- 0;
         beginWidthArray <- (NullUtil.getInstance ())#nULL_INT_ARRAY;
-        charHeight <- 0;
         ();
         title <- title_arg;
         basicColor <- basicColor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.help.HelpPaintable"
   end
 let () = java_register_constructor "HelpPaintable" (fun arguments -> Obj.repr (new helpPaintable (Obj.obj arguments)))
 

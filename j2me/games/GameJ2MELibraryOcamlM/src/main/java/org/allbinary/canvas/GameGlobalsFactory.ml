@@ -44,6 +44,7 @@ class gameGlobalsFactory () =
         point <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.GameGlobalsFactory"
   end
 let () = java_register_constructor "GameGlobalsFactory" (fun arguments -> Obj.repr (new gameGlobalsFactory (Obj.obj arguments)))
 

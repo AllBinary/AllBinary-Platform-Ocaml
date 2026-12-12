@@ -72,6 +72,7 @@ class imageModifierUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageModifierUtil"
   end
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 

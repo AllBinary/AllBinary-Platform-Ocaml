@@ -64,9 +64,9 @@ class mirrorMotionGestureEventUtil () =
     initializer
       begin
         ();
-        ();
         motionEventCircularPool <- (MotionEventCircularPool.createPool (2147483647))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil"
   end
 let () = java_register_constructor "MirrorMotionGestureEventUtil" (fun arguments -> Obj.repr (new mirrorMotionGestureEventUtil (Obj.obj arguments)))
 

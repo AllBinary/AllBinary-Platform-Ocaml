@@ -146,7 +146,7 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         ignore ((Obj.magic logUtil)#putF (("Path: " ^ !path), (Obj.magic self), "getJarModuleFileBasicArrayList"));
         let file : java_file ref = ref (((new java_file (Obj.repr (!path))) :> java_file)) in ();
         ignore ((Obj.magic logUtil)#putF (((("File: " ^ ((!file)#getAbsolutePath ())) ^ " isDirectory: ") ^ java_string_of (Obj.repr (((!file)#isDirectory ())))), (Obj.magic self), "getJarModuleFileBasicArrayList"));
-        (Obj.magic (((SubDirectory.getInstance ())#search ((Obj.magic !jarFileFilter), (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!file))))))))
+        (Obj.magic (((SubDirectory.getInstance ())#search_j2_FileFilter_AbFile ((Obj.magic !jarFileFilter), (Obj.magic (java_call_static "FileWrapperUtil.wrapFile" (Obj.repr (!file))))))))
         end
     
 
@@ -235,12 +235,10 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        running <- false;
-        ();
-        ();
         inputAutomationBundleActivator <- Obj.repr (inputAutomationBundleActivator_arg);
         fileBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationNewBundleRunnable" (fun arguments -> Obj.repr (new inputAutomationNewBundleRunnable (Obj.obj arguments)))
 

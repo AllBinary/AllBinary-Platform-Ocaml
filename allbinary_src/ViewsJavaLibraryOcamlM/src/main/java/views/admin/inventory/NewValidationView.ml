@@ -71,6 +71,7 @@ class newValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         (* super(...) is the inherit clause *) ();
         (self#set_itemInterface) (Obj.magic ((Obj.magic (new BasicItem.basicItem ()))))
       end
+    method jvmBinaryClassName () = "views.admin.inventory.NewValidationView"
   end
 let () = java_register_constructor "NewValidationView" (fun arguments -> Obj.repr (new newValidationView (Obj.obj arguments)))
 

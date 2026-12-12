@@ -57,9 +57,9 @@ class scoreable ((points_arg : int)) =
     initializer
       begin
         ();
-        ();
         points <- points_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.Scoreable"
   end
 let () = java_register_constructor "Scoreable" (fun arguments -> Obj.repr (new scoreable (Obj.obj arguments)))
 

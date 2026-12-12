@@ -70,6 +70,7 @@ class basicCryptUtil () =
         xML_START <- "<?xml";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.init.crypt.jcehelper.BasicCryptUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicCryptUtil" (fun arguments -> Obj.repr (new basicCryptUtil (Obj.obj arguments)))
 

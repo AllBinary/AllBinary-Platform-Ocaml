@@ -28,9 +28,11 @@ let get_index () = !index
 let set_index value' = index := value'
 let () = java_register_static "AllMotionRecognizer.get_index" (fun _ -> Obj.repr (get_index ()))
 let () = java_register_static "AllMotionRecognizer.set_index" (fun value' -> set_index (Obj.obj value'); Obj.repr ())
-let pointCircularPool : GPointCircularPool.gPointCircularPool = ((new GPointCircularPool.gPointCircularPool (40)) :> GPointCircularPool.gPointCircularPool)
-let get_pointCircularPool () = pointCircularPool
+let pointCircularPool_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_pointCircularPool : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !pointCircularPool_cell with Lazy.Undefined -> java_null)
+let set_pointCircularPool value' = pointCircularPool_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "AllMotionRecognizer.get_pointCircularPool" (fun _ -> Obj.repr (get_pointCircularPool ()))
+let () = java_register_static "AllMotionRecognizer.set_pointCircularPool" (fun value' -> set_pointCircularPool value'; Obj.repr ())
 class allMotionRecognizer () =
   object
     inherit MotionRecognizer.motionRecognizer ()
@@ -64,7 +66,7 @@ class allMotionRecognizer () =
             touchButtonProcessing <- true
         end;
         if (not touchButtonProcessing) then begin
-            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
             ignore ((!point)#setX (x));
             ignore ((!point)#setY (y));
             ignore (motionGestureRecognizer#processPressedMotionEvent (!point, deviceId, modifiers))
@@ -78,7 +80,7 @@ class allMotionRecognizer () =
             ()
         end;
         if (not touchButtonProcessing) then begin
-            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
             ignore ((!point)#setX (x));
             ignore ((!point)#setY (y));
             ignore (motionGestureRecognizer#processReleasedMotionEvent (!point, deviceId, modifiers))
@@ -95,7 +97,7 @@ class allMotionRecognizer () =
             ignore (touchButtonRecognizer#pressTouchButtonInput (x, y, deviceId))
         end;
         if (not touchButtonProcessing) then begin
-            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
             ignore ((!point)#setX (x));
             ignore ((!point)#setY (y));
             ignore (motionGestureRecognizer#processDraggedMotionEvent (!point, deviceId, modifiers))
@@ -108,7 +110,7 @@ class allMotionRecognizer () =
         if ((x <> lastX) || (y <> lastY)) then begin
             lastX <- x;
             lastY <- y;
-            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+            let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
             ignore ((!point)#setX (x));
             ignore ((!point)#setY (y));
             ignore (motionGestureRecognizer#processMovedMotionEvent (!point, deviceId, modifiers))
@@ -118,7 +120,7 @@ class allMotionRecognizer () =
 
     method processScrolledMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
-        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
         ignore ((!point)#setX (x));
         ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processScrolledMotionEvent (!point, deviceId, modifiers))
@@ -133,18 +135,16 @@ class allMotionRecognizer () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         touchButtonProcessing <- false;
-        ();
-        ();
-        lastX <- 0;
-        lastY <- 0;
         ();
         id <- (let value = !index in index := !index + 1; value);
         motionGestureRecognizer <- (new MotionGestureRecognizer.motionGestureRecognizer (id));
         touchButtonRecognizer <- (new TouchButtonRecognizer.touchButtonRecognizer ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.AllMotionRecognizer"
   end [@@warning "-20"]
 let () = java_register_constructor "AllMotionRecognizer" (fun arguments -> Obj.repr (new allMotionRecognizer (Obj.obj arguments)))
+
+let () = pointCircularPool_cell := lazy (Obj.repr ((new GPointCircularPool.gPointCircularPool (40))))
 
 

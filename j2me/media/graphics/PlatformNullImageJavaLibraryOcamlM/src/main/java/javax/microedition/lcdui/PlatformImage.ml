@@ -91,6 +91,7 @@ class platformImage () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.PlatformImage"
   end
 let () = java_register_constructor "PlatformImage" (fun arguments -> Obj.repr (new platformImage (Obj.obj arguments)))
 

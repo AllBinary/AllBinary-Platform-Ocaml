@@ -71,15 +71,13 @@ class motionRectangles ((name_arg : string), (imageComparisonResult_arg : ImageC
 
     initializer
       begin
-        ();
-        rectangleVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        imageComparisonResult <- ((Obj.magic 0) :> ImageComparisonResult.imageComparisonResult);
         mAX_PIXEL_DISTANCE_THRESHOLD <- 2;
         ();
         name <- name_arg;
         (self#setImageComparisonResult (imageComparisonResult_arg));
         (self#setVector ((new BasicArrayListD.basicArrayListD ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectangles"
   end
 let () = java_register_constructor "MotionRectangles" (fun arguments -> Obj.repr (new motionRectangles (Obj.obj arguments)))
 

@@ -27,6 +27,7 @@ class inventoryData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.InventoryData"
   end
 let () = java_register_constructor "InventoryData" (fun arguments -> Obj.repr (new inventoryData (Obj.obj arguments)))
 

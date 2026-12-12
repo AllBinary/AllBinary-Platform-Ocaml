@@ -43,11 +43,10 @@ class raceTrackFrictionProperties ((roadFriction : int), (groundFriction : int))
     initializer
       begin
         ();
-        ();
-        ();
         rOAD_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - roadFriction);
         gROUND_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - groundFriction)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackFrictionProperties"
   end
 let () = java_register_constructor "RaceTrackFrictionProperties" (fun arguments -> Obj.repr (new raceTrackFrictionProperties (Obj.obj arguments)))
 

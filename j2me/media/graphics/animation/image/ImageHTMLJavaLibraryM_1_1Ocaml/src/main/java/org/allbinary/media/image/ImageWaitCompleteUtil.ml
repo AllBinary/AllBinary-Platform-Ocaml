@@ -94,6 +94,7 @@ class imageWaitCompleteUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageWaitCompleteUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageWaitCompleteUtil" (fun arguments -> Obj.repr (new imageWaitCompleteUtil (Obj.obj arguments)))
 

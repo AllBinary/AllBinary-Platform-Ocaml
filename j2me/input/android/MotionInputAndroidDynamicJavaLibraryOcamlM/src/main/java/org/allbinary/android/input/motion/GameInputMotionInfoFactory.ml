@@ -42,6 +42,7 @@ class gameInputMotionInfoFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.GameInputMotionInfoFactory"
   end
 let () = java_register_constructor "GameInputMotionInfoFactory" (fun arguments -> Obj.repr (new gameInputMotionInfoFactory (Obj.obj arguments)))
 

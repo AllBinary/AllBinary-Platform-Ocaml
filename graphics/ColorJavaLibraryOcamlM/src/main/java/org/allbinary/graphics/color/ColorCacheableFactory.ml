@@ -36,6 +36,7 @@ class colorCacheableFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorCacheableFactory"
   end
 let () = java_register_constructor "ColorCacheableFactory" (fun arguments -> Obj.repr (new colorCacheableFactory (Obj.obj arguments)))
 

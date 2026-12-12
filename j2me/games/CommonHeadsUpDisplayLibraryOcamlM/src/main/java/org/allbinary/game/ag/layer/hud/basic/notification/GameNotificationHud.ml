@@ -92,6 +92,7 @@ class gameNotificationHud ((location_arg : int), (direction_arg : int), (bufferZ
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud"
   end
 let () = java_register_constructor "GameNotificationHud" (fun arguments -> Obj.repr (new gameNotificationHud (Obj.obj arguments)))
 

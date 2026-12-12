@@ -50,9 +50,9 @@ class hudCapital ((moneyGraphic : NumberStringHud.numberStringHud)) =
     initializer
       begin
         ();
-        ();
         capitalGraphic <- moneyGraphic
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.capital.HudCapital"
   end
 let () = java_register_constructor "HudCapital" (fun arguments -> Obj.repr (new hudCapital (Obj.obj arguments)))
 

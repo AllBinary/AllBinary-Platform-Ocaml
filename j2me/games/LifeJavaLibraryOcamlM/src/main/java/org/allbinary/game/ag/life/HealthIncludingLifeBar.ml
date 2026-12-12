@@ -66,10 +66,6 @@ class healthIncludingLifeBar ((layerInterface : AllBinaryLayer.allBinaryLayer), 
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         allbinaryLayer <- layerInterface;
         animationInterface <- animationInterface_arg;
         life <- life_arg;
@@ -77,6 +73,7 @@ class healthIncludingLifeBar ((layerInterface : AllBinaryLayer.allBinaryLayer), 
         ignore (healthInterface#addListener ((Obj.magic self)));
         (self#onHealthChange ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.life.HealthIncludingLifeBar"
   end
 let () = java_register_constructor "HealthIncludingLifeBar" (fun arguments -> Obj.repr (new healthIncludingLifeBar (Obj.obj arguments)))
 

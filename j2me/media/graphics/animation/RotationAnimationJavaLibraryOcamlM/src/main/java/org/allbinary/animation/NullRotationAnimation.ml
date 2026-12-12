@@ -23,6 +23,7 @@ class nullRotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (circularInd
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullRotationAnimation"
   end
 let () = java_register_constructor "NullRotationAnimation" (fun arguments -> Obj.repr (new nullRotationAnimation (Obj.obj arguments)))
 

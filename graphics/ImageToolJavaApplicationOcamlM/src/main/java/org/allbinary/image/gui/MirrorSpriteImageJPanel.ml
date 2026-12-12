@@ -227,23 +227,12 @@ class mirrorSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.im
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         ();
-        result <- (Obj.repr (Obj.magic 0));
-        generateJButton <- (Obj.repr (Obj.magic 0));
-        horizontalJCheckBox <- (Obj.repr (Obj.magic 0));
-        imageHeightIsFrameSizeJCheckBox <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLayeredPane1 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jPanel2 <- (Obj.repr (Obj.magic 0));
-        jPanel3 <- (Obj.repr (Obj.magic 0));
-        verticleJCheckBox <- (Obj.repr (Obj.magic 0));
-        writeOverOriginalJCheckBox <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic logUtil)#putF ("Starting", (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.MirrorSpriteImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "MirrorSpriteImageJPanel" (fun arguments -> Obj.repr (new mirrorSpriteImageJPanel (Obj.obj arguments)))
 

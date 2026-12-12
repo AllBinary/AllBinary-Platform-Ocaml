@@ -91,11 +91,10 @@ class billingAddressView ((transformInfoInterface_arg : TransformInfoInterface.t
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())))
       end
+    method jvmBinaryClassName () = "views.generic.address.billing.BillingAddressView"
   end [@@warning "-20"]
 let () = java_register_constructor "BillingAddressView" (fun arguments -> Obj.repr (new billingAddressView (Obj.obj arguments)))
 

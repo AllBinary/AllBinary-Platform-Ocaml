@@ -47,9 +47,9 @@ class storeThemeCategoriesView ((categoryInterface_arg : StoreThemeCategoryInter
     initializer
       begin
         ();
-        ();
         categoryInterface <- categoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.StoreThemeCategoriesView"
   end
 let () = java_register_constructor "StoreThemeCategoriesView" (fun arguments -> Obj.repr (new storeThemeCategoriesView (Obj.obj arguments)))
 

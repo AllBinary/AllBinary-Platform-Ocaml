@@ -154,8 +154,6 @@ class imageActionScriptOutput () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         saved <- false;
         display <- false;
-        imageTypes <- ((Obj.magic 0) :> ImageTypes.imageTypes);
-        ();
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
@@ -164,6 +162,7 @@ class imageActionScriptOutput () =
         actionScriptOutputJPanel <- (new ImageActionScriptOutputJPanel.imageActionScriptOutputJPanel ((Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_imageActionScriptOutput_1 (jself : Obj.t) (node) : unit =
@@ -177,10 +176,10 @@ let jinit_imageActionScriptOutput_1 (jself : Obj.t) (node) : unit =
                 let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
                 if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_sAVE ()))) == 0) then begin
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
-                    (self#setSaved ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
+                    (self#setSaved (!booleanString))
                 end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_dISPLAY ()))) == 0) then begin
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
-                    (self#setSaved ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
+                    (self#setSaved (!booleanString))
                 end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPES ()))) == 0) then begin
                     (self#setImageTypes ((ImageTypes.new_imageTypes_1 ((Obj.magic !childNode)))))
                 end else begin

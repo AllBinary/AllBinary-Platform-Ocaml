@@ -46,6 +46,7 @@ class paramsUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.ParamsUtil"
   end
 let () = java_register_constructor "ParamsUtil" (fun arguments -> Obj.repr (new paramsUtil (Obj.obj arguments)))
 

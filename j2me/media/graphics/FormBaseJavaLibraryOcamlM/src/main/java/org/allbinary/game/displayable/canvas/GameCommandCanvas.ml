@@ -332,18 +332,13 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
       begin
         repaintProcessor <- (((ScreenRepaintProcessorFactory.getInstance ())#create ((Obj.magic self))) :> Processor.processor);
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
-        ();
-        ();
         inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameKeyFactory <- ((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory);
         gameKeyEventFactory <- ((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory);
         downGameKeyEventHandler <- ((DownGameKeyEventHandler.getInstance ()) :> DownGameKeyEventHandler.downGameKeyEventHandler);
         upGameKeyEventHandler <- ((UpGameKeyEventHandler.getInstance ()) :> UpGameKeyEventHandler.upGameKeyEventHandler);
-        ();
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
-        ();
-        ();
         menuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
         menuPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         menuForm <- ((PaintableForm.getNullPaintableForm ()) :> PaintableForm.paintableForm);
@@ -366,6 +361,7 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
             end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameCommandCanvas"
   end
 let () = java_register_constructor "GameCommandCanvas" (fun arguments -> Obj.repr (new gameCommandCanvas (Obj.obj arguments)))
 

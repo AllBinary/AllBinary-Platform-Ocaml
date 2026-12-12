@@ -45,6 +45,7 @@ class scrolledMotionGesturesHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler"
   end
 let () = java_register_constructor "ScrolledMotionGesturesHandler" (fun arguments -> Obj.repr (new scrolledMotionGesturesHandler (Obj.obj arguments)))
 

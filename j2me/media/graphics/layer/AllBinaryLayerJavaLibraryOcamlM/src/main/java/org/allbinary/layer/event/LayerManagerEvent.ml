@@ -62,10 +62,10 @@ class layerManagerEvent ((layerManager : LayerManager.layerManager), (crud_arg :
       begin
         layerInterface <- ((AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()) :> AllBinaryLayer.allBinaryLayer);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         crud <- crud_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.event.LayerManagerEvent"
   end
 let () = java_register_constructor "LayerManagerEvent" (fun arguments -> Obj.repr (new layerManagerEvent (Obj.obj arguments)))
 

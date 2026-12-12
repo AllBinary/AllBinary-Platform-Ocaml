@@ -57,6 +57,7 @@ class scrollOverXImmediateYStopAI ((ownerLayerInterface_arg : AllBinaryLayer.all
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ScrollOverXImmediateYStopAI"
   end
 let () = java_register_constructor "ScrollOverXImmediateYStopAI" (fun arguments -> Obj.repr (new scrollOverXImmediateYStopAI (Obj.obj arguments)))
 

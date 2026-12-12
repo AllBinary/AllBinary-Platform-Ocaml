@@ -84,10 +84,10 @@ class titleBodyCustomizerView ((transformInfoInterface_arg : TransformInfoInterf
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        titleBody <- ((Obj.magic 0) :> TitleBodyValidation.titleBodyValidation);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView"
   end [@@warning "-20"]
 let () = java_register_constructor "TitleBodyCustomizerView" (fun arguments -> Obj.repr (new titleBodyCustomizerView (Obj.obj arguments)))
 

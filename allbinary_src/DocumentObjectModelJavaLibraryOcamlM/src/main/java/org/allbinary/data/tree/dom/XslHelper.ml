@@ -187,6 +187,7 @@ class xslHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.XslHelper"
   end
 let () = java_register_constructor "XslHelper" (fun arguments -> Obj.repr (new xslHelper (Obj.obj arguments)))
 

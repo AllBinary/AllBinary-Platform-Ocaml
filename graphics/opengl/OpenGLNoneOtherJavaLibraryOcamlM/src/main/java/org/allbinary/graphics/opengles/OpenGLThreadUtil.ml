@@ -34,6 +34,7 @@ class openGLThreadUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLThreadUtil"
   end
 let () = java_register_constructor "OpenGLThreadUtil" (fun arguments -> Obj.repr (new openGLThreadUtil (Obj.obj arguments)))
 

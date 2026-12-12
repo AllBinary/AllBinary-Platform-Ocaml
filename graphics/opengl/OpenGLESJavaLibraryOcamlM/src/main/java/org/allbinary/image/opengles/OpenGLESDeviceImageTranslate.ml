@@ -59,6 +59,7 @@ class openGLESDeviceImageTranslate () =
         translateY2 <- 0.;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESDeviceImageTranslate"
   end
 let () = java_register_constructor "OpenGLESDeviceImageTranslate" (fun arguments -> Obj.repr (new openGLESDeviceImageTranslate (Obj.obj arguments)))
 

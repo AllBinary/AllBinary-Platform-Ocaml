@@ -35,34 +35,34 @@ class timeUtil () =
 
     method setCalendar ((calendar_arg : java_calendar), (yearString : string), (monthString : string), (dayString : string), (hourString : string)) : unit =
         begin
-        let year : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (yearString))))) in ();
-        let month : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (monthString))))) in ();
-        let day : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (dayString))))) in ();
-        let hour : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (hourString))))) in ();
+        let year : int ref = ref (yearString) in ();
+        let month : int ref = ref (monthString) in ();
+        let day : int ref = ref (dayString) in ();
+        let hour : int ref = ref (hourString) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, 0))
         end
     
 
     method setCalendarWithTime ((calendar_arg : java_calendar), (yearString : string), (monthString : string), (dayString : string), (hourString : string), (minuteString : string), (secondString : string)) : unit =
         begin
-        let year : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (yearString))))) in ();
-        let month : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (monthString))))) in ();
-        let day : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (dayString))))) in ();
-        let hour : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (hourString))))) in ();
-        let minute : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (minuteString))))) in ();
-        let second : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (secondString))))) in ();
+        let year : int ref = ref (yearString) in ();
+        let month : int ref = ref (monthString) in ();
+        let day : int ref = ref (dayString) in ();
+        let hour : int ref = ref (hourString) in ();
+        let minute : int ref = ref (minuteString) in ();
+        let second : int ref = ref (secondString) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, !minute, !second))
         end
     
 
     method setExpirationCalendar ((calendar_arg : java_calendar), (yearsString : string), (monthsString : string), (daysString : string), (hoursString : string), (minutesString : string), (secondsString : string)) : unit =
         begin
-        let year : int ref = ref (((calendar_arg#get (java_calendar_YEAR)) + (Obj.obj (java_new "Integer" (Obj.repr (yearsString)))))) in ();
-        let month : int ref = ref (((calendar_arg#get (java_calendar_MONTH)) + (Obj.obj (java_new "Integer" (Obj.repr (monthsString)))))) in ();
-        let day : int ref = ref (((calendar_arg#get (java_calendar_DAY_OF_MONTH)) + (Obj.obj (java_new "Integer" (Obj.repr (daysString)))))) in ();
-        let hour : int ref = ref (((calendar_arg#get (java_calendar_HOUR)) + (Obj.obj (java_new "Integer" (Obj.repr (hoursString)))))) in ();
-        let minute : int ref = ref (((calendar_arg#get (java_calendar_MINUTE)) + (Obj.obj (java_new "Integer" (Obj.repr (minutesString)))))) in ();
-        let second : int ref = ref (((calendar_arg#get (java_calendar_SECOND)) + (Obj.obj (java_new "Integer" (Obj.repr (secondsString)))))) in ();
+        let year : int ref = ref (((calendar_arg#get (java_calendar_YEAR)) + yearsString)) in ();
+        let month : int ref = ref (((calendar_arg#get (java_calendar_MONTH)) + monthsString)) in ();
+        let day : int ref = ref (((calendar_arg#get (java_calendar_DAY_OF_MONTH)) + daysString)) in ();
+        let hour : int ref = ref (((calendar_arg#get (java_calendar_HOUR)) + hoursString)) in ();
+        let minute : int ref = ref (((calendar_arg#get (java_calendar_MINUTE)) + minutesString)) in ();
+        let second : int ref = ref (((calendar_arg#get (java_calendar_SECOND)) + secondsString)) in ();
         ignore (calendar_arg#set (!year, !month, !day, !hour, !minute, !second))
         end
     
@@ -79,6 +79,7 @@ class timeUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeUtil"
   end
 let () = java_register_constructor "TimeUtil" (fun arguments -> Obj.repr (new timeUtil (Obj.obj arguments)))
 

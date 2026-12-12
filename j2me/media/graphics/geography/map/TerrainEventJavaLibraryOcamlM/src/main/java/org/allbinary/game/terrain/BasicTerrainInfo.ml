@@ -48,12 +48,12 @@ class basicTerrainInfo ((angle_arg : Angle.angle)) =
     initializer
       begin
         ();
-        ();
         angle <- angle_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.BasicTerrainInfo"
   end
 let () = java_register_constructor "BasicTerrainInfo" (fun arguments -> Obj.repr (new basicTerrainInfo (Obj.obj arguments)))
 
-let () = nULL_BASIC_TERRAIN_INFO_cell := lazy (Obj.repr ((new basicTerrainInfo ((AngleFactory.getInstance ())#nOT_ANGLE))))
+let () = nULL_BASIC_TERRAIN_INFO_cell := lazy (Obj.repr ((new basicTerrainInfo (((AngleFactory.getInstance ())#nOT_ANGLE : NamedAngle.namedAngle :> Angle.angle)))))
 
 

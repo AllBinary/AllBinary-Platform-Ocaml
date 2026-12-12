@@ -45,7 +45,7 @@ class deleteCloud () =
                 ignore ((!stringBuffer)#append (prePath));
                 let path : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
                 let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!path)))))) in ();
-                let fileBasicArrayList : BasicArrayList.basicArrayList ref = ref ((((Directory.getInstance ())#search ((Obj.magic !file), true)) :> BasicArrayList.basicArrayList)) in ();
+                let fileBasicArrayList : BasicArrayList.basicArrayList ref = ref ((((Directory.getInstance ())#search_j2_AbFile_boolean ((Obj.magic !file), true)) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref (((!fileBasicArrayList)#size ())) in ();
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append ("Searched: "));
@@ -89,6 +89,7 @@ class deleteCloud () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.DeleteCloud"
   end [@@warning "-20"]
 let () = java_register_constructor "DeleteCloud" (fun arguments -> Obj.repr (new deleteCloud (Obj.obj arguments)))
 

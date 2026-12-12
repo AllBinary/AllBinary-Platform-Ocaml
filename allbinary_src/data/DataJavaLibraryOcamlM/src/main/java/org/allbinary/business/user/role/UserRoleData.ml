@@ -29,6 +29,7 @@ class userRoleData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.UserRoleData"
   end
 let () = java_register_constructor "UserRoleData" (fun arguments -> Obj.repr (new userRoleData (Obj.obj arguments)))
 

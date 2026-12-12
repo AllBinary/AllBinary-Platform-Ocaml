@@ -192,9 +192,9 @@ class paymentGatewayData ((value : string)) =
     initializer
       begin
         ();
-        ();
         key <- value
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData"
   end
 let () = java_register_constructor "PaymentGatewayData" (fun arguments -> Obj.repr (new paymentGatewayData (Obj.obj arguments)))
 

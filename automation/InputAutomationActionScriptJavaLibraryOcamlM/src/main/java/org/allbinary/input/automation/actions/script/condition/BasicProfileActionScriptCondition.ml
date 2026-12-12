@@ -280,14 +280,13 @@ class basicProfileActionScriptCondition ((label : string)) =
       begin
         let jskip = !jskip_basicProfileActionScriptCondition in jskip_basicProfileActionScriptCondition := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        profileActionProcessorInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        profileActionConditionInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         (self#init ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicProfileActionScriptCondition_2 (jself : Obj.t) ((label : string), node) : unit =

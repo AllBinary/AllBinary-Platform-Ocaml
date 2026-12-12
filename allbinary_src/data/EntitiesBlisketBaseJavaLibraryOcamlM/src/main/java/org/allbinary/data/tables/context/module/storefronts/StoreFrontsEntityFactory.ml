@@ -54,6 +54,7 @@ class storeFrontsEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontsEntityFactory" (fun arguments -> Obj.repr (new storeFrontsEntityFactory (Obj.obj arguments)))
 

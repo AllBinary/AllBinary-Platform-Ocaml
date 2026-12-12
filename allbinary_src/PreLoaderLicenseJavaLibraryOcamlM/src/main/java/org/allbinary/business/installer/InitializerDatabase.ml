@@ -278,17 +278,11 @@ class initializerDatabase () =
       begin
         let jskip = !jskip_initializerDatabase in jskip_initializerDatabase := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        adminDbUserName <- "";
-        adminDbPassword <- "";
-        adminJdbcDriver <- "";
-        adminSchema <- "";
-        adminServer <- "";
-        adminPort <- "";
-        initDb <- ((Obj.magic 0) :> DynamicInitDb.dynamicInitDb);
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.InitializerDatabase"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_initializerDatabase_2_AbeClientInformationInterface_Map (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), map) : unit =
@@ -301,7 +295,7 @@ let jinit_initializerDatabase_2_AbeClientInformationInterface_Map (jself : Obj.t
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));
             ignore ((!stringBuffer)#append (!key));
@@ -326,7 +320,7 @@ let new_initializerDatabase_2_AbeClientInformationInterface_Map ((abeClientInfor
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));
             ignore ((!stringBuffer)#append (!key));

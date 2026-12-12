@@ -40,6 +40,7 @@ class mediaTypeData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.MediaTypeData"
   end
 let () = java_register_constructor "MediaTypeData" (fun arguments -> Obj.repr (new mediaTypeData (Obj.obj arguments)))
 

@@ -45,6 +45,7 @@ class contextConfigurationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationData"
   end
 let () = java_register_constructor "ContextConfigurationData" (fun arguments -> Obj.repr (new contextConfigurationData (Obj.obj arguments)))
 

@@ -74,6 +74,7 @@ class inputAutomationRobotOSGIServiceVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.osgi.InputAutomationRobotOSGIServiceVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationRobotOSGIServiceVisitor" (fun arguments -> Obj.repr (new inputAutomationRobotOSGIServiceVisitor (Obj.obj arguments)))
 

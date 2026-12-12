@@ -301,15 +301,8 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
       begin
         inputProcessorArray <- (Array.make ((InputFactory.getInstance ())#mAX) (Obj.magic 0));
         removeInputProcessorArray <- (Array.make ((InputFactory.getInstance ())#mAX) (Obj.magic 0));
-        ();
         isSingleKeyProcessing <- (((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS)) || ((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_PRESS)));
-        ();
         motionGestureInputList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ();
-        ();
-        ();
-        ();
-        ();
         selectedRtsFormInput <- ((NullRTSFormInputFactory.getInstance ()) :> RTSFormInput.rTSFormInput);
         ();
         (* super(...) is the inherit clause *) ();
@@ -327,6 +320,7 @@ class rTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCan
         scrollPlayerGameInput <- (new ScrollMapPlayerGameInput.scrollMapPlayerGameInput (!geographicMapInterface, inputList, playerInputId_arg));
         layerPositionFinderInterface <- layerPositionFinderInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSPlayerGameInput"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSPlayerGameInput" (fun arguments -> Obj.repr (new rTSPlayerGameInput (Obj.obj arguments)))
 

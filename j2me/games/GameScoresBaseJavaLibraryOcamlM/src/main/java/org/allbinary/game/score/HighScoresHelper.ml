@@ -76,6 +76,7 @@ class highScoresHelper () =
         lastIndex <- (- 1);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresHelper"
   end
 let () = java_register_constructor "HighScoresHelper" (fun arguments -> Obj.repr (new highScoresHelper (Obj.obj arguments)))
 

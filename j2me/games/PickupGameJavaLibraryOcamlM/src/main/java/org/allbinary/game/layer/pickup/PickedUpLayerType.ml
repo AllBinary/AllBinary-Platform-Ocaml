@@ -33,9 +33,9 @@ class pickedUpLayerType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickedUpLayerType"
   end
 let () = java_register_constructor "PickedUpLayerType" (fun arguments -> Obj.repr (new pickedUpLayerType (Obj.obj arguments)))
 

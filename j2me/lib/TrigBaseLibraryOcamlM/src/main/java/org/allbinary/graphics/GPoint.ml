@@ -103,13 +103,11 @@ class gPoint ((x_arg : int), (y_arg : int), (z_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         x <- x_arg;
         y <- y_arg;
         z <- z_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.GPoint"
   end
 let () = java_register_constructor "GPoint" (fun arguments -> Obj.repr (new gPoint (Obj.obj arguments)))
 

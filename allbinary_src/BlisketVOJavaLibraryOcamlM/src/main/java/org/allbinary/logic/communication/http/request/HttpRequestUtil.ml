@@ -56,6 +56,7 @@ class httpRequestUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.HttpRequestUtil"
   end
 let () = java_register_constructor "HttpRequestUtil" (fun arguments -> Obj.repr (new httpRequestUtil (Obj.obj arguments)))
 

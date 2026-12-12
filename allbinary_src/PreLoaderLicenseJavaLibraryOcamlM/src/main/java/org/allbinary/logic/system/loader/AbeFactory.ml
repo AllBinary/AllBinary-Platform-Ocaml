@@ -133,6 +133,7 @@ class abeFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.AbeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeFactory" (fun arguments -> Obj.repr (new abeFactory (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class htmlHiddenInput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlHiddenInput"
   end
 let () = java_register_constructor "HtmlHiddenInput" (fun arguments -> Obj.repr (new htmlHiddenInput (Obj.obj arguments)))
 

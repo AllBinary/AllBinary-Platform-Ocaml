@@ -43,6 +43,7 @@ class openGLGLUUtils () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.platform.opengl.OpenGLGLUUtils"
   end
 let () = java_register_constructor "OpenGLGLUUtils" (fun arguments -> Obj.repr (new openGLGLUUtils (Obj.obj arguments)))
 

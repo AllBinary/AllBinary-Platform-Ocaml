@@ -42,6 +42,7 @@ class playerTypesFactory () =
         pLAYER_TYPE_THREE <- ((new PlayerType.playerType ("Player Type Three", 2)) :> PlayerType.playerType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.PlayerTypesFactory"
   end
 let () = java_register_constructor "PlayerTypesFactory" (fun arguments -> Obj.repr (new playerTypesFactory (Obj.obj arguments)))
 

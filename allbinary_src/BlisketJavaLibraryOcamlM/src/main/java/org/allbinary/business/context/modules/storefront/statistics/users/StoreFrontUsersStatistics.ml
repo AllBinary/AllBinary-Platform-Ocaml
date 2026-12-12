@@ -44,9 +44,9 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
         begin
         let numberOfUsersForRoleLong : int ref = ref ((Obj.magic (totalUsersByRoleHashMap#get ((Obj.magic userRole))))) in ();
         if ((Obj.repr (!numberOfUsersForRoleLong)) == (Obj.repr ((Obj.magic 0)))) then begin
-            numberOfUsersForRoleLong := (Obj.obj (java_new "Long" (Obj.repr (0))))
+            numberOfUsersForRoleLong := 0
         end;
-        (Obj.obj (java_new "Long" (Obj.repr (((!numberOfUsersForRoleLong) + 1)))))
+        ((!numberOfUsersForRoleLong) + 1)
         end [@@warning "-20"]
     
 
@@ -94,12 +94,10 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
     initializer
       begin
         ();
-        ();
-        ();
         totalUsersByRoleHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
         let userVector : BasicArrayList.basicArrayList ref = ref ((((!userEntityInterface)#getCustomers ()) :> BasicArrayList.basicArrayList)) in ();
-        totalNumberOfUsers <- (Obj.obj (java_new "Long" (Obj.repr (((!userVector)#size ())))));
+        totalNumberOfUsers <- ((!userVector)#size ());
         let size : int ref = ref (((!userVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let userInterface : UserInterface.userInterface ref = ref (((Obj.magic ((!userVector)#get (index))) :> UserInterface.userInterface)) in ();
@@ -108,6 +106,7 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
             ignore (totalUsersByRoleHashMap#put (!nextUserRole, !currentNumberOfUsersForRole))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics"
   end
 let () = java_register_constructor "StoreFrontUsersStatistics" (fun arguments -> Obj.repr (new storeFrontUsersStatistics (Obj.obj arguments)))
 

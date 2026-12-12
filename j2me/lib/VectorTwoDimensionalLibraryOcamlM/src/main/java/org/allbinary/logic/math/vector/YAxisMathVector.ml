@@ -43,6 +43,7 @@ class yAxisMathVector ((magnitudeBasicDecimal_arg : BasicDecimal.basicDecimal), 
         (* super(...) is the inherit clause *) ();
         (self#calculate ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.vector.YAxisMathVector"
   end
 let () = java_register_constructor "YAxisMathVector" (fun arguments -> Obj.repr (new yAxisMathVector (Obj.obj arguments)))
 

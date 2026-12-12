@@ -31,6 +31,7 @@ class analogControllerVisitor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.AnalogControllerVisitor"
   end
 let () = java_register_constructor "AnalogControllerVisitor" (fun arguments -> Obj.repr (new analogControllerVisitor (Obj.obj arguments)))
 

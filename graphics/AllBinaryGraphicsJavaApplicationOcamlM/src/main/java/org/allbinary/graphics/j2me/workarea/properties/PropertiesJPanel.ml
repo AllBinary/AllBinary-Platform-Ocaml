@@ -130,22 +130,10 @@ class propertiesJPanel () =
 
     initializer
       begin
-        rotateJButton <- (Obj.repr (Obj.magic 0));
-        copyVerticalJButton <- (Obj.repr (Obj.magic 0));
-        leftJButton <- (Obj.repr (Obj.magic 0));
-        rotateJPanel <- (Obj.repr (Obj.magic 0));
-        angleJTextField <- (Obj.repr (Obj.magic 0));
-        workAreaPropertiesJPanel <- (Obj.repr (Obj.magic 0));
-        modifierJPanel <- (Obj.repr (Obj.magic 0));
-        upJButton <- (Obj.repr (Obj.magic 0));
-        jPanel8 <- (Obj.repr (Obj.magic 0));
-        downJButton <- (Obj.repr (Obj.magic 0));
-        jPanel7 <- (Obj.repr (Obj.magic 0));
-        rightJButton <- (Obj.repr (Obj.magic 0));
-        copyHorizontalJButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "PropertiesJPanel" (fun arguments -> Obj.repr (new propertiesJPanel (Obj.obj arguments)))
 

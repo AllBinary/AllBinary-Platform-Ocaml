@@ -37,6 +37,7 @@ class nullRotationAnimation2 () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullRotationAnimation2"
   end
 let () = java_register_constructor "NullRotationAnimation2" (fun arguments -> Obj.repr (new nullRotationAnimation2 (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class analogInputBuilder () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.AnalogInputBuilder"
   end
 let () = java_register_constructor "AnalogInputBuilder" (fun arguments -> Obj.repr (new analogInputBuilder (Obj.obj arguments)))
 

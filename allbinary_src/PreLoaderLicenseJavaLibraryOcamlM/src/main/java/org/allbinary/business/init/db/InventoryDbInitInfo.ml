@@ -36,6 +36,7 @@ class inventoryDbInitInfo () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.InventoryDbInitInfo"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_inventoryDbInitInfo_1 (jself : Obj.t) ((read : bool)) : unit =

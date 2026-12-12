@@ -268,22 +268,13 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
       begin
         let jskip = !jskip_order in jskip_order := false;
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        userComment <- "";
-        userCancelComment <- "";
-        storeComment <- "";
-        storeCancelComment <- "";
-        ();
         if not jskip then begin ();
         basket <- basket_arg;
         id <- (Obj.magic 0);
         shippingType <- (StringUtil.getInstance ())#eMPTY_STRING
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.Order"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_order_6 (jself : Obj.t) ((storeName_arg : string), (basket_arg : BasketInterface.basketInterface), (id_arg : string), (shippingType_arg : string), (special_arg : string), (paymentMethod_arg : string)) : unit =

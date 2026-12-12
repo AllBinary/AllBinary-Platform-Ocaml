@@ -41,9 +41,9 @@ class singleAnalogControllerVisitor ((playerInputId_arg : int)) =
     initializer
       begin
         ();
-        ();
         playerInputId <- playerInputId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.SingleAnalogControllerVisitor"
   end
 let () = java_register_constructor "SingleAnalogControllerVisitor" (fun arguments -> Obj.repr (new singleAnalogControllerVisitor (Obj.obj arguments)))
 

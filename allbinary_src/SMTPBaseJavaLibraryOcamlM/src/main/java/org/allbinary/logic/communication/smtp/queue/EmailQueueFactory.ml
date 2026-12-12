@@ -39,6 +39,7 @@ class emailQueueFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.queue.EmailQueueFactory"
   end
 let () = java_register_constructor "EmailQueueFactory" (fun arguments -> Obj.repr (new emailQueueFactory (Obj.obj arguments)))
 

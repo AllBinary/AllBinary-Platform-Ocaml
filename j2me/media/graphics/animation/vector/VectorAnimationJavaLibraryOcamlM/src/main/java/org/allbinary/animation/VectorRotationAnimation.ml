@@ -25,7 +25,7 @@ open Allbinary_java [@@warning "-33"]
 
 class vectorRotationAnimation ((currentPoints_arg : int array array array), (basicColor_arg : BasicColor.basicColor), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit VectorBaseRotationAnimation.vectorBaseRotationAnimation ((AngleInfo.getInstance ((java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / (Array.length currentPoints_arg)))))))), currentPoints_arg, basicColor_arg, animationBehavior) as super
+    inherit VectorBaseRotationAnimation.vectorBaseRotationAnimation ((AngleInfo.getInstance ((((AngleFactory.getInstance ())#tOTAL_ANGLE / (Array.length currentPoints_arg))))), currentPoints_arg, basicColor_arg, animationBehavior) as super
     
     
 
@@ -69,6 +69,7 @@ class vectorRotationAnimation ((currentPoints_arg : int array array array), (bas
         (* super(...) is the inherit clause *) ();
         ignore ((self#angleInfo)#adjustAngle ((self#getFrame ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorRotationAnimation"
   end
 let () = java_register_constructor "VectorRotationAnimation" (fun arguments -> Obj.repr (new vectorRotationAnimation (Obj.obj arguments)))
 

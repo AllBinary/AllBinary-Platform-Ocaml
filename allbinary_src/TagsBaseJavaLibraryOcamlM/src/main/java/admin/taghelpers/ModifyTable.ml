@@ -53,6 +53,7 @@ class modifyTable () =
         tagStrings <- (Obj.repr (TagStrings.getInstance ()));
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.ModifyTable"
   end [@@warning "-20"]
 let () = java_register_constructor "ModifyTable" (fun arguments -> Obj.repr (new modifyTable (Obj.obj arguments)))
 

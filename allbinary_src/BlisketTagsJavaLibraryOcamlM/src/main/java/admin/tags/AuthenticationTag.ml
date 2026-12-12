@@ -54,6 +54,7 @@ class authenticationTag () =
     method password = password
     method set_password value' = password <- value'
     val mutable newPassword : string = ""
+    method jfield_newPassword = newPassword
     method set_newPassword value' = newPassword <- value'
     val mutable roles : BasicArrayList.basicArrayList = (Obj.magic 0)
     method roles = roles
@@ -369,17 +370,12 @@ class authenticationTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        command <- "";
-        ();
-        ();
-        newPassword <- "";
-        roles <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         userName <- (!stringUtil)#eMPTY_STRING;
         password <- (!stringUtil)#eMPTY_STRING
       end
+    method jvmBinaryClassName () = "admin.tags.AuthenticationTag"
   end [@@warning "-20"]
 let () = java_register_constructor "AuthenticationTag" (fun arguments -> Obj.repr (new authenticationTag (Obj.obj arguments)))
 

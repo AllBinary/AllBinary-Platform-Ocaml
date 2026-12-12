@@ -40,9 +40,9 @@ class preGameLockableFormPaintableFactory ((lockedIndex_arg : int)) =
     initializer
       begin
         ();
-        ();
         lockedIndex <- lockedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PreGameLockableFormPaintableFactory"
   end
 let () = java_register_constructor "PreGameLockableFormPaintableFactory" (fun arguments -> Obj.repr (new preGameLockableFormPaintableFactory (Obj.obj arguments)))
 

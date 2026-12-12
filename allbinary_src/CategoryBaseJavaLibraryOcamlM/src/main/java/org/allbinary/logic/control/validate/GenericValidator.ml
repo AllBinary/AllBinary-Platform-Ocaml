@@ -42,6 +42,7 @@ class genericValidator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.validate.GenericValidator"
   end
 let () = java_register_constructor "GenericValidator" (fun arguments -> Obj.repr (new genericValidator (Obj.obj arguments)))
 

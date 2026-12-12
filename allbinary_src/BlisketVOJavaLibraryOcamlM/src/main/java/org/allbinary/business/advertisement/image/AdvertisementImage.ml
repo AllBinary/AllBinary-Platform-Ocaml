@@ -52,12 +52,10 @@ class advertisementImage () =
 
     initializer
       begin
-        imageFileName <- "";
-        imageUrl <- "";
-        constraint_ <- ((Obj.magic 0) :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.image.AdvertisementImage"
   end
 let () = java_register_constructor "AdvertisementImage" (fun arguments -> Obj.repr (new advertisementImage (Obj.obj arguments)))
 

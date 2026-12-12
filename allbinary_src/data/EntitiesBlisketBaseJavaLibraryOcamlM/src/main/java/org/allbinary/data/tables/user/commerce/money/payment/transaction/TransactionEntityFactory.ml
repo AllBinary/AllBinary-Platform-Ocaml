@@ -54,6 +54,7 @@ class transactionEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TransactionEntityFactory" (fun arguments -> Obj.repr (new transactionEntityFactory (Obj.obj arguments)))
 

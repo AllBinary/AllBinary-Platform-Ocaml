@@ -69,6 +69,7 @@ class downloadItemTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.inventory.DownloadItemTag"
   end
 let () = java_register_constructor "DownloadItemTag" (fun arguments -> Obj.repr (new downloadItemTag (Obj.obj arguments)))
 

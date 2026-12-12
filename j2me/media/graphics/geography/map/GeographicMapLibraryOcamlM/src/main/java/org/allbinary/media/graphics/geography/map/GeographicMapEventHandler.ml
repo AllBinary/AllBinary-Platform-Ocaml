@@ -81,6 +81,7 @@ class geographicMapEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapEventHandler"
   end
 let () = java_register_constructor "GeographicMapEventHandler" (fun arguments -> Obj.repr (new geographicMapEventHandler (Obj.obj arguments)))
 

@@ -44,6 +44,7 @@ class comboSequenceAI ((artificialIntelligenceInterface : ArtificialIntelligence
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.sequence.ComboSequenceAI"
   end
 let () = java_register_constructor "ComboSequenceAI" (fun arguments -> Obj.repr (new comboSequenceAI (Obj.obj arguments)))
 

@@ -76,6 +76,7 @@ class highScoresHelper2 () =
         selectedHighScores <- (Obj.repr (NullHighScoresSingletonFactory.getInstance ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresHelper2"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoresHelper2" (fun arguments -> Obj.repr (new highScoresHelper2 (Obj.obj arguments)))
 

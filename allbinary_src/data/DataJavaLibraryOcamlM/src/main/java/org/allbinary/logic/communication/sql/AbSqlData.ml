@@ -44,6 +44,7 @@ class abSqlData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlData"
   end
 let () = java_register_constructor "AbSqlData" (fun arguments -> Obj.repr (new abSqlData (Obj.obj arguments)))
 

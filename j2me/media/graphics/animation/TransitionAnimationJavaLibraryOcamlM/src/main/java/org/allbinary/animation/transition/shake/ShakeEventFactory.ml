@@ -52,6 +52,7 @@ class shakeEventFactory () =
         lARGE <- ((new ShakeEvent.shakeEvent ()) :> ShakeEvent.shakeEvent);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.transition.shake.ShakeEventFactory"
   end
 let () = java_register_constructor "ShakeEventFactory" (fun arguments -> Obj.repr (new shakeEventFactory (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class orientationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.OrientationData"
   end
 let () = java_register_constructor "OrientationData" (fun arguments -> Obj.repr (new orientationData (Obj.obj arguments)))
 

@@ -27,6 +27,7 @@ class fileWrapperUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileWrapperUtil"
   end
 let () = java_register_constructor "FileWrapperUtil" (fun arguments -> Obj.repr (new fileWrapperUtil (Obj.obj arguments)))
 

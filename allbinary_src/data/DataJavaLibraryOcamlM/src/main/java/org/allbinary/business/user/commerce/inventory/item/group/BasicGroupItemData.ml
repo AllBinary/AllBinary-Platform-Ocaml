@@ -54,6 +54,7 @@ class basicGroupItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.group.BasicGroupItemData"
   end
 let () = java_register_constructor "BasicGroupItemData" (fun arguments -> Obj.repr (new basicGroupItemData (Obj.obj arguments)))
 

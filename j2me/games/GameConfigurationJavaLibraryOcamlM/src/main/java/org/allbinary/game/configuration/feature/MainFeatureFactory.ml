@@ -50,6 +50,7 @@ class mainFeatureFactory () =
         lOAD_ALL <- (Obj.repr (Obj.obj (java_new "Feature" (Obj.repr ("Load All")))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.MainFeatureFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "MainFeatureFactory" (fun arguments -> Obj.repr (new mainFeatureFactory (Obj.obj arguments)))
 

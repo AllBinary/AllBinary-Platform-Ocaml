@@ -28,6 +28,7 @@ class viewPositionEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.event.ViewPositionEvent"
   end
 let () = java_register_constructor "ViewPositionEvent" (fun arguments -> Obj.repr (new viewPositionEvent (Obj.obj arguments)))
 

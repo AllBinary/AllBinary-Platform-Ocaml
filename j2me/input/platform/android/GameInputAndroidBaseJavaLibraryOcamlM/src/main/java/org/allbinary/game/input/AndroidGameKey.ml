@@ -37,6 +37,7 @@ class androidGameKey ((keyCode : int), (name_arg : string)) =
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
         (!inputFactory)#inputIntegerArray.((self#getId ())) <- (Obj.magic self)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.AndroidGameKey"
   end
 let () = java_register_constructor "AndroidGameKey" (fun arguments -> Obj.repr (new androidGameKey (Obj.obj arguments)))
 

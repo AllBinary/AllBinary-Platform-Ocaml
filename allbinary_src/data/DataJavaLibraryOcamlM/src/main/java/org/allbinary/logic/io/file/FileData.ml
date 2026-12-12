@@ -96,6 +96,7 @@ class fileData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileData"
   end
 let () = java_register_constructor "FileData" (fun arguments -> Obj.repr (new fileData (Obj.obj arguments)))
 

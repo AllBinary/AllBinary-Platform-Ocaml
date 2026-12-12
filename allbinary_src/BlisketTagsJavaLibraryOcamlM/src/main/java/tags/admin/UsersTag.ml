@@ -63,10 +63,10 @@ class usersTag () =
 
     initializer
       begin
-        role <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.UsersTag"
   end
 let () = java_register_constructor "UsersTag" (fun arguments -> Obj.repr (new usersTag (Obj.obj arguments)))
 

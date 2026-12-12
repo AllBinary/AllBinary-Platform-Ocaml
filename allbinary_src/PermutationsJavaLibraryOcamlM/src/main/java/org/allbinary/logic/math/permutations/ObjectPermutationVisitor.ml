@@ -62,11 +62,11 @@ class objectPermutationVisitor ((data_arg : Obj.t array)) =
 
     initializer
       begin
-        ();
         stringBuilder <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
         ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.permutations.ObjectPermutationVisitor"
   end
 let () = java_register_constructor "ObjectPermutationVisitor" (fun arguments -> Obj.repr (new objectPermutationVisitor (Obj.obj arguments)))
 

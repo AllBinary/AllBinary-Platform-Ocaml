@@ -336,16 +336,10 @@ class weaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg : int),
     initializer
       begin
         animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
-        ();
-        ();
         sourceLayerInterface <- ((AllBinaryLayer.get_nULL_ALLBINARY_LAYER ()) :> AllBinaryLayer.allBinaryLayer);
-        totalDamage <- 0;
-        initDamage <- 0;
         destroyed <- true;
         scoreableInterface <- ((NoScoreable.getInstance ()) :> ScoreableInterface.scoreableInterface);
-        ();
         weaponProperties <- ((WeaponProperties.get_nULL_WEAPON_PROPERTIES ()) :> WeaponProperties.weaponProperties);
-        ();
         collidableWeaponBehavior <- ((CollidableWeaponBehavior.getNullInstance ()) :> CollidableWeaponBehavior.collidableWeaponBehavior);
         ();
         (* super(...) is the inherit clause *) ();
@@ -355,6 +349,7 @@ class weaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg : int),
         movement <- movement_arg;
         multiPlayerType <- multiPlayerType_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.WeaponLayer"
   end
 let () = java_register_constructor "WeaponLayer" (fun arguments -> Obj.repr (new weaponLayer (Obj.obj arguments)))
 

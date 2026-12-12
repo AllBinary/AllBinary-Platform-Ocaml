@@ -42,9 +42,6 @@ class httpData () =
 
     initializer
       begin
-        ();
-        ();
-        ();
         uRL_LABEL <- "Url: ";
         ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
@@ -52,6 +49,7 @@ class httpData () =
         pARAM_SEP <- (!commonSeps)#aMPERSAND;
         uRL_PARAM_SEP <- (!commonSeps)#qUESTION
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.HttpData"
   end
 let () = java_register_constructor "HttpData" (fun arguments -> Obj.repr (new httpData (Obj.obj arguments)))
 

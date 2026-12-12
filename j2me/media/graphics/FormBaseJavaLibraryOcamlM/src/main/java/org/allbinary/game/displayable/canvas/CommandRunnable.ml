@@ -58,11 +58,10 @@ class commandRunnable (commandFormInputProcessor_arg, command_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         commandFormInputProcessor <- Obj.repr (commandFormInputProcessor_arg);
         command <- Obj.repr (command_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.CommandRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "CommandRunnable" (fun arguments -> Obj.repr (new commandRunnable (Obj.obj arguments)))
 

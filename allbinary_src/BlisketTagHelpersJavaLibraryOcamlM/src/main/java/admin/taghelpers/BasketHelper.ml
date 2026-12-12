@@ -57,7 +57,7 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
         begin
         (try
             let basket : BasketInterface.basketInterface ref = ref ((((weblisketSession#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
-            if ((java_int_value (Obj.repr ((!basket)#getNumberOfItems ()))) <= 0) then begin
+            if (((!basket)#getNumberOfItems ()) <= 0) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 raise (Java_return (Obj.repr (false)))
@@ -74,10 +74,6 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
         mAX <- 200;
         ();
         propertiesHashMap <- hashMap;
@@ -88,6 +84,7 @@ class basketHelper ((hashMap : java_hash_map), pageContext_arg) =
         end;
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasketHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BasketHelper" (fun arguments -> Obj.repr (new basketHelper (Obj.obj arguments)))
 

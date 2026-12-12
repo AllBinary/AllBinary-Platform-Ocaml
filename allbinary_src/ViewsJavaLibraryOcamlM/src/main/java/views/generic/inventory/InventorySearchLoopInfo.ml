@@ -66,6 +66,7 @@ class inventorySearchLoopInfo () =
         lAST <- " last: ";
         ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventorySearchLoopInfo"
   end
 let () = java_register_constructor "InventorySearchLoopInfo" (fun arguments -> Obj.repr (new inventorySearchLoopInfo (Obj.obj arguments)))
 

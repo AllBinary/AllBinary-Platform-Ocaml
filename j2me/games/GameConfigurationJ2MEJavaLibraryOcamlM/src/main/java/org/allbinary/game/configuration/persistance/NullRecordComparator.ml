@@ -37,6 +37,7 @@ class nullRecordComparator () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.NullRecordComparator"
   end
 let () = java_register_constructor "NullRecordComparator" (fun arguments -> Obj.repr (new nullRecordComparator (Obj.obj arguments)))
 

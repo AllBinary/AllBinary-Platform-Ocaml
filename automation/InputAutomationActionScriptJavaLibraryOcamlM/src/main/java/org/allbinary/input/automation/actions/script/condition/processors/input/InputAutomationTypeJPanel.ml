@@ -63,11 +63,10 @@ class inputAutomationTypeJPanel () =
 
     initializer
       begin
-        inputAutomationTypeJComboBox <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationTypeJPanel" (fun arguments -> Obj.repr (new inputAutomationTypeJPanel (Obj.obj arguments)))
 

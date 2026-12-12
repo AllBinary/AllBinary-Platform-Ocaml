@@ -29,6 +29,7 @@ class mediaIOUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.MediaIOUtil"
   end
 let () = java_register_constructor "MediaIOUtil" (fun arguments -> Obj.repr (new mediaIOUtil (Obj.obj arguments)))
 

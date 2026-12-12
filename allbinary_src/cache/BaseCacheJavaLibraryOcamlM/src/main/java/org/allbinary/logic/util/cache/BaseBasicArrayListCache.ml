@@ -44,6 +44,7 @@ class baseBasicArrayListCache () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BaseBasicArrayListCache"
   end
 let () = java_register_constructor "BaseBasicArrayListCache" (fun arguments -> Obj.repr (new baseBasicArrayListCache (Obj.obj arguments)))
 

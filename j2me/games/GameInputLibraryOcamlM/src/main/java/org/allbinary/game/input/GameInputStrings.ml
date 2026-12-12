@@ -94,6 +94,7 @@ class gameInputStrings () =
         eNABLE_PLAYER_GAME_INPUT <- "Enabling PlayerGameInput: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameInputStrings"
   end
 let () = java_register_constructor "GameInputStrings" (fun arguments -> Obj.repr (new gameInputStrings (Obj.obj arguments)))
 

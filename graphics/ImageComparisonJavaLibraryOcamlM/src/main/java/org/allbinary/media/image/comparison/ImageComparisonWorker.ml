@@ -125,13 +125,10 @@ class imageComparisonWorker ((imageComparatorConstraintsInterface_arg : ImageCom
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         bufferedImageVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
-        running <- false;
-        index2 <- 0;
-        ();
         imageComparatorConstraintsInterface <- imageComparatorConstraintsInterface_arg;
         imageComparator <- (new ImageComparator.imageComparator (imageComparatorConstraintsInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparisonWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparisonWorker" (fun arguments -> Obj.repr (new imageComparisonWorker (Obj.obj arguments)))
 

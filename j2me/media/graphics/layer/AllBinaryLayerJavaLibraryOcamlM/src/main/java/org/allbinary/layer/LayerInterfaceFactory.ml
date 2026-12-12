@@ -74,6 +74,7 @@ class layerInterfaceFactory () =
         hASHTABLE_LABEL <- "Hashtable: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerInterfaceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LayerInterfaceFactory" (fun arguments -> Obj.repr (new layerInterfaceFactory (Obj.obj arguments)))
 

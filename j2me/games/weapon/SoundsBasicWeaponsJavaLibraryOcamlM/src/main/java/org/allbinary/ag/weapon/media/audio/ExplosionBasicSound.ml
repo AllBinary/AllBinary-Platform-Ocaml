@@ -35,6 +35,7 @@ class explosionBasicSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ag.weapon.media.audio.ExplosionBasicSound"
   end
 let () = java_register_constructor "ExplosionBasicSound" (fun arguments -> Obj.repr (new explosionBasicSound (Obj.obj arguments)))
 

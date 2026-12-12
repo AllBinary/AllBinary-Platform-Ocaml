@@ -65,6 +65,7 @@ class paymentProcessorComponent ((transformInfoInterface_arg : TransformInfoInte
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.payment.PaymentProcessorComponent"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentProcessorComponent" (fun arguments -> Obj.repr (new paymentProcessorComponent (Obj.obj arguments)))
 

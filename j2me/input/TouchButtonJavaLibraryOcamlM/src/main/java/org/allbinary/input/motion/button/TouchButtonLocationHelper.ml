@@ -99,12 +99,6 @@ class touchButtonLocationHelper () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let buttonSize : int ref = ref ((CommonButtons.getInstance ())#sTANDARD_BUTTON_SIZE) in ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         totalColumns <- (Float.to_int (Float.round (((float_of_int (((!displayInfo)#getLastWidth ()))) /. (float_of_int (!buttonSize))))));
@@ -114,6 +108,7 @@ class touchButtonLocationHelper () =
         rowsRemainder <- (((!displayInfo)#getLastHeight ()) mod !buttonSize);
         rowsRemainderHalf <- ((rowsRemainder asr 1))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonLocationHelper"
   end
 let () = java_register_constructor "TouchButtonLocationHelper" (fun arguments -> Obj.repr (new touchButtonLocationHelper (Obj.obj arguments)))
 

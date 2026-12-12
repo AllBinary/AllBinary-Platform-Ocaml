@@ -49,6 +49,7 @@ class categoryLoaderFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.category.CategoryLoaderFactory"
   end
 let () = java_register_constructor "CategoryLoaderFactory" (fun arguments -> Obj.repr (new categoryLoaderFactory (Obj.obj arguments)))
 

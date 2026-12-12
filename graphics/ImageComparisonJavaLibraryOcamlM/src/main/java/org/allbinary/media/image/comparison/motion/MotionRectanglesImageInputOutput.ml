@@ -194,6 +194,7 @@ class motionRectanglesImageInputOutput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput"
   end [@@warning "-20"]
 let () = java_register_constructor "MotionRectanglesImageInputOutput" (fun arguments -> Obj.repr (new motionRectanglesImageInputOutput (Obj.obj arguments)))
 

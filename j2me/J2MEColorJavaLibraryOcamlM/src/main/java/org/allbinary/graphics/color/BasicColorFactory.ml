@@ -175,6 +175,7 @@ class basicColorFactory () =
         bORDER_COLOR <- (wHITE :> BasicColor.basicColor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorFactory"
   end
 let () = java_register_constructor "BasicColorFactory" (fun arguments -> Obj.repr (new basicColorFactory (Obj.obj arguments)))
 

@@ -49,12 +49,8 @@ class mathData () =
 
     initializer
       begin
-        ();
         pLUS <- "+";
         gREATER_THAN <- ">";
-        ();
-        ();
-        ();
         ();
         let commonSeps : CommonSeps.commonSeps ref = ref (((CommonSeps.getInstance ()) :> CommonSeps.commonSeps)) in ();
         eQUALS <- (!commonSeps)#eQUALS;
@@ -62,6 +58,7 @@ class mathData () =
         dIVIDE <- (!commonSeps)#fORWARD_SLASH;
         mULTIPLY <- (CommonPhoneStrings.getInstance ())#sTAR
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.MathData"
   end
 let () = java_register_constructor "MathData" (fun arguments -> Obj.repr (new mathData (Obj.obj arguments)))
 

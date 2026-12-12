@@ -75,11 +75,10 @@ class fullScreenPaintable () =
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         fULLSCREEN_TEXT <- "F11 - Toggle Fullscreen";
         anchor <- (Anchor.get_tOP_LEFT ());
-        y <- 0;
-        beginWidth <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.FullScreenPaintable"
   end
 let () = java_register_constructor "FullScreenPaintable" (fun arguments -> Obj.repr (new fullScreenPaintable (Obj.obj arguments)))
 

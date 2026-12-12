@@ -28,6 +28,7 @@ class openGLFeature ((name_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLFeature"
   end
 let () = java_register_constructor "OpenGLFeature" (fun arguments -> Obj.repr (new openGLFeature (Obj.obj arguments)))
 

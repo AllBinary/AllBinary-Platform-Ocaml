@@ -73,6 +73,7 @@ class keyboardInputAutomationProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardInputAutomationProcessor"
   end
 let () = java_register_constructor "KeyboardInputAutomationProcessor" (fun arguments -> Obj.repr (new keyboardInputAutomationProcessor (Obj.obj arguments)))
 

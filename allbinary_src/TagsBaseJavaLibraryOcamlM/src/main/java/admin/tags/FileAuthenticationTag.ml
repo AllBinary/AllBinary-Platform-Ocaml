@@ -140,9 +140,9 @@ class fileAuthenticationTag () =
     method nextAttempt () : unit =
         begin
         if (((Obj.repr (attemptsInteger)) != (Obj.repr ((Obj.magic 0)))) && (attemptsInteger > 0)) then begin
-            ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr ((attemptsInteger + 1)))))))
+            ignore (weblisketSession#setAttempts ((attemptsInteger + 1)))
         end else begin
-            ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (1))))))
+            ignore (weblisketSession#setAttempts (1))
         end
         end [@@warning "-7"]
     
@@ -178,7 +178,7 @@ class fileAuthenticationTag () =
         begin
         (try
             ignore (weblisketSession#clear ());
-            (Obj.obj (java_new "Integer" (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ())))))
+            (TagSupport.get_eVAL_BODY_INCLUDE ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidateSession()", e))
@@ -342,7 +342,7 @@ class fileAuthenticationTag () =
                     login := (GLOBALS2.get_lOGINFAILED ())
                 end;
                 if ((String.compare (!login) ((GLOBALS2.get_lOGINSUCCESS ()))) == 0) then begin
-                    ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (0))))));
+                    ignore (weblisketSession#setAttempts (0));
                     raise (Java_return (Obj.repr ((java_boolean_value (Obj.repr true)))))
                 end;
                 (self#nextAttempt ());
@@ -504,21 +504,10 @@ class fileAuthenticationTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        attemptsInteger <- (Obj.magic 0);
-        weblisketSession <- ((Obj.magic 0) :> BasicWeblisketSession.basicWeblisketSession);
-        request <- (Obj.repr (Obj.magic 0));
-        command <- "";
-        userName <- "";
-        password <- "";
-        newPassword <- "";
-        authenticated <- "";
-        sessionUserName <- "";
-        role <- ((Obj.magic 0) :> BasicUserRole.basicUserRole);
-        timeout <- "";
-        roles <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.FileAuthenticationTag"
   end [@@warning "-20"]
 let () = java_register_constructor "FileAuthenticationTag" (fun arguments -> Obj.repr (new fileAuthenticationTag (Obj.obj arguments)))
 

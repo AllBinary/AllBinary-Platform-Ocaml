@@ -59,6 +59,7 @@ class inputAutomationServiceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.osgi.InputAutomationServiceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationServiceFactory" (fun arguments -> Obj.repr (new inputAutomationServiceFactory (Obj.obj arguments)))
 

@@ -47,6 +47,7 @@ class graphicsPipeline ((points : BasicArrayList.basicArrayList)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.pipeline.GraphicsPipeline"
   end
 let () = java_register_constructor "GraphicsPipeline" (fun arguments -> Obj.repr (new graphicsPipeline (Obj.obj arguments)))
 

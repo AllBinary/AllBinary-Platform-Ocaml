@@ -51,6 +51,7 @@ class inventoryViewFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "views.admin.inventory.listings.InventoryViewFactory"
   end
 let () = java_register_constructor "InventoryViewFactory" (fun arguments -> Obj.repr (new inventoryViewFactory (Obj.obj arguments)))
 

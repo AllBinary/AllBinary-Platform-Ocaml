@@ -47,9 +47,9 @@ class transactionType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.TransactionType"
   end
 let () = java_register_constructor "TransactionType" (fun arguments -> Obj.repr (new transactionType (Obj.obj arguments)))
 

@@ -32,6 +32,7 @@ class midletFactoryInterface () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.MidletFactoryInterface"
   end
 let () = java_register_constructor "MidletFactoryInterface" (fun arguments -> Obj.repr (new midletFactoryInterface (Obj.obj arguments)))
 

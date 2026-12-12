@@ -102,6 +102,7 @@ class aBCustomItem ((_label : string), (_backgroundBasicColor : BasicColor.basic
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABCustomItem"
   end
 let () = java_register_constructor "ABCustomItem" (fun arguments -> Obj.repr (new aBCustomItem (Obj.obj arguments)))
 

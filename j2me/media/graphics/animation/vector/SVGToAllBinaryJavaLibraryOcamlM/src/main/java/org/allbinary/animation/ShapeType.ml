@@ -33,9 +33,9 @@ class shapeType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.ShapeType"
   end
 let () = java_register_constructor "ShapeType" (fun arguments -> Obj.repr (new shapeType (Obj.obj arguments)))
 

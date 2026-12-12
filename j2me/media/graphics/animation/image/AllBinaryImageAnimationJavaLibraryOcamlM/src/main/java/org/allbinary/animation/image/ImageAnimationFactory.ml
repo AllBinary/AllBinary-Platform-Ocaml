@@ -49,6 +49,7 @@ class imageAnimationFactory (image_arg, (width : int), (height : int), (dx : int
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageAnimationFactory"
   end
 let () = java_register_constructor "ImageAnimationFactory" (fun arguments -> Obj.repr (new imageAnimationFactory (Obj.obj arguments)))
 

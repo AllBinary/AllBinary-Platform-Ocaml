@@ -36,6 +36,7 @@ class iIOImageCacheableFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.io.IIOImageCacheableFactory"
   end
 let () = java_register_constructor "IIOImageCacheableFactory" (fun arguments -> Obj.repr (new iIOImageCacheableFactory (Obj.obj arguments)))
 

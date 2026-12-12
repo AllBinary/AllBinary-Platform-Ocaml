@@ -49,6 +49,7 @@ class imageComparisonResultCacheSingleton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparisonResultCacheSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparisonResultCacheSingleton" (fun arguments -> Obj.repr (new imageComparisonResultCacheSingleton (Obj.obj arguments)))
 

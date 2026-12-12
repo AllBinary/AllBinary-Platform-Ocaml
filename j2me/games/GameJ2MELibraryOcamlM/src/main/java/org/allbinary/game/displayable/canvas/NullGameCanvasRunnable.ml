@@ -180,6 +180,7 @@ class nullGameCanvasRunnable () =
         gameStateFactory <- ((GameStateFactory.getInstance ()) :> GameStateFactory.gameStateFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullGameCanvasRunnable"
   end
 let () = java_register_constructor "NullGameCanvasRunnable" (fun arguments -> Obj.repr (new nullGameCanvasRunnable (Obj.obj arguments)))
 

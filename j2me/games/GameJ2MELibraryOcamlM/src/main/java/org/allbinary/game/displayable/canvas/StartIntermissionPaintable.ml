@@ -146,19 +146,12 @@ class startIntermissionPaintable ((gameCanvas_arg : AllBinaryGameCanvas.allBinar
       begin
         fontDebugFactory <- (Obj.repr (Obj.magic (java_call_static "FontDebugFactory.getInstance" (Obj.repr ()))));
         basicSetColorUtil <- ((BasicColorSetUtil.getInstance ()) :> BasicColorSetUtil.basicColorSetUtil);
-        ();
-        ();
-        ();
-        ();
-        ();
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
-        ();
         lineYOffsetArray <- (NullUtil.getInstance ())#nULL_INT_ARRAY;
         hasChanged <- true;
         anchor <- (Anchor.get_tOP_LEFT ());
-        fontHeightP <- 0;
         bEGIN_LEVEL <- "Begin Level ";
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
@@ -170,6 +163,7 @@ class startIntermissionPaintable ((gameCanvas_arg : AllBinaryGameCanvas.allBinar
         fontSize <- ((Obj.magic font_arg)#getSize ());
         font <- Obj.repr (font_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.StartIntermissionPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "StartIntermissionPaintable" (fun arguments -> Obj.repr (new startIntermissionPaintable (Obj.obj arguments)))
 

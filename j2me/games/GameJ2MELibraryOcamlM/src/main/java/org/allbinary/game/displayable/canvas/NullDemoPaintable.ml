@@ -36,6 +36,7 @@ class nullDemoPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullDemoPaintable"
   end
 let () = java_register_constructor "NullDemoPaintable" (fun arguments -> Obj.repr (new nullDemoPaintable (Obj.obj arguments)))
 

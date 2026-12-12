@@ -87,10 +87,9 @@ class uniqueIdGenerator () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        name <- "";
-        ();
         idGeneratorEntity <- (Obj.magic (IdGeneratorEntityFactory.getInstance ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.generator.UniqueIdGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "UniqueIdGenerator" (fun arguments -> Obj.repr (new uniqueIdGenerator (Obj.obj arguments)))
 

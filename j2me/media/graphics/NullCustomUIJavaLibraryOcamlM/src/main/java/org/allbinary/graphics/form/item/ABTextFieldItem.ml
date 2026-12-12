@@ -68,10 +68,10 @@ class aBTextFieldItem (_canvas, (_visitor : Visitor.visitor), (label : string), 
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         font <- Obj.repr (font_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABTextFieldItem"
   end [@@warning "-20"]
 let () = java_register_constructor "ABTextFieldItem" (fun arguments -> Obj.repr (new aBTextFieldItem (Obj.obj arguments)))
 

@@ -49,6 +49,7 @@ class bufferedIOUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.BufferedIOUtil"
   end
 let () = java_register_constructor "BufferedIOUtil" (fun arguments -> Obj.repr (new bufferedIOUtil (Obj.obj arguments)))
 

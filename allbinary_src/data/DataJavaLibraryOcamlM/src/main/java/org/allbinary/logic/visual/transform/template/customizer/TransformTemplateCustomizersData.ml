@@ -31,6 +31,7 @@ class transformTemplateCustomizersData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizersData"
   end
 let () = java_register_constructor "TransformTemplateCustomizersData" (fun arguments -> Obj.repr (new transformTemplateCustomizersData (Obj.obj arguments)))
 

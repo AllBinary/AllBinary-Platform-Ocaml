@@ -51,6 +51,7 @@ class raceTracksPathPrinter () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter"
   end
 let () = java_register_constructor "RaceTracksPathPrinter" (fun arguments -> Obj.repr (new raceTracksPathPrinter (Obj.obj arguments)))
 

@@ -76,10 +76,10 @@ class metaView ((transformInfoInterface_arg : TransformInfoInterface.transformIn
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         metasValidation <- (MetasValidation.new_metasValidation_1_String (((self#getWeblisketSession ())#getStoreName ())))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.meta.MetaView"
   end [@@warning "-20"]
 let () = java_register_constructor "MetaView" (fun arguments -> Obj.repr (new metaView (Obj.obj arguments)))
 

@@ -48,6 +48,7 @@ class baseScalable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.BaseScalable"
   end
 let () = java_register_constructor "BaseScalable" (fun arguments -> Obj.repr (new baseScalable (Obj.obj arguments)))
 

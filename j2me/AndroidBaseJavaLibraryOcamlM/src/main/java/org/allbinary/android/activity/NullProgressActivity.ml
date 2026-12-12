@@ -54,6 +54,7 @@ class nullProgressActivity () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.activity.NullProgressActivity"
   end
 let () = java_register_constructor "NullProgressActivity" (fun arguments -> Obj.repr (new nullProgressActivity (Obj.obj arguments)))
 

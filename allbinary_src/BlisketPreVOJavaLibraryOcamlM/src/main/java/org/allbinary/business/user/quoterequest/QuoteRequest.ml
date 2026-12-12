@@ -144,7 +144,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         ignore ((!values)#add (timeFrame));
         ignore ((!values)#add (comments));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#add (!time));
         ignore ((!values)#add (!time));
         (Obj.magic (!values))
@@ -162,7 +162,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         ignore ((!values)#put ((!quoteRequestData)#tIMEFRAME, timeFrame));
         ignore ((!values)#put ((!quoteRequestData)#cOMMENTS, comments));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end
@@ -249,13 +249,6 @@ class quoteRequest ((hashMap : java_hash_map)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        userName <- "";
-        projectInfo <- "";
-        userComments <- "";
-        budget <- "";
-        timeFrame <- "";
-        comments <- "";
-        ();
         if not jskip then begin ();
         let quoteRequestData : QuoteRequestData.quoteRequestData ref = ref (((QuoteRequestData.getInstance ()) :> QuoteRequestData.quoteRequestData)) in ();
         id <- (Obj.magic (hashMap#get ((!quoteRequestData)#iD)));
@@ -270,6 +263,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         end
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.quoterequest.QuoteRequest"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_quoteRequest_2 (jself : Obj.t) ((userName_arg : string), request) : unit =

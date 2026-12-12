@@ -40,6 +40,7 @@ class nullLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.NullLayer"
   end
 let () = java_register_constructor "NullLayer" (fun arguments -> Obj.repr (new nullLayer (Obj.obj arguments)))
 

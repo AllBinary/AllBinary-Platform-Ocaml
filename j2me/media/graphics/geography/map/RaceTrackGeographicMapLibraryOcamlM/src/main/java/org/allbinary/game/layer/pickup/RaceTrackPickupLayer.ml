@@ -63,6 +63,7 @@ class raceTrackPickupLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.RaceTrackPickupLayer"
   end
 let () = java_register_constructor "RaceTrackPickupLayer" (fun arguments -> Obj.repr (new raceTrackPickupLayer (Obj.obj arguments)))
 

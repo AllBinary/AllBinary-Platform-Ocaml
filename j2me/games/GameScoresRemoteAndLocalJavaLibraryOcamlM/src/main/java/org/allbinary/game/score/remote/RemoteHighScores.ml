@@ -118,9 +118,6 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
-        ();
-        ();
-        ascending <- (Obj.magic 0);
         aSCENDING <- "ASCENDING";
         ();
         (* super(...) is the inherit clause *) ();
@@ -131,6 +128,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
             ignore ((Obj.magic (java_call_static "RemoteHighScoresProcessorFactory.getInstance" (Obj.repr ())))#process ((Obj.magic self), abeClientInformation, gameInfo))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.RemoteHighScores"
   end [@@warning "-20"]
 let () = java_register_constructor "RemoteHighScores" (fun arguments -> Obj.repr (new remoteHighScores (Obj.obj arguments)))
 

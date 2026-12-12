@@ -143,6 +143,7 @@ class vectorBaseRotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (curre
         (self#setPoints (currentPoints_arg));
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorBaseRotationAnimation"
   end
 let () = java_register_constructor "VectorBaseRotationAnimation" (fun arguments -> Obj.repr (new vectorBaseRotationAnimation (Obj.obj arguments)))
 

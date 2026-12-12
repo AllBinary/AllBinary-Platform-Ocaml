@@ -37,6 +37,7 @@ class locationPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.LocationPaintable"
   end
 let () = java_register_constructor "LocationPaintable" (fun arguments -> Obj.repr (new locationPaintable (Obj.obj arguments)))
 

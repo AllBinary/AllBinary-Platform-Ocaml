@@ -67,6 +67,7 @@ class oneRowSpriteIndexedAnimationFactory (image_arg, (sequenceArray_arg : int a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.OneRowSpriteIndexedAnimationFactory"
   end
 let () = java_register_constructor "OneRowSpriteIndexedAnimationFactory" (fun arguments -> Obj.repr (new oneRowSpriteIndexedAnimationFactory (Obj.obj arguments)))
 

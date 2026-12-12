@@ -42,9 +42,9 @@ class viewWrapper (view_arg) =
     initializer
       begin
         ();
-        ();
         view <- Obj.repr (view_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.android.view.ViewWrapper"
   end [@@warning "-20"]
 let () = java_register_constructor "ViewWrapper" (fun arguments -> Obj.repr (new viewWrapper (Obj.obj arguments)))
 

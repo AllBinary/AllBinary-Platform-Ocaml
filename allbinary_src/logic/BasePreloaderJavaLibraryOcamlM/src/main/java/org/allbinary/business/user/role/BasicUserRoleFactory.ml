@@ -114,6 +114,7 @@ class basicUserRoleFactory () =
         vIEWEDITOR <- ((new BasicUserRole.basicUserRole ("ViewEditor", "View Editor", 15, mAXSESSIONTIME, iNACTIVITYTIMEOUT)) :> BasicUserRole.basicUserRole);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.BasicUserRoleFactory"
   end
 let () = java_register_constructor "BasicUserRoleFactory" (fun arguments -> Obj.repr (new basicUserRoleFactory (Obj.obj arguments)))
 

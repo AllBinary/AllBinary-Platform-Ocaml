@@ -59,6 +59,7 @@ class gameStateFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.state.GameStateFactory"
   end
 let () = java_register_constructor "GameStateFactory" (fun arguments -> Obj.repr (new gameStateFactory (Obj.obj arguments)))
 

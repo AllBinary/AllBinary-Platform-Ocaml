@@ -49,9 +49,10 @@ class angleIncrementInfoFactory () =
 
     initializer
       begin
-        angleIncrementInfo <- (Array.make ((java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))) (Obj.magic 0));
+        angleIncrementInfo <- (Array.make ((AngleFactory.getInstance ())#tOTAL_ANGLE) (Obj.magic 0));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.math.AngleIncrementInfoFactory"
   end
 let () = java_register_constructor "AngleIncrementInfoFactory" (fun arguments -> Obj.repr (new angleIncrementInfoFactory (Obj.obj arguments)))
 

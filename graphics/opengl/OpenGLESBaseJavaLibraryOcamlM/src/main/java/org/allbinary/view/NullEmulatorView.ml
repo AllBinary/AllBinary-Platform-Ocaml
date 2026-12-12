@@ -50,6 +50,7 @@ class nullEmulatorView () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.NullEmulatorView"
   end
 let () = java_register_constructor "NullEmulatorView" (fun arguments -> Obj.repr (new nullEmulatorView (Obj.obj arguments)))
 

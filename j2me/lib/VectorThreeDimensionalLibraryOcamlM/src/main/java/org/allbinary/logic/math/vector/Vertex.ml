@@ -59,6 +59,7 @@ class vertex () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.vector.Vertex"
   end
 let () = java_register_constructor "Vertex" (fun arguments -> Obj.repr (new vertex (Obj.obj arguments)))
 

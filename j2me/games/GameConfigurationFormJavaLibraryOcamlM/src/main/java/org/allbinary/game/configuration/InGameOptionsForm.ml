@@ -67,6 +67,7 @@ class inGameOptionsForm (commandListener, (title_arg : string), (backgrounBasicC
         ignore ((!gameFeatureFormUtil)#addChoiceGroup ((Obj.magic self), ((InGameFeatureChoiceGroups.getMultipleInstance ())#get ()), (Obj.magic (java_call_static "Choice.get_mULTIPLE" (Obj.repr ())))));
         (self#initCommands (commandListener))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.InGameOptionsForm"
   end
 let () = java_register_constructor "InGameOptionsForm" (fun arguments -> Obj.repr (new inGameOptionsForm (Obj.obj arguments)))
 

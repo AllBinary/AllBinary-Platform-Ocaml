@@ -90,6 +90,7 @@ class groupFactory () =
         index <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.identification.GroupFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GroupFactory" (fun arguments -> Obj.repr (new groupFactory (Obj.obj arguments)))
 

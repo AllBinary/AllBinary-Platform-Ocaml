@@ -36,6 +36,7 @@ class stylesData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.StylesData"
   end
 let () = java_register_constructor "StylesData" (fun arguments -> Obj.repr (new stylesData (Obj.obj arguments)))
 

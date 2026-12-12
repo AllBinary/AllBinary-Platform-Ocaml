@@ -73,6 +73,7 @@ class motionJ2MEDefaultGameInputMapping () =
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#kEY_NUM3, (Obj.magic (Obj.magic (!basicTouchInputFactory)))#sPECIAL_BUTTON_ONE));
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#kEY_NUM2, (Obj.magic (Obj.magic (!basicTouchInputFactory)))#sPECIAL_BUTTON_SIX))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.MotionJ2MEDefaultGameInputMapping"
   end
 let () = java_register_constructor "MotionJ2MEDefaultGameInputMapping" (fun arguments -> Obj.repr (new motionJ2MEDefaultGameInputMapping (Obj.obj arguments)))
 

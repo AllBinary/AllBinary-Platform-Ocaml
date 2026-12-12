@@ -44,6 +44,7 @@ class geographicMapCellHistoryProgressBase () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase"
   end
 let () = java_register_constructor "GeographicMapCellHistoryProgressBase" (fun arguments -> Obj.repr (new geographicMapCellHistoryProgressBase (Obj.obj arguments)))
 

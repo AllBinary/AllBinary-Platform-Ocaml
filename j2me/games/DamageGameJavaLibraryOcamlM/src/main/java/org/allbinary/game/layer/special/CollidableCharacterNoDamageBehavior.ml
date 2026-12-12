@@ -55,6 +55,7 @@ class collidableCharacterNoDamageBehavior ((collidable_arg : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.CollidableCharacterNoDamageBehavior"
   end
 let () = java_register_constructor "CollidableCharacterNoDamageBehavior" (fun arguments -> Obj.repr (new collidableCharacterNoDamageBehavior (Obj.obj arguments)))
 

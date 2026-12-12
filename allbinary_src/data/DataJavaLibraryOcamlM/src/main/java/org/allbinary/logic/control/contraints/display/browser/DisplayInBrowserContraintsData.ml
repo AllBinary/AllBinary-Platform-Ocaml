@@ -41,6 +41,7 @@ class displayInBrowserContraintsData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsData"
   end
 let () = java_register_constructor "DisplayInBrowserContraintsData" (fun arguments -> Obj.repr (new displayInBrowserContraintsData (Obj.obj arguments)))
 

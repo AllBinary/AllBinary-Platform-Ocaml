@@ -103,6 +103,7 @@ class newMetaValidationView ((transformInfoInterface_arg : TransformInfoInterfac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.meta.NewMetaValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewMetaValidationView" (fun arguments -> Obj.repr (new newMetaValidationView (Obj.obj arguments)))
 

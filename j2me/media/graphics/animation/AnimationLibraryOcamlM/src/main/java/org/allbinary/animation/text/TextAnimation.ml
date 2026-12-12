@@ -163,6 +163,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
         (* super(...) is the inherit clause *) ();
         (self#setText (text))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.TextAnimation"
   end
 let () = java_register_constructor "TextAnimation" (fun arguments -> Obj.repr (new textAnimation (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class gamePersistanceStrings () =
         sAVED_INPUT_CONFIGURATION_RECORD_ID <- "_SIC";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.GamePersistanceStrings"
   end
 let () = java_register_constructor "GamePersistanceStrings" (fun arguments -> Obj.repr (new gamePersistanceStrings (Obj.obj arguments)))
 

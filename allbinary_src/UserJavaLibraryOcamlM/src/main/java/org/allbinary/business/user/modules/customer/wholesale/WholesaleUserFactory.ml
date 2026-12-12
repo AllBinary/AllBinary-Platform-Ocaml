@@ -47,6 +47,7 @@ class wholesaleUserFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.customer.wholesale.WholesaleUserFactory"
   end
 let () = java_register_constructor "WholesaleUserFactory" (fun arguments -> Obj.repr (new wholesaleUserFactory (Obj.obj arguments)))
 

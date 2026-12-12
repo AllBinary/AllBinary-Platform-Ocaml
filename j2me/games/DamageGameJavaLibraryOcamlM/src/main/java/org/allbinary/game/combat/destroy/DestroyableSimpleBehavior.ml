@@ -47,11 +47,11 @@ class destroyableSimpleBehavior ((ownerLayer_arg : CollidableCompositeLayer.coll
 
     initializer
       begin
-        ();
         destroyed <- false;
         ();
         ownerLayer <- ownerLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.DestroyableSimpleBehavior"
   end
 let () = java_register_constructor "DestroyableSimpleBehavior" (fun arguments -> Obj.repr (new destroyableSimpleBehavior (Obj.obj arguments)))
 

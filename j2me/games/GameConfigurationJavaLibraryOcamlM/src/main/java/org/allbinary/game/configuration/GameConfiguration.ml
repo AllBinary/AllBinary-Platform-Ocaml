@@ -168,9 +168,10 @@ class gameConfiguration ((name_arg : string), (defaultValue_arg : int), (minValu
         (self#setMaxValue (maxValue_arg));
         ignore (((Obj.magic (java_call_static "GameConfigurationSingleton.getInstance" (Obj.repr ())))#getHashtable ())#put ((self#getName ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameConfiguration"
   end
 let () = java_register_constructor "GameConfiguration" (fun arguments -> Obj.repr (new gameConfiguration (Obj.obj arguments)))
 
-let () = mIN_VALUE_cell := lazy (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr ((-2147483648)))))))
+let () = mIN_VALUE_cell := lazy (Obj.repr ((-2147483648)))
 
 

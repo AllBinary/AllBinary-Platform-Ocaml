@@ -98,6 +98,7 @@ class openGLESStrings () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLESStrings"
   end
 let () = java_register_constructor "OpenGLESStrings" (fun arguments -> Obj.repr (new openGLESStrings (Obj.obj arguments)))
 

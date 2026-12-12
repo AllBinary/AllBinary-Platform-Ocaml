@@ -28,6 +28,7 @@ class abFileItemFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.AbFileItemFactory"
   end
 let () = java_register_constructor "AbFileItemFactory" (fun arguments -> Obj.repr (new abFileItemFactory (Obj.obj arguments)))
 

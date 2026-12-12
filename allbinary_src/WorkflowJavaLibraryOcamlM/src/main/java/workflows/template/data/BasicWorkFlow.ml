@@ -94,9 +94,6 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
-        ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), (Obj.magic self), "BasicWorkFlow()"))
         end;
@@ -104,6 +101,7 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         pageContext <- Obj.repr (pageContext_arg);
         validationDomNodeInterface <- (Obj.magic ((TransformFactory.getInstance ())#getInstance (abeClientInformation, propertiesHashMap_arg, pageContext_arg)))
       end
+    method jvmBinaryClassName () = "workflows.template.data.BasicWorkFlow"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicWorkFlow" (fun arguments -> Obj.repr (new basicWorkFlow (Obj.obj arguments)))
 

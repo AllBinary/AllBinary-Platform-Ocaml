@@ -34,6 +34,7 @@ class colorChangeEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorChangeEventHandler"
   end
 let () = java_register_constructor "ColorChangeEventHandler" (fun arguments -> Obj.repr (new colorChangeEventHandler (Obj.obj arguments)))
 

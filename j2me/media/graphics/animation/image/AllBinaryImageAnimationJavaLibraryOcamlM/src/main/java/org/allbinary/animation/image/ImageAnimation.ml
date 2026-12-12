@@ -111,12 +111,12 @@ class imageAnimation (image_arg, (animationBehavior : AnimationBehavior.animatio
 
     initializer
       begin
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
         image <- Obj.repr (image_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageAnimation" (fun arguments -> Obj.repr (new imageAnimation (Obj.obj arguments)))
 

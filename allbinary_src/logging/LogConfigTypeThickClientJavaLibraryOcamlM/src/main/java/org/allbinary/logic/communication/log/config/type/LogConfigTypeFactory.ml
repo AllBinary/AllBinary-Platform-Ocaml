@@ -69,6 +69,7 @@ class logConfigTypeFactory () =
         ignore ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#add ((Obj.magic oS)));
         ignore ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#add ((Obj.magic fACTORYERROR)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LogConfigTypeFactory" (fun arguments -> Obj.repr (new logConfigTypeFactory (Obj.obj arguments)))
 

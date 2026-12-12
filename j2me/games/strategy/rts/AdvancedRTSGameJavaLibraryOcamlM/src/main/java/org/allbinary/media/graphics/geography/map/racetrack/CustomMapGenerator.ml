@@ -83,9 +83,6 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
 
     initializer
       begin
-        ();
-        ();
-        ();
         dropCellPositionHistory <- ((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory);
         ();
         raceTrackGeographicMap <- raceTrackGeographicMap_arg;
@@ -97,6 +94,7 @@ class customMapGenerator ((raceTrackGeographicMap_arg : RaceTrackGeographicMap.r
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Array Incorrect")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator"
   end
 let () = java_register_constructor "CustomMapGenerator" (fun arguments -> Obj.repr (new customMapGenerator (Obj.obj arguments)))
 

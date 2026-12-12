@@ -59,13 +59,11 @@ class basicLayerPlacement ((layerType_arg : LayerPlacementType.layerPlacementTyp
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         layerType <- layerType_arg;
         width <- width_arg;
         height <- height_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.BasicLayerPlacement"
   end
 let () = java_register_constructor "BasicLayerPlacement" (fun arguments -> Obj.repr (new basicLayerPlacement (Obj.obj arguments)))
 

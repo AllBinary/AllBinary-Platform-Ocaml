@@ -97,13 +97,13 @@ class validationViewHelper ((hashMap : java_hash_map), pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         viewInterface <- (Obj.magic (self#getViewObject ()));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "taghelpers.ValidationViewHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "ValidationViewHelper" (fun arguments -> Obj.repr (new validationViewHelper (Obj.obj arguments)))
 

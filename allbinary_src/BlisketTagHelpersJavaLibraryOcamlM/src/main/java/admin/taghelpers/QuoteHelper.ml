@@ -167,7 +167,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
     method create () : string =
         begin
         (try
-            let success : string ref = ref ((((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#createTable ())) in ();
+            let success : string ref = ref ((((QuoteRequestEntityFactory.getInstance ())#getQuoteRequestEntityInstance ())#createTable_j0 ())) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "create()"))
             end;
@@ -224,9 +224,6 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
         if ((Obj.repr (!storeName)) != (Obj.repr ((Obj.magic 0)))) then begin
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
@@ -236,6 +233,7 @@ class quoteHelper ((hashMap : java_hash_map), pageContext) =
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.QuoteHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "QuoteHelper" (fun arguments -> Obj.repr (new quoteHelper (Obj.obj arguments)))
 

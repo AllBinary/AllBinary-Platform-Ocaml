@@ -41,6 +41,7 @@ class textureAttributePointerVBOOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.vbo.TextureAttributePointerVBOOpenGLProcessor"
   end
 let () = java_register_constructor "TextureAttributePointerVBOOpenGLProcessor" (fun arguments -> Obj.repr (new textureAttributePointerVBOOpenGLProcessor (Obj.obj arguments)))
 

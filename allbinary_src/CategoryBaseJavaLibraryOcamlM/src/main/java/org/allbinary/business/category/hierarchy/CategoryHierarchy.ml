@@ -85,9 +85,6 @@ class categoryHierarchy ((rootCategoryInterface_arg : CategoryInterface.category
     initializer
       begin
         let jskip = !jskip_categoryHierarchy in jskip_categoryHierarchy := false;
-        rootCategoryInterface <- ((Obj.magic 0) :> CategoryInterface.categoryInterface);
-        parentCategoryInterface <- ((Obj.magic 0) :> CategoryInterface.categoryInterface);
-        ();
         ();
         if not jskip then begin ();
         level <- 0;
@@ -95,6 +92,7 @@ class categoryHierarchy ((rootCategoryInterface_arg : CategoryInterface.category
         (self#setParent (parentCategoryInterface_arg))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.hierarchy.CategoryHierarchy"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_categoryHierarchy_3_CategoryInterface_CategoryInterface_int (jself : Obj.t) ((rootCategoryInterface_arg : CategoryInterface.categoryInterface), (parentCategoryInterface_arg : CategoryInterface.categoryInterface), (level_arg : int)) : unit =

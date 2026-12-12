@@ -38,6 +38,7 @@ class specialAnalogLeftTriggerGameInputProcessor ((collidableDestroyableDamageab
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialAnalogLeftTriggerGameInputProcessor"
   end
 let () = java_register_constructor "SpecialAnalogLeftTriggerGameInputProcessor" (fun arguments -> Obj.repr (new specialAnalogLeftTriggerGameInputProcessor (Obj.obj arguments)))
 

@@ -75,6 +75,7 @@ class imageModifierUtil () =
         paint <- (Obj.repr (new Paint.paint ((Paint.get_aNTI_ALIAS_FLAG ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageModifierUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 

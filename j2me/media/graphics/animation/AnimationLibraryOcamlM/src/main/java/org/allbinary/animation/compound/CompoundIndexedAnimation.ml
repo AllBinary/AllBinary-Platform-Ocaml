@@ -151,12 +151,11 @@ class compoundIndexedAnimation ((animationInterfaceArray_arg : Animation.animati
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterfaceArray <- animationInterfaceArray_arg;
         circularIndexUtil <- (CircularIndexUtil.createInstance ((Array.length animationInterfaceArray)))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.CompoundIndexedAnimation"
   end
 let () = java_register_constructor "CompoundIndexedAnimation" (fun arguments -> Obj.repr (new compoundIndexedAnimation (Obj.obj arguments)))
 

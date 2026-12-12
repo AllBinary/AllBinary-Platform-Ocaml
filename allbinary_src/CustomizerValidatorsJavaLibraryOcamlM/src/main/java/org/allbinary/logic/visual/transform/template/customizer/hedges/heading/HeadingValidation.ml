@@ -67,10 +67,10 @@ class headingValidation () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
-            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
+            if (not (title#isValid ())) then begin
                 titleValid := false
             end;
-            if (not (java_boolean_value (Obj.repr (logo#isValid ())))) then begin
+            if (not (logo#isValid ())) then begin
                 logoValid := false
             end else begin
                 ignore (logo#processLogoFile ())
@@ -98,10 +98,10 @@ class headingValidation () =
             let titleValid : bool ref = ref (true) in ();
             let logoValid : bool ref = ref (true) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
+            if (not (title#isValid ())) then begin
                 titleValid := false
             end;
-            if (not (java_boolean_value (Obj.repr (logo#isValid ())))) then begin
+            if (not (logo#isValid ())) then begin
                 logoValid := false
             end;
             if ((not (!titleValid)) && (not (!logoValid))) then begin
@@ -146,13 +146,12 @@ class headingValidation () =
         let jskip = !jskip_headingValidation in jskip_headingValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         if not jskip then begin ();
         title <- (new TitleValidation.titleValidation ());
         logo <- (new LogoValidation.logoValidation ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_headingValidation_1_Document (jself : Obj.t) (document) : unit =

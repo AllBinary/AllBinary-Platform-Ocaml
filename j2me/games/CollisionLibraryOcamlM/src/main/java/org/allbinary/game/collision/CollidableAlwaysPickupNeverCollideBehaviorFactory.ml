@@ -41,6 +41,7 @@ class collidableAlwaysPickupNeverCollideBehaviorFactory () =
         instance <- ((new CollidableAlwaysPickupNeverCollideBehavior.collidableAlwaysPickupNeverCollideBehavior ()) :> CollidableAlwaysPickupNeverCollideBehavior.collidableAlwaysPickupNeverCollideBehavior);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory"
   end
 let () = java_register_constructor "CollidableAlwaysPickupNeverCollideBehaviorFactory" (fun arguments -> Obj.repr (new collidableAlwaysPickupNeverCollideBehaviorFactory (Obj.obj arguments)))
 

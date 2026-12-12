@@ -70,10 +70,9 @@ class iIOImageCacheable ((key_arg : string)) =
     initializer
       begin
         ();
-        iioImage <- (Obj.repr (Obj.magic 0));
-        ();
         key <- key_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.io.IIOImageCacheable"
   end [@@warning "-20"]
 let () = java_register_constructor "IIOImageCacheable" (fun arguments -> Obj.repr (new iIOImageCacheable (Obj.obj arguments)))
 

@@ -29,6 +29,7 @@ class optimizedTickableLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tick.OptimizedTickableLayerManager"
   end
 let () = java_register_constructor "OptimizedTickableLayerManager" (fun arguments -> Obj.repr (new optimizedTickableLayerManager (Obj.obj arguments)))
 

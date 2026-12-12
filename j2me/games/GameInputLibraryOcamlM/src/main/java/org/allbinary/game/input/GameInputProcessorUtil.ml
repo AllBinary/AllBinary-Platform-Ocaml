@@ -39,6 +39,7 @@ class gameInputProcessorUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameInputProcessorUtil"
   end
 let () = java_register_constructor "GameInputProcessorUtil" (fun arguments -> Obj.repr (new gameInputProcessorUtil (Obj.obj arguments)))
 

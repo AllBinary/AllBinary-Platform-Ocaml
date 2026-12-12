@@ -124,9 +124,7 @@ class genericInputAutomationWorker ((inputAutomationActionInterface_arg : InputA
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         pROCESS_DATA_WORKER_RESULTS <- "processDataWorkerResults";
-        lastFrame <- (Obj.obj (java_new "Long" (Obj.repr ((- 1)))));
-        frame <- (Obj.magic 0);
-        genericProfile <- ((Obj.magic 0) :> GenericProfile.genericProfile);
+        lastFrame <- (- 1);
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
@@ -147,6 +145,7 @@ class genericInputAutomationWorker ((inputAutomationActionInterface_arg : InputA
             end
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.GenericInputAutomationWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericInputAutomationWorker" (fun arguments -> Obj.repr (new genericInputAutomationWorker (Obj.obj arguments)))
 

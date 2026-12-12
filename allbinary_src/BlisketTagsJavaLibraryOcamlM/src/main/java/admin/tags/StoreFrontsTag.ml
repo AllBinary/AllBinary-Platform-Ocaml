@@ -115,6 +115,7 @@ class storeFrontsTag () =
         ignore (self#setTagHelperFactory ((new StoreFrontsHelperFactory.storeFrontsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new StoreFrontsRequestHelperFactory.storeFrontsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.StoreFrontsTag"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontsTag" (fun arguments -> Obj.repr (new storeFrontsTag (Obj.obj arguments)))
 

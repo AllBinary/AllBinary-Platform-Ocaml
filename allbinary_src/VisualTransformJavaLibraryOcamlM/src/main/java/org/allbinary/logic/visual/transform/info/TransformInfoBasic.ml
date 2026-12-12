@@ -237,10 +237,10 @@ class transformInfoBasic ((storeFrontInterface_arg : StoreFrontInterface.storeFr
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         storeFrontInterface <- storeFrontInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoBasic"
   end
 let () = java_register_constructor "TransformInfoBasic" (fun arguments -> Obj.repr (new transformInfoBasic (Obj.obj arguments)))
 

@@ -111,6 +111,7 @@ class permissionItemsEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "PermissionItemsEntity" (fun arguments -> Obj.repr (new permissionItemsEntity (Obj.obj arguments)))
 

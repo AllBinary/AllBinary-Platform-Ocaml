@@ -56,6 +56,7 @@ class multiPlayerGameLayer (_remoteInfo, (groupInterface_arg : Group.group array
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer"
   end
 let () = java_register_constructor "MultiPlayerGameLayer" (fun arguments -> Obj.repr (new multiPlayerGameLayer (Obj.obj arguments)))
 

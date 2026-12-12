@@ -42,6 +42,7 @@ class screenCapture () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ScreenCapture"
   end
 let () = java_register_constructor "ScreenCapture" (fun arguments -> Obj.repr (new screenCapture (Obj.obj arguments)))
 

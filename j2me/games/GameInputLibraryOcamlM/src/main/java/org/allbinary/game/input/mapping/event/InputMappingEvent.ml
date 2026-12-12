@@ -47,6 +47,7 @@ class inputMappingEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.event.InputMappingEvent"
   end
 let () = java_register_constructor "InputMappingEvent" (fun arguments -> Obj.repr (new inputMappingEvent (Obj.obj arguments)))
 

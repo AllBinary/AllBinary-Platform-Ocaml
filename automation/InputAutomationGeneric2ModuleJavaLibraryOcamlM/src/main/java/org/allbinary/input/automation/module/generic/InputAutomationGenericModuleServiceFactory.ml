@@ -46,6 +46,7 @@ class inputAutomationGenericModuleServiceFactory () =
             ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.InputAutomationGenericModuleServiceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationGenericModuleServiceFactory" (fun arguments -> Obj.repr (new inputAutomationGenericModuleServiceFactory (Obj.obj arguments)))
 

@@ -70,6 +70,7 @@ class gameStrings () =
         sTOP_GAME_CANVAS_RUNNABLE_INTERFACE <- "stopGameCanvasRunnableInterface";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameStrings"
   end
 let () = java_register_constructor "GameStrings" (fun arguments -> Obj.repr (new gameStrings (Obj.obj arguments)))
 

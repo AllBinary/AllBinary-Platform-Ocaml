@@ -51,7 +51,7 @@ class downloadableItemView ((downloadableItem_arg : DownloadableItem.downloadabl
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
         end;
         let hashMap : java_hash_map ref = ref (((downloadableItem#toHashMap ()) :> java_hash_map)) in ();
-        let totalTime : int ref = ref ((java_int_value (Obj.repr (downloadableItem#getValidTime ())))) in ();
+        let totalTime : int ref = ref ((downloadableItem#getValidTime ())) in ();
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
         let year : int ref = ref (((!calendar)#get (java_calendar_YEAR))) in ();
         let month : int ref = ref (((!calendar)#get (java_calendar_MONTH))) in ();
@@ -103,9 +103,9 @@ class downloadableItemView ((downloadableItem_arg : DownloadableItem.downloadabl
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         downloadableItem <- downloadableItem_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadableItemView" (fun arguments -> Obj.repr (new downloadableItemView (Obj.obj arguments)))
 

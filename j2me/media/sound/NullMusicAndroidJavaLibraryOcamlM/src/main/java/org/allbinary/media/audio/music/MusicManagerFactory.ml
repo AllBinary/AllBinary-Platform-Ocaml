@@ -26,6 +26,7 @@ class musicManagerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicManagerFactory"
   end
 let () = java_register_constructor "MusicManagerFactory" (fun arguments -> Obj.repr (new musicManagerFactory (Obj.obj arguments)))
 

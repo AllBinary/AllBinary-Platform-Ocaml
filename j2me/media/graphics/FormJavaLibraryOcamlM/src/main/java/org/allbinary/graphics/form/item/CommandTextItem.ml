@@ -43,10 +43,10 @@ class commandTextItem (command_arg, (layout : int), (altText : string), (backgro
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         command <- Obj.repr (command_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.CommandTextItem"
   end [@@warning "-20"]
 let () = java_register_constructor "CommandTextItem" (fun arguments -> Obj.repr (new commandTextItem (Obj.obj arguments)))
 

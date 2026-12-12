@@ -74,6 +74,7 @@ class storeFrontTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.storefront.StoreFrontTag"
   end
 let () = java_register_constructor "StoreFrontTag" (fun arguments -> Obj.repr (new storeFrontTag (Obj.obj arguments)))
 

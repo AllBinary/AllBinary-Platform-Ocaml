@@ -117,6 +117,7 @@ class newWorkFlowFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.NewWorkFlowFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "NewWorkFlowFactory" (fun arguments -> Obj.repr (new newWorkFlowFactory (Obj.obj arguments)))
 

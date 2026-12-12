@@ -50,12 +50,10 @@ class basicGameInfoFactory () =
 
     initializer
       begin
-        currentReleaseIndex <- 0;
-        currentDestroyIndex <- 0;
-        total <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.BasicGameInfoFactory"
   end
 let () = java_register_constructor "BasicGameInfoFactory" (fun arguments -> Obj.repr (new basicGameInfoFactory (Obj.obj arguments)))
 

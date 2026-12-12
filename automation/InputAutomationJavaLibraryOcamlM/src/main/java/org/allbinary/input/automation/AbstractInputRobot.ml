@@ -90,10 +90,10 @@ class abstractInputRobot (helpSet_arg) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        helpSet <- (Obj.repr (Obj.magic 0));
         ();
         (self#setHelpSet (helpSet_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.AbstractInputRobot"
   end [@@warning "-20"]
 let () = java_register_constructor "AbstractInputRobot" (fun arguments -> Obj.repr (new abstractInputRobot (Obj.obj arguments)))
 

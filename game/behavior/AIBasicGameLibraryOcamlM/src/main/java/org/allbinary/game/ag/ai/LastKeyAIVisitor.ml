@@ -58,6 +58,7 @@ class lastKeyAIVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.LastKeyAIVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "LastKeyAIVisitor" (fun arguments -> Obj.repr (new lastKeyAIVisitor (Obj.obj arguments)))
 

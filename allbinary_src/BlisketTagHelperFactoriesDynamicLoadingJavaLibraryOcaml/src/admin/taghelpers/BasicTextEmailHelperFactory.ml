@@ -43,6 +43,7 @@ class basicTextEmailHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicTextEmailHelperFactory"
   end
 let () = java_register_constructor "BasicTextEmailHelperFactory" (fun arguments -> Obj.repr (new basicTextEmailHelperFactory (Obj.obj arguments)))
 

@@ -106,6 +106,7 @@ class newGenericBodyValidationView ((transformInfoInterface_arg : TransformInfoI
         (* super(...) is the inherit clause *) ();
         (self#set_body) (Obj.magic ((new GenericBodyValidation.genericBodyValidation ())))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.NewGenericBodyValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewGenericBodyValidationView" (fun arguments -> Obj.repr (new newGenericBodyValidationView (Obj.obj arguments)))
 

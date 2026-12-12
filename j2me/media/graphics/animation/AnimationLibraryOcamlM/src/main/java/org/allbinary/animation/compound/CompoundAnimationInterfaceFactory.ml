@@ -76,11 +76,10 @@ class compoundAnimationInterfaceFactory ((basicAnimationInterfaceFactoryInterfac
     initializer
       begin
         ();
-        ();
-        ();
         basicAnimationInterfaceFactoryInterfaceArrayP <- basicAnimationInterfaceFactoryInterfaceArray;
         animationBehaviorFactory <- animationBehaviorFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.CompoundAnimationInterfaceFactory"
   end
 let () = java_register_constructor "CompoundAnimationInterfaceFactory" (fun arguments -> Obj.repr (new compoundAnimationInterfaceFactory (Obj.obj arguments)))
 

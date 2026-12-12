@@ -179,12 +179,6 @@ class htmlSelect ((before_arg : string), (size_arg : string), (name_arg : string
         sTARTOPTION <- "<OPTION";
         sELETED <- "SELECTED";
         eNDOPTION <- "</OPTION>";
-        ();
-        ();
-        ();
-        ();
-        selected <- "";
-        ();
         multiple <- "multiple";
         isMultipleSelect <- false;
         ();
@@ -194,6 +188,7 @@ class htmlSelect ((before_arg : string), (size_arg : string), (name_arg : string
         after <- after_arg;
         options <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.select.HtmlSelect"
   end
 let () = java_register_constructor "HtmlSelect" (fun arguments -> Obj.repr (new htmlSelect (Obj.obj arguments)))
 

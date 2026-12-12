@@ -44,6 +44,7 @@ class compoundIndexedAnimationInterfaceFactory ((basicAnimationInterfaceFactoryI
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.CompoundIndexedAnimationInterfaceFactory"
   end
 let () = java_register_constructor "CompoundIndexedAnimationInterfaceFactory" (fun arguments -> Obj.repr (new compoundIndexedAnimationInterfaceFactory (Obj.obj arguments)))
 

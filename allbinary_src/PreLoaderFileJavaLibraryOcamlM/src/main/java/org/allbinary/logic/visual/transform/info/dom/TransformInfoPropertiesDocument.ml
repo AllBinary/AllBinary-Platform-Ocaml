@@ -79,10 +79,10 @@ class transformInfoPropertiesDocument ((filePath : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         let xmlFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (filePath)))))) in ();
         document <- Obj.repr ((DomDocumentFileHelper.createDocument ((Obj.magic !xmlFile))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.dom.TransformInfoPropertiesDocument"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoPropertiesDocument" (fun arguments -> Obj.repr (new transformInfoPropertiesDocument (Obj.obj arguments)))
 

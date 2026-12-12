@@ -99,6 +99,7 @@ class geographicMapCellPositionTracking () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking"
   end
 let () = java_register_constructor "GeographicMapCellPositionTracking" (fun arguments -> Obj.repr (new geographicMapCellPositionTracking (Obj.obj arguments)))
 

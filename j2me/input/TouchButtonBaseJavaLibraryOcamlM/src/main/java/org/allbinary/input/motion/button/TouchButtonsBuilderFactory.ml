@@ -36,6 +36,7 @@ class touchButtonsBuilderFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsBuilderFactory"
   end
 let () = java_register_constructor "TouchButtonsBuilderFactory" (fun arguments -> Obj.repr (new touchButtonsBuilderFactory (Obj.obj arguments)))
 

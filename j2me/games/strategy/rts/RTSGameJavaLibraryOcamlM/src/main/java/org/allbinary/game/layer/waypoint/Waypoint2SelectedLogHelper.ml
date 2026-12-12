@@ -365,6 +365,7 @@ class waypoint2SelectedLogHelper () =
         pROCESS_POSSIBLE_TARGET <- "selected: processPossibleTarget1";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "Waypoint2SelectedLogHelper" (fun arguments -> Obj.repr (new waypoint2SelectedLogHelper (Obj.obj arguments)))
 

@@ -74,6 +74,7 @@ class authorizeNetSimData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim.AuthorizeNetSimData"
   end
 let () = java_register_constructor "AuthorizeNetSimData" (fun arguments -> Obj.repr (new authorizeNetSimData (Obj.obj arguments)))
 

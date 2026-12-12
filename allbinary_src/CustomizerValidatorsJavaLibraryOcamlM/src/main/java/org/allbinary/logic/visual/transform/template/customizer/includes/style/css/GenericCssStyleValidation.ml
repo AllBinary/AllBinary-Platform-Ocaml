@@ -112,6 +112,7 @@ class genericCssStyleValidation () =
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.GenericCssStyleValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericCssStyleValidation_1_Document (jself : Obj.t) (document) : unit =

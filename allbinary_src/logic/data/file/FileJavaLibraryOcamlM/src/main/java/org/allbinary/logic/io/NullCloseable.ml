@@ -38,6 +38,7 @@ class nullCloseable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.NullCloseable"
   end
 let () = java_register_constructor "NullCloseable" (fun arguments -> Obj.repr (new nullCloseable (Obj.obj arguments)))
 

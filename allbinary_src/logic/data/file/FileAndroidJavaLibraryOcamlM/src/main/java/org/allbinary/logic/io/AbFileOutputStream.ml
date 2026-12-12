@@ -71,9 +71,9 @@ class abFileOutputStream ((fileOutputStream_arg : java_file_output_stream)) =
     initializer
       begin
         ();
-        ();
         fileOutputStream <- fileOutputStream_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.AbFileOutputStream"
   end
 let () = java_register_constructor "AbFileOutputStream" (fun arguments -> Obj.repr (new abFileOutputStream (Obj.obj arguments)))
 

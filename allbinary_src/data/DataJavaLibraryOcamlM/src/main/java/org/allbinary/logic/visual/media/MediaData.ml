@@ -84,14 +84,12 @@ class mediaData ((a_Name : string)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         name <- a_Name;
         extension <- ("." ^ name);
         type_ <- (MediaTypeData.getInstance ())#nOT_RESIZABLE_MEDIA;
         ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put (a_Name, (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.MediaData"
   end
 let () = java_register_constructor "MediaData" (fun arguments -> Obj.repr (new mediaData (Obj.obj arguments)))
 

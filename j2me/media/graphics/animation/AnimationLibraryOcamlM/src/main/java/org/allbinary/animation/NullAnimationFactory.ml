@@ -73,6 +73,7 @@ class nullAnimationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullAnimationFactory"
   end
 let () = java_register_constructor "NullAnimationFactory" (fun arguments -> Obj.repr (new nullAnimationFactory (Obj.obj arguments)))
 

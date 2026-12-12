@@ -52,6 +52,7 @@ class primaryWaypointHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.PrimaryWaypointHelper"
   end
 let () = java_register_constructor "PrimaryWaypointHelper" (fun arguments -> Obj.repr (new primaryWaypointHelper (Obj.obj arguments)))
 

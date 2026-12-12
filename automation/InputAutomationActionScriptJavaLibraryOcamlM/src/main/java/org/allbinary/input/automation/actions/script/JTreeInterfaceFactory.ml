@@ -36,9 +36,9 @@ class jTreeInterfaceFactory () =
 
     initializer
       begin
-        jTreeInterface <- ((Obj.magic 0) :> JTreeInterface.jTreeInterface);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.JTreeInterfaceFactory"
   end
 let () = java_register_constructor "JTreeInterfaceFactory" (fun arguments -> Obj.repr (new jTreeInterfaceFactory (Obj.obj arguments)))
 

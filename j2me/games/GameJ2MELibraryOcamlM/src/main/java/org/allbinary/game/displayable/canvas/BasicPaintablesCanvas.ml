@@ -50,12 +50,11 @@ class basicPaintablesCanvas (cmdListener, (name_arg : string), (allBinaryGameLay
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         paintableArray <- paintableArray_arg;
         colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BasicPaintablesCanvas"
   end
 let () = java_register_constructor "BasicPaintablesCanvas" (fun arguments -> Obj.repr (new basicPaintablesCanvas (Obj.obj arguments)))
 

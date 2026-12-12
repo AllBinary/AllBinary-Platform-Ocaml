@@ -30,6 +30,7 @@ class loadedShaderManager () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.LoadedShaderManager"
   end
 let () = java_register_constructor "LoadedShaderManager" (fun arguments -> Obj.repr (new loadedShaderManager (Obj.obj arguments)))
 

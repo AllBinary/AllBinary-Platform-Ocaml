@@ -41,6 +41,7 @@ class openGLGLU () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.platform.opengl.OpenGLGLU"
   end
 let () = java_register_constructor "OpenGLGLU" (fun arguments -> Obj.repr (new openGLGLU (Obj.obj arguments)))
 

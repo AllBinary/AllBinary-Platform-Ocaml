@@ -55,6 +55,7 @@ class relativeLayerRelationship ((layer_arg : AllBinaryLayer.allBinaryLayer), (p
         (* super(...) is the inherit clause *) ();
         layer <- layer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.relationship.RelativeLayerRelationship"
   end
 let () = java_register_constructor "RelativeLayerRelationship" (fun arguments -> Obj.repr (new relativeLayerRelationship (Obj.obj arguments)))
 

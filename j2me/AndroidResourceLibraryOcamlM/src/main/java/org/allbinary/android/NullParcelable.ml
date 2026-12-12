@@ -44,6 +44,7 @@ class nullParcelable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.NullParcelable"
   end
 let () = java_register_constructor "NullParcelable" (fun arguments -> Obj.repr (new nullParcelable (Obj.obj arguments)))
 

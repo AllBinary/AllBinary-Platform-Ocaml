@@ -37,6 +37,7 @@ class rightTrackballInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction"
   end
 let () = java_register_constructor "RightTrackballInputToGameKeyEventAction" (fun arguments -> Obj.repr (new rightTrackballInputToGameKeyEventAction (Obj.obj arguments)))
 

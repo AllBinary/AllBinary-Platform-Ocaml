@@ -80,10 +80,10 @@ class advertisementAreaView ((transformInfoInterface_arg : TransformInfoInterfac
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         advertisementAreaName <- (Obj.magic ((self#getPropertiesHashMap ())#get ((AdvertisementAreaData.getInstance ())#nAME)))
       end
+    method jvmBinaryClassName () = "views.generic.advertisement.area.AdvertisementAreaView"
   end [@@warning "-20"]
 let () = java_register_constructor "AdvertisementAreaView" (fun arguments -> Obj.repr (new advertisementAreaView (Obj.obj arguments)))
 

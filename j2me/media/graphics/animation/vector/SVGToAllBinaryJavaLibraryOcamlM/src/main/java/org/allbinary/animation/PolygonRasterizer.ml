@@ -115,6 +115,7 @@ class polygonRasterizer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.PolygonRasterizer"
   end
 let () = java_register_constructor "PolygonRasterizer" (fun arguments -> Obj.repr (new polygonRasterizer (Obj.obj arguments)))
 

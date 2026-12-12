@@ -92,6 +92,7 @@ class operatingSystems () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.OperatingSystems"
   end
 let () = java_register_constructor "OperatingSystems" (fun arguments -> Obj.repr (new operatingSystems (Obj.obj arguments)))
 

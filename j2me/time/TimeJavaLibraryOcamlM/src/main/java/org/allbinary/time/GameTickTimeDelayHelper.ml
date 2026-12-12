@@ -55,13 +55,11 @@ class gameTickTimeDelayHelper ((startTime_arg : int)) =
 
     initializer
       begin
-        timeDelta <- 0;
-        ();
-        ();
         ();
         startTime <- startTime_arg;
         lastStartTime <- 0
       end
+    method jvmBinaryClassName () = "org.allbinary.time.GameTickTimeDelayHelper"
   end
 let () = java_register_constructor "GameTickTimeDelayHelper" (fun arguments -> Obj.repr (new gameTickTimeDelayHelper (Obj.obj arguments)))
 

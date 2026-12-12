@@ -176,6 +176,7 @@ class installerInfo () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InstallerInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "InstallerInfo" (fun arguments -> Obj.repr (new installerInfo (Obj.obj arguments)))
 

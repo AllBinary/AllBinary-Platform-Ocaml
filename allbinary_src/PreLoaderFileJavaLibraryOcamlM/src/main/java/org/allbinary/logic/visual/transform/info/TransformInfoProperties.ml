@@ -108,12 +108,6 @@ class transformInfoProperties ((name_arg : string), (label_arg : string), (descr
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         name <- name_arg;
         label <- label_arg;
         description <- description_arg;
@@ -121,6 +115,7 @@ class transformInfoProperties ((name_arg : string), (label_arg : string), (descr
         templateFileName <- templateFileName_arg;
         objectConfigFileName <- objectConfigFileName_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoProperties"
   end
 let () = java_register_constructor "TransformInfoProperties" (fun arguments -> Obj.repr (new transformInfoProperties (Obj.obj arguments)))
 

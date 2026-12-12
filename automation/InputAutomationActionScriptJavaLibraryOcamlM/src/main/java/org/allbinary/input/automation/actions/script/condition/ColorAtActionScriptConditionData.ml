@@ -71,6 +71,7 @@ class colorAtActionScriptConditionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData"
   end
 let () = java_register_constructor "ColorAtActionScriptConditionData" (fun arguments -> Obj.repr (new colorAtActionScriptConditionData (Obj.obj arguments)))
 

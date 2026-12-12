@@ -39,6 +39,7 @@ class toDomHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.ToDomHelper"
   end
 let () = java_register_constructor "ToDomHelper" (fun arguments -> Obj.repr (new toDomHelper (Obj.obj arguments)))
 

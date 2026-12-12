@@ -134,9 +134,6 @@ class allBinaryGameLayerManager ((backgroundBasicColor_arg : BasicColor.basicCol
 
     initializer
       begin
-        ();
-        ();
-        ();
         playerGameInputCompositeInterface <- ((NullPlayerGameInputComposite.get_nULL_PLAYER_GAME_INPUT_COMPOSITE ()) :> PlayerGameInputCompositeInterface.playerGameInputCompositeInterface);
         ();
         backgroundBasicColor <- backgroundBasicColor_arg;
@@ -146,6 +143,7 @@ class allBinaryGameLayerManager ((backgroundBasicColor_arg : BasicColor.basicCol
         (!itemColorFactory)#set_pAINT ((foregroundBasicColor#intValue ()));
         gameInfo <- gameInfo_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AllBinaryGameLayerManager"
   end
 let () = java_register_constructor "AllBinaryGameLayerManager" (fun arguments -> Obj.repr (new allBinaryGameLayerManager (Obj.obj arguments)))
 

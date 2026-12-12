@@ -39,9 +39,9 @@ class transformInfoInterfaceView ((transformInfoInterface_arg : TransformInfoInt
     initializer
       begin
         ();
-        ();
         transformInfoInterface <- transformInfoInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoInterfaceView"
   end
 let () = java_register_constructor "TransformInfoInterfaceView" (fun arguments -> Obj.repr (new transformInfoInterfaceView (Obj.obj arguments)))
 

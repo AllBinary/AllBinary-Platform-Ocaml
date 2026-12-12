@@ -187,14 +187,13 @@ class basicDecimal ((units_arg : int)) =
 
     initializer
       begin
-        ();
-        scaled <- 0;
         factor <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_FACTOR;
         factorValue <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_VALUE;
         ();
         units <- units_arg;
         (self#updateScaled ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.BasicDecimal"
   end
 let () = java_register_constructor "BasicDecimal" (fun arguments -> Obj.repr (new basicDecimal (Obj.obj arguments)))
 

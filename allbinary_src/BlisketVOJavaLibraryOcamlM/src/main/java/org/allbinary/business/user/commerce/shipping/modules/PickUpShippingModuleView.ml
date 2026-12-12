@@ -93,6 +93,7 @@ class pickUpShippingModuleView () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.modules.PickUpShippingModuleView"
   end [@@warning "-20"]
 let () = java_register_constructor "PickUpShippingModuleView" (fun arguments -> Obj.repr (new pickUpShippingModuleView (Obj.obj arguments)))
 

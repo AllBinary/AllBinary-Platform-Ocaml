@@ -65,6 +65,7 @@ class formTypeFactory () =
         vERTICAL_CENTER_FORM <- ((new FormType.formType ("Vertical")) :> FormType.formType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.FormTypeFactory"
   end
 let () = java_register_constructor "FormTypeFactory" (fun arguments -> Obj.repr (new formTypeFactory (Obj.obj arguments)))
 

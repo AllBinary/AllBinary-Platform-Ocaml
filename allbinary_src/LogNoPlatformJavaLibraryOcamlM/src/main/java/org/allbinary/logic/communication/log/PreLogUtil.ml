@@ -40,6 +40,7 @@ class preLogUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.PreLogUtil"
   end
 let () = java_register_constructor "PreLogUtil" (fun arguments -> Obj.repr (new preLogUtil (Obj.obj arguments)))
 

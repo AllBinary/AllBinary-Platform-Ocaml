@@ -102,11 +102,10 @@ class pathFindingInfoFactory () =
     initializer
       begin
         ();
-        ();
-        ();
         pathFindingInfo <- (new PathFindingInfo.pathFindingInfo ((Obj.obj (java_new "PathFindingNodeCostInfoFactory" (Obj.repr (!mAX)))), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList), ((new BasicArrayListS.basicArrayListS (1)) : BasicArrayListS.basicArrayListS :> BasicArrayList.basicArrayList)));
         pathFinder <- Obj.repr ((Obj.obj (java_new "PathFinder" (Obj.repr ()))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PathFindingInfoFactory" (fun arguments -> Obj.repr (new pathFindingInfoFactory (Obj.obj arguments)))
 

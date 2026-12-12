@@ -51,6 +51,7 @@ class storeFrontAdvertisementsStatistics ((_storeFrontInterface : StoreFrontInte
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics"
   end
 let () = java_register_constructor "StoreFrontAdvertisementsStatistics" (fun arguments -> Obj.repr (new storeFrontAdvertisementsStatistics (Obj.obj arguments)))
 

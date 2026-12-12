@@ -199,6 +199,7 @@ class applicationConfiguration () =
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.configuration.ApplicationConfiguration"
   end [@@warning "-20"]
 let () = java_register_constructor "ApplicationConfiguration" (fun arguments -> Obj.repr (new applicationConfiguration (Obj.obj arguments)))
 

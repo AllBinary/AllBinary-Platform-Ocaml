@@ -36,9 +36,9 @@ class setAndRemoveProcessor (updateMeasurementProcessor_arg) =
     initializer
       begin
         ();
-        ();
         updateMeasurementProcessor <- Obj.repr (updateMeasurementProcessor_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "SetAndRemoveProcessor" (fun arguments -> Obj.repr (new setAndRemoveProcessor (Obj.obj arguments)))
 

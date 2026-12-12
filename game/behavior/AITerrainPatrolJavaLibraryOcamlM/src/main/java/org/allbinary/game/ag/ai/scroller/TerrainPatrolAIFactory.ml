@@ -41,6 +41,7 @@ class terrainPatrolAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.TerrainPatrolAIFactory"
   end
 let () = java_register_constructor "TerrainPatrolAIFactory" (fun arguments -> Obj.repr (new terrainPatrolAIFactory (Obj.obj arguments)))
 

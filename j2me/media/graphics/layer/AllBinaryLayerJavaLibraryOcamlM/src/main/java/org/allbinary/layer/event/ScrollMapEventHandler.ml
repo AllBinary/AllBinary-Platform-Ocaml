@@ -45,6 +45,7 @@ class scrollMapEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.event.ScrollMapEventHandler"
   end
 let () = java_register_constructor "ScrollMapEventHandler" (fun arguments -> Obj.repr (new scrollMapEventHandler (Obj.obj arguments)))
 

@@ -48,6 +48,7 @@ class titleData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData"
   end
 let () = java_register_constructor "TitleData" (fun arguments -> Obj.repr (new titleData (Obj.obj arguments)))
 

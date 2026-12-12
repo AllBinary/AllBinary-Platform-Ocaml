@@ -29,6 +29,7 @@ class allBinaryPlatformImageRotationAnimationFactory (image_arg, (width : int), 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory"
   end
 let () = java_register_constructor "AllBinaryPlatformImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryPlatformImageRotationAnimationFactory (Obj.obj arguments)))
 

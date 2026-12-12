@@ -104,11 +104,6 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         subTotalMoney <- (new Money.money ());
         shippingCostMoney <- (new Money.money ());
         taxesMoney <- (new Money.money ());
@@ -126,8 +121,9 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
             ignore (taxesMoney#add (((!orderHistoryInterface)#getTaxes ())));
             ignore (totalMoney#add (((!orderHistoryInterface)#getTotal ())))
         done;
-        numberOfOrdersLong <- (Obj.obj (java_new "Long" (Obj.repr (!numberOfOrders))))
+        numberOfOrdersLong <- !numberOfOrders
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics"
   end
 let () = java_register_constructor "StoreFrontOrdersHistoryStatistics" (fun arguments -> Obj.repr (new storeFrontOrdersHistoryStatistics (Obj.obj arguments)))
 

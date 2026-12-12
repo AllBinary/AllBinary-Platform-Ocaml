@@ -68,6 +68,7 @@ class nullReader () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.NullReader"
   end
 let () = java_register_constructor "NullReader" (fun arguments -> Obj.repr (new nullReader (Obj.obj arguments)))
 

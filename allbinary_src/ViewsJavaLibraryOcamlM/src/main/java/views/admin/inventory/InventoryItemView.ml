@@ -182,18 +182,13 @@ class inventoryItemView ((transformInfoInterface_arg : TransformInfoInterface.tr
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        imageFileName <- "";
-        mediaData <- ((Obj.magic 0) :> MediaData.mediaData);
-        itemInterface <- ((Obj.magic 0) :> ItemInterface.itemInterface);
-        downloadableItemVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        requestHashMap <- ((Obj.magic 0) :> java_hash_map);
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         (self#getFormData ())
         end
       end
+    method jvmBinaryClassName () = "views.admin.inventory.InventoryItemView"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_inventoryItemView_2 (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (_empty : string)) : unit =

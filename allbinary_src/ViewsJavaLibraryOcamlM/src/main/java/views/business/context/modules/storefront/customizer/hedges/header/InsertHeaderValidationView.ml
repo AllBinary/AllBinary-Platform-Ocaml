@@ -111,12 +111,13 @@ class insertHeaderValidationView ((transformInfoInterface_arg : TransformInfoInt
         lOGOPATH <- "logo/";
         ();
         (* super(...) is the inherit clause *) ();
-        let multipartRequestHashMap : java_hash_map ref = ref ((((MultipartRequestParams.new_multipartRequestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        let multipartRequestHashMap : java_hash_map ref = ref ((((MultipartRequestParams.new_multipartRequestParams_1_PageContext ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let fullPath : string ref = ref ((((URLGLOBALS.getWebappPath ()) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getCurrentHostNamePath ())))) ^ lOGOPATH)) in ();
+        let fullPath : string ref = ref ((((URLGLOBALS.getWebappPath ()) ^ ((!storeFrontInterface)#getCurrentHostNamePath ())) ^ lOGOPATH)) in ();
         ignore ((!multipartRequestHashMap)#put ((LogoData.getInstance ())#iMAGEPATH, !fullPath));
         (self#set_heading) (Obj.magic ((HeadingValidation.new_headingValidation_1_HashMap (!multipartRequestHashMap))))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.hedges.header.InsertHeaderValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertHeaderValidationView" (fun arguments -> Obj.repr (new insertHeaderValidationView (Obj.obj arguments)))
 

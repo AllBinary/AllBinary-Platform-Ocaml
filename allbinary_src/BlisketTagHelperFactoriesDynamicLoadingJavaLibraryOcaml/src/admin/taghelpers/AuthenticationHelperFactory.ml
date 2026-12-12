@@ -57,6 +57,7 @@ class authenticationHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AuthenticationHelperFactory"
   end
 let () = java_register_constructor "AuthenticationHelperFactory" (fun arguments -> Obj.repr (new authenticationHelperFactory (Obj.obj arguments)))
 

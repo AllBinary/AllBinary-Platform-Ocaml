@@ -37,9 +37,9 @@ class destroyEventFactory ((combatGameCanvas_arg : AllBinaryGameCanvas.allBinary
     initializer
       begin
         ();
-        ();
         combatGameCanvas <- combatGameCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.event.DestroyEventFactory"
   end
 let () = java_register_constructor "DestroyEventFactory" (fun arguments -> Obj.repr (new destroyEventFactory (Obj.obj arguments)))
 

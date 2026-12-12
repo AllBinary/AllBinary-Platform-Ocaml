@@ -39,6 +39,7 @@ class androidUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AndroidUtil"
   end
 let () = java_register_constructor "AndroidUtil" (fun arguments -> Obj.repr (new androidUtil (Obj.obj arguments)))
 

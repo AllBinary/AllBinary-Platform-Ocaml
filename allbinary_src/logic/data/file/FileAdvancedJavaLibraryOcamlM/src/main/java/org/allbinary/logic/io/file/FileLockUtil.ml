@@ -89,7 +89,7 @@ class fileLockUtil () =
         Fun.protect ~finally:(fun () -> 
             ()
         ) (fun () -> (try
-            (Obj.magic ((self#getLock ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFileAppend" (Obj.repr ((Obj.magic file), true))))))))
+            (Obj.magic ((self#getLock_j1_AbFileOutputStream ((Obj.magic (java_call_static "AbFileOutputStream.createFromAbFileAppend" (Obj.repr ((Obj.magic file), true))))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put ("Exception returns null", (Obj.magic self), "getLock", e));
             (Obj.magic ((Obj.magic 0)))
@@ -149,6 +149,7 @@ class fileLockUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileLockUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "FileLockUtil" (fun arguments -> Obj.repr (new fileLockUtil (Obj.obj arguments)))
 

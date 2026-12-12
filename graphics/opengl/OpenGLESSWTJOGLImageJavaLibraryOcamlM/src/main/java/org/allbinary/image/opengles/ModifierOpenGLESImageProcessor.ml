@@ -39,6 +39,7 @@ class modifierOpenGLESImageProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.ModifierOpenGLESImageProcessor"
   end
 let () = java_register_constructor "ModifierOpenGLESImageProcessor" (fun arguments -> Obj.repr (new modifierOpenGLESImageProcessor (Obj.obj arguments)))
 

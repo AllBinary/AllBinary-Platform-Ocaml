@@ -157,13 +157,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_
         imageModifierUtil <- (Obj.repr (Obj.magic (java_call_static "ImageModifierUtil.getInstanceOrCreate" (Obj.repr ()))));
         androidImageUtil <- ((AndroidImageUtil.getInstance ()) :> AndroidImageUtil.androidImageUtil);
         matrix <- (Obj.repr (new Matrix.matrix ()));
-        ();
-        ();
-        ();
-        ();
         twoImages <- (Obj.repr (Array.make (2) (Obj.magic 0)));
-        ();
-        bufferedImageIndex <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         originalImage <- Obj.repr (originalImage_arg);
@@ -174,6 +168,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_
         (Obj.magic twoImages).(0) <- image_arg;
         (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryNoFlickerAndroidImageRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryNoFlickerAndroidImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryNoFlickerAndroidImageRotationAnimation (Obj.obj arguments)))
 

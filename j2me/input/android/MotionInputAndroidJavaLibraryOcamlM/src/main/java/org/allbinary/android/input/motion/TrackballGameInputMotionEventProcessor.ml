@@ -75,6 +75,7 @@ class trackballGameInputMotionEventProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.TrackballGameInputMotionEventProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "TrackballGameInputMotionEventProcessor" (fun arguments -> Obj.repr (new trackballGameInputMotionEventProcessor (Obj.obj arguments)))
 

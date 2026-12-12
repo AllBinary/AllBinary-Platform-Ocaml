@@ -103,6 +103,7 @@ class categoryModifierTree ((categoryFactoryInterface_arg : CategoryFactoryInter
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.category.CategoryModifierTree"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryModifierTree" (fun arguments -> Obj.repr (new categoryModifierTree (Obj.obj arguments)))
 

@@ -183,9 +183,9 @@ class imageModifierUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         resourceCallbackStrings <- (Obj.repr (ResourceCallbackStrings.getInstance ()));
-        alphaArray <- (Obj.magic 0);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageModifierUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 

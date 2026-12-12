@@ -43,6 +43,7 @@ class layerManagerEventListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.event.LayerManagerEventListener"
   end
 let () = java_register_constructor "LayerManagerEventListener" (fun arguments -> Obj.repr (new layerManagerEventListener (Obj.obj arguments)))
 

@@ -122,10 +122,6 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
     initializer
       begin
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
-        ();
-        ();
         foregroundBasicColor <- ((BasicColorFactory.getInstance ())#nULL_COLOR :> BasicColor.basicColor);
         backgroundBasicColor <- ((BasicColorFactory.getInstance ())#nULL_COLOR :> BasicColor.basicColor);
         geographicMapCellTypeFactory <- ((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory);
@@ -137,6 +133,7 @@ class simpleGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeo
         (self#setBackgroundBasicColor (backgroundBasicColor_arg));
         (self#setForegroundBasicColor (foregroundBasicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.SimpleGeographicMap"
   end
 let () = java_register_constructor "SimpleGeographicMap" (fun arguments -> Obj.repr (new simpleGeographicMap (Obj.obj arguments)))
 

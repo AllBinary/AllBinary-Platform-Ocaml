@@ -73,6 +73,7 @@ class xmlRpcRemoteLogClient ((clientInfo_arg : AbeClientInformationInterface.abe
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.XmlRpcRemoteLogClient"
   end
 let () = java_register_constructor "XmlRpcRemoteLogClient" (fun arguments -> Obj.repr (new xmlRpcRemoteLogClient (Obj.obj arguments)))
 

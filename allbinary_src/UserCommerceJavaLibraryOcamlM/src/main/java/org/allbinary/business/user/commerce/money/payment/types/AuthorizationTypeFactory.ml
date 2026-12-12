@@ -58,6 +58,7 @@ class authorizationTypeFactory () =
         cHIP <- ((new AuthorizationType.authorizationType ("Chip")) :> AuthorizationType.authorizationType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.AuthorizationTypeFactory"
   end
 let () = java_register_constructor "AuthorizationTypeFactory" (fun arguments -> Obj.repr (new authorizationTypeFactory (Obj.obj arguments)))
 

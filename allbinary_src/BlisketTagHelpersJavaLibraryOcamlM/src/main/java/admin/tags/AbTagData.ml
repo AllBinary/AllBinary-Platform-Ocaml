@@ -29,6 +29,7 @@ class abTagData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.AbTagData"
   end
 let () = java_register_constructor "AbTagData" (fun arguments -> Obj.repr (new abTagData (Obj.obj arguments)))
 

@@ -58,6 +58,7 @@ class lockedFeatureNotificationUtil () =
         gameNotificationEvent <- ((new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (LicenseStrings.getInstance ())#lOCKED, ((SmallIntegerSingletonFactory.getInstance ())#getAt (3)), (BasicColorFactory.getInstance ())#rED, (BooleanFactory.getInstance ())#fALSE)) :> GameNotificationEvent.gameNotificationEvent);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil"
   end
 let () = java_register_constructor "LockedFeatureNotificationUtil" (fun arguments -> Obj.repr (new lockedFeatureNotificationUtil (Obj.obj arguments)))
 

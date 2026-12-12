@@ -55,6 +55,7 @@ class captureWorkerUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.CaptureWorkerUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "CaptureWorkerUtil" (fun arguments -> Obj.repr (new captureWorkerUtil (Obj.obj arguments)))
 

@@ -50,6 +50,7 @@ class noCompleteMotionGestureInputEventListener () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener"
   end
 let () = java_register_constructor "NoCompleteMotionGestureInputEventListener" (fun arguments -> Obj.repr (new noCompleteMotionGestureInputEventListener (Obj.obj arguments)))
 

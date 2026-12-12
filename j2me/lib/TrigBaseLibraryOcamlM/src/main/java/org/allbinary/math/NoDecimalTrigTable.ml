@@ -168,12 +168,9 @@ class noDecimalTrigTable () =
     initializer
       begin
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
-        ();
-        ();
-        ();
         sCALE <- 10000;
         ();
-        let tOTAL_ANGLE : int ref = ref ((java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))) in ();
+        let tOTAL_ANGLE : int ref = ref ((AngleFactory.getInstance ())#tOTAL_ANGLE) in ();
         let mAX_VALUE : int ref = ref (((java_to_int (Obj.repr (2147483647))))) in ();
         noDecimalSin <- (Array.make (!tOTAL_ANGLE) 0);
         noDecimalCos <- (Array.make (!tOTAL_ANGLE) 0);
@@ -1260,6 +1257,7 @@ class noDecimalTrigTable () =
         noDecimalTan.(359) <- (- 174);
         noDecimalTan.(0) <- (- 174)
       end
+    method jvmBinaryClassName () = "org.allbinary.math.NoDecimalTrigTable"
   end
 let () = java_register_constructor "NoDecimalTrigTable" (fun arguments -> Obj.repr (new noDecimalTrigTable (Obj.obj arguments)))
 

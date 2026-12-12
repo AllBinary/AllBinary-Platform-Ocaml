@@ -138,9 +138,6 @@ class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackIn
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         raceTrackInfo <- raceTrackInfo_arg;
         raceTrackData <- raceTrackData_arg;
@@ -159,6 +156,7 @@ class baseRaceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackIn
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap"
   end [@@warning "-20"]
 let () = java_register_constructor "BaseRaceTrackGeographicMap" (fun arguments -> Obj.repr (new baseRaceTrackGeographicMap (Obj.obj arguments)))
 

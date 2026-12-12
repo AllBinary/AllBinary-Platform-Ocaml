@@ -144,12 +144,6 @@ class imageSegmentAnimation (image_arg, (sequenceArray_arg : int array), (animat
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         startX <- 0;
         startY <- 0;
@@ -158,6 +152,7 @@ class imageSegmentAnimation (image_arg, (sequenceArray_arg : int array), (animat
         circularIndexUtil <- (CircularIndexUtil.createInstance (drawHeight));
         sequenceArray <- sequenceArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageSegmentAnimation"
   end
 let () = java_register_constructor "ImageSegmentAnimation" (fun arguments -> Obj.repr (new imageSegmentAnimation (Obj.obj arguments)))
 

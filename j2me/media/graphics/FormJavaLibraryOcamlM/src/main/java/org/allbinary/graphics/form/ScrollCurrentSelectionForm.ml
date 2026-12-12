@@ -217,18 +217,16 @@ class scrollCurrentSelectionForm ((title : string), items, (formPaintableFactory
 
     initializer
       begin
-        ();
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         processor <- ((Processor.getInstance ()) :> Processor.processor);
         preItemIndexDx <- ((ItemIndexDx.getInstance ()) :> ItemIndexDx.itemIndexDx);
-        dx <- 0;
-        dy <- 0;
         maxWidth <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         moveForSmallScreen <- moveForSmallScreen_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ScrollCurrentSelectionForm"
   end
 let () = java_register_constructor "ScrollCurrentSelectionForm" (fun arguments -> Obj.repr (new scrollCurrentSelectionForm (Obj.obj arguments)))
 

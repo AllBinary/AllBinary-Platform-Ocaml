@@ -75,6 +75,7 @@ class pathFindingNode ((parent_arg : Obj.t), (geographicMapCellPosition_arg : Ge
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No GeographicMapCellPosition")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingNode"
   end
 let () = java_register_constructor "PathFindingNode" (fun arguments -> Obj.repr (new pathFindingNode (Obj.obj arguments)))
 

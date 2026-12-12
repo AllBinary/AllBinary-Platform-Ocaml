@@ -108,6 +108,7 @@ class gameFeatureFormUtil () =
         meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GameFeatureFormUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "GameFeatureFormUtil" (fun arguments -> Obj.repr (new gameFeatureFormUtil (Obj.obj arguments)))
 

@@ -35,6 +35,7 @@ class dropWeaponSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ag.weapon.media.audio.DropWeaponSound"
   end
 let () = java_register_constructor "DropWeaponSound" (fun arguments -> Obj.repr (new dropWeaponSound (Obj.obj arguments)))
 

@@ -34,6 +34,7 @@ class nullIndexedAnimationInner () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullIndexedAnimationInner"
   end
 let () = java_register_constructor "NullIndexedAnimationInner" (fun arguments -> Obj.repr (new nullIndexedAnimationInner (Obj.obj arguments)))
 

@@ -22,6 +22,7 @@ class pathParser () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.PathParser"
   end
 let () = java_register_constructor "PathParser" (fun arguments -> Obj.repr (new pathParser (Obj.obj arguments)))
 
@@ -43,7 +44,7 @@ let rec tokenize ((d : string)) : string array =
                 end;
                 ignore ((!tokens)#add ((java_string_of (Obj.repr (!c)))))
             end else begin
-                ignore ((Obj.magic (!sb))#append (!c))
+                ignore ((Obj.magic (Obj.magic (!sb)))#append_char (!c))
             end
         done;
         if (((Obj.magic (!sb))#length ()) > 0) then begin

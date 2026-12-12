@@ -38,6 +38,7 @@ class processingFrameIndexFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory"
   end
 let () = java_register_constructor "ProcessingFrameIndexFactory" (fun arguments -> Obj.repr (new processingFrameIndexFactory (Obj.obj arguments)))
 

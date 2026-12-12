@@ -77,9 +77,9 @@ class commandTextItemArrayFactory ((visitorInterface_arg : Visitor.visitor)) =
       begin
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
         visitorInterface <- visitorInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.CommandTextItemArrayFactory"
   end
 let () = java_register_constructor "CommandTextItemArrayFactory" (fun arguments -> Obj.repr (new commandTextItemArrayFactory (Obj.obj arguments)))
 

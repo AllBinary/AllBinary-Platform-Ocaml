@@ -55,6 +55,7 @@ class storeThemeCategoryValidationView ((categoryInterface_arg : StoreThemeCateg
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.StoreThemeCategoryValidationView"
   end
 let () = java_register_constructor "StoreThemeCategoryValidationView" (fun arguments -> Obj.repr (new storeThemeCategoryValidationView (Obj.obj arguments)))
 

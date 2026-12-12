@@ -31,6 +31,7 @@ class nullRTSFormInputFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.NullRTSFormInputFactory"
   end
 let () = java_register_constructor "NullRTSFormInputFactory" (fun arguments -> Obj.repr (new nullRTSFormInputFactory (Obj.obj arguments)))
 

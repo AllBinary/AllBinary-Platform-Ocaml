@@ -63,6 +63,7 @@ class fileStreamFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.FileStreamFactory"
   end
 let () = java_register_constructor "FileStreamFactory" (fun arguments -> Obj.repr (new fileStreamFactory (Obj.obj arguments)))
 

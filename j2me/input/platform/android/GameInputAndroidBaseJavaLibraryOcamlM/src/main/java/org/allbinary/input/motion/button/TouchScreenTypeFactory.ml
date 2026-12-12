@@ -62,6 +62,7 @@ class touchScreenTypeFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchScreenTypeFactory"
   end
 let () = java_register_constructor "TouchScreenTypeFactory" (fun arguments -> Obj.repr (new touchScreenTypeFactory (Obj.obj arguments)))
 

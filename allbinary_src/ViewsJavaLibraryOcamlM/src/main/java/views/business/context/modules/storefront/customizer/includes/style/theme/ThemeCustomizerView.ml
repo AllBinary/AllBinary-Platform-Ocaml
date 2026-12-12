@@ -59,10 +59,10 @@ class themeCustomizerView ((transformInfoInterface_arg : TransformInfoInterface.
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        validationInterface <- ((Obj.magic 0) :> ValidationInterface.validationInterface);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.theme.ThemeCustomizerView"
   end [@@warning "-20"]
 let () = java_register_constructor "ThemeCustomizerView" (fun arguments -> Obj.repr (new themeCustomizerView (Obj.obj arguments)))
 

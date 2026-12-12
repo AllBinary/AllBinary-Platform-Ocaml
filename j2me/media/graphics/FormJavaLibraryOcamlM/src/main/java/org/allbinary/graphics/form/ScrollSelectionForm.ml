@@ -356,13 +356,9 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
     initializer
       begin
         rectangleCollisionUtil <- ((RectangleCollisionUtil.getInstance ()) :> RectangleCollisionUtil.rectangleCollisionUtil);
-        ();
-        ();
-        ();
         scrollSelectionFormFormTypeItemIndexPaintable <- ((ItemIndexPaintable.getInstance ()) :> ItemIndexPaintable.itemIndexPaintable);
         formTypeItemIndexDx <- ((ItemIndexDx.getInstance ()) :> ItemIndexDx.itemIndexDx);
         paintable <- ((ItemPaintableFactory.getInstance ()) :> ItemPaintable.itemPaintable);
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         adjustedExtraBorder <- adjustedExtraBorder_arg;
@@ -371,6 +367,7 @@ class scrollSelectionForm ((title : string), items, (formPaintableFactory : Item
         halfBorder <- ((border_arg asr 1));
         paintable <- ((Obj.magic formPaintableFactory)#getInstanceItemPaintable ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ScrollSelectionForm"
   end
 let () = java_register_constructor "ScrollSelectionForm" (fun arguments -> Obj.repr (new scrollSelectionForm (Obj.obj arguments)))
 

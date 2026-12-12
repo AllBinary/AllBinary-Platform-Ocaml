@@ -66,6 +66,7 @@ class dbWorkFlowFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.DbWorkFlowFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "DbWorkFlowFactory" (fun arguments -> Obj.repr (new dbWorkFlowFactory (Obj.obj arguments)))
 

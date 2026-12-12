@@ -42,6 +42,7 @@ class servletStrings () =
         rEQUEST_EXCEPTION <- "Request Failed";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.ServletStrings"
   end
 let () = java_register_constructor "ServletStrings" (fun arguments -> Obj.repr (new servletStrings (Obj.obj arguments)))
 

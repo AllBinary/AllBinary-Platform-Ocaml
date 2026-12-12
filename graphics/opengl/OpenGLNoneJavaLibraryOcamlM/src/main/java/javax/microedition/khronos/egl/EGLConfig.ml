@@ -12,6 +12,7 @@ class eGLConfig () =
         ();
         raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr (())))
       end
+    method jvmBinaryClassName () = "javax.microedition.khronos.egl.EGLConfig"
   end
 let () = java_register_constructor "EGLConfig" (fun arguments -> Obj.repr (new eGLConfig (Obj.obj arguments)))
 

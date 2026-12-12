@@ -453,6 +453,7 @@ class pCKeyFactory () =
         bACK_SPACE <- ((new PCGameKey.pCGameKey (keyEventWrapper#vK_BACK_SPACE, "Backspace")) :> PCGameKey.pCGameKey);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PCKeyFactory"
   end
 let () = java_register_constructor "PCKeyFactory" (fun arguments -> Obj.repr (new pCKeyFactory (Obj.obj arguments)))
 

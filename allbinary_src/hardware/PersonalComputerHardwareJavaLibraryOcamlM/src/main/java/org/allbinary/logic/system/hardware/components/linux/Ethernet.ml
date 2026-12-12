@@ -41,9 +41,9 @@ class ethernet ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.Ethernet"
   end
 let () = java_register_constructor "Ethernet" (fun arguments -> Obj.repr (new ethernet (Obj.obj arguments)))
 

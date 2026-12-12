@@ -81,6 +81,7 @@ class stupidTimer () =
         threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.StupidTimer"
   end [@@warning "-20"]
 let () = java_register_constructor "StupidTimer" (fun arguments -> Obj.repr (new stupidTimer (Obj.obj arguments)))
 

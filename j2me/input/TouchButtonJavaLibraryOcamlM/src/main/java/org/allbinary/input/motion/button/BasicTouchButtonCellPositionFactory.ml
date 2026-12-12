@@ -100,27 +100,6 @@ class basicTouchButtonCellPositionFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        sECOND_FROM_TOP_LEFT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        sECOND_FROM_TOP_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        tOP_SECOND_FROM_LEFT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        tOP_SECOND_FROM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        ();
-        ();
-        ();
-        tHIRD_FROM_BOTTOM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        fOURTH_FROM_BOTTOM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        ();
-        sECOND_FROM_BOTTOM_THIRD_FROM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        sECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        bOTTOM_THIRD_FROM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        bOTTOM_FOURTH_FROM_RIGHT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        ();
-        ();
-        tHIRD_FROM_BOTTOM_LEFT <- ((Obj.magic 0) :> CellPosition.cellPosition);
-        ();
-        ();
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         let touchButtonLocationHelper : TouchButtonLocationHelper.touchButtonLocationHelper ref = ref (((new TouchButtonLocationHelper.touchButtonLocationHelper ()) :> TouchButtonLocationHelper.touchButtonLocationHelper)) in ();
         let cellPositionFactory : CellPositionFactory.cellPositionFactory ref = ref (((CellPositionFactory.getInstance ()) :> CellPositionFactory.cellPositionFactory)) in ();
@@ -167,6 +146,7 @@ class basicTouchButtonCellPositionFactory () =
             tOP_SECOND_FROM_RIGHT <- (!cellPositionFactory)#nONE
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTouchButtonCellPositionFactory" (fun arguments -> Obj.repr (new basicTouchButtonCellPositionFactory (Obj.obj arguments)))
 

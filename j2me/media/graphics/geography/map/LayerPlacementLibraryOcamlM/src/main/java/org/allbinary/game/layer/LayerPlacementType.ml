@@ -39,9 +39,9 @@ class layerPlacementType ((type__arg : int)) =
     initializer
       begin
         ();
-        ();
         type_ <- type__arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LayerPlacementType"
   end
 let () = java_register_constructor "LayerPlacementType" (fun arguments -> Obj.repr (new layerPlacementType (Obj.obj arguments)))
 

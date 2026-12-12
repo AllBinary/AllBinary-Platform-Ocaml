@@ -44,7 +44,6 @@ class layerCollisionUtil () =
 
     initializer
       begin
-        collisionProcessor <- ((Obj.magic 0) :> CollisionProcessor.collisionProcessor);
         ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
@@ -54,6 +53,7 @@ class layerCollisionUtil () =
             collisionProcessor <- ((new Collision2DProcessor.collision2DProcessor ()) :> CollisionProcessor.collisionProcessor)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.LayerCollisionUtil"
   end
 let () = java_register_constructor "LayerCollisionUtil" (fun arguments -> Obj.repr (new layerCollisionUtil (Obj.obj arguments)))
 

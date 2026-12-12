@@ -47,6 +47,7 @@ class featureResourceInitializationUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.FeatureResourceInitializationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "FeatureResourceInitializationUtil" (fun arguments -> Obj.repr (new featureResourceInitializationUtil (Obj.obj arguments)))
 

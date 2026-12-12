@@ -35,6 +35,7 @@ class transformInfoEntityBuilder () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder"
   end
 let () = java_register_constructor "TransformInfoEntityBuilder" (fun arguments -> Obj.repr (new transformInfoEntityBuilder (Obj.obj arguments)))
 

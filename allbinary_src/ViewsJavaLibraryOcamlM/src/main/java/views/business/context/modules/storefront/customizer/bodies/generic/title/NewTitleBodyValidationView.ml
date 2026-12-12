@@ -112,6 +112,7 @@ class newTitleBodyValidationView ((transformInfoInterface_arg : TransformInfoInt
         end;
         (self#set_titleBody) (Obj.magic ((new TitleBodyValidation.titleBodyValidation ())))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.title.NewTitleBodyValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewTitleBodyValidationView" (fun arguments -> Obj.repr (new newTitleBodyValidationView (Obj.obj arguments)))
 

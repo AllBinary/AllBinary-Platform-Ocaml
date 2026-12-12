@@ -69,6 +69,7 @@ class geographicMapCellPositionEvent ((anyType : Obj.t), (geographicMapCellPosit
         (* super(...) is the inherit clause *) ();
         geographicMapCellPosition <- geographicMapCellPosition_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent"
   end
 let () = java_register_constructor "GeographicMapCellPositionEvent" (fun arguments -> Obj.repr (new geographicMapCellPositionEvent (Obj.obj arguments)))
 

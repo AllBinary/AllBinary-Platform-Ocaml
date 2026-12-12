@@ -30,6 +30,7 @@ class specialItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData"
   end
 let () = java_register_constructor "SpecialItemData" (fun arguments -> Obj.repr (new specialItemData (Obj.obj arguments)))
 

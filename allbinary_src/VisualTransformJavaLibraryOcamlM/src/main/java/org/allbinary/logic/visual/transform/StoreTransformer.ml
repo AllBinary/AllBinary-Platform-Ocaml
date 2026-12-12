@@ -34,6 +34,7 @@ class storeTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
         (* super(...) is the inherit clause *) ();
         ignore (self#setURIResolver ((Obj.magic (new StoreUriResolver.storeUriResolver ((self#getTransformInfoInterface ()), (Obj.magic (self#getURIResolver ())))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.StoreTransformer"
   end
 let () = java_register_constructor "StoreTransformer" (fun arguments -> Obj.repr (new storeTransformer (Obj.obj arguments)))
 

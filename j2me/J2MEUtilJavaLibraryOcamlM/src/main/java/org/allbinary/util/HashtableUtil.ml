@@ -80,6 +80,7 @@ class hashtableUtil () =
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.HashtableUtil"
   end
 let () = java_register_constructor "HashtableUtil" (fun arguments -> Obj.repr (new hashtableUtil (Obj.obj arguments)))
 

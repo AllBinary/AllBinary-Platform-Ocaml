@@ -54,7 +54,7 @@ and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
         try
         begin
         if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#sOUND)) then begin
-            if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (resource, (Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ()))))) == 0) then begin
+            if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (resource, (Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ()))))) = 0) then begin
                 raise (Java_return (Obj.repr ((Obj.magic (java_call_static "Manager.createPlayer" (Obj.repr (resource)))))))
             end else begin
                 let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (resource)))) in ();
@@ -87,6 +87,7 @@ class allBinaryMediaManager () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AllBinaryMediaManager"
   end
 let () = java_register_constructor "AllBinaryMediaManager" (fun arguments -> Obj.repr (new allBinaryMediaManager (Obj.obj arguments)))
 

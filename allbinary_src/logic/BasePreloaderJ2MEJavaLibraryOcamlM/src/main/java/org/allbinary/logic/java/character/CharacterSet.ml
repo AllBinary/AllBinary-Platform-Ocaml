@@ -32,6 +32,7 @@ class characterSet () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.character.CharacterSet"
   end
 let () = java_register_constructor "CharacterSet" (fun arguments -> Obj.repr (new characterSet (Obj.obj arguments)))
 

@@ -58,6 +58,7 @@ class selectNewView ((transformInfoInterface_arg : TransformInfoInterface.transf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.payment.gateways.SelectNewView"
   end [@@warning "-20"]
 let () = java_register_constructor "SelectNewView" (fun arguments -> Obj.repr (new selectNewView (Obj.obj arguments)))
 

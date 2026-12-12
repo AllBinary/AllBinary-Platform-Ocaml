@@ -72,7 +72,7 @@ class logUtil () =
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-            className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
+            className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
@@ -86,6 +86,7 @@ class logUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "LogUtil" (fun arguments -> Obj.repr (new logUtil (Obj.obj arguments)))
 

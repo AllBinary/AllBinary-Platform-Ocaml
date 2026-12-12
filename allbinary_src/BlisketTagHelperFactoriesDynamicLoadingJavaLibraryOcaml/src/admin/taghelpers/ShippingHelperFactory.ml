@@ -43,6 +43,7 @@ class shippingHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.ShippingHelperFactory"
   end
 let () = java_register_constructor "ShippingHelperFactory" (fun arguments -> Obj.repr (new shippingHelperFactory (Obj.obj arguments)))
 

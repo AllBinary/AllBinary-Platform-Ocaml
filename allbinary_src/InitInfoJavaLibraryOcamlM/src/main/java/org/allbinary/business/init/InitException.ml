@@ -33,6 +33,7 @@ class initException () =
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitException"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_initException_1 (jself : Obj.t) ((msg : string)) : unit =

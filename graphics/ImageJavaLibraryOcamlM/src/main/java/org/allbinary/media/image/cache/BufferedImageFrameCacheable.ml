@@ -75,11 +75,10 @@ class bufferedImageFrameCacheable (bufferedImage_arg, (frame_arg : int)) =
     initializer
       begin
         ();
-        bufferedImage <- (Obj.repr (Obj.magic 0));
-        ();
         frame <- frame_arg;
         (self#setBufferedImage (bufferedImage_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.cache.BufferedImageFrameCacheable"
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedImageFrameCacheable" (fun arguments -> Obj.repr (new bufferedImageFrameCacheable (Obj.obj arguments)))
 

@@ -157,11 +157,11 @@ class storeFrontsHelper ((hashMap : java_hash_map), _pageContext) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         commonPhoneStrings <- ((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings);
         ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StoreFrontsHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontsHelper" (fun arguments -> Obj.repr (new storeFrontsHelper (Obj.obj arguments)))
 

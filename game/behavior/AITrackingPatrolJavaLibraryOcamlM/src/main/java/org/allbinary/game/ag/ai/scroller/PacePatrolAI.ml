@@ -143,14 +143,13 @@ class pacePatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
 
     initializer
       begin
-        ();
-        firingDistance <- 0;
         isFollowLimitedByTerrain <- false;
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((TrackingEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
         trackingList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.PacePatrolAI"
   end
 let () = java_register_constructor "PacePatrolAI" (fun arguments -> Obj.repr (new pacePatrolAI (Obj.obj arguments)))
 

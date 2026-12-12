@@ -31,6 +31,7 @@ class mineVectorData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.vector.MineVectorData"
   end
 let () = java_register_constructor "MineVectorData" (fun arguments -> Obj.repr (new mineVectorData (Obj.obj arguments)))
 

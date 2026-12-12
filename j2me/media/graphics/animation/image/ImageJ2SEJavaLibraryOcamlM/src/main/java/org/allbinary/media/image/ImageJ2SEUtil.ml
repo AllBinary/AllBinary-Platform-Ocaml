@@ -35,6 +35,7 @@ class imageJ2SEUtil () =
         tRANSPARENT_COLOR <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (0, 0, 0, 0)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageJ2SEUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageJ2SEUtil" (fun arguments -> Obj.repr (new imageJ2SEUtil (Obj.obj arguments)))
 

@@ -54,11 +54,10 @@ class mainGameDemoStatePaintable ((ownershipPaintableInterface_arg : Paintable.p
     initializer
       begin
         ();
-        ();
-        ();
         ownershipPaintableInterface <- ownershipPaintableInterface_arg;
         menuPaintableInterface <- menuPaintableInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.MainGameDemoStatePaintable"
   end
 let () = java_register_constructor "MainGameDemoStatePaintable" (fun arguments -> Obj.repr (new mainGameDemoStatePaintable (Obj.obj arguments)))
 

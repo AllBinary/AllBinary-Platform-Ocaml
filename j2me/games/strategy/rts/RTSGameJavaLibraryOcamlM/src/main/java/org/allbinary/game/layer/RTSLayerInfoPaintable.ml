@@ -63,6 +63,7 @@ class rTSLayerInfoPaintable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerInfoPaintable"
   end
 let () = java_register_constructor "RTSLayerInfoPaintable" (fun arguments -> Obj.repr (new rTSLayerInfoPaintable (Obj.obj arguments)))
 

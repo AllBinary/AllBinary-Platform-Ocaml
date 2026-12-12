@@ -63,14 +63,13 @@ class rTSLayerTextAnimation ((text_arg : string), image_arg) =
 
     initializer
       begin
-        ();
-        ();
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         fontHeight <- 0;
         ();
         text <- text_arg;
         image <- Obj.repr (image_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.item.RTSLayerTextAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerTextAnimation" (fun arguments -> Obj.repr (new rTSLayerTextAnimation (Obj.obj arguments)))
 

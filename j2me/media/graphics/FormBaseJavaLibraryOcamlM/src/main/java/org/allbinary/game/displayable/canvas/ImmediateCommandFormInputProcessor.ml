@@ -98,10 +98,10 @@ class immediateCommandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList
       begin
         timeHelper <- ((new TimeDelayHelper.timeDelayHelper (25)) :> TimeDelayHelper.timeDelayHelper);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         gameCommandCanvas <- Obj.repr (gameCommandCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.ImmediateCommandFormInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ImmediateCommandFormInputProcessor" (fun arguments -> Obj.repr (new immediateCommandFormInputProcessor (Obj.obj arguments)))
 

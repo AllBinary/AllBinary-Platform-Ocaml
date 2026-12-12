@@ -175,7 +175,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
             let size : int ref = ref ((Array.length (!keyArray))) in ();
             for i = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
-                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                let value : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))))) in ();
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append (sqlStrings#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append ((self#getValue (!value))));
@@ -378,12 +378,6 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         stdUtil <- (Obj.repr (Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ()))));
         iNSERT <- "insert";
         uPDATE <- "update";
-        databaseConnectionInfoInterface <- ((Obj.magic 0) :> DbConnectionInfo.dbConnectionInfo);
-        userid <- "";
-        password <- "";
-        tableName <- "";
-        conn <- (Obj.repr (Obj.magic 0));
-        useridAndPassword <- false;
         sUCCESS_SQL_STATEMENT <- "Success\nSQL Statement: ";
         fAILED_SQL_STATEMENT <- "Failed\nSQL Statement: ";
         iNIT_SQL <- "InitSql";
@@ -397,6 +391,7 @@ class initSql ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnect
         ();
         (self#setDatabaseConnectionInfoInterface (databaseConnectionInfoInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitSql"
   end [@@warning "-20"]
 let () = java_register_constructor "InitSql" (fun arguments -> Obj.repr (new initSql (Obj.obj arguments)))
 

@@ -87,6 +87,7 @@ class basicOptionItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData"
   end
 let () = java_register_constructor "BasicOptionItemData" (fun arguments -> Obj.repr (new basicOptionItemData (Obj.obj arguments)))
 

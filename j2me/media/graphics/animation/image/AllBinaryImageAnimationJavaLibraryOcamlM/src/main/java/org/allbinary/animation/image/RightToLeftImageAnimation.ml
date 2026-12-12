@@ -75,13 +75,12 @@ class rightToLeftImageAnimation (image_arg, (animationBehavior : AnimationBehavi
 
     initializer
       begin
-        startWidth <- 0;
-        currentWidth <- 0;
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
         (self#setFrame (((self#getSize ()) - 1)))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.RightToLeftImageAnimation"
   end
 let () = java_register_constructor "RightToLeftImageAnimation" (fun arguments -> Obj.repr (new rightToLeftImageAnimation (Obj.obj arguments)))
 

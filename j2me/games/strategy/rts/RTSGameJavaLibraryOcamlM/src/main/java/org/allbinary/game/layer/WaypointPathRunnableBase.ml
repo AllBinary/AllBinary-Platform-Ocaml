@@ -121,9 +121,9 @@ class waypointPathRunnableBase () =
         pathFindingLayer <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
         targetPathFindingLayer <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
         priorityP <- 2147483647;
-        runningP <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.WaypointPathRunnableBase"
   end
 let () = java_register_constructor "WaypointPathRunnableBase" (fun arguments -> Obj.repr (new waypointPathRunnableBase (Obj.obj arguments)))
 

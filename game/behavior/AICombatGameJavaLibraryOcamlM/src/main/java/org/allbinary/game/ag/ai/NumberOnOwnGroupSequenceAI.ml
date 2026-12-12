@@ -50,10 +50,10 @@ class numberOnOwnGroupSequenceAI ((numberOnSameTeam_arg : int array), (artificia
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         numberOnSameTeam <- numberOnSameTeam_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI"
   end
 let () = java_register_constructor "NumberOnOwnGroupSequenceAI" (fun arguments -> Obj.repr (new numberOnOwnGroupSequenceAI (Obj.obj arguments)))
 

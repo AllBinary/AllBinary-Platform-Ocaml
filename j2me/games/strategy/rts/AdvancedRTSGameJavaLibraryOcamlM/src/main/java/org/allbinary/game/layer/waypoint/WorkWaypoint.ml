@@ -92,6 +92,7 @@ class workWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayer
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WorkWaypoint"
   end
 let () = java_register_constructor "WorkWaypoint" (fun arguments -> Obj.repr (new workWaypoint (Obj.obj arguments)))
 

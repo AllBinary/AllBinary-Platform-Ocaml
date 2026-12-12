@@ -43,6 +43,7 @@ class formUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.FormUtil"
   end
 let () = java_register_constructor "FormUtil" (fun arguments -> Obj.repr (new formUtil (Obj.obj arguments)))
 

@@ -38,6 +38,7 @@ class aBStringComponent ((_backgroundBasicColor : BasicColor.basicColor), (_fore
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABStringComponent"
   end
 let () = java_register_constructor "ABStringComponent" (fun arguments -> Obj.repr (new aBStringComponent (Obj.obj arguments)))
 

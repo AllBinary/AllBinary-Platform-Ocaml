@@ -179,6 +179,7 @@ class pathUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.path.PathUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "PathUtil" (fun arguments -> Obj.repr (new pathUtil (Obj.obj arguments)))
 

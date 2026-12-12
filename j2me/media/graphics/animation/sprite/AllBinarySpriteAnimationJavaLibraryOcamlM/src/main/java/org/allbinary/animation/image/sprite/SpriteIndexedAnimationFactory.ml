@@ -77,6 +77,7 @@ class spriteIndexedAnimationFactory (image_arg, (basicColorArray_arg : BasicColo
         (* super(...) is the inherit clause *) ();
         basicColorArray <- basicColorArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.SpriteIndexedAnimationFactory"
   end
 let () = java_register_constructor "SpriteIndexedAnimationFactory" (fun arguments -> Obj.repr (new spriteIndexedAnimationFactory (Obj.obj arguments)))
 

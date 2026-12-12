@@ -31,6 +31,7 @@ class simpleShaderInitializer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.SimpleShaderInitializer"
   end
 let () = java_register_constructor "SimpleShaderInitializer" (fun arguments -> Obj.repr (new simpleShaderInitializer (Obj.obj arguments)))
 

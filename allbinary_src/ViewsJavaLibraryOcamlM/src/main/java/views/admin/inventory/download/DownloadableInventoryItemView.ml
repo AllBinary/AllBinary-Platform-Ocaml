@@ -131,7 +131,7 @@ class downloadableInventoryItemView ((transformInfoInterface_arg : TransformInfo
         ignore ((Obj.magic logUtil)#putF (((Obj.magic (!file))#getPath ()), (Obj.magic self), "processFiles()"));
         ignore ((Obj.magic (!file))#createNewFile ());
         let byteArray : int array ref = ref (((Obj.magic fileItem)#get ())) in ();
-        ignore ((FileUtil.getInstance ())#write ((new java_byte_array_input_stream (!byteArray)), (Obj.magic !file)))
+        ignore ((FileUtil.getInstance ())#write_j2 ((new java_byte_array_input_stream (!byteArray)), (Obj.magic !file)))
         end [@@warning "-7-20"]
     
 
@@ -190,17 +190,13 @@ class downloadableInventoryItemView ((transformInfoInterface_arg : TransformInfo
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        id <- "";
-        itemInterface <- ((Obj.magic 0) :> ItemInterface.itemInterface);
-        downloadableItem <- ((Obj.magic 0) :> DownloadableItem.downloadableItem);
-        requestHashMap <- ((Obj.magic 0) :> java_hash_map);
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         (self#getFormData ())
         end
       end
+    method jvmBinaryClassName () = "views.admin.inventory.download.DownloadableInventoryItemView"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_downloadableInventoryItemView_2 (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (_empty : string)) : unit =

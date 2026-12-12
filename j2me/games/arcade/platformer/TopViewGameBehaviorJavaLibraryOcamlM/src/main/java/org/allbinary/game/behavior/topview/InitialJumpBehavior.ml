@@ -30,6 +30,7 @@ class initialJumpBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.InitialJumpBehavior"
   end
 let () = java_register_constructor "InitialJumpBehavior" (fun arguments -> Obj.repr (new initialJumpBehavior (Obj.obj arguments)))
 

@@ -24,6 +24,7 @@ class openGLStrings () =
         sET <- "set(GL10)";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLStrings"
   end
 let () = java_register_constructor "OpenGLStrings" (fun arguments -> Obj.repr (new openGLStrings (Obj.obj arguments)))
 

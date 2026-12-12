@@ -52,9 +52,9 @@ class updateMyFontProperties () =
         inputDeltaXArray <- (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY;
         sepArray <- (StringUtil.getInstance ())#oNE_EMPTY_STRING_ARRAY_OF_ARRAYS;
         sepWidthArray <- (NullUtil.getInstance ())#nULL_INT_ARRAY_ARRAY;
-        charHeight <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.help.UpdateMyFontProperties"
   end
 let () = java_register_constructor "UpdateMyFontProperties" (fun arguments -> Obj.repr (new updateMyFontProperties (Obj.obj arguments)))
 

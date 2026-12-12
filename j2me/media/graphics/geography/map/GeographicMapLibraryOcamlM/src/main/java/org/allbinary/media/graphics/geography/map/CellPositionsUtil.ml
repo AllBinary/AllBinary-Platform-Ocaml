@@ -107,6 +107,7 @@ class cellPositionsUtil () =
         surroundArray <- [| [| (- 1); (- 1) |]; [| 0; (- 1) |]; [| 1; (- 1) |]; [| (- 1); 1 |]; [| 0; 1 |]; [| 1; 1 |]; [| 1; 0 |]; [| (- 1); 0 |] |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.CellPositionsUtil"
   end
 let () = java_register_constructor "CellPositionsUtil" (fun arguments -> Obj.repr (new cellPositionsUtil (Obj.obj arguments)))
 

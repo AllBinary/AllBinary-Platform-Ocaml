@@ -326,11 +326,11 @@ class basicArrayList ((objectArray_arg : Obj.t array)) =
     initializer
       begin
         arrayUtil <- ((ArrayUtil.getInstance ()) :> ArrayUtil.arrayUtil);
-        ();
         currentIndex <- 0;
         ();
         objectArray <- objectArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.util.BasicArrayList"
   end
 let () = java_register_constructor "BasicArrayList" (fun arguments -> Obj.repr (new basicArrayList (Obj.obj arguments)))
 

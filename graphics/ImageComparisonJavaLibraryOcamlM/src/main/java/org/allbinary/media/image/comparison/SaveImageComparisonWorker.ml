@@ -93,11 +93,11 @@ class saveImageComparisonWorker () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        running <- false;
         imageComparisonInfoVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.SaveImageComparisonWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "SaveImageComparisonWorker" (fun arguments -> Obj.repr (new saveImageComparisonWorker (Obj.obj arguments)))
 

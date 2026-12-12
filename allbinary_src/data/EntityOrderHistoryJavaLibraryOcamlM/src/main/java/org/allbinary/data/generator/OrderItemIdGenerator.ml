@@ -40,6 +40,7 @@ class orderItemIdGenerator () =
         ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "UniqueIdGenerator.get_eXT" (Obj.repr ())))));
         ignore (super#setFile ((java_string_of (Obj.repr (!stringBuffer))), iDFILE))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.generator.OrderItemIdGenerator"
   end
 let () = java_register_constructor "OrderItemIdGenerator" (fun arguments -> Obj.repr (new orderItemIdGenerator (Obj.obj arguments)))
 

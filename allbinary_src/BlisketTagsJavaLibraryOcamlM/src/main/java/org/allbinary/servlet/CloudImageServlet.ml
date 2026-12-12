@@ -98,6 +98,7 @@ class cloudImageServlet () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.CloudImageServlet"
   end [@@warning "-20"]
 let () = java_register_constructor "CloudImageServlet" (fun arguments -> Obj.repr (new cloudImageServlet (Obj.obj arguments)))
 

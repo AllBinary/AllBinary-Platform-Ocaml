@@ -46,6 +46,7 @@ class initEmulatorFactory () =
         initEmulator <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.InitEmulatorFactory"
   end
 let () = java_register_constructor "InitEmulatorFactory" (fun arguments -> Obj.repr (new initEmulatorFactory (Obj.obj arguments)))
 

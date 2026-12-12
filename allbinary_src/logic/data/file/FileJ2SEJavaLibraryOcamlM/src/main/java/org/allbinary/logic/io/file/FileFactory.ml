@@ -61,6 +61,7 @@ class fileFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileFactory"
   end
 let () = java_register_constructor "FileFactory" (fun arguments -> Obj.repr (new fileFactory (Obj.obj arguments)))
 

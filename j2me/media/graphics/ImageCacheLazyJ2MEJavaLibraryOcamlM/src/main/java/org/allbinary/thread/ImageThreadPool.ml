@@ -59,6 +59,7 @@ class imageThreadPool ((poolName : string), (numThreads_arg : int), (priority : 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ImageThreadPool"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageThreadPool" (fun arguments -> Obj.repr (new imageThreadPool (Obj.obj arguments)))
 

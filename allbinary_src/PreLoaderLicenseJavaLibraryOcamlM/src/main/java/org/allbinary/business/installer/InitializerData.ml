@@ -211,6 +211,7 @@ class initializerData () =
         sTATICPAGESPORT <- "STATICPAGESPORT";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.InitializerData"
   end
 let () = java_register_constructor "InitializerData" (fun arguments -> Obj.repr (new initializerData (Obj.obj arguments)))
 

@@ -85,11 +85,11 @@ class genericProfileDataWorkerType ((name_arg : string)) =
 
     initializer
       begin
-        name <- "";
         ();
         (self#setName (name_arg));
         ignore ((Obj.obj (get_hashMap ()) : java_hash_map)#put ((self#getName ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType"
   end
 let () = java_register_constructor "GenericProfileDataWorkerType" (fun arguments -> Obj.repr (new genericProfileDataWorkerType (Obj.obj arguments)))
 

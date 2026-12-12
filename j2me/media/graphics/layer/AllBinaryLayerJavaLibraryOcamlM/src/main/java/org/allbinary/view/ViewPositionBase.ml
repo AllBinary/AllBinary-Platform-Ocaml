@@ -58,6 +58,7 @@ class viewPositionBase ((x_arg : int), (y_arg : int), (z_arg : int)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.ViewPositionBase"
   end
 let () = java_register_constructor "ViewPositionBase" (fun arguments -> Obj.repr (new viewPositionBase (Obj.obj arguments)))
 

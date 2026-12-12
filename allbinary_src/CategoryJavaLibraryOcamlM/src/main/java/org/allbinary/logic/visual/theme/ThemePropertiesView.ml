@@ -40,9 +40,9 @@ class themePropertiesView ((themeInterface_arg : ThemeInterface.themeInterface))
     initializer
       begin
         ();
-        ();
         themeInterface <- themeInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.theme.ThemePropertiesView"
   end
 let () = java_register_constructor "ThemePropertiesView" (fun arguments -> Obj.repr (new themePropertiesView (Obj.obj arguments)))
 

@@ -87,16 +87,13 @@ class direction ((name_arg : string), (otherName_arg : string), (value_arg : int
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         name <- name_arg;
         otherName <- otherName_arg;
         value <- value_arg;
         frameFactor <- frameFactor_arg;
         (Obj.magic !directionArray).(value_arg) <- (Obj.magic self)
       end
+    method jvmBinaryClassName () = "org.allbinary.direction.Direction"
   end
 let () = java_register_constructor "Direction" (fun arguments -> Obj.repr (new direction (Obj.obj arguments)))
 

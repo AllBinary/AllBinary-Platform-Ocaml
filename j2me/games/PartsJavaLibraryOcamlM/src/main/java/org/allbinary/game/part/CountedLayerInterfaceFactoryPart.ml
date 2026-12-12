@@ -170,15 +170,13 @@ class countedLayerInterfaceFactoryPart ((total_arg : int), (countedPickedUpLayer
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
-        total <- 0;
         totalString <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
-        xOffset <- 0;
         countedPickedUpLayerInterfaceFactory <- ((CountedPickedUpLayerInterfaceFactory.get_nULL_COUNTED_PICKUP_LAYER_FACTORY ()) :> CountedPickedUpLayerInterfaceFactory.countedPickedUpLayerInterfaceFactory);
-        ();
         ();
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (1000));
         (self#init (total_arg, countedPickedUpLayerInterfaceFactory_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.CountedLayerInterfaceFactoryPart"
   end
 let () = java_register_constructor "CountedLayerInterfaceFactoryPart" (fun arguments -> Obj.repr (new countedLayerInterfaceFactoryPart (Obj.obj arguments)))
 

@@ -125,8 +125,6 @@ class basicHighScoresFactory ((abeClientInformation_arg : AbeClientInformationIn
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
         highScoresArray <- (Obj.repr (Array.make (2) (Obj.magic 0)));
         tOP <- "Top";
         sCORES <- "Scores";
@@ -137,6 +135,7 @@ class basicHighScoresFactory ((abeClientInformation_arg : AbeClientInformationIn
         abeClientInformation <- abeClientInformation_arg;
         softwareInformation <- softwareInformation_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.BasicHighScoresFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicHighScoresFactory" (fun arguments -> Obj.repr (new basicHighScoresFactory (Obj.obj arguments)))
 

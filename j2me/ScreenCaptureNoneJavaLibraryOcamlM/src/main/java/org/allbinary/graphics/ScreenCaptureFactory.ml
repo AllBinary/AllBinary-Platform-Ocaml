@@ -35,6 +35,7 @@ class screenCaptureFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ScreenCaptureFactory"
   end
 let () = java_register_constructor "ScreenCaptureFactory" (fun arguments -> Obj.repr (new screenCaptureFactory (Obj.obj arguments)))
 

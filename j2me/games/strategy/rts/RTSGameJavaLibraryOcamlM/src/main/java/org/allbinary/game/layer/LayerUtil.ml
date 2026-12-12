@@ -55,6 +55,7 @@ class layerUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LayerUtil"
   end
 let () = java_register_constructor "LayerUtil" (fun arguments -> Obj.repr (new layerUtil (Obj.obj arguments)))
 

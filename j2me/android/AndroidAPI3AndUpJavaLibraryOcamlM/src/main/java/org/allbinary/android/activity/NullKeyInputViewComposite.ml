@@ -55,6 +55,7 @@ class nullKeyInputViewComposite () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.activity.NullKeyInputViewComposite"
   end
 let () = java_register_constructor "NullKeyInputViewComposite" (fun arguments -> Obj.repr (new nullKeyInputViewComposite (Obj.obj arguments)))
 

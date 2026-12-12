@@ -92,11 +92,11 @@ class booleanFileVisitor ((filterStringBasicArrayList_arg : BasicArrayList.basic
     initializer
       begin
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        filterStringBasicArrayList <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         (self#setFilterStringBasicArrayList (filterStringBasicArrayList_arg));
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Filter BasicArrayList: " ^ (java_string_of (Obj.repr (self#getFilterStringBasicArrayList ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.visitor.BooleanFileVisitor"
   end
 let () = java_register_constructor "BooleanFileVisitor" (fun arguments -> Obj.repr (new booleanFileVisitor (Obj.obj arguments)))
 

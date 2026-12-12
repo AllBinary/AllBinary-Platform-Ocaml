@@ -43,6 +43,7 @@ class randomPatrolFlockingFiringAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.RandomPatrolFlockingFiringAIFactory"
   end
 let () = java_register_constructor "RandomPatrolFlockingFiringAIFactory" (fun arguments -> Obj.repr (new randomPatrolFlockingFiringAIFactory (Obj.obj arguments)))
 

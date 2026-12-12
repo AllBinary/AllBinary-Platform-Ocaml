@@ -36,6 +36,7 @@ class geologicalGeographicMapCellPositionFactoryInitVisitor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactoryInitVisitor"
   end
 let () = java_register_constructor "GeologicalGeographicMapCellPositionFactoryInitVisitor" (fun arguments -> Obj.repr (new geologicalGeographicMapCellPositionFactoryInitVisitor (Obj.obj arguments)))
 

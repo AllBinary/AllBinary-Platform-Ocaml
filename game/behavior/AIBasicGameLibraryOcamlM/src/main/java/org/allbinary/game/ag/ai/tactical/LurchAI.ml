@@ -101,10 +101,10 @@ class lurchAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameI
     initializer
       begin
         currentRelativeAngle <- 0;
-        currentSpeed <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.tactical.LurchAI"
   end
 let () = java_register_constructor "LurchAI" (fun arguments -> Obj.repr (new lurchAI (Obj.obj arguments)))
 

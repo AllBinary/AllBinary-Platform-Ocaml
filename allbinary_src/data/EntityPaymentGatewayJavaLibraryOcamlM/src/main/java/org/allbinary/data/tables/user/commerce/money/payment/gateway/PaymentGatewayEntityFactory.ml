@@ -47,6 +47,7 @@ class paymentGatewayEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory"
   end
 let () = java_register_constructor "PaymentGatewayEntityFactory" (fun arguments -> Obj.repr (new paymentGatewayEntityFactory (Obj.obj arguments)))
 

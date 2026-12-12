@@ -35,6 +35,7 @@ class imageArrayRotationAnimationCacheableInterfaceFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory"
   end
 let () = java_register_constructor "ImageArrayRotationAnimationCacheableInterfaceFactory" (fun arguments -> Obj.repr (new imageArrayRotationAnimationCacheableInterfaceFactory (Obj.obj arguments)))
 

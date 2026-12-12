@@ -110,11 +110,10 @@ class damageTechnology ((maxLevel_arg : int)) =
 
     initializer
       begin
-        level <- 0;
-        ();
         ();
         maxLevel <- maxLevel_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.DamageTechnology"
   end
 let () = java_register_constructor "DamageTechnology" (fun arguments -> Obj.repr (new damageTechnology (Obj.obj arguments)))
 

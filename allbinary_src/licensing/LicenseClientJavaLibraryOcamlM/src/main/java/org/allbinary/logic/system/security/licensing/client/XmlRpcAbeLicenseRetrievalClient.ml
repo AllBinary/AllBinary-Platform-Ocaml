@@ -93,6 +93,7 @@ class xmlRpcAbeLicenseRetrievalClient ((clientInfo_arg : AbeClientInformationInt
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlRpcAbeLicenseRetrievalClient" (fun arguments -> Obj.repr (new xmlRpcAbeLicenseRetrievalClient (Obj.obj arguments)))
 

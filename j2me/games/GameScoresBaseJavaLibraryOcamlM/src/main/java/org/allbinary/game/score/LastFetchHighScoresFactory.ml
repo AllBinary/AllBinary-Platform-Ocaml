@@ -35,6 +35,7 @@ class lastFetchHighScoresFactory () =
         highScoresArray <- (Obj.repr (Obj.magic (java_call_static "NoHighScoresFactory.getInstance" (Obj.repr ())))#nO_HIGH_SCORES);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.LastFetchHighScoresFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LastFetchHighScoresFactory" (fun arguments -> Obj.repr (new lastFetchHighScoresFactory (Obj.obj arguments)))
 

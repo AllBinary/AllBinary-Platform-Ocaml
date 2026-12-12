@@ -43,6 +43,7 @@ class basicOptionItemsRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicOptionItemsRequestHelperFactory"
   end
 let () = java_register_constructor "BasicOptionItemsRequestHelperFactory" (fun arguments -> Obj.repr (new basicOptionItemsRequestHelperFactory (Obj.obj arguments)))
 

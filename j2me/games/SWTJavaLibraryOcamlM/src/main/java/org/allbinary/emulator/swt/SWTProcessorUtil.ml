@@ -34,6 +34,7 @@ class sWTProcessorUtil () =
         swtProcessor <- (Obj.repr (Obj.magic (java_call_static "SWTProcessor.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.swt.SWTProcessorUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "SWTProcessorUtil" (fun arguments -> Obj.repr (new sWTProcessorUtil (Obj.obj arguments)))
 

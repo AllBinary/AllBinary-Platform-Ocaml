@@ -158,16 +158,13 @@ class layer ((width_arg : int), (height_arg : int)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        x <- 0;
-        y <- 0;
         z <- 3;
-        width <- 0;
-        height <- 0;
         visible <- true;
         ();
         (self#setLayerWidth (width_arg));
         (self#setLayerHeight (height_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.Layer"
   end [@@warning "-20"]
 let () = java_register_constructor "Layer" (fun arguments -> Obj.repr (new layer (Obj.obj arguments)))
 

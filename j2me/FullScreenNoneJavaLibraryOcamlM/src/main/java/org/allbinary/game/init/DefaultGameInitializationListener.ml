@@ -80,6 +80,7 @@ class defaultGameInitializationListener () =
         ignore ((!gameInitializedEventHandler)#removeAllListeners ());
         ignore ((!gameInitializedEventHandler)#addListenerInterface ((Obj.magic (Obj.magic self))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.init.DefaultGameInitializationListener"
   end [@@warning "-20"]
 let () = java_register_constructor "DefaultGameInitializationListener" (fun arguments -> Obj.repr (new defaultGameInitializationListener (Obj.obj arguments)))
 

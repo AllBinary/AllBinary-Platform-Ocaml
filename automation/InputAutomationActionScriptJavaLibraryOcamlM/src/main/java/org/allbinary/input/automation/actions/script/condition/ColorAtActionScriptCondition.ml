@@ -152,8 +152,6 @@ class colorAtActionScriptCondition () =
       begin
         let jskip = !jskip_colorAtActionScriptCondition in jskip_colorAtActionScriptCondition := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        colorAtActionScriptConditionJPanel <- ((Obj.magic 0) :> ColorAtActionScriptConditionJPanel.colorAtActionScriptConditionJPanel);
-        ();
         colorRangeInterface <- ((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface);
         ();
         if not jskip then begin ();
@@ -162,6 +160,7 @@ class colorAtActionScriptCondition () =
         (self#init ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_colorAtActionScriptCondition_1 (jself : Obj.t) (node) : unit =

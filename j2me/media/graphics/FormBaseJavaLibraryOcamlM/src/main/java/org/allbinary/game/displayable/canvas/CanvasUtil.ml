@@ -50,6 +50,7 @@ class canvasUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.CanvasUtil"
   end
 let () = java_register_constructor "CanvasUtil" (fun arguments -> Obj.repr (new canvasUtil (Obj.obj arguments)))
 

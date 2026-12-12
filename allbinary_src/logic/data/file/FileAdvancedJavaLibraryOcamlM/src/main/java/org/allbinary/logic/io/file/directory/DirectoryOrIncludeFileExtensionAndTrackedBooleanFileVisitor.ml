@@ -126,12 +126,12 @@ class directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ((filterString
         trackedStrings <- ((TrackedStrings.getInstance ()) :> TrackedStrings.trackedStrings);
         gitProcessHelper <- ((GitProcessHelper.getInstance ()) :> GitProcessHelper.gitProcessHelper);
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         includesString <- (Obj.magic 0)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2 (jself : Obj.t) ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList), (includesString_arg : string)) : unit =
@@ -154,7 +154,7 @@ let main ((_args : string array)) : unit =
         let list : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore ((!list)#add ((!commonFileStrings)#jAVA));
         let filePath : string ref = ref ("G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java") in ();
-        let result : bool ref = ref (((new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!list))#visit_j1 ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (!filePath))))))) in ();
+        let result : bool ref = ref (((new directoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor (!list))#visit_j1_AbFile ((Obj.magic (java_call_static "AbFile.createAbFileFromRawPath" (Obj.repr (!filePath))))))) in ();
         (print_endline (java_string_of (Obj.repr (((!filePath ^ " is Tracked: ") ^ java_string_of (Obj.repr (!result)))))))
         end
 let () = java_register_static "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

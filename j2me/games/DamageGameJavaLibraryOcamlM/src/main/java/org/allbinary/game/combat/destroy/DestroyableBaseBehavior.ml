@@ -49,6 +49,7 @@ class destroyableBaseBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.DestroyableBaseBehavior"
   end
 let () = java_register_constructor "DestroyableBaseBehavior" (fun arguments -> Obj.repr (new destroyableBaseBehavior (Obj.obj arguments)))
 

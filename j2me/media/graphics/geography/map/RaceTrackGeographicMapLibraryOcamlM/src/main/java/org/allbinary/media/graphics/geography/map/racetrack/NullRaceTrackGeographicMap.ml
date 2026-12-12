@@ -145,6 +145,7 @@ class nullRaceTrackGeographicMap () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap"
   end
 let () = java_register_constructor "NullRaceTrackGeographicMap" (fun arguments -> Obj.repr (new nullRaceTrackGeographicMap (Obj.obj arguments)))
 

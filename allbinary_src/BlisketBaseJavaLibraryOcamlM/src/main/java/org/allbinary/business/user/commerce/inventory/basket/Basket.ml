@@ -38,10 +38,10 @@ class basket () =
     method addItem ((id : string), (num : string)) : unit =
         begin
         if (items#containsKey (id)) then begin
-            let oldNumStr : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (items#get (id)))))))) in ();
+            let oldNumStr : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (items#get (id))))))) in ();
             let oldNumInt : int ref = ref ((int_of_string (Stdlib.String.trim (!oldNumStr)))) in ();
             let numInt : int ref = ref ((int_of_string (Stdlib.String.trim (num)))) in ();
-            let newNumInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((!oldNumInt) + (!numInt))))))) in ();
+            let newNumInt : int ref = ref (((!oldNumInt) + (!numInt))) in ();
             ignore (items#put (id, (string_of_int (!newNumInt))))
         end else begin
             ignore (items#put (id, num))
@@ -76,7 +76,7 @@ class basket () =
             let itemArray : Obj.t array ref = ref (((Obj.magic (!items_arg))#toArray ())) in ();
             let size : int ref = ref ((Array.length (!itemArray))) in ();
             for index = 0 to !size - 1 do
-                product := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))));
+                product := (java_string_of (Obj.repr ((Obj.magic !itemArray.(index)))));
                 weightFloat := ((new InventoryEntity.inventoryEntity ())#getWeight (!product));
                 weightFloat := ((float_of_int (self#getNumberOf (!product))) *. (!weightFloat));
                 ignore ((!totalWeight)#add_j1_String ((java_float_string (!weightFloat))))
@@ -88,7 +88,7 @@ class basket () =
 
     method getNumberOfItems () : int =
         begin
-        (Obj.obj (java_new "Integer" (Obj.repr ((items#size ())))))
+        (items#size ())
         end
     
 
@@ -123,7 +123,7 @@ class basket () =
             let itemArray : Obj.t array ref = ref (((Obj.magic (!items_arg))#toArray ())) in ();
             let size : int ref = ref ((Array.length (!itemArray))) in ();
             for index = 0 to !size - 1 do
-                let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !itemArray.(index))))))) in ();
+                let product : string ref = ref ((java_string_of (Obj.repr ((Obj.magic !itemArray.(index)))))) in ();
                 let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
                 let productTotal : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
                 ignore ((!productTotal)#multiply_j1_int ((self#getNumberOf (!product))));
@@ -139,6 +139,7 @@ class basket () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.basket.Basket"
   end
 let () = java_register_constructor "Basket" (fun arguments -> Obj.repr (new basket (Obj.obj arguments)))
 

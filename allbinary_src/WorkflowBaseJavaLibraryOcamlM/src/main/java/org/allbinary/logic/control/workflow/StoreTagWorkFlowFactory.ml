@@ -85,6 +85,7 @@ class storeTagWorkFlowFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.StoreTagWorkFlowFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreTagWorkFlowFactory" (fun arguments -> Obj.repr (new storeTagWorkFlowFactory (Obj.obj arguments)))
 

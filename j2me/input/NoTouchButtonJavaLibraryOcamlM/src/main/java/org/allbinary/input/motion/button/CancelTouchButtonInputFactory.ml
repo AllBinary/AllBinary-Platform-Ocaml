@@ -52,6 +52,7 @@ class cancelTouchButtonInputFactory () =
         cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#lEFT#getId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#rIGHT :> TouchButtonInput.touchButtonInput);
         cancelInputArray.(((Obj.magic (Obj.magic (!basicTouchInputFactory)))#rIGHT#getId ())) <- ((Obj.magic (Obj.magic (!basicTouchInputFactory)))#lEFT :> TouchButtonInput.touchButtonInput)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.CancelTouchButtonInputFactory"
   end
 let () = java_register_constructor "CancelTouchButtonInputFactory" (fun arguments -> Obj.repr (new cancelTouchButtonInputFactory (Obj.obj arguments)))
 

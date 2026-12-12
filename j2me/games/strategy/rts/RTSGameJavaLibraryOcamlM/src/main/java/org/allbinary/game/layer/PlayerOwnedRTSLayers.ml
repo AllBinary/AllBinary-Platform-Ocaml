@@ -41,6 +41,7 @@ class playerOwnedRTSLayers () =
         rtsLayerList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.PlayerOwnedRTSLayers"
   end
 let () = java_register_constructor "PlayerOwnedRTSLayers" (fun arguments -> Obj.repr (new playerOwnedRTSLayers (Obj.obj arguments)))
 

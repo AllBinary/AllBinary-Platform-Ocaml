@@ -71,6 +71,7 @@ class basicGroupFactory () =
         nONE_ARRAY <- [| nONE |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.identification.BasicGroupFactory"
   end
 let () = java_register_constructor "BasicGroupFactory" (fun arguments -> Obj.repr (new basicGroupFactory (Obj.obj arguments)))
 

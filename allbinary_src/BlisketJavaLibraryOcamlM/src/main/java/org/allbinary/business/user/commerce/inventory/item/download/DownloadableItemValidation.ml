@@ -67,7 +67,7 @@ class downloadableItemValidation ((downloadableItem_arg : DownloadableItem.downl
             if ((Obj.repr ((downloadableItem#getSize ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end else begin
-                let size : string ref = ref ((java_string_of (Obj.repr (downloadableItem#getSize ())))) in ();
+                let size : string ref = ref ((string_of_int (downloadableItem#getSize ()))) in ();
                 if (((String.length (!size)) < 1) || ((String.length (!size)) > (AbSqlData.get_mAXNUM ()))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
@@ -75,7 +75,7 @@ class downloadableItemValidation ((downloadableItem_arg : DownloadableItem.downl
             if ((Obj.repr ((downloadableItem#getValidTime ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (false)))
             end else begin
-                let size : string ref = ref ((java_string_of (Obj.repr (downloadableItem#getValidTime ())))) in ();
+                let size : string ref = ref ((string_of_int (downloadableItem#getValidTime ()))) in ();
                 if (((String.length (!size)) < 1) || ((String.length (!size)) > (AbSqlData.get_mAXNUM ()))) then begin
                     raise (Java_return (Obj.repr (false)))
                 end
@@ -139,7 +139,7 @@ class downloadableItemValidation ((downloadableItem_arg : DownloadableItem.downl
             if ((Obj.repr ((downloadableItem#getSize ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("File Size is null"))
             end else begin
-                let size : string ref = ref ((java_string_of (Obj.repr (downloadableItem#getSize ())))) in ();
+                let size : string ref = ref ((string_of_int (downloadableItem#getSize ()))) in ();
                 if (((String.length (!size)) < 1) || ((String.length (!size)) > (AbSqlData.get_mAXNUM ()))) then begin
                     ignore ((!stringBuffer)#append ("File Size is invalid. Must be number < "));
                     ignore ((!stringBuffer)#appendint ((AbSqlData.get_mAXNUM ())));
@@ -149,7 +149,7 @@ class downloadableItemValidation ((downloadableItem_arg : DownloadableItem.downl
             if ((Obj.repr ((downloadableItem#getValidTime ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 ignore ((!stringBuffer)#append ("Valid Time is null"))
             end else begin
-                let size : string ref = ref ((java_string_of (Obj.repr (downloadableItem#getValidTime ())))) in ();
+                let size : string ref = ref ((string_of_int (downloadableItem#getValidTime ()))) in ();
                 if (((String.length (!size)) < 1) || ((String.length (!size)) > (AbSqlData.get_mAXNUM ()))) then begin
                     ignore ((!stringBuffer)#append ("Valid Time is invalid. Must be number < "));
                     ignore ((!stringBuffer)#appendint ((AbSqlData.get_mAXNUM ())));
@@ -191,9 +191,9 @@ class downloadableItemValidation ((downloadableItem_arg : DownloadableItem.downl
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         downloadableItem <- downloadableItem_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadableItemValidation" (fun arguments -> Obj.repr (new downloadableItemValidation (Obj.obj arguments)))
 

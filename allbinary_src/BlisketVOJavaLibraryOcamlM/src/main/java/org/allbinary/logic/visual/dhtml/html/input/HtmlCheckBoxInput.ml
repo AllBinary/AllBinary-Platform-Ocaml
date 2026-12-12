@@ -26,6 +26,7 @@ class htmlCheckBoxInput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlCheckBoxInput"
   end
 let () = java_register_constructor "HtmlCheckBoxInput" (fun arguments -> Obj.repr (new htmlCheckBoxInput (Obj.obj arguments)))
 

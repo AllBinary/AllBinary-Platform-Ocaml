@@ -42,12 +42,11 @@ class progressRunnable (midletActivity_arg, (progressCanvas_arg : ProgressCanvas
     initializer
       begin
         ();
-        ();
-        ();
         let midletActivity2 : MidletActivityBase.midletActivityBase ref = ref (((Obj.magic midletActivity_arg) :> MidletActivityBase.midletActivityBase)) in ();
         midletActivity <- (Obj.magic !midletActivity2);
         progressCanvas <- progressCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.ProgressRunnable"
   end
 let () = java_register_constructor "ProgressRunnable" (fun arguments -> Obj.repr (new progressRunnable (Obj.obj arguments)))
 

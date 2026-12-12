@@ -41,6 +41,7 @@ class preGameScrollSelectionForm ((title : string), items, (formPaintableFactory
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PreGameScrollSelectionForm"
   end
 let () = java_register_constructor "PreGameScrollSelectionForm" (fun arguments -> Obj.repr (new preGameScrollSelectionForm (Obj.obj arguments)))
 

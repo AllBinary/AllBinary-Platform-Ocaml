@@ -106,8 +106,6 @@ class simpleTextPaintable ((text_arg : string), (basicColor_arg : BasicColor.bas
         displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
-        ();
-        ();
         topScoresWidth <- 0;
         fontHeight <- 0;
         anchor <- (Anchor.get_tOP_LEFT ());
@@ -115,6 +113,7 @@ class simpleTextPaintable ((text_arg : string), (basicColor_arg : BasicColor.bas
         text <- text_arg;
         basicColor <- basicColor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.SimpleTextPaintable"
   end
 let () = java_register_constructor "SimpleTextPaintable" (fun arguments -> Obj.repr (new simpleTextPaintable (Obj.obj arguments)))
 

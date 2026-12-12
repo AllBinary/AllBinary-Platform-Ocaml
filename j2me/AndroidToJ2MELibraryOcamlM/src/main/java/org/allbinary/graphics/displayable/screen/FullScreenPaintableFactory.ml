@@ -36,6 +36,7 @@ class fullScreenPaintableFactory () =
         paintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory"
   end
 let () = java_register_constructor "FullScreenPaintableFactory" (fun arguments -> Obj.repr (new fullScreenPaintableFactory (Obj.obj arguments)))
 

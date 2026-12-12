@@ -52,6 +52,7 @@ class inputAutomationModuleFactoryInterface () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface"
   end
 let () = java_register_constructor "InputAutomationModuleFactoryInterface" (fun arguments -> Obj.repr (new inputAutomationModuleFactoryInterface (Obj.obj arguments)))
 

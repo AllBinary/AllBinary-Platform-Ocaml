@@ -40,6 +40,7 @@ class spinnerAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.SpinnerAIFactory"
   end
 let () = java_register_constructor "SpinnerAIFactory" (fun arguments -> Obj.repr (new spinnerAIFactory (Obj.obj arguments)))
 

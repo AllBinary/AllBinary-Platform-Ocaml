@@ -31,6 +31,7 @@ class viewPositionFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.ViewPositionFactory"
   end
 let () = java_register_constructor "ViewPositionFactory" (fun arguments -> Obj.repr (new viewPositionFactory (Obj.obj arguments)))
 

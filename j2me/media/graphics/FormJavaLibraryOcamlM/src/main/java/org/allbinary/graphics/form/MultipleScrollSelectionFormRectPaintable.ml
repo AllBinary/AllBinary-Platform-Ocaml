@@ -38,9 +38,9 @@ class multipleScrollSelectionFormRectPaintable (multipleScrollSelectionForm_arg)
     initializer
       begin
         ();
-        ();
         multipleScrollSelectionForm <- Obj.repr (multipleScrollSelectionForm_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.MultipleScrollSelectionFormRectPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "MultipleScrollSelectionFormRectPaintable" (fun arguments -> Obj.repr (new multipleScrollSelectionFormRectPaintable (Obj.obj arguments)))
 

@@ -44,9 +44,9 @@ class firstRunnable (jouter : Obj.t) (multipassWaypointPathRunnable_arg) =
     initializer
       begin
         ();
-        ();
         multipassWaypointPathRunnable <- Obj.repr (multipassWaypointPathRunnable_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.MultipassWaypointPathRunnable$FirstRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "FirstRunnable" (fun arguments -> Obj.repr (new firstRunnable (Obj.repr 0) (Obj.obj arguments)))
 

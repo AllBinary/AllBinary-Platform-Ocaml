@@ -83,6 +83,7 @@ class gameTickDisplayInfoSingleton () =
         lastHalfHeight <- (displayInfoSingleton#getLastHalfHeight ());
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton"
   end
 let () = java_register_constructor "GameTickDisplayInfoSingleton" (fun arguments -> Obj.repr (new gameTickDisplayInfoSingleton (Obj.obj arguments)))
 

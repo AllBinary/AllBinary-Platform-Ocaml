@@ -36,6 +36,7 @@ class alwaysActionScriptConditionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData"
   end
 let () = java_register_constructor "AlwaysActionScriptConditionData" (fun arguments -> Obj.repr (new alwaysActionScriptConditionData (Obj.obj arguments)))
 

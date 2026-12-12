@@ -84,9 +84,6 @@ class basicTopViewGeographicMapCellType ((name_arg : string), (types_arg : Basic
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         let size : int ref = ref (((Obj.magic types_arg)#size ())) in ();
         let typeArray : int array ref = ref ((Array.make (!size) 0)) in ();
         let typeAsInteger : int ref = ref ((Obj.magic 0)) in ();
@@ -105,6 +102,7 @@ class basicTopViewGeographicMapCellType ((name_arg : string), (types_arg : Basic
         cost <- cost_arg;
         types <- !typeArray
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellType"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTopViewGeographicMapCellType" (fun arguments -> Obj.repr (new basicTopViewGeographicMapCellType (Obj.obj arguments)))
 

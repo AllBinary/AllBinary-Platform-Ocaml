@@ -26,11 +26,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.util.event.AllBinaryEventObject *)
 (* import org.allbinary.logic.util.event.EventStrings *)
 
-let mAX_API : int ref = ref (2147483647)
-let get_mAX_API () = !mAX_API
-let set_mAX_API value' = mAX_API := value'
+let mAX_API_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_mAX_API : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !mAX_API_cell with Lazy.Undefined -> java_null)
+let set_mAX_API value' = mAX_API_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "VirtualKeyboardAPI3.get_mAX_API" (fun _ -> Obj.repr (get_mAX_API ()))
-let () = java_register_static "VirtualKeyboardAPI3.set_mAX_API" (fun value' -> set_mAX_API (Obj.obj value'); Obj.repr ())
+let () = java_register_static "VirtualKeyboardAPI3.set_mAX_API" (fun value' -> set_mAX_API value'; Obj.repr ())
 let mIN_API : int ref = ref (3)
 let get_mIN_API () = !mIN_API
 let set_mIN_API value' = mIN_API := value'
@@ -101,10 +101,6 @@ class virtualKeyboardAPI3 (activity_arg) =
 
     initializer
       begin
-        virtualKeyboard <- false;
-        ();
-        ();
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         activity <- Obj.repr (activity_arg);
@@ -114,7 +110,10 @@ class virtualKeyboardAPI3 (activity_arg) =
         ignore ((!virtualKeyboardEventHandler)#removeAllListeners ());
         ignore ((!virtualKeyboardEventHandler)#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.api3.VirtualKeyboardAPI3"
   end [@@warning "-20"]
 let () = java_register_constructor "VirtualKeyboardAPI3" (fun arguments -> Obj.repr (new virtualKeyboardAPI3 (Obj.obj arguments)))
+
+let () = mAX_API_cell := lazy (Obj.repr (2147483647))
 
 

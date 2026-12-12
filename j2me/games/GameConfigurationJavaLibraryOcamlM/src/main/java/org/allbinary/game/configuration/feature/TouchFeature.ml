@@ -27,6 +27,7 @@ class touchFeature ((name_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.TouchFeature"
   end
 let () = java_register_constructor "TouchFeature" (fun arguments -> Obj.repr (new touchFeature (Obj.obj arguments)))
 

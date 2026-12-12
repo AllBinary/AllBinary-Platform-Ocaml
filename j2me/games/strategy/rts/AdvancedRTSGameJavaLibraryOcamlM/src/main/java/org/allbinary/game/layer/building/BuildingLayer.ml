@@ -417,16 +417,6 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
 
     initializer
       begin
-        buildingLevelCost <- 0;
-        productivity <- 0;
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        local <- false;
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (3000)) :> TimeDelayHelper.timeDelayHelper);
         ();
         (* super(...) is the inherit clause *) ();
@@ -444,6 +434,7 @@ class buildingLayer (remoteInfo, buildingPropertiesFactory, (advancedRTSProperti
         (self#generateMoveOutOfBuildAreaPaths ());
         trackingEvent <- ((Obj.magic buildingPropertiesFactory)#getTrackingEvent ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.BuildingLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "BuildingLayer" (fun arguments -> Obj.repr (new buildingLayer (Obj.obj arguments)))
 

@@ -56,7 +56,7 @@ class logHelper ((hashMap : java_hash_map), _pageContext) =
     method create () : string =
         begin
         (try
-            (((LogTableEntityFactory.getInstance ())#getLogTableEntityInstance ())#createTable ())
+            (((LogTableEntityFactory.getInstance ())#getLogTableEntityInstance ())#createTable_j0 ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to create new log table") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
@@ -109,9 +109,9 @@ class logHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.LogHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "LogHelper" (fun arguments -> Obj.repr (new logHelper (Obj.obj arguments)))
 

@@ -27,6 +27,7 @@ class paymentException ((error : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.PaymentException"
   end
 let () = java_register_constructor "PaymentException" (fun arguments -> Obj.repr (new paymentException (Obj.obj arguments)))
 

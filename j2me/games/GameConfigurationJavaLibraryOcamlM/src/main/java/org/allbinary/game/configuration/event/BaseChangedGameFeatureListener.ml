@@ -112,6 +112,7 @@ class baseChangedGameFeatureListener () =
         changed <- true;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.BaseChangedGameFeatureListener"
   end [@@warning "-20"]
 let () = java_register_constructor "BaseChangedGameFeatureListener" (fun arguments -> Obj.repr (new baseChangedGameFeatureListener (Obj.obj arguments)))
 

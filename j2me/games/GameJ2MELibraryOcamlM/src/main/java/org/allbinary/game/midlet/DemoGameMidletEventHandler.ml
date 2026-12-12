@@ -45,6 +45,7 @@ class demoGameMidletEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.DemoGameMidletEventHandler"
   end
 let () = java_register_constructor "DemoGameMidletEventHandler" (fun arguments -> Obj.repr (new demoGameMidletEventHandler (Obj.obj arguments)))
 

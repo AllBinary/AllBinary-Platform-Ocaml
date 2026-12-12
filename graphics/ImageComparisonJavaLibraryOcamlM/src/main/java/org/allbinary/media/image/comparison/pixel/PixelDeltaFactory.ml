@@ -59,6 +59,7 @@ class pixelDeltaFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.pixel.PixelDeltaFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PixelDeltaFactory" (fun arguments -> Obj.repr (new pixelDeltaFactory (Obj.obj arguments)))
 

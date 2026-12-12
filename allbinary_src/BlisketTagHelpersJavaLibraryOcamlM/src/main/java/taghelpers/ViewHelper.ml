@@ -123,11 +123,11 @@ class viewHelper ((hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
-        ();
         nO_TYPE <- 0;
         ();
         componentInterface <- ((TransformFactory.getInstance ())#getInstance (abeClientInformation, hashMap, pageContext))
       end
+    method jvmBinaryClassName () = "taghelpers.ViewHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "ViewHelper" (fun arguments -> Obj.repr (new viewHelper (Obj.obj arguments)))
 

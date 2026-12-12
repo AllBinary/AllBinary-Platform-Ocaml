@@ -33,6 +33,7 @@ class noAllBinarySensor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.NoAllBinarySensor"
   end
 let () = java_register_constructor "NoAllBinarySensor" (fun arguments -> Obj.repr (new noAllBinarySensor (Obj.obj arguments)))
 

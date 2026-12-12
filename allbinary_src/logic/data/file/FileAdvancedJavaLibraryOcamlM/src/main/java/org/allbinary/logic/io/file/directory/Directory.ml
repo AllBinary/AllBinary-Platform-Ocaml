@@ -39,14 +39,14 @@ class directory () =
     method create_j1_AbPath : 'any1. 'any1 -> bool = fun (directoryAbPath) ->
         let directoryAbPath = Obj.repr directoryAbPath in
         begin
-        (self#create (((Obj.magic directoryAbPath)#toFileSystemString ())))
+        (self#create_j1_String (((Obj.magic directoryAbPath)#toFileSystemString ())))
         end [@@warning "-20"]
     
 
     method remove_j1_AbPath : 'any1. 'any1 -> unit = fun (existingDirectoryAbPath) ->
         let existingDirectoryAbPath = Obj.repr existingDirectoryAbPath in
         begin
-        (self#remove (((Obj.magic existingDirectoryAbPath)#toFileSystemString ())))
+        (self#remove_j1_String (((Obj.magic existingDirectoryAbPath)#toFileSystemString ())))
         end [@@warning "-20"]
     
 
@@ -311,6 +311,7 @@ class directory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.Directory"
   end
 let () = java_register_constructor "Directory" (fun arguments -> Obj.repr (new directory (Obj.obj arguments)))
 

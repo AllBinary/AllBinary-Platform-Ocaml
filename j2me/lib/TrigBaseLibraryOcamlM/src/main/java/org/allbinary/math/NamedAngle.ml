@@ -31,10 +31,10 @@ class namedAngle ((angle : int), (name_arg : string)) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.math.NamedAngle"
   end
 let () = java_register_constructor "NamedAngle" (fun arguments -> Obj.repr (new namedAngle (Obj.obj arguments)))
 

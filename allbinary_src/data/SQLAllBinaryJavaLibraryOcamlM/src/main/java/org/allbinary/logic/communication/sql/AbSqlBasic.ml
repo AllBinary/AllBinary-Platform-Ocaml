@@ -214,9 +214,6 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         sqlConnectionPool <- ((SqlConnectionPool.getInstance ()) :> SqlConnectionPool.sqlConnectionPool);
-        ();
-        ();
-        ();
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
@@ -242,6 +239,7 @@ class abSqlBasic ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
         connectAttemptCounter <- 0;
         conn <- Obj.repr ((Obj.magic 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlBasic"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlBasic" (fun arguments -> Obj.repr (new abSqlBasic (Obj.obj arguments)))
 

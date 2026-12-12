@@ -38,6 +38,7 @@ class nullShaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_ar
         (* super(...) is the inherit clause *) ();
         (self#set_useProgramShaderOpenGLProcessor) (Obj.magic ((NullOpenGLProcessorFactory.getInstance ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.NullShaderComposite"
   end
 let () = java_register_constructor "NullShaderComposite" (fun arguments -> Obj.repr (new nullShaderComposite (Obj.obj arguments)))
 

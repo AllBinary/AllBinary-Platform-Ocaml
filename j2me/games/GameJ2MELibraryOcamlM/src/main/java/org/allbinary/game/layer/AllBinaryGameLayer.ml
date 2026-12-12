@@ -164,6 +164,7 @@ class allBinaryGameLayer ((name_arg : string), (layerInfo : Rectangle.rectangle)
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AllBinaryGameLayer"
   end
 let () = java_register_constructor "AllBinaryGameLayer" (fun arguments -> Obj.repr (new allBinaryGameLayer (Obj.obj arguments)))
 

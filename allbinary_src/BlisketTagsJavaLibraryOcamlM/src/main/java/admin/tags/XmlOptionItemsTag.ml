@@ -30,6 +30,7 @@ class xmlOptionItemsTag () =
         ignore (self#setTagHelperFactory ((new XmlOptionItemsHelperFactory.xmlOptionItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new XmlOptionItemsRequestHelperFactory.xmlOptionItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.XmlOptionItemsTag"
   end
 let () = java_register_constructor "XmlOptionItemsTag" (fun arguments -> Obj.repr (new xmlOptionItemsTag (Obj.obj arguments)))
 

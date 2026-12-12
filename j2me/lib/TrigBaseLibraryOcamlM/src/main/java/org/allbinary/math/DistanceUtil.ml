@@ -43,6 +43,7 @@ class distanceUtil () =
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.math.DistanceUtil"
   end
 let () = java_register_constructor "DistanceUtil" (fun arguments -> Obj.repr (new distanceUtil (Obj.obj arguments)))
 

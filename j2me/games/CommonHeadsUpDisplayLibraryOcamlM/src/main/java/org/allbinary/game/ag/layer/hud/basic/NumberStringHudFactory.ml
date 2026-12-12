@@ -53,6 +53,7 @@ class numberStringHudFactory () =
         nULL_NUMBER_STRING_HUD <- ((self#createHud ()) :> NumberStringHud.numberStringHud);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory"
   end
 let () = java_register_constructor "NumberStringHudFactory" (fun arguments -> Obj.repr (new numberStringHudFactory (Obj.obj arguments)))
 

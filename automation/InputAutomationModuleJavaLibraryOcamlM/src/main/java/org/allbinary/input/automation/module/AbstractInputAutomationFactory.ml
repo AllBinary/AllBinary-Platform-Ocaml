@@ -60,16 +60,14 @@ class abstractInputAutomationFactory ((name_arg : string), jPanel_arg) =
       begin
         let jskip = !jskip_abstractInputAutomationFactory in jskip_abstractInputAutomationFactory := false;
         ();
-        ();
-        ();
-        ();
         if not jskip then begin ();
         name <- name_arg;
         jPanel <- Obj.repr (jPanel_arg);
         let url : java_uri ref = ref ((((java_get_class (Obj.repr self))#getResource ("/help/Help.hs")) :> java_uri)) in ();
-        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet (!url)))
+        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet_j1_URL (!url)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.AbstractInputAutomationFactory"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_abstractInputAutomationFactory_3 (jself : Obj.t) ((name_arg : string), jPanel_arg, helpSet_arg) : unit =

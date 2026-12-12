@@ -66,9 +66,9 @@ class fileFactory (context_arg) =
     initializer
       begin
         ();
-        ();
         context <- Obj.repr (context_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "FileFactory" (fun arguments -> Obj.repr (new fileFactory (Obj.obj arguments)))
 

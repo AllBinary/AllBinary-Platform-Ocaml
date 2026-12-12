@@ -34,6 +34,7 @@ class imageOutputData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.ImageOutputData"
   end
 let () = java_register_constructor "ImageOutputData" (fun arguments -> Obj.repr (new imageOutputData (Obj.obj arguments)))
 

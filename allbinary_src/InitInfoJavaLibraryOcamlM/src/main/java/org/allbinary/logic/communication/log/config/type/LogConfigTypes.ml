@@ -28,11 +28,11 @@ open Allbinary_java [@@warning "-33"]
 let jSP_ERROR_NO_FUNCTION : string = "in JSP Not In Function"
 let get_jSP_ERROR_NO_FUNCTION () = jSP_ERROR_NO_FUNCTION
 let () = java_register_static "LogConfigTypes.get_jSP_ERROR_NO_FUNCTION" (fun _ -> Obj.repr (get_jSP_ERROR_NO_FUNCTION ()))
-let lOGGING : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList))
-let get_lOGGING () = !lOGGING
-let set_lOGGING value' = lOGGING := value'
+let lOGGING_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_lOGGING : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !lOGGING_cell with Lazy.Undefined -> java_null)
+let set_lOGGING value' = lOGGING_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LogConfigTypes.get_lOGGING" (fun _ -> Obj.repr (get_lOGGING ()))
-let () = java_register_static "LogConfigTypes.set_lOGGING" (fun value' -> set_lOGGING (Obj.obj value'); Obj.repr ())
+let () = java_register_static "LogConfigTypes.set_lOGGING" (fun value' -> set_lOGGING value'; Obj.repr ())
 
 let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         let node = Obj.repr node in
@@ -67,6 +67,7 @@ class logConfigTypes () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypes"
   end
 let () = java_register_constructor "LogConfigTypes" (fun arguments -> Obj.repr (new logConfigTypes (Obj.obj arguments)))
 
@@ -79,13 +80,15 @@ let init () : unit =
             let logConfigTypeVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!loggingInitInfo))#getTypeList ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Configs: " ^ java_string_of (Obj.repr (((Obj.magic (!loggingInitInfo))#getNumberOfLogConfigs ())))), "LogConfigTypes", "init()"))));
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Number Of Log Config Type Names: " ^ java_string_of (Obj.repr (((!logConfigTypeVector)#size ())))), "LogConfigTypes", "init()"))));
-            ignore (!lOGGING#addAllList (!logConfigTypeVector));
-            ignore (!lOGGING#add ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#nETBEANS_MODULE))
+            ignore ((Obj.obj (get_lOGGING ()) : BasicArrayList.basicArrayList)#addAllList (!logConfigTypeVector));
+            ignore ((Obj.obj (get_lOGGING ()) : BasicArrayList.basicArrayList)#add ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#nETBEANS_MODULE))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore (Obj.magic (java_call_static "PreLogUtil.putSE" (Obj.repr ("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e))))
         end)
         end
 let () = java_register_static "LogConfigTypes.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
+
+let () = lOGGING_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 let () = Allbinary_java_static_init.run "LogConfigTypes" (fun () ->
         begin

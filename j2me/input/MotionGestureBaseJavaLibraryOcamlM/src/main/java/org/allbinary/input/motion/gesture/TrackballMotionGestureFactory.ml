@@ -44,16 +44,13 @@ class trackballMotionGestureFactory () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         let mAX : int ref = ref ((InputFactory.getInstance ())#mAX) in ();
         lEFT <- (new MotionGestureInput.motionGestureInput ((!mAX - 26), "L Trackball"));
         rIGHT <- (new MotionGestureInput.motionGestureInput ((!mAX - 27), "R Trackball"));
         uP <- (new MotionGestureInput.motionGestureInput ((!mAX - 28), "Up Trackball"));
         dOWN <- (new MotionGestureInput.motionGestureInput ((!mAX - 29), "D Trackball"))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.TrackballMotionGestureFactory"
   end
 let () = java_register_constructor "TrackballMotionGestureFactory" (fun arguments -> Obj.repr (new trackballMotionGestureFactory (Obj.obj arguments)))
 

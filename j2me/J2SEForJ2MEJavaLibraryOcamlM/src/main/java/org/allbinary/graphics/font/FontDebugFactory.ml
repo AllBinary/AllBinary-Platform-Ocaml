@@ -40,6 +40,7 @@ class fontDebugFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.font.FontDebugFactory"
   end
 let () = java_register_constructor "FontDebugFactory" (fun arguments -> Obj.repr (new fontDebugFactory (Obj.obj arguments)))
 

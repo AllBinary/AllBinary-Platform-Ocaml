@@ -95,6 +95,7 @@ class searchData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.search.SearchData"
   end
 let () = java_register_constructor "SearchData" (fun arguments -> Obj.repr (new searchData (Obj.obj arguments)))
 

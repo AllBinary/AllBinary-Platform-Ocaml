@@ -33,6 +33,7 @@ class motionLaptopGameInputMapping () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.MotionLaptopGameInputMapping"
   end
 let () = java_register_constructor "MotionLaptopGameInputMapping" (fun arguments -> Obj.repr (new motionLaptopGameInputMapping (Obj.obj arguments)))
 

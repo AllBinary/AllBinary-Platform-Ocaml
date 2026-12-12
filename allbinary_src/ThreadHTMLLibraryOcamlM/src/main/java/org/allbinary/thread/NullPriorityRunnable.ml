@@ -48,6 +48,7 @@ class nullPriorityRunnable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.NullPriorityRunnable"
   end
 let () = java_register_constructor "NullPriorityRunnable" (fun arguments -> Obj.repr (new nullPriorityRunnable (Obj.obj arguments)))
 

@@ -89,6 +89,7 @@ class customizersValidationView ((transformInfoInterface_arg : TransformInfoInte
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.customizers.CustomizersValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomizersValidationView" (fun arguments -> Obj.repr (new customizersValidationView (Obj.obj arguments)))
 

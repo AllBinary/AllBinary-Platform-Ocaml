@@ -36,6 +36,7 @@ class nullEventListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.event.NullEventListener"
   end
 let () = java_register_constructor "NullEventListener" (fun arguments -> Obj.repr (new nullEventListener (Obj.obj arguments)))
 

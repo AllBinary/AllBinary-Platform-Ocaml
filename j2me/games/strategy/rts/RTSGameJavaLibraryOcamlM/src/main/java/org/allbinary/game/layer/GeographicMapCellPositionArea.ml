@@ -95,13 +95,13 @@ class geographicMapCellPositionArea ((layerInterface_arg : AllBinaryLayer.allBin
         reusableOccupyingGeographicMapCellPositionList <- ((new BasicArrayListS.basicArrayListS (4)) :> BasicArrayList.basicArrayList);
         reusableSurroundingGeographicMapCellPositionList <- ((new BasicArrayListS.basicArrayListS (12)) :> BasicArrayList.basicArrayList);
         surroundingCircularIndexUtil <- ((CircularIndexUtil.createInstance (0)) :> CircularIndexUtil.circularIndexUtil);
-        ();
         lIST <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         occupyingGeographicMapCellPositionList <- (lIST :> BasicArrayList.basicArrayList);
         surroundingGeographicMapCellPositionList <- (lIST :> BasicArrayList.basicArrayList);
         ();
         layerInterface <- layerInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.GeographicMapCellPositionArea"
   end
 let () = java_register_constructor "GeographicMapCellPositionArea" (fun arguments -> Obj.repr (new geographicMapCellPositionArea (Obj.obj arguments)))
 

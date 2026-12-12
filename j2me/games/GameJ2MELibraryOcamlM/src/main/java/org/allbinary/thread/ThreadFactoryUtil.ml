@@ -86,6 +86,7 @@ class threadFactoryUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadFactoryUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ThreadFactoryUtil" (fun arguments -> Obj.repr (new threadFactoryUtil (Obj.obj arguments)))
 

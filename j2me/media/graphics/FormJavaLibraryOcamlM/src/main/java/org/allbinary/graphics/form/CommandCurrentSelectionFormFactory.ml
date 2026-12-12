@@ -50,6 +50,7 @@ class commandCurrentSelectionFormFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.CommandCurrentSelectionFormFactory"
   end
 let () = java_register_constructor "CommandCurrentSelectionFormFactory" (fun arguments -> Obj.repr (new commandCurrentSelectionFormFactory (Obj.obj arguments)))
 

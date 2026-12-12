@@ -545,17 +545,11 @@ class displayInfoSingleton () =
         last <- (Array.make (4) 0);
         lastHalf <- (Array.make (4) 0);
         full <- (Array.make (4) 0);
-        top <- 0;
-        left <- 0;
-        xOffset <- 0;
-        yOffset <- 0;
-        scaleLargestTo <- 0.0;
         wIDTH <- 0;
         hEIGHT <- 1;
         cUSTOM_WIDTH <- 2;
         cUSTOM_HEIGHT <- 3;
         scalableListener <- ((new BaseScalable.baseScalable ()) :> BaseScalable.baseScalable);
-        displayRatio <- 0.0;
         ratio <- 1.0;
         sET_LAST_SIZE_METHOD_NAME <- "setLastSize";
         fULL_WIDTH <- " FullWidth: ";
@@ -586,6 +580,7 @@ class displayInfoSingleton () =
             scaleLargestTo <- 1080.
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.DisplayInfoSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "DisplayInfoSingleton" (fun arguments -> Obj.repr (new displayInfoSingleton (Obj.obj arguments)))
 

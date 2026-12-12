@@ -336,6 +336,7 @@ class imageCopyUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageCopyUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCopyUtil" (fun arguments -> Obj.repr (new imageCopyUtil (Obj.obj arguments)))
 

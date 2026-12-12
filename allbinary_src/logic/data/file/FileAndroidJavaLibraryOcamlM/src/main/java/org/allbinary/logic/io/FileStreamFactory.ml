@@ -62,9 +62,9 @@ class fileStreamFactory (context_arg) =
     initializer
       begin
         ();
-        ();
         context <- (Obj.repr (context_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.FileStreamFactory"
   end
 let () = java_register_constructor "FileStreamFactory" (fun arguments -> Obj.repr (new fileStreamFactory (Obj.obj arguments)))
 

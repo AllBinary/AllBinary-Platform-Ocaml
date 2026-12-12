@@ -33,6 +33,7 @@ class motionEventProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.MotionEventProcessor"
   end
 let () = java_register_constructor "MotionEventProcessor" (fun arguments -> Obj.repr (new motionEventProcessor (Obj.obj arguments)))
 

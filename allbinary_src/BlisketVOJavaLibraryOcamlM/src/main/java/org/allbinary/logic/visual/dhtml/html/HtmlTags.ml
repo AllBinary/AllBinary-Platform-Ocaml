@@ -50,9 +50,9 @@ class htmlTags () =
     initializer
       begin
         ();
-        ();
         htmlTagVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlTags"
   end
 let () = java_register_constructor "HtmlTags" (fun arguments -> Obj.repr (new htmlTags (Obj.obj arguments)))
 

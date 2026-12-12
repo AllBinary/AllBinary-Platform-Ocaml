@@ -34,6 +34,7 @@ class highScoreCommandsFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoreCommandsFactory"
   end
 let () = java_register_constructor "HighScoreCommandsFactory" (fun arguments -> Obj.repr (new highScoreCommandsFactory (Obj.obj arguments)))
 

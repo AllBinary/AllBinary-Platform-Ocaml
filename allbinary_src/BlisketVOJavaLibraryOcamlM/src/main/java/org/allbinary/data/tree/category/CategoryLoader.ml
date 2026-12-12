@@ -61,7 +61,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
                 end;
                 let fileAbPath : AbPath.abPath ref = ref ((((Obj.magic categoryInterface)#getFilePath ()) :> AbPath.abPath)) in ();
                 let cryptFileReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileReader" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
-                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic (!cryptFileReader))#get (!fileAbPath)))))) in ();
+                let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((Obj.magic (!cryptFileReader))#get (!fileAbPath)))))) in ();
                 raise (Java_return (Obj.repr ((Obj.magic !document))))
             end else begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null Category")))
@@ -244,6 +244,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.category.CategoryLoader"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryLoader" (fun arguments -> Obj.repr (new categoryLoader (Obj.obj arguments)))
 

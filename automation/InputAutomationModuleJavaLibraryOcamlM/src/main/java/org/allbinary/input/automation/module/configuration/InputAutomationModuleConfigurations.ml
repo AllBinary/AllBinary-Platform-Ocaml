@@ -74,12 +74,12 @@ class inputAutomationModuleConfigurations () =
       begin
         let jskip = !jskip_inputAutomationModuleConfigurations in jskip_inputAutomationModuleConfigurations := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        hashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         if not jskip then begin ();
         (self#setHashMap ((new java_hash_map ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_inputAutomationModuleConfigurations_1 (jself : Obj.t) (inputAutomationModuleConfigurationList) : unit =

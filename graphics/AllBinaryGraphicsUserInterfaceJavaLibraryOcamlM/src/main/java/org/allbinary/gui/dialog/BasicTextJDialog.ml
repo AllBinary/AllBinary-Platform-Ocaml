@@ -95,15 +95,13 @@ class basicTextJDialog ((text : string)) =
     initializer
       begin
         let jskip = !jskip_basicTextJDialog in jskip_basicTextJDialog := false;
-        closeListenerInterface <- ((Obj.magic 0) :> CloseJDialogListenerInterface.closeJDialogListenerInterface);
-        jButton1 <- (Obj.repr (Obj.magic 0));
-        textJLabel <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ();
         (self#initComponents ());
         ignore ((Obj.magic textJLabel)#setText (text))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.gui.dialog.BasicTextJDialog"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicTextJDialog_3 (jself : Obj.t) (parent, (modal : bool), (text : string)) : unit =

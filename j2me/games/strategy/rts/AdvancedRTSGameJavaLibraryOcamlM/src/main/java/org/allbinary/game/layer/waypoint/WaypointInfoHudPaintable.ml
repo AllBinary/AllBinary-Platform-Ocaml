@@ -81,12 +81,11 @@ class waypointInfoHudPaintable () =
 
     initializer
       begin
-        ();
         rtsLayerP <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
-        textLine2Y <- 0;
         ();
         keyvalueDrawString <- (new KeyValueDrawString.keyValueDrawString ("Owner: ", (self#textX)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable"
   end
 let () = java_register_constructor "WaypointInfoHudPaintable" (fun arguments -> Obj.repr (new waypointInfoHudPaintable (Obj.obj arguments)))
 

@@ -68,12 +68,11 @@ class motionRectangle (rectangle_arg) =
 
     initializer
       begin
-        rectangle <- (Obj.repr (Obj.magic 0));
-        pixelDeltaVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         (self#setRectangle (rectangle_arg));
         (self#setPixelDeltaVector ((new BasicArrayListD.basicArrayListD ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectangle"
   end [@@warning "-20"]
 let () = java_register_constructor "MotionRectangle" (fun arguments -> Obj.repr (new motionRectangle (Obj.obj arguments)))
 

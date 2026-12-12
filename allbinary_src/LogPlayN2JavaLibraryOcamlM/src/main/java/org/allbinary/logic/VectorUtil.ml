@@ -48,6 +48,7 @@ class vectorUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.VectorUtil"
   end
 let () = java_register_constructor "VectorUtil" (fun arguments -> Obj.repr (new vectorUtil (Obj.obj arguments)))
 

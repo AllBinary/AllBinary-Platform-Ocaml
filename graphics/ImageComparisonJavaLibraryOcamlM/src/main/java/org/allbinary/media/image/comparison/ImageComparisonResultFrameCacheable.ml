@@ -74,11 +74,10 @@ class imageComparisonResultFrameCacheable ((imageComparisonResult_arg : ImageCom
     initializer
       begin
         ();
-        imageComparisonResult <- ((Obj.magic 0) :> ImageComparisonResult.imageComparisonResult);
-        ();
         (self#setImageComparisonResult (imageComparisonResult_arg));
         frame <- frame_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable"
   end
 let () = java_register_constructor "ImageComparisonResultFrameCacheable" (fun arguments -> Obj.repr (new imageComparisonResultFrameCacheable (Obj.obj arguments)))
 

@@ -112,18 +112,15 @@ class hudTimer ((maxTime_arg : int)) =
     initializer
       begin
         startTime <- (- 1);
-        hundredthTime <- 0;
-        ();
-        modifier <- 0;
         hundrethsString <- (PrimitiveLongSingleton.getInstance ())#zERO;
         totalDigits <- 1;
-        ();
         mAX <- [| 'L'; 'O'; 'L' |];
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         ();
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (maxTime_arg));
         maxTime <- maxTime_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.time.HudTimer"
   end
 let () = java_register_constructor "HudTimer" (fun arguments -> Obj.repr (new hudTimer (Obj.obj arguments)))
 

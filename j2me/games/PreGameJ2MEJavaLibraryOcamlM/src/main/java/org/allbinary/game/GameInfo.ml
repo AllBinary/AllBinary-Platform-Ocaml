@@ -182,11 +182,6 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         gameInfoData <- ((GameInfoData.getInstance ()) :> GameInfoData.gameInfoData);
-        ();
-        ();
-        ();
-        highestLevel <- 0;
-        ();
         nEW_LEVEL <- "New Level: ";
         sET_CURRENT_LEVEL <- "setCurrentLevel";
         nEXT_GAME_LEVEL <- "nextGameLevel";
@@ -197,6 +192,7 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
         currentLevel <- currentLevel_arg;
         playerType <- playerType_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "GameInfo" (fun arguments -> Obj.repr (new gameInfo (Obj.obj arguments)))
 

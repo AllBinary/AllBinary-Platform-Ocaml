@@ -63,6 +63,7 @@ class baseCircularPool () =
         oBJECT_ARRAY <- (NullUtil.getInstance ())#nULL_OBJECT_ARRAY;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BaseCircularPool"
   end
 let () = java_register_constructor "BaseCircularPool" (fun arguments -> Obj.repr (new baseCircularPool (Obj.obj arguments)))
 

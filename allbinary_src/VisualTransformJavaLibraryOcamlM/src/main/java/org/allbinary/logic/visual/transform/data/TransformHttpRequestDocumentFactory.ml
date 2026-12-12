@@ -38,6 +38,7 @@ class transformHttpRequestDocumentFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory"
   end
 let () = java_register_constructor "TransformHttpRequestDocumentFactory" (fun arguments -> Obj.repr (new transformHttpRequestDocumentFactory (Obj.obj arguments)))
 

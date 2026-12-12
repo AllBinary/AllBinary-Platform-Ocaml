@@ -41,6 +41,7 @@ class aBToGBUtil () =
         allBinaryGameLayerManager <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.canvas.ABToGBUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ABToGBUtil" (fun arguments -> Obj.repr (new aBToGBUtil (Obj.obj arguments)))
 

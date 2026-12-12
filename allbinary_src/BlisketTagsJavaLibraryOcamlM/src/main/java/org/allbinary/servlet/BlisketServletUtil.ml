@@ -45,6 +45,7 @@ class blisketServletUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.BlisketServletUtil"
   end
 let () = java_register_constructor "BlisketServletUtil" (fun arguments -> Obj.repr (new blisketServletUtil (Obj.obj arguments)))
 

@@ -125,7 +125,6 @@ class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface
     initializer
       begin
         virtualKeyboardEventHandler <- ((VirtualKeyboardEventHandler.getInstance ()) :> VirtualKeyboardEventHandler.virtualKeyboardEventHandler);
-        ();
         pleaseWait <- ((new SimpleTextPaintable.simpleTextPaintable ((self#commonStrings)#pLEASE_WAIT, (BasicColorFactory.getInstance ())#wHITE)) :> Paintable.paintable);
         paintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         submitted <- false;
@@ -138,6 +137,7 @@ class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface
             ignore ((self#getTextFieldItem ())#setString (!username))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.displayable.HighScoreTextBox"
   end
 let () = java_register_constructor "HighScoreTextBox" (fun arguments -> Obj.repr (new highScoreTextBox (Obj.obj arguments)))
 

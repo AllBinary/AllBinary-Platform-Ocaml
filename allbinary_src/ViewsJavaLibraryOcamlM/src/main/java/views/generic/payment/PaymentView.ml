@@ -88,6 +88,7 @@ class paymentView ((transformInfoInterface_arg : TransformInfoInterface.transfor
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.payment.PaymentView"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentView" (fun arguments -> Obj.repr (new paymentView (Obj.obj arguments)))
 

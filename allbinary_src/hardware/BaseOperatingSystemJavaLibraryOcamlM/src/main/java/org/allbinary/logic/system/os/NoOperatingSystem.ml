@@ -16,10 +16,13 @@
 (* package org.allbinary.logic.system.os *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
-let nO_OPERATING_SYSTEM : GenericOperatingSystem.genericOperatingSystem = ((new GenericOperatingSystem.genericOperatingSystem ()) :> GenericOperatingSystem.genericOperatingSystem)
-let get_nO_OPERATING_SYSTEM () = nO_OPERATING_SYSTEM
+let nO_OPERATING_SYSTEM_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nO_OPERATING_SYSTEM : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nO_OPERATING_SYSTEM_cell with Lazy.Undefined -> java_null)
+let set_nO_OPERATING_SYSTEM value' = nO_OPERATING_SYSTEM_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "NoOperatingSystem.get_nO_OPERATING_SYSTEM" (fun _ -> Obj.repr (get_nO_OPERATING_SYSTEM ()))
+let () = java_register_static "NoOperatingSystem.set_nO_OPERATING_SYSTEM" (fun value' -> set_nO_OPERATING_SYSTEM value'; Obj.repr ())
 class noOperatingSystem () =
   object
     inherit GenericOperatingSystem.genericOperatingSystem ()
@@ -30,7 +33,10 @@ class noOperatingSystem () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.NoOperatingSystem"
   end
 let () = java_register_constructor "NoOperatingSystem" (fun arguments -> Obj.repr (new noOperatingSystem (Obj.obj arguments)))
+
+let () = nO_OPERATING_SYSTEM_cell := lazy (Obj.repr ((new GenericOperatingSystem.genericOperatingSystem ())))
 
 

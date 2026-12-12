@@ -32,6 +32,7 @@ class screenInfo () =
         mEDIUM_HEIGHT <- 600;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ScreenInfo"
   end
 let () = java_register_constructor "ScreenInfo" (fun arguments -> Obj.repr (new screenInfo (Obj.obj arguments)))
 

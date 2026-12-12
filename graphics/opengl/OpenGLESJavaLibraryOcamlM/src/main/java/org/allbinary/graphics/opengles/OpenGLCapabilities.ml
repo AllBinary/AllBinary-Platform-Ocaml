@@ -394,7 +394,6 @@ class openGLCapabilities () =
         glRenderer <- stringUtil#eMPTY_STRING;
         glVendor <- stringUtil#eMPTY_STRING;
         glExtensions <- stringUtil#eMPTY_STRING;
-        possiblyAccelerated <- false;
         acceleratedString <- stringUtil#eMPTY_STRING;
         maxTextureSize <- 64;
         vERSION_1_0 <- "1.0";
@@ -409,14 +408,10 @@ class openGLCapabilities () =
         gL_EXT_GPU_SHADER4 <- "GL_EXT_gpu_shader4";
         glVersion <- glVersionString;
         glInstanceVersion <- vERSION_UNK;
-        glExtensionDrawTexture <- false;
-        glThreedDrawTexture <- false;
-        glExtensionGPUShader4 <- false;
-        glExtensionGPUShader100 <- false;
-        vertexBufferObjectSupport <- false;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLCapabilities"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLCapabilities" (fun arguments -> Obj.repr (new openGLCapabilities (Obj.obj arguments)))
 

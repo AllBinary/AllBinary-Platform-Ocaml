@@ -37,6 +37,7 @@ class singleSensorGameUpdateProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.SingleSensorGameUpdateProcessor"
   end
 let () = java_register_constructor "SingleSensorGameUpdateProcessor" (fun arguments -> Obj.repr (new singleSensorGameUpdateProcessor (Obj.obj arguments)))
 

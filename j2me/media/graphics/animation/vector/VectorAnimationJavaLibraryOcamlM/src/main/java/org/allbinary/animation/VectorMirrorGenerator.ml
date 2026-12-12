@@ -97,6 +97,7 @@ class vectorMirrorGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorMirrorGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "VectorMirrorGenerator" (fun arguments -> Obj.repr (new vectorMirrorGenerator (Obj.obj arguments)))
 

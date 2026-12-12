@@ -77,11 +77,10 @@ class motionGestureToMotionGestureActionAssociation ((list_arg : BasicArrayList.
     initializer
       begin
         ();
-        ();
-        ();
         list <- list_arg;
         motionGestureAction <- commandAction
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation"
   end
 let () = java_register_constructor "MotionGestureToMotionGestureActionAssociation" (fun arguments -> Obj.repr (new motionGestureToMotionGestureActionAssociation (Obj.obj arguments)))
 

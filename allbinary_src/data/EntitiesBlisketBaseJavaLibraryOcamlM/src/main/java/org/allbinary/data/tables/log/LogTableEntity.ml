@@ -78,6 +78,7 @@ class logTableEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.log.LogTableEntity"
   end
 let () = java_register_constructor "LogTableEntity" (fun arguments -> Obj.repr (new logTableEntity (Obj.obj arguments)))
 

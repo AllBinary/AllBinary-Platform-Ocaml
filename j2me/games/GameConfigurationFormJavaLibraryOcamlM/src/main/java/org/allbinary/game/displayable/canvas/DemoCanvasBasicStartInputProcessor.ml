@@ -50,6 +50,7 @@ class demoCanvasBasicStartInputProcessor ((gameKeyEventList_arg : BasicArrayList
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoCanvasBasicStartInputProcessor"
   end
 let () = java_register_constructor "DemoCanvasBasicStartInputProcessor" (fun arguments -> Obj.repr (new demoCanvasBasicStartInputProcessor (Obj.obj arguments)))
 

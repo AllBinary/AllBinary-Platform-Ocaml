@@ -108,9 +108,6 @@ class basePatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
 
     initializer
       begin
-        ();
-        ();
-        xTotalDistance <- 0;
         lastKeyDirection <- (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())));
         keyDirection <- (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ())));
         ();
@@ -118,6 +115,7 @@ class basePatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
         maxDistance <- (Obj.magic ((Obj.magic hashtable)#get (mAX_DISTANCE)));
         currentDistance <- maxDistance
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.BasePatrolAI"
   end
 let () = java_register_constructor "BasePatrolAI" (fun arguments -> Obj.repr (new basePatrolAI (Obj.obj arguments)))
 

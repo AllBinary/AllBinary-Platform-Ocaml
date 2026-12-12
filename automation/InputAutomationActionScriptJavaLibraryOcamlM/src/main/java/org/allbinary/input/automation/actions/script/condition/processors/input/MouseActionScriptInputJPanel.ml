@@ -134,7 +134,7 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         let comboBoxModel : Obj.t ref = ref ((Obj.repr ((Obj.magic inputAutomationTypeJComboBox)#getModel ()))) in ();
         let selectedItem : string ref = ref ((Obj.magic ((Obj.magic (!comboBoxModel))#getSelectedItem ()))) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!selectedItem))) then begin
-            ignore ((Obj.magic mouseActionScriptInputInterface)#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!selectedItem))))
+            ignore ((Obj.magic mouseActionScriptInputInterface)#setInputRobotInterface (((InputRobotFactory.getInstance ())#get_j1 (!selectedItem))))
         end
         end [@@warning "-7"]
     
@@ -299,24 +299,6 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        button1JCheckBox <- (Obj.repr (Obj.magic 0));
-        button2JCheckBox <- (Obj.repr (Obj.magic 0));
-        inputAutomationTypeJComboBox <- (Obj.repr (Obj.magic 0));
-        inputTypeJLabel <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jLabel4 <- (Obj.repr (Obj.magic 0));
-        jLabel5 <- (Obj.repr (Obj.magic 0));
-        jLabel6 <- (Obj.repr (Obj.magic 0));
-        mouseActionJButton <- (Obj.repr (Obj.magic 0));
-        mouseActionJDialog <- (Obj.repr (Obj.magic 0));
-        mouseDelayJTextField <- (Obj.repr (Obj.magic 0));
-        mouseXJTextField <- (Obj.repr (Obj.magic 0));
-        mouseYJTextField <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (((CommonLabels.getInstance ())#sTART ^ java_string_of (Obj.repr (mouseActionScriptInputInterface_arg))), (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         mouseActionScriptInputInterface <- Obj.repr (mouseActionScriptInputInterface_arg);
@@ -327,6 +309,7 @@ class mouseActionScriptInputJPanel (mouseActionScriptInputInterface_arg) =
         ignore ((Obj.magic inputAutomationTypeJComboBox)#setModel ((Obj.magic !defaultComboBoxModel)));
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "MouseActionScriptInputJPanel" (fun arguments -> Obj.repr (new mouseActionScriptInputJPanel (Obj.obj arguments)))
 

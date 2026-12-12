@@ -126,7 +126,6 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
 
     initializer
       begin
-        ();
         inputFactory <- ((InputFactory.getInstance ()) :> InputFactory.inputFactory);
         ();
         (* super(...) is the inherit clause *) ();
@@ -136,6 +135,7 @@ class customTextBox (cmdListener, (label : string), (text : string), (maxSize : 
         textFieldItem <- Obj.repr ((Obj.magic !textFieldItem_arg));
         ignore (self#setTitle (label))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.CustomTextBox"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomTextBox" (fun arguments -> Obj.repr (new customTextBox (Obj.obj arguments)))
 

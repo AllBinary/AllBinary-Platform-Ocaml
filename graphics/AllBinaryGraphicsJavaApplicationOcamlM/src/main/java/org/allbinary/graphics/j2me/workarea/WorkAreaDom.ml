@@ -56,8 +56,6 @@ class workAreaDom (document) =
 
     initializer
       begin
-        name <- "";
-        canvasNodeList <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         let workAreaNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#getElementsByTagName (wORKAREA)))) in ();
         if ((Obj.repr ((Obj.magic !workAreaNodeList))) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -75,6 +73,7 @@ class workAreaDom (document) =
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("workArea Node Not Found")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.WorkAreaDom"
   end
 let () = java_register_constructor "WorkAreaDom" (fun arguments -> Obj.repr (new workAreaDom (Obj.obj arguments)))
 

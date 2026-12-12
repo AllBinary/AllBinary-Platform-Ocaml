@@ -62,11 +62,10 @@ class scrollMapEvent ((anyType : Obj.t)) =
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.event.ScrollMapEvent"
   end
 let () = java_register_constructor "ScrollMapEvent" (fun arguments -> Obj.repr (new scrollMapEvent (Obj.obj arguments)))
 

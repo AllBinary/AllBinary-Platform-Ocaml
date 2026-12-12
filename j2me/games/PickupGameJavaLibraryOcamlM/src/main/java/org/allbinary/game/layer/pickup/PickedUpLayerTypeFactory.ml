@@ -71,6 +71,7 @@ class pickedUpLayerTypeFactory () =
         pOINTS <- ((new PickedUpLayerType.pickedUpLayerType ("Points")) :> PickedUpLayerType.pickedUpLayerType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory"
   end
 let () = java_register_constructor "PickedUpLayerTypeFactory" (fun arguments -> Obj.repr (new pickedUpLayerTypeFactory (Obj.obj arguments)))
 

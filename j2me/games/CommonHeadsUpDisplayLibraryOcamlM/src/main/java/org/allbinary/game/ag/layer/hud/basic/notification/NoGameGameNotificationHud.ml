@@ -31,6 +31,7 @@ class noGameGameNotificationHud () =
         (self#set_updateMaxWidth) (40);
         (self#set_updateMaxHeight) (14)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.notification.NoGameGameNotificationHud"
   end
 let () = java_register_constructor "NoGameGameNotificationHud" (fun arguments -> Obj.repr (new noGameGameNotificationHud (Obj.obj arguments)))
 

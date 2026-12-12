@@ -88,7 +88,7 @@ class basicWorkFlow () =
         ignore ((!values)#add (storeName));
         ignore ((!values)#add ((XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#add (!time));
         ignore ((!values)#add (!time));
         (Obj.magic (!values))
@@ -102,7 +102,7 @@ class basicWorkFlow () =
         ignore ((!hashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         ignore ((!hashMap)#put ((WorkFlowData.getInstance ())#dATA, (XmlDocumentHelper.toString ((Obj.magic workFlowDoc)))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!hashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!hashMap :> java_hash_map)
         end
@@ -195,14 +195,12 @@ class basicWorkFlow () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         workFlowName <- (StringUtil.getInstance ())#eMPTY_STRING;
         workFlowDoc <- Obj.repr ((DomDocumentHelper.create_j0 ()));
         let workFlowNode : Obj.t ref = ref ((Obj.repr ((Obj.magic workFlowDoc)#createElement ((WorkFlowData.getInstance ())#wORKFLOW)))) in ();
         ignore ((Obj.magic workFlowDoc)#appendChild ((Obj.magic !workFlowNode)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.request.BasicWorkFlow"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicWorkFlow_2 (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =

@@ -37,6 +37,7 @@ class scaleBaseProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ScaleBaseProcessor"
   end
 let () = java_register_constructor "ScaleBaseProcessor" (fun arguments -> Obj.repr (new scaleBaseProcessor (Obj.obj arguments)))
 

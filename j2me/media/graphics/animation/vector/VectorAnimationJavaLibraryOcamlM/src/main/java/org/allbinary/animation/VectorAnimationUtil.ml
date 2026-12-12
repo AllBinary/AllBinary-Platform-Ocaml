@@ -87,6 +87,7 @@ class vectorAnimationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorAnimationUtil"
   end
 let () = java_register_constructor "VectorAnimationUtil" (fun arguments -> Obj.repr (new vectorAnimationUtil (Obj.obj arguments)))
 

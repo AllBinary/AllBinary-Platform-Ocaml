@@ -37,9 +37,9 @@ class formPlayerGameInputProcessor ((playerGameInputCompositeInterface_arg : Pla
     initializer
       begin
         ();
-        ();
         playerGameInputCompositeInterface <- playerGameInputCompositeInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.FormPlayerGameInputProcessor"
   end
 let () = java_register_constructor "FormPlayerGameInputProcessor" (fun arguments -> Obj.repr (new formPlayerGameInputProcessor (Obj.obj arguments)))
 

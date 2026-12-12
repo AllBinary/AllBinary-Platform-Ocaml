@@ -43,6 +43,7 @@ class nullInputMappingEventListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.event.NullInputMappingEventListener"
   end
 let () = java_register_constructor "NullInputMappingEventListener" (fun arguments -> Obj.repr (new nullInputMappingEventListener (Obj.obj arguments)))
 

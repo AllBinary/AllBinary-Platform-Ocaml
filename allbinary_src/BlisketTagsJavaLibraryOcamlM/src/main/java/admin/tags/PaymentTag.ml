@@ -95,12 +95,11 @@ class paymentTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        storeName <- "";
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         ignore (self#setTagHelperFactory ((new PaymentHelperFactory.paymentHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new PaymentHelperFactory.paymentHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.PaymentTag"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTag" (fun arguments -> Obj.repr (new paymentTag (Obj.obj arguments)))
 

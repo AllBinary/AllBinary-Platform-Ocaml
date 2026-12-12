@@ -115,9 +115,9 @@ class staticPagesHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StaticPagesHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesHelper" (fun arguments -> Obj.repr (new staticPagesHelper (Obj.obj arguments)))
 

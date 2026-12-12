@@ -26,9 +26,10 @@ class htmlPasswordInput ((before_arg : string), (name_arg : string), (value_arg 
       begin
         ();
         (* super(...) is the inherit clause *) ();
-        ignore (self#setSize ((Obj.obj (java_new "Integer" (Obj.repr (32))))));
-        ignore (self#setMaxLength ((Obj.obj (java_new "Integer" (Obj.repr (128))))))
+        ignore (self#setSize (32));
+        ignore (self#setMaxLength (128))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlPasswordInput"
   end
 let () = java_register_constructor "HtmlPasswordInput" (fun arguments -> Obj.repr (new htmlPasswordInput (Obj.obj arguments)))
 

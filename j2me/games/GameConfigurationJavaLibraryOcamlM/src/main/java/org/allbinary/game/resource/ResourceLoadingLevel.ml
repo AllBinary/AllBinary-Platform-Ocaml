@@ -42,11 +42,10 @@ class resourceLoadingLevel ((name_arg : string), (level_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
         name <- name_arg;
         level <- level_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.ResourceLoadingLevel"
   end
 let () = java_register_constructor "ResourceLoadingLevel" (fun arguments -> Obj.repr (new resourceLoadingLevel (Obj.obj arguments)))
 

@@ -115,17 +115,13 @@ class multipartRequestParamForwardHelper (parentHelperTag, (page_arg : string), 
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         pageContext <- Obj.repr (pageContext_arg);
         page <- page_arg;
         command <- command_arg;
         paramVector <- paramVector_arg;
         requestMapInterface <- ((InventoryItemViewParentTagHelper.getInstance ())#getRequestMapInterface (parentHelperTag))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.MultipartRequestParamForwardHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "MultipartRequestParamForwardHelper" (fun arguments -> Obj.repr (new multipartRequestParamForwardHelper (Obj.obj arguments)))
 

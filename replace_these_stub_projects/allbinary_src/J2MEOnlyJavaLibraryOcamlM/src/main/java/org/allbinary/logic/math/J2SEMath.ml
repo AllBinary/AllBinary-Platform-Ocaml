@@ -48,6 +48,7 @@ class j2SEMath () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.J2SEMath"
   end
 let () = java_register_constructor "J2SEMath" (fun arguments -> Obj.repr (new j2SEMath (Obj.obj arguments)))
 

@@ -53,6 +53,7 @@ class topUBoundBounceAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.TopUBoundBounceAIFactory"
   end
 let () = java_register_constructor "TopUBoundBounceAIFactory" (fun arguments -> Obj.repr (new topUBoundBounceAIFactory (Obj.obj arguments)))
 

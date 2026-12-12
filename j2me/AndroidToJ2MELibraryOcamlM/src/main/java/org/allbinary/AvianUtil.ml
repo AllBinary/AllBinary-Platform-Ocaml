@@ -31,6 +31,7 @@ class avianUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AvianUtil"
   end
 let () = java_register_constructor "AvianUtil" (fun arguments -> Obj.repr (new avianUtil (Obj.obj arguments)))
 

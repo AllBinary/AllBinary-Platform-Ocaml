@@ -129,9 +129,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListS *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-let partialPositionList : BasicArrayList.basicArrayList = ((new BasicArrayListS.basicArrayListS (4)) :> BasicArrayList.basicArrayList)
-let get_partialPositionList () = partialPositionList
+let partialPositionList_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_partialPositionList : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !partialPositionList_cell with Lazy.Undefined -> java_null)
+let set_partialPositionList value' = partialPositionList_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "UnitLayer.get_partialPositionList" (fun _ -> Obj.repr (get_partialPositionList ()))
+let () = java_register_static "UnitLayer.set_partialPositionList" (fun value' -> set_partialPositionList value'; Obj.repr ())
 let sENSOR_RANGE_MULTIPLIER : int = 6
 let get_sENSOR_RANGE_MULTIPLIER () = sENSOR_RANGE_MULTIPLIER
 let () = java_register_static "UnitLayer.get_sENSOR_RANGE_MULTIPLIER" (fun _ -> Obj.repr (get_sENSOR_RANGE_MULTIPLIER ()))
@@ -144,13 +146,7 @@ let getStaticType () : int =
         1
         end
 
-and getPartialpositionlist : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic (partialPositionList))
-        end
-
 let () = java_register_static "UnitLayer.getStaticType" (fun arguments -> Obj.repr (getStaticType (Obj.obj arguments)))
-let () = java_register_static "UnitLayer.getPartialpositionlist" (fun arguments -> Obj.repr (getPartialpositionlist (Obj.obj arguments)))
 class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFindingLayerInterface), (advancedRTSProperties : AdvancedRTSProperties.advancedRTSProperties), (groupInterface_arg : Group.group array), (rootName_arg : string), (name_arg : string), (vehicleProperties_arg : VehicleProperties.vehicleProperties), (healthInterface_arg : Health.health), (maxResourceLoad_arg : int), (moveSoundInterface_arg : Sound.sound), (waypointLayerInterfaceFactoryInterface_arg : LayerInterfaceFactoryInterface.layerInterfaceFactoryInterface), (animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (decalAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (resourceAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface.animationInterfaceFactoryInterface), (proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface.proceduralAnimationInterfaceFactoryInterface), (rectangle : Rectangle.rectangle), (direction : Direction.direction), (x_arg : int), (y_arg : int), (_z_arg : int), (viewPosition_arg : ViewPositionBase.viewPositionBase)) =
   object (self)
     inherit AdvancedRTSGameLayer.advancedRTSGameLayer (remoteInfo, parentLayer_arg, advancedRTSProperties, groupInterface_arg, rootName_arg, name_arg, healthInterface_arg, (Obj.obj (java_new "WaypointRTSFormInput" (Obj.repr (groupInterface_arg, true)))), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x_arg, y_arg, viewPosition_arg) as super
@@ -559,7 +555,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
     method accelerate : 'any1. 'any1 -> unit = fun (accelerate) ->
         let accelerate = Obj.repr accelerate in
         begin
-        ignore (((self#getVehicleProperties ())#getVelocityProperties ())#addVelocityi (((Obj.magic accelerate)#getUnscaled ()), (java_to_int (Obj.repr (((rotationAnimationInterfaceP#getAngleInfoP ())#getAngle ())))), 90))
+        ignore (((self#getVehicleProperties ())#getVelocityProperties ())#addVelocityi (((Obj.magic accelerate)#getUnscaled ()), ((rotationAnimationInterfaceP#getAngleInfoP ())#getAngle ()), 90))
         end [@@warning "-7-20"]
     
 
@@ -765,8 +761,8 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
                 ignore ((self#getUnitWaypointBehavior ())#setMoving (true));
                 let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
                 let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-                ignore (layerPartialCellPositionsUtil#getAllDXY (!geographicMapInterface, (Obj.magic self), (java_int32 (!velocityXScaled)), (java_int32 (!velocityYScaled)), (getPartialpositionlist ())));
-                let cellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((DropCellPositionHistory.getInstance ())#getCellPositionWithDrop ((getPartialpositionlist ())))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
+                ignore (layerPartialCellPositionsUtil#getAllDXY (!geographicMapInterface, (Obj.magic self), (java_int32 (!velocityXScaled)), (java_int32 (!velocityYScaled)), (Obj.magic (java_call_static "UnitLayer.getPartialpositionlist" (Obj.repr ())))));
+                let cellPosition : GeographicMapCellPosition.geographicMapCellPosition ref = ref (((Obj.magic ((DropCellPositionHistory.getInstance ())#getCellPositionWithDrop ((Obj.magic (java_call_static "UnitLayer.getPartialpositionlist" (Obj.repr ())))))) :> GeographicMapCellPosition.geographicMapCellPosition)) in ();
                 if ((Obj.repr !cellPosition) == (Obj.repr cellPositionFactory#nONE)) then begin
                     let tiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((!geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
                     let tiledLayerUtil : TiledLayerUtil.tiledLayerUtil ref = ref (((TiledLayerUtil.getInstance ()) :> TiledLayerUtil.tiledLayerUtil)) in ();
@@ -980,26 +976,13 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         layerDistanceUtil <- ((LayerDistanceUtil.getInstance ()) :> LayerDistanceUtil.layerDistanceUtil);
         angleFactory <- ((AngleFactory.getInstance ()) :> AngleFactory.angleFactory);
         cellPositionFactory <- ((CellPositionFactory.getInstance ()) :> CellPositionFactory.cellPositionFactory);
-        ();
-        ();
         accelerationBasicDecimal <- ((new BasicDecimal.basicDecimal (1600)) :> BasicDecimal.basicDecimal);
         decelerationBasicDecimal <- ((new BasicDecimal.basicDecimal ((- 1000))) :> BasicDecimal.basicDecimal);
-        ();
-        damageFloaters <- ((Obj.magic 0) :> DamageFloaters.damageFloaters);
-        damageFloatersPaintableInterface <- ((Obj.magic 0) :> Paintable.paintable);
-        healthBar <- ((Obj.magic 0) :> Paintable.paintable);
-        ();
-        ();
         resourceAnimation <- ((Obj.magic ((NullIndexedAnimationFactory.getFactoryInstance ())#getInstance (0))) :> IndexedAnimation.indexedAnimation);
-        ();
         pathAnimation <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
         captionAnimationHelper <- ((new CaptionAnimationHelper.captionAnimationHelper ((((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ())#get ((LayerCaptionResources.getInstance ())#rESOURCE))#getInstance (0)), (- 23), (- 25), 6, 0)) :> CaptionAnimationHelperBase.captionAnimationHelperBase);
-        ();
-        ();
         resourceLoad <- 0;
-        weaponRange <- 0;
         rtsLogHelper <- ((RTSLayerLogHelper.getInstance ()) :> RTSLayerLogHelper.rTSLayerLogHelper);
-        ();
         movementAngle <- (angleFactory#nOT_ANGLE :> NamedAngle.namedAngle);
         steeringInsideGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         sensorGeographicMapCellPositionList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
@@ -1033,7 +1016,16 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
         trackingEvent <- (new TrackingEvent.trackingEvent ((Obj.magic self)));
         initPathAnimation <- (new PathAnimation.pathAnimation ((Obj.magic self), (LinePathRelativeAnimation.getInstance ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitLayer"
   end
 let () = java_register_constructor "UnitLayer" (fun arguments -> Obj.repr (new unitLayer (Obj.obj arguments)))
+
+let getPartialpositionlist : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (get_partialPositionList ()) : BasicArrayList.basicArrayList)))
+        end
+let () = java_register_static "UnitLayer.getPartialpositionlist" (fun arguments -> Obj.repr (getPartialpositionlist (Obj.obj arguments)))
+
+let () = partialPositionList_cell := lazy (Obj.repr ((new BasicArrayListS.basicArrayListS (4))))
 
 

@@ -36,6 +36,7 @@ class licenseServerInitFileUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil"
   end
 let () = java_register_constructor "LicenseServerInitFileUtil" (fun arguments -> Obj.repr (new licenseServerInitFileUtil (Obj.obj arguments)))
 

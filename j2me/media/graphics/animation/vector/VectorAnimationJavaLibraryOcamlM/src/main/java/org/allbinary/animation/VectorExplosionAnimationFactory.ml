@@ -62,10 +62,10 @@ class vectorExplosionAnimationFactory ((basicColor_arg : BasicColor.basicColor),
         vectorExplosionGenerator <- ((VectorExplosionGenerator.getInstance ()) :> VectorExplosionGenerator.vectorExplosionGenerator);
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
         ();
-        ();
         animationBehaviorFactory <- animationBehaviorFactory_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorExplosionAnimationFactory"
   end
 let () = java_register_constructor "VectorExplosionAnimationFactory" (fun arguments -> Obj.repr (new vectorExplosionAnimationFactory (Obj.obj arguments)))
 

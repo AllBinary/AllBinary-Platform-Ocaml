@@ -56,6 +56,7 @@ class miniBasketTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.basket.MiniBasketTag"
   end
 let () = java_register_constructor "MiniBasketTag" (fun arguments -> Obj.repr (new miniBasketTag (Obj.obj arguments)))
 

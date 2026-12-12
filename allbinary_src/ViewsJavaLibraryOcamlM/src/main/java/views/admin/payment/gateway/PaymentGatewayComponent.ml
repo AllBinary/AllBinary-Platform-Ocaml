@@ -67,10 +67,10 @@ class paymentGatewayComponent ((transformInfoInterface_arg : TransformInfoInterf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         paymentGatewayInterface <- paymentGatewayInterface_arg
       end
+    method jvmBinaryClassName () = "views.admin.payment.gateway.PaymentGatewayComponent"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewayComponent" (fun arguments -> Obj.repr (new paymentGatewayComponent (Obj.obj arguments)))
 

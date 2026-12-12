@@ -38,6 +38,7 @@ class displayPointScalar () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.DisplayPointScalar"
   end
 let () = java_register_constructor "DisplayPointScalar" (fun arguments -> Obj.repr (new displayPointScalar (Obj.obj arguments)))
 

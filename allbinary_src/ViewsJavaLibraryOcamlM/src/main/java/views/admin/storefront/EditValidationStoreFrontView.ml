@@ -100,6 +100,7 @@ class editValidationStoreFrontView ((transformInfoInterface_arg : TransformInfoI
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.storefront.EditValidationStoreFrontView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditValidationStoreFrontView" (fun arguments -> Obj.repr (new editValidationStoreFrontView (Obj.obj arguments)))
 

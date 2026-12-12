@@ -42,6 +42,7 @@ class noAccelerometerSensor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.accelerometer.NoAccelerometerSensor"
   end
 let () = java_register_constructor "NoAccelerometerSensor" (fun arguments -> Obj.repr (new noAccelerometerSensor (Obj.obj arguments)))
 

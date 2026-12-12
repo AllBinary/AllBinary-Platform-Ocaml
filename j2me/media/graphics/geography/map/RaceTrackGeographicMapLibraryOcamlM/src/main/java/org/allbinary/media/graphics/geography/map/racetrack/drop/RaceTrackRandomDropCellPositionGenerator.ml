@@ -96,11 +96,10 @@ class raceTrackRandomDropCellPositionGenerator () =
         totalCells <- (cellsPerRowOrColumn * cellsPerRowOrColumn);
         rowArray <- [| 0; 1; 2; 0; 1; 2; 0; 1; 2 |];
         columnArray <- [| 0; 0; 0; 1; 1; 1; 2; 2; 2 |];
-        cellWidth <- 0;
-        cellHeight <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackRandomDropCellPositionGenerator"
   end
 let () = java_register_constructor "RaceTrackRandomDropCellPositionGenerator" (fun arguments -> Obj.repr (new raceTrackRandomDropCellPositionGenerator (Obj.obj arguments)))
 

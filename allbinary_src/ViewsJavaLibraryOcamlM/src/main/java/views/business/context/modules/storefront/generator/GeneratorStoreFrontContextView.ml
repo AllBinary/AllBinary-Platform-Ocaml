@@ -38,7 +38,7 @@ class generatorStoreFrontContextView ((transformInfoInterface_arg : TransformInf
     method view_j1 ((group : string)) : string =
         try
         begin
-        let result : string ref = ref (((TransformsGeneratorUtil.getInstance ())#generateComponentsFromObjectConfig ((self#abeClientInformation), (self#getTransformInfoInterface ()), group))) in ();
+        let result : string ref = ref (((TransformsGeneratorUtil.getInstance ())#generateComponentsFromObjectConfig_j3 ((self#abeClientInformation), (self#getTransformInfoInterface ()), group))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPEXTRAOUTPUT)) then begin
             raise (Java_return (Obj.repr (!result)))
         end else begin
@@ -81,6 +81,7 @@ class generatorStoreFrontContextView ((transformInfoInterface_arg : TransformInf
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView"
   end [@@warning "-20"]
 let () = java_register_constructor "GeneratorStoreFrontContextView" (fun arguments -> Obj.repr (new generatorStoreFrontContextView (Obj.obj arguments)))
 

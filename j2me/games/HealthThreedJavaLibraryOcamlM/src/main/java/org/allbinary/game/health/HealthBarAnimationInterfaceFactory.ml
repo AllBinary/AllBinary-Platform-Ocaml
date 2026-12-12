@@ -57,6 +57,7 @@ class healthBarAnimationInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBarAnimationInterfaceFactory"
   end
 let () = java_register_constructor "HealthBarAnimationInterfaceFactory" (fun arguments -> Obj.repr (new healthBarAnimationInterfaceFactory (Obj.obj arguments)))
 

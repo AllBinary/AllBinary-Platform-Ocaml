@@ -111,6 +111,7 @@ class specialGameInput () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialGameInput"
   end
 let () = java_register_constructor "SpecialGameInput" (fun arguments -> Obj.repr (new specialGameInput (Obj.obj arguments)))
 

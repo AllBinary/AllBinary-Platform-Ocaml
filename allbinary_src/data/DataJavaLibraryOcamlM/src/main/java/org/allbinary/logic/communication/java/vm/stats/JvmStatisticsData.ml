@@ -62,6 +62,7 @@ class jvmStatisticsData () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData"
   end
 let () = java_register_constructor "JvmStatisticsData" (fun arguments -> Obj.repr (new jvmStatisticsData (Obj.obj arguments)))
 

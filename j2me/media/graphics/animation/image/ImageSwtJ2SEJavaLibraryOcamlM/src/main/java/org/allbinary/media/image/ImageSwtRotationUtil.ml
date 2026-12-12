@@ -159,6 +159,7 @@ class imageSwtRotationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageSwtRotationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageSwtRotationUtil" (fun arguments -> Obj.repr (new imageSwtRotationUtil (Obj.obj arguments)))
 

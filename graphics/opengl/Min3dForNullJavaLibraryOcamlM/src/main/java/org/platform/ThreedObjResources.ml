@@ -48,6 +48,7 @@ class threedObjResources () =
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         ()
       end
+    method jvmBinaryClassName () = "org.platform.ThreedObjResources"
   end [@@warning "-20"]
 let () = java_register_constructor "ThreedObjResources" (fun arguments -> Obj.repr (new threedObjResources (Obj.obj arguments)))
 

@@ -76,10 +76,10 @@ class globalsView ((transformInfoInterface_arg : TransformInfoInterface.transfor
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         globalsValidation <- (GlobalsValidation.new_globalsValidation_1_String (((self#getWeblisketSession ())#getStoreName ())))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.globals.GlobalsView"
   end [@@warning "-20"]
 let () = java_register_constructor "GlobalsView" (fun arguments -> Obj.repr (new globalsView (Obj.obj arguments)))
 

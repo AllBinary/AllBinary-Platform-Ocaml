@@ -77,6 +77,7 @@ class imageTypes () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_imageTypes_1 (jself : Obj.t) (node) : unit =

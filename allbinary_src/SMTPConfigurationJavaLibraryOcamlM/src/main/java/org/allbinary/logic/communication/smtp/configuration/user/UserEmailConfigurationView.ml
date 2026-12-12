@@ -73,10 +73,10 @@ class userEmailConfigurationView () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationView"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailConfigurationView_1_Node (jself : Obj.t) (node) : unit =

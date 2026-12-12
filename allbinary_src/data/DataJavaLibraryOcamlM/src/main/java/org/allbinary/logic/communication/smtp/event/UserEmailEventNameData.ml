@@ -182,13 +182,12 @@ class userEmailEventNameData ((eventHandlerName_arg : string)) =
 
     initializer
       begin
-        eventNameId <- 0;
-        ();
         ();
         eventHandlerName <- eventHandlerName_arg;
         (self#initNextId ());
         ignore ((Obj.obj (get_userNameEvenNameHashMap ()) : java_hash_map)#put (eventHandlerName, (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.UserEmailEventNameData"
   end
 let () = java_register_constructor "UserEmailEventNameData" (fun arguments -> Obj.repr (new userEmailEventNameData (Obj.obj arguments)))
 

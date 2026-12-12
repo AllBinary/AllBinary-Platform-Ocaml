@@ -139,7 +139,7 @@ class abSqlBean ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConne
             let value : string ref = ref ("") in ();
             for i = 0 to !size - 1 do
                 key := (Obj.magic !keyArray.(i));
-                value := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))));
+                value := (java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))));
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append (!value));
@@ -233,6 +233,7 @@ class abSqlBean ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConne
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlBean"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlBean" (fun arguments -> Obj.repr (new abSqlBean (Obj.obj arguments)))
 

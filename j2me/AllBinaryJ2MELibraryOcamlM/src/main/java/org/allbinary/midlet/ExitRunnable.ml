@@ -66,13 +66,11 @@ class exitRunnable ((midlet_arg : AllBinaryMidlet.allBinaryMidlet), (processor_a
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         midlet <- midlet_arg;
         isProgress <- isProgress_arg;
         processor <- processor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.ExitRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "ExitRunnable" (fun arguments -> Obj.repr (new exitRunnable (Obj.obj arguments)))
 

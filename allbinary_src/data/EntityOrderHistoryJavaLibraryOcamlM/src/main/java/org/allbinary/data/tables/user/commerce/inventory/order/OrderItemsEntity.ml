@@ -85,7 +85,7 @@ class orderItemsEntity () =
                 ignore ((!vector)#add (userName));
                 ignore ((!vector)#add (((Obj.magic order)#getStoreName ())));
                 ignore ((!vector)#add (((!itemInterface)#getId ())));
-                ignore ((!vector)#add ((java_string_of (Obj.repr ((!basket)#getNumberOf (!item))))));
+                ignore ((!vector)#add ((string_of_int ((!basket)#getNumberOf (!item)))));
                 ignore ((!vector)#add (((!itemInterface)#getNewOrUsed ())));
                 ignore ((!vector)#add (((!itemInterface)#getSummary ())));
                 ignore ((!vector)#add (((!itemInterface)#getDistributor ())));
@@ -348,6 +348,7 @@ class orderItemsEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderItemsEntity" (fun arguments -> Obj.repr (new orderItemsEntity (Obj.obj arguments)))
 

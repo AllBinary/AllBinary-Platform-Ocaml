@@ -47,6 +47,7 @@ class workflowEditorWebStoreAdminUserFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.store.web.workflow.editor.WorkflowEditorWebStoreAdminUserFactory"
   end
 let () = java_register_constructor "WorkflowEditorWebStoreAdminUserFactory" (fun arguments -> Obj.repr (new workflowEditorWebStoreAdminUserFactory (Obj.obj arguments)))
 

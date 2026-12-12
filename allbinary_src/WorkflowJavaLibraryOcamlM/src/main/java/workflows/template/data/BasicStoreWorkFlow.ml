@@ -38,6 +38,7 @@ class basicStoreWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "workflows.template.data.BasicStoreWorkFlow"
   end
 let () = java_register_constructor "BasicStoreWorkFlow" (fun arguments -> Obj.repr (new basicStoreWorkFlow (Obj.obj arguments)))
 

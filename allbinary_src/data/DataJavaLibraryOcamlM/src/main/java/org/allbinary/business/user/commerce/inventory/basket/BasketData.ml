@@ -59,6 +59,7 @@ class basketData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.basket.BasketData"
   end
 let () = java_register_constructor "BasketData" (fun arguments -> Obj.repr (new basketData (Obj.obj arguments)))
 

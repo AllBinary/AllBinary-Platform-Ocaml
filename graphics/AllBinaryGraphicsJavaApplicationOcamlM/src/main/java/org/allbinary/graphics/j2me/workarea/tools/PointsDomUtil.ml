@@ -117,6 +117,7 @@ class pointsDomUtil () =
         lINE <- "line";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil"
   end
 let () = java_register_constructor "PointsDomUtil" (fun arguments -> Obj.repr (new pointsDomUtil (Obj.obj arguments)))
 

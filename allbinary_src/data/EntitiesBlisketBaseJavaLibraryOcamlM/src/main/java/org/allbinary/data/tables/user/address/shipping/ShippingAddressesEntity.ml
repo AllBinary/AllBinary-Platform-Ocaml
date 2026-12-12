@@ -35,6 +35,7 @@ class shippingAddressesEntity ((userName_arg : string)) =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tABLENAME))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity"
   end
 let () = java_register_constructor "ShippingAddressesEntity" (fun arguments -> Obj.repr (new shippingAddressesEntity (Obj.obj arguments)))
 

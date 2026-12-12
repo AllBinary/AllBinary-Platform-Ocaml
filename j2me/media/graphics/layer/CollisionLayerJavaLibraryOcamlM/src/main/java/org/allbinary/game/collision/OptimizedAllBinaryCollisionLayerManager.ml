@@ -29,6 +29,7 @@ class optimizedAllBinaryCollisionLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerManager"
   end
 let () = java_register_constructor "OptimizedAllBinaryCollisionLayerManager" (fun arguments -> Obj.repr (new optimizedAllBinaryCollisionLayerManager (Obj.obj arguments)))
 

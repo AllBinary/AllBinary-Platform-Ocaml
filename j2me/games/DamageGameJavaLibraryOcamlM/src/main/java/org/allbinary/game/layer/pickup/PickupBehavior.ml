@@ -161,11 +161,10 @@ class pickupBehavior ((ownerLayerInterface_arg : CollidableCompositeLayer.collid
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         ownerLayerInterface <- ownerLayerInterface_arg;
         countedIndex <- countedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickupBehavior"
   end [@@warning "-20"]
 let () = java_register_constructor "PickupBehavior" (fun arguments -> Obj.repr (new pickupBehavior (Obj.obj arguments)))
 

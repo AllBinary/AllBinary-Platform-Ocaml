@@ -51,12 +51,6 @@ class orientationMotionGestureFactory () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let mAX : int ref = ref ((InputFactory.getInstance ())#mAX) in ();
         lEFT <- (new MotionGestureInput.motionGestureInput ((!mAX - 20), "Left Orient"));
         rIGHT <- (new MotionGestureInput.motionGestureInput ((!mAX - 21), "Right Orient"));
@@ -65,6 +59,7 @@ class orientationMotionGestureFactory () =
         rOLL_LEFT <- (new MotionGestureInput.motionGestureInput ((!mAX - 24), "Roll Left"));
         rOLL_RIGHT <- (new MotionGestureInput.motionGestureInput ((!mAX - 25), "Roll Right"))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.OrientationMotionGestureFactory"
   end
 let () = java_register_constructor "OrientationMotionGestureFactory" (fun arguments -> Obj.repr (new orientationMotionGestureFactory (Obj.obj arguments)))
 

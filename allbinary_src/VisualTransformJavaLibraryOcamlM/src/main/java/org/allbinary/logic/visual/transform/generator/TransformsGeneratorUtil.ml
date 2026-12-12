@@ -80,7 +80,7 @@ class transformsGeneratorUtil () =
         let size : int ref = ref (((!transformInfoObjectConfigComponentVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic ((!transformInfoObjectConfigComponentVector)#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
-            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
+            ignore ((TransformGeneratorUtil.getInstance ())#generate_j3_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
@@ -115,7 +115,7 @@ class transformsGeneratorUtil () =
         let size : int ref = ref (((!transformInfoObjectConfigComponentVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic ((!transformInfoObjectConfigComponentVector)#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
-            ignore ((TransformGeneratorUtil.getInstance ())#generate ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
+            ignore ((TransformGeneratorUtil.getInstance ())#generate_j3_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
         done;
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
@@ -133,6 +133,7 @@ class transformsGeneratorUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformsGeneratorUtil" (fun arguments -> Obj.repr (new transformsGeneratorUtil (Obj.obj arguments)))
 

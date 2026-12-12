@@ -45,6 +45,7 @@ class gameFeatureEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.GameFeatureEventHandler"
   end
 let () = java_register_constructor "GameFeatureEventHandler" (fun arguments -> Obj.repr (new gameFeatureEventHandler (Obj.obj arguments)))
 

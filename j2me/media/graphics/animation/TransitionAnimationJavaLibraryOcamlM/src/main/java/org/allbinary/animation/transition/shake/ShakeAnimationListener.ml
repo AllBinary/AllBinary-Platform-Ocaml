@@ -54,6 +54,7 @@ class shakeAnimationListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.transition.shake.ShakeAnimationListener"
   end
 let () = java_register_constructor "ShakeAnimationListener" (fun arguments -> Obj.repr (new shakeAnimationListener (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class noMenuInputProcessor () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NoMenuInputProcessor"
   end
 let () = java_register_constructor "NoMenuInputProcessor" (fun arguments -> Obj.repr (new noMenuInputProcessor (Obj.obj arguments)))
 

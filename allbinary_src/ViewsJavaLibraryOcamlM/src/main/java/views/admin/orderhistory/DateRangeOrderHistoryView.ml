@@ -264,29 +264,29 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     let rangeDate : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
                     if ((String.compare command (vIEWORDERSINLASTHOUR)) == 0) then begin
                         let oneHour : int ref = ref (((60 * 60) * 1000)) in ();
-                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneHour)))))
+                        rangeDate := (string_of_int !oneHour)
                     end else if ((String.compare command (vIEWORDERSINLASTDAY)) == 0) then begin
                         let oneDay : int ref = ref ((((24 * 60) * 60) * 1000)) in ();
-                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneDay)))))
+                        rangeDate := (string_of_int !oneDay)
                     end else if ((String.compare command (vIEWORDERSINLASTWEEK)) == 0) then begin
                         let oneWeek : int ref = ref (((((7 * 24) * 60) * 60) * 1000)) in ();
-                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!oneWeek)))))
+                        rangeDate := (string_of_int !oneWeek)
                     end else if ((String.compare command (vIEWORDERSINLAST30DAYS)) == 0) then begin
                         let thirtyDays : int ref = ref (((((30 * 24) * 60) * 60) * 1000)) in ();
-                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!thirtyDays)))))
+                        rangeDate := (string_of_int !thirtyDays)
                     end else if ((String.compare command (vIEWALLORDERS)) == 0) then begin
-                        rangeDate := (string_of_int (Obj.obj (java_new "Long" (Obj.repr (!currentTime)))))
+                        rangeDate := (string_of_int !currentTime)
                     end;
-                    let rangeDateLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))) in ();
-                    fromDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr ((!currentTime - !rangeDateLong))))));
-                    let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (!currentTime)))))))))) in ();
+                    let rangeDateLong : int ref = ref (!rangeDate) in ();
+                    fromDate <- (string_of_int (!currentTime - !rangeDateLong));
+                    let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int !currentTime))))) in ();
                     toDate <- !time
                 end else if ((String.compare dateType ((OrderHistoryData.get_tYPECAESAR ()))) == 0) then begin
                     let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
                     ignore ((TimeUtil.getInstance ())#setCalendar (!calendar, fromYear, fromMonth, fromDay, fromHour));
-                    fromDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))));
+                    fromDate <- (string_of_int ((!calendar)#getTimeInMillis ()));
                     ignore ((TimeUtil.getInstance ())#setCalendar (!calendar, toYear, toMonth, toDay, toHour));
-                    toDate <- (string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))
+                    toDate <- (string_of_int ((!calendar)#getTimeInMillis ()))
                 end;
                 if (((StringValidationUtil.getInstance ())#isEmpty (toDate)) || ((String.length toDate) > mAXLEN)) then begin
                     isValid := false
@@ -362,24 +362,6 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
         vIEWORDERSINLASTDAY <- "Last Day";
         vIEWORDERSINLASTWEEK <- "Last Week";
         vIEWORDERSINLAST30DAYS <- "30 Days";
-        ();
-        shipped <- "";
-        partiallyShipped <- "";
-        processing <- "";
-        preprocessing <- "";
-        cancelled <- "";
-        dateType <- "";
-        toDate <- "";
-        fromDate <- "";
-        fromYear <- "";
-        fromMonth <- "";
-        fromDay <- "";
-        fromHour <- "";
-        toYear <- "";
-        toMonth <- "";
-        toDay <- "";
-        toHour <- "";
-        command <- "";
         oN <- "on";
         mAXLEN <- 15;
         ();
@@ -387,6 +369,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "views.admin.orderhistory.DateRangeOrderHistoryView"
   end [@@warning "-20"]
 let () = java_register_constructor "DateRangeOrderHistoryView" (fun arguments -> Obj.repr (new dateRangeOrderHistoryView (Obj.obj arguments)))
 

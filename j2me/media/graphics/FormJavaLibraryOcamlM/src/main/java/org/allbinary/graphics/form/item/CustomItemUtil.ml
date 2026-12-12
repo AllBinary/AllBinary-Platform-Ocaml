@@ -34,6 +34,7 @@ class customItemUtil () =
         cUSTOM_ITEM_ARRAY <- (Obj.repr (Array.make (0) (Obj.magic 0)));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.CustomItemUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomItemUtil" (fun arguments -> Obj.repr (new customItemUtil (Obj.obj arguments)))
 

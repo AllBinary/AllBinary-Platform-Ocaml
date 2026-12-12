@@ -66,14 +66,13 @@ class circleAnimation ((width_arg : int), (height_arg : int), (basicColor_arg : 
 
     initializer
       begin
-        tOTAL_ANGLE <- (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)));
-        ();
-        ();
+        tOTAL_ANGLE <- (AngleFactory.getInstance ())#tOTAL_ANGLE;
         ();
         width <- width_arg;
         height <- height_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.CircleAnimation"
   end
 let () = java_register_constructor "CircleAnimation" (fun arguments -> Obj.repr (new circleAnimation (Obj.obj arguments)))
 

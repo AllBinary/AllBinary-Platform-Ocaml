@@ -30,11 +30,10 @@ class gameInputMotionInfo ((maxApi : int), (maxPointers : int)) =
     initializer
       begin
         ();
-        ();
-        ();
         mAX_API <- maxApi;
         mAX_POINTERS <- maxPointers
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.GameInputMotionInfo"
   end
 let () = java_register_constructor "GameInputMotionInfo" (fun arguments -> Obj.repr (new gameInputMotionInfo (Obj.obj arguments)))
 

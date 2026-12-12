@@ -24,9 +24,11 @@ let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instanc
 let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "ExceptionUtil.get_instance" (fun _ -> Obj.repr (get_instance ()))
 let () = java_register_static "ExceptionUtil.set_instance" (fun value' -> set_instance value'; Obj.repr ())
-let pRETEND_EXCEPTION : exn = (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")))
-let get_pRETEND_EXCEPTION () = pRETEND_EXCEPTION
+let pRETEND_EXCEPTION_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_pRETEND_EXCEPTION : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !pRETEND_EXCEPTION_cell with Lazy.Undefined -> java_null)
+let set_pRETEND_EXCEPTION value' = pRETEND_EXCEPTION_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "ExceptionUtil.get_pRETEND_EXCEPTION" (fun _ -> Obj.repr (get_pRETEND_EXCEPTION ()))
+let () = java_register_static "ExceptionUtil.set_pRETEND_EXCEPTION" (fun value' -> set_pRETEND_EXCEPTION value'; Obj.repr ())
 class exceptionUtil () =
   object
     val mutable nONE : string = ""
@@ -47,6 +49,7 @@ class exceptionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.exception.ExceptionUtil"
   end
 let () = java_register_constructor "ExceptionUtil" (fun arguments -> Obj.repr (new exceptionUtil (Obj.obj arguments)))
 
@@ -57,5 +60,7 @@ let getInstance : 'return. unit -> 'return = fun () ->
 let () = java_register_static "ExceptionUtil.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
 let () = instance_cell := lazy (Obj.repr ((new exceptionUtil ())))
+
+let () = pRETEND_EXCEPTION_cell := lazy (Obj.repr ((Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Really An Exception")))))
 
 

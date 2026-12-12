@@ -38,6 +38,7 @@ class trueTypeFontUtilBase ((_scale : int)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.device.TrueTypeFontUtilBase"
   end
 let () = java_register_constructor "TrueTypeFontUtilBase" (fun arguments -> Obj.repr (new trueTypeFontUtilBase (Obj.obj arguments)))
 

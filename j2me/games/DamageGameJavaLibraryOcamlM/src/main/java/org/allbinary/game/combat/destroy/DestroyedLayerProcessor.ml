@@ -74,6 +74,7 @@ class destroyedLayerProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.DestroyedLayerProcessor"
   end
 let () = java_register_constructor "DestroyedLayerProcessor" (fun arguments -> Obj.repr (new destroyedLayerProcessor (Obj.obj arguments)))
 

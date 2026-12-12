@@ -45,6 +45,7 @@ class pointFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.PointFactory"
   end
 let () = java_register_constructor "PointFactory" (fun arguments -> Obj.repr (new pointFactory (Obj.obj arguments)))
 

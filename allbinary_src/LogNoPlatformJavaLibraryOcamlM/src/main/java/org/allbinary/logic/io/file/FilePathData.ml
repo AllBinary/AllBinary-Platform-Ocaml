@@ -43,6 +43,7 @@ class filePathData () =
             pATH_START <- (Filename.dir_sep ^ Filename.dir_sep)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FilePathData"
   end
 let () = java_register_constructor "FilePathData" (fun arguments -> Obj.repr (new filePathData (Obj.obj arguments)))
 

@@ -43,6 +43,7 @@ class baseSecretComposite () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite"
   end
 let () = java_register_constructor "BaseSecretComposite" (fun arguments -> Obj.repr (new baseSecretComposite (Obj.obj arguments)))
 

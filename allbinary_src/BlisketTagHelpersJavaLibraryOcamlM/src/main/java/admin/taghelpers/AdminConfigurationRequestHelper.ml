@@ -101,12 +101,12 @@ class adminConfigurationRequestHelper ((_hashMap : java_hash_map), pageContext) 
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AdminConfigurationRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "AdminConfigurationRequestHelper" (fun arguments -> Obj.repr (new adminConfigurationRequestHelper (Obj.obj arguments)))
 

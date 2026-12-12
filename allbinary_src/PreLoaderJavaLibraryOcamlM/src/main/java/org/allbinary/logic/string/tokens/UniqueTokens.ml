@@ -123,6 +123,7 @@ class uniqueTokens () =
         ignore (specialCharacters#add ("~"));
         ignore (specialCharacters#add ("`"))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.tokens.UniqueTokens"
   end
 let () = java_register_constructor "UniqueTokens" (fun arguments -> Obj.repr (new uniqueTokens (Obj.obj arguments)))
 

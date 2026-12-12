@@ -47,6 +47,7 @@ class allBinaryVibration () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.AllBinaryVibration"
   end
 let () = java_register_constructor "AllBinaryVibration" (fun arguments -> Obj.repr (new allBinaryVibration (Obj.obj arguments)))
 

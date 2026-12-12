@@ -45,6 +45,7 @@ class userEmailEventListenerFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventListenerFactory"
   end
 let () = java_register_constructor "UserEmailEventListenerFactory" (fun arguments -> Obj.repr (new userEmailEventListenerFactory (Obj.obj arguments)))
 

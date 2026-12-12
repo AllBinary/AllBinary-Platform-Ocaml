@@ -71,10 +71,10 @@ class dateRangeOrderHistoryTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        status <- "";
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "tags.admin.DateRangeOrderHistoryTag"
   end [@@warning "-20"]
 let () = java_register_constructor "DateRangeOrderHistoryTag" (fun arguments -> Obj.repr (new dateRangeOrderHistoryTag (Obj.obj arguments)))
 

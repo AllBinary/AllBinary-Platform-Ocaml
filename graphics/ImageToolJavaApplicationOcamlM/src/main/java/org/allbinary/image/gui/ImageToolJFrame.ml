@@ -616,12 +616,12 @@ class imageToolJFrame () =
     method getColorRangeInterface : 'return. unit -> 'return = fun () ->
         begin
         let colorRangeInterface : ColorRangeInterface.colorRangeInterface ref = ref (((Obj.magic (new ColorRange.colorRange ())) :> ColorRangeInterface.colorRangeInterface)) in ();
-        ignore ((!colorRangeInterface)#setMinRed ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinRedJTextField ())#getText ())))))));
-        ignore ((!colorRangeInterface)#setMaxRed ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxRedJTextField ())#getText ())))))));
-        ignore ((!colorRangeInterface)#setMinGreen ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinGreenJTextField ())#getText ())))))));
-        ignore ((!colorRangeInterface)#setMaxGreen ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxGreenJTextField ())#getText ())))))));
-        ignore ((!colorRangeInterface)#setMinBlue ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMinBlueJTextField ())#getText ())))))));
-        ignore ((!colorRangeInterface)#setMaxBlue ((Obj.obj (java_new "Integer" (Obj.repr (((self#getMaxBlueJTextField ())#getText ())))))));
+        ignore ((!colorRangeInterface)#setMinRed (((self#getMinRedJTextField ())#getText ())));
+        ignore ((!colorRangeInterface)#setMaxRed (((self#getMaxRedJTextField ())#getText ())));
+        ignore ((!colorRangeInterface)#setMinGreen (((self#getMinGreenJTextField ())#getText ())));
+        ignore ((!colorRangeInterface)#setMaxGreen (((self#getMaxGreenJTextField ())#getText ())));
+        ignore ((!colorRangeInterface)#setMinBlue (((self#getMinBlueJTextField ())#getText ())));
+        ignore ((!colorRangeInterface)#setMaxBlue (((self#getMaxBlueJTextField ())#getText ())));
         (Obj.magic (!colorRangeInterface))
         end [@@warning "-7"]
     
@@ -702,38 +702,6 @@ class imageToolJFrame () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        imageProcessorInput <- ((Obj.magic 0) :> ImageProcessorInput.imageProcessorInput);
-        analysisActionJDialog <- (Obj.repr (Obj.magic 0));
-        analyzeJMenuItem <- (Obj.repr (Obj.magic 0));
-        blueJLabel <- (Obj.repr (Obj.magic 0));
-        colorRangeJLabel <- (Obj.repr (Obj.magic 0));
-        createStripImageJMenuItem <- (Obj.repr (Obj.magic 0));
-        fileJMenu <- (Obj.repr (Obj.magic 0));
-        generateSpriteSplitterMenuItem <- (Obj.repr (Obj.magic 0));
-        generateRotationMenuItem <- (Obj.repr (Obj.magic 0));
-        generateMirrorSpriteMenuItem <- (Obj.repr (Obj.magic 0));
-        generateRotationSpriteJMenuItem <- (Obj.repr (Obj.magic 0));
-        greenJLabel <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        mainJMenuBar <- (Obj.repr (Obj.magic 0));
-        maxBlueJTextField <- (Obj.repr (Obj.magic 0));
-        maxGreenJTextField <- (Obj.repr (Obj.magic 0));
-        maxJLabel <- (Obj.repr (Obj.magic 0));
-        maxRedJTextField <- (Obj.repr (Obj.magic 0));
-        minBlueJTextField <- (Obj.repr (Obj.magic 0));
-        minGreenJTextField <- (Obj.repr (Obj.magic 0));
-        minJLabel <- (Obj.repr (Obj.magic 0));
-        minRedJTextField <- (Obj.repr (Obj.magic 0));
-        mirrorJMenuItem <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        openImageJMenuItem <- (Obj.repr (Obj.magic 0));
-        processingJMenu <- (Obj.repr (Obj.magic 0));
-        redJLabel <- (Obj.repr (Obj.magic 0));
-        scaleImagesJMenuItem <- (Obj.repr (Obj.magic 0));
-        canvasImagesJMenuItem <- (Obj.repr (Obj.magic 0));
-        createIconImagesJMenuItem <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         (self#initComponents ());
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
         ignore (self#setSize (640, 480));
@@ -746,6 +714,7 @@ class imageToolJFrame () =
         fileJDialog <- (new FileJDialog.fileJDialog ());
         ignore (fileJDialog#addFinishedListener ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ImageToolJFrame"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageToolJFrame" (fun arguments -> Obj.repr (new imageToolJFrame (Obj.obj arguments)))
 

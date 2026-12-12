@@ -27,6 +27,7 @@ class inputAutomationClientInformation () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.InputAutomationClientInformation"
   end
 let () = java_register_constructor "InputAutomationClientInformation" (fun arguments -> Obj.repr (new inputAutomationClientInformation (Obj.obj arguments)))
 

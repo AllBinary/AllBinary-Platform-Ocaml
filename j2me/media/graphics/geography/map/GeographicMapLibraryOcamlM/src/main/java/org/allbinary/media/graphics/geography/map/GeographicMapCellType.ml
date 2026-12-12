@@ -47,13 +47,12 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
 
     method toString () : string =
         begin
-        (java_string_of (Obj.repr ((SmallIntegerSingletonFactory.getInstance ())#getAt (type_))))
+        (string_of_int ((SmallIntegerSingletonFactory.getInstance ())#getAt (type_)))
         end
 
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         ();
         type_ <- type__arg;
         if (type__arg <> (-2147483648)) then begin
@@ -68,6 +67,7 @@ class geographicMapCellType ((type__arg : int), (reset : int)) =
             end
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellType"
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellType" (fun arguments -> Obj.repr (new geographicMapCellType (Obj.obj arguments)))
 

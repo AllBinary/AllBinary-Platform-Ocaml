@@ -56,10 +56,10 @@ class testModuleFactory () =
 
     initializer
       begin
-        blankModuleConfigurationJPanel <- ((Obj.magic 0) :> BlankModuleConfigurationJPanel.blankModuleConfigurationJPanel);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.test.TestModuleFactory"
   end
 let () = java_register_constructor "TestModuleFactory" (fun arguments -> Obj.repr (new testModuleFactory (Obj.obj arguments)))
 

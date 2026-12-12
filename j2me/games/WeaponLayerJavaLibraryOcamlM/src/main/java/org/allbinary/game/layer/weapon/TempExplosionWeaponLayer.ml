@@ -43,6 +43,7 @@ class tempExplosionWeaponLayer ((name_arg : string), (movement_arg : Movement.mo
         (* super(...) is the inherit clause *) ();
         timeDelayHelper#set_delay (timeDelay)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.TempExplosionWeaponLayer"
   end
 let () = java_register_constructor "TempExplosionWeaponLayer" (fun arguments -> Obj.repr (new tempExplosionWeaponLayer (Obj.obj arguments)))
 

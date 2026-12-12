@@ -44,6 +44,7 @@ class imageArrayRotationAnimationCacheable ((anyType : Obj.t), (animationBehavio
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayRotationAnimationCacheable"
   end
 let () = java_register_constructor "ImageArrayRotationAnimationCacheable" (fun arguments -> Obj.repr (new imageArrayRotationAnimationCacheable (Obj.obj arguments)))
 

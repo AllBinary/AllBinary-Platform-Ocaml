@@ -36,6 +36,7 @@ class noLicense () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.init.NoLicense"
   end
 let () = java_register_constructor "NoLicense" (fun arguments -> Obj.repr (new noLicense (Obj.obj arguments)))
 

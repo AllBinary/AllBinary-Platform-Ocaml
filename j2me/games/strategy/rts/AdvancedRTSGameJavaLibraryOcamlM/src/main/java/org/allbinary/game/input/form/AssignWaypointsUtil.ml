@@ -72,6 +72,7 @@ class assignWaypointsUtil () =
         wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent (((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) : NullPathFindingLayer.nullPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface))) :> RTSLayerEvent.rTSLayerEvent);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.AssignWaypointsUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AssignWaypointsUtil" (fun arguments -> Obj.repr (new assignWaypointsUtil (Obj.obj arguments)))
 

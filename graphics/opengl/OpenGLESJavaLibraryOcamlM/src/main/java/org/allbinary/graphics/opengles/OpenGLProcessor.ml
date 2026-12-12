@@ -28,6 +28,7 @@ class openGLProcessor () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLProcessor" (fun arguments -> Obj.repr (new openGLProcessor (Obj.obj arguments)))
 

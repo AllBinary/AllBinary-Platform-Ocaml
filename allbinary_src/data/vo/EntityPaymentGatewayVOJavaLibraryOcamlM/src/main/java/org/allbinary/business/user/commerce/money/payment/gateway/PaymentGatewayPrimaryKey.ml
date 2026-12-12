@@ -72,12 +72,11 @@ class paymentGatewayPrimaryKey ((storeName_arg : string), (gatewayName : string)
 
     initializer
       begin
-        storeName <- "";
-        name <- "";
         ();
         (self#setStoreName (storeName_arg));
         (self#setName (gatewayName))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey"
   end
 let () = java_register_constructor "PaymentGatewayPrimaryKey" (fun arguments -> Obj.repr (new paymentGatewayPrimaryKey (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class myFontProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.font.MyFontProcessor"
   end
 let () = java_register_constructor "MyFontProcessor" (fun arguments -> Obj.repr (new myFontProcessor (Obj.obj arguments)))
 

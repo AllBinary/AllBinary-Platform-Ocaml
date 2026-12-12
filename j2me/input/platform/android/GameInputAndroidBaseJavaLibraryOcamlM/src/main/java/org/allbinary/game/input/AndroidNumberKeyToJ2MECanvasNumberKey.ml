@@ -48,6 +48,7 @@ class androidNumberKeyToJ2MECanvasNumberKey () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.AndroidNumberKeyToJ2MECanvasNumberKey"
   end
 let () = java_register_constructor "AndroidNumberKeyToJ2MECanvasNumberKey" (fun arguments -> Obj.repr (new androidNumberKeyToJ2MECanvasNumberKey (Obj.obj arguments)))
 

@@ -111,10 +111,6 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
     initializer
       begin
         animationFactoryImageScaleUtil <- (Obj.repr (Obj.magic (java_call_static "AnimationFactoryImageScaleUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
         scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         animationFactoryInitializationVisitor <- (new AnimationFactoryInitializationVisitor.animationFactoryInitializationVisitor ());
@@ -126,6 +122,7 @@ class baseImageAnimationFactory (image_arg, (sequenceArray_arg : int array), (wi
         animationFactoryInitializationVisitor#set_dx (dx);
         animationFactoryInitializationVisitor#set_dy (dy)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.BaseImageAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BaseImageAnimationFactory" (fun arguments -> Obj.repr (new baseImageAnimationFactory (Obj.obj arguments)))
 

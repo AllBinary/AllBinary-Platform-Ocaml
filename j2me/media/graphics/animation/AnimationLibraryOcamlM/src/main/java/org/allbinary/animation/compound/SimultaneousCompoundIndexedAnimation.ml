@@ -123,10 +123,10 @@ class simultaneousCompoundIndexedAnimation ((animationInterfaceArray_arg : Anima
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterfaceArray <- animationInterfaceArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation"
   end
 let () = java_register_constructor "SimultaneousCompoundIndexedAnimation" (fun arguments -> Obj.repr (new simultaneousCompoundIndexedAnimation (Obj.obj arguments)))
 

@@ -142,7 +142,7 @@ class linuxHardware () =
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search_j2_String_AbFile (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
@@ -217,7 +217,7 @@ class linuxHardware () =
             let pciFile : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!pciFile)));
             if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
-                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
+                let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search_j2_String_AbFile (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
                 if (not ((!fileVector)#isEmpty ())) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic ((!fileVector)#get (0))))) in ();
                     lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader ((new java_file_reader (Obj.repr (((Obj.magic (!file))#getPath ())))))))
@@ -386,18 +386,6 @@ class linuxHardware () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        componentInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        videoInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        hardDriveControllerInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        cpuInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        usbInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        ethernetInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        multimediaInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        fireWireInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        bridgeInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        hardDriveInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        macInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        monitorInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         nAME <- "Linux Hardware Profile";
         mINHARDWARE <- 5;
         ();
@@ -414,6 +402,7 @@ class linuxHardware () =
             ignore ((Obj.magic logUtil)#putF (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.linux.LinuxHardware"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_linuxHardware_1 (jself : Obj.t) ((path : string)) : unit =

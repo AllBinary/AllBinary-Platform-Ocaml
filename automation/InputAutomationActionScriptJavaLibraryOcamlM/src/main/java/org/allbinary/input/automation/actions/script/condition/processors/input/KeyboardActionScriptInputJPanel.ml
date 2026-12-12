@@ -139,7 +139,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
         let comboBoxModel : Obj.t ref = ref ((Obj.repr ((Obj.magic inputAutomationTypeJComboBox)#getModel ()))) in ();
         let selectedItem : string ref = ref ((Obj.magic ((Obj.magic (!comboBoxModel))#getSelectedItem ()))) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!selectedItem))) then begin
-            ignore ((Obj.magic keyActionScriptInputInterface)#setInputRobotInterface (((InputRobotFactory.getInstance ())#get (!selectedItem))))
+            ignore ((Obj.magic keyActionScriptInputInterface)#setInputRobotInterface (((InputRobotFactory.getInstance ())#get_j1 (!selectedItem))))
         end
         end [@@warning "-7"]
     
@@ -440,29 +440,6 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        addKeyJLabel <- (Obj.repr (Obj.magic 0));
-        delayBetweenJLabel <- (Obj.repr (Obj.magic 0));
-        delayJTextField <- (Obj.repr (Obj.magic 0));
-        holdTimeJLabel <- (Obj.repr (Obj.magic 0));
-        inputAutomationTypeJComboBox <- (Obj.repr (Obj.magic 0));
-        inputTypeJLabel <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        keyActionJButton <- (Obj.repr (Obj.magic 0));
-        keyActionJDialog <- (Obj.repr (Obj.magic 0));
-        keyIntegerJComboBox <- (Obj.repr (Obj.magic 0));
-        keyNameJComboBox <- (Obj.repr (Obj.magic 0));
-        normalJRadioButton <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        pressJRadioButton <- (Obj.repr (Obj.magic 0));
-        releaseJRadioButton <- (Obj.repr (Obj.magic 0));
-        sequenceJRadioButton <- (Obj.repr (Obj.magic 0));
-        simultaneousJRadioButton <- (Obj.repr (Obj.magic 0));
-        testJLabel <- (Obj.repr (Obj.magic 0));
-        textJTextField <- (Obj.repr (Obj.magic 0));
-        timeJTextField <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         keyActionScriptInputInterface <- Obj.repr (keyActionScriptInputInterface_arg);
@@ -487,6 +464,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
         end;
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "KeyboardActionScriptInputJPanel" (fun arguments -> Obj.repr (new keyboardActionScriptInputJPanel (Obj.obj arguments)))
 

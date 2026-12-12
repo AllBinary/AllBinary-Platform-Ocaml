@@ -56,6 +56,7 @@ class abeHttpRequestInfoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData"
   end
 let () = java_register_constructor "AbeHttpRequestInfoData" (fun arguments -> Obj.repr (new abeHttpRequestInfoData (Obj.obj arguments)))
 

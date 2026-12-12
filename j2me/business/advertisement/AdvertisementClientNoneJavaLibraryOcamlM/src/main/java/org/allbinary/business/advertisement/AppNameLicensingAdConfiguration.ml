@@ -14,6 +14,7 @@ class appNameLicensingAdConfiguration () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.AppNameLicensingAdConfiguration"
   end
 let () = java_register_constructor "AppNameLicensingAdConfiguration" (fun arguments -> Obj.repr (new appNameLicensingAdConfiguration (Obj.obj arguments)))
 

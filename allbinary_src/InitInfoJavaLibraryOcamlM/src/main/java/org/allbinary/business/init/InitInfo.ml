@@ -269,6 +269,7 @@ class initInfo () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitInfo"
   end
 let () = java_register_constructor "InitInfo" (fun arguments -> Obj.repr (new initInfo (Obj.obj arguments)))
 

@@ -144,11 +144,6 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
-        ();
         geographicMapDirectionUtil <- ((GeographicMapDirectionUtil.getInstance ()) :> GeographicMapDirectionUtil.geographicMapDirectionUtil);
         ();
         name <- name_arg;
@@ -159,6 +154,7 @@ class basicAIProcessor ((name_arg : string), (geographicMapCellHistory_arg : Geo
         (self#setNewPath (geographicMapCellHistory_arg, chosenPathList));
         basicAI <- (new BasicDirectionAIHelper.basicDirectionAIHelper ((self#getName ()), angleInfo))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ai.path.BasicAIProcessor"
   end
 let () = java_register_constructor "BasicAIProcessor" (fun arguments -> Obj.repr (new basicAIProcessor (Obj.obj arguments)))
 

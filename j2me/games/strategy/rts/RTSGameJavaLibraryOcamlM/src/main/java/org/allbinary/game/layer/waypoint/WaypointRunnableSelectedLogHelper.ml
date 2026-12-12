@@ -57,6 +57,7 @@ class waypointRunnableSelectedLogHelper () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "WaypointRunnableSelectedLogHelper" (fun arguments -> Obj.repr (new waypointRunnableSelectedLogHelper (Obj.obj arguments)))
 

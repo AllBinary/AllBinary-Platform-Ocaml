@@ -43,6 +43,7 @@ class viewCustomizersTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.customizers.ViewCustomizersTag"
   end
 let () = java_register_constructor "ViewCustomizersTag" (fun arguments -> Obj.repr (new viewCustomizersTag (Obj.obj arguments)))
 

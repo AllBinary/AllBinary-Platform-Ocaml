@@ -105,12 +105,12 @@ class downloadItemsRequestHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         let inventoryTag : Obj.t ref = ref ((Obj.repr (Obj.magic (hashMap#get ((AbTagData.get_pARENT ())))))) in ();
         let inventoryItemViewParentTagHelper : InventoryItemViewParentTagHelper.inventoryItemViewParentTagHelper ref = ref (((InventoryItemViewParentTagHelper.getInstance ()) :> InventoryItemViewParentTagHelper.inventoryItemViewParentTagHelper)) in ();
         let downloadableInventoryItemView : Obj.t ref = ref ((Obj.repr ((!inventoryItemViewParentTagHelper)#getDownloadableInventoryItemView ((Obj.magic !inventoryTag))))) in ();
         downloadableItem <- ((Obj.magic (!downloadableInventoryItemView))#getDownloadableItem ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.DownloadItemsRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadItemsRequestHelper" (fun arguments -> Obj.repr (new downloadItemsRequestHelper (Obj.obj arguments)))
 

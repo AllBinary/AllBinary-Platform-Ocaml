@@ -65,12 +65,11 @@ class userTag () =
 
     initializer
       begin
-        role <- "";
-        enable <- "";
         ();
         ignore (self#setTagHelperFactory ((new UserHelperFactory.userHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new UserHelperFactory.userHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.UserTag"
   end
 let () = java_register_constructor "UserTag" (fun arguments -> Obj.repr (new userTag (Obj.obj arguments)))
 

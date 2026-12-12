@@ -83,7 +83,7 @@ class inputAutomationConfiguration () =
         begin
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
         let file : java_file ref = ref (((new java_file (Obj.repr (fILENAME))) :> java_file)) in ();
-        ignore ((FileUtil.getInstance ())#copy ((new AbPath.abPath (((!file)#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((((!file)#getAbsolutePath ()) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
+        ignore ((FileUtil.getInstance ())#copy_j2_AbPath_AbPath ((new AbPath.abPath (((!file)#getAbsolutePath ()), (StringUtil.getInstance ())#eMPTY_STRING)), (new AbPath.abPath ((((!file)#getAbsolutePath ()) ^ ".bak.xml"), (StringUtil.getInstance ())#eMPTY_STRING))));
         let jaxbContext : Obj.t ref = ref ((Obj.repr (JAXBContext.newInstance ("InputAutomationConfiguration")))) in ();
         let marshaller : Obj.t ref = ref ((Obj.repr ((Obj.magic (!jaxbContext))#createMarshaller ()))) in ();
         ignore ((Obj.magic (!marshaller))#setProperty ((Marshaller.get_jAXB_FORMATTED_OUTPUT ()), true));
@@ -94,11 +94,10 @@ class inputAutomationConfiguration () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        installed <- false;
-        inputAutomationModuleConfigurationList <- (Obj.repr (Obj.magic 0));
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.configuration.InputAutomationConfiguration"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationConfiguration" (fun arguments -> Obj.repr (new inputAutomationConfiguration (Obj.obj arguments)))
 

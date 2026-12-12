@@ -34,6 +34,7 @@ class licenseStrings () =
         lOCKED <- "Demo Locked Feature";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseStrings"
   end
 let () = java_register_constructor "LicenseStrings" (fun arguments -> Obj.repr (new licenseStrings (Obj.obj arguments)))
 

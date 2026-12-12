@@ -85,11 +85,6 @@ class animationDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLay
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         animationInterfaceArray <- animationInterfaceArray_arg;
         for index = ((Array.length animationInterfaceArray) - 1) downto 0 do
             ignore (animationInterfaceArray.(index)#setFrame (((animationInterfaceArray.(index)#getSize ()) - 1)))
@@ -99,6 +94,7 @@ class animationDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLay
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.AnimationDamageFloaters"
   end [@@warning "-20"]
 let () = java_register_constructor "AnimationDamageFloaters" (fun arguments -> Obj.repr (new animationDamageFloaters (Obj.obj arguments)))
 

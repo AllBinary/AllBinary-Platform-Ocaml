@@ -48,12 +48,11 @@ class spinnerAI ((direction_arg : int array), (ownerLayerInterface_arg : AllBina
 
     initializer
       begin
-        isEven <- false;
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         direction <- direction_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.SpinnerAI"
   end
 let () = java_register_constructor "SpinnerAI" (fun arguments -> Obj.repr (new spinnerAI (Obj.obj arguments)))
 

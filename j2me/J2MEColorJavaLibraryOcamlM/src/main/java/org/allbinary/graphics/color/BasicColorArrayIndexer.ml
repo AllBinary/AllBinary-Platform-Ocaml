@@ -53,11 +53,10 @@ class basicColorArrayIndexer ((basicColorArray_arg : BasicColor.basicColor array
     initializer
       begin
         ();
-        ();
-        ();
         basicColorArray <- basicColorArray_arg;
         circularIndexUtil <- (CircularIndexUtil.createInstance ((Array.length basicColorArray)))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorArrayIndexer"
   end
 let () = java_register_constructor "BasicColorArrayIndexer" (fun arguments -> Obj.repr (new basicColorArrayIndexer (Obj.obj arguments)))
 

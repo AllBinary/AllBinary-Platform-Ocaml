@@ -54,8 +54,8 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
     method disposeNewDialog () : unit =
         begin
         (try
-            let canvasWidth : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic xSizeJTextField)#getText ())))))) in ();
-            let canvasHeight : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic ySizeJTextField)#getText ())))))) in ();
+            let canvasWidth : int ref = ref (((Obj.magic xSizeJTextField)#getText ())) in ();
+            let canvasHeight : int ref = ref (((Obj.magic ySizeJTextField)#getText ())) in ();
             let newName : string ref = ref (((Obj.magic nameJTextField)#getText ())) in ();
             if ((Obj.repr (!newName)) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "GraphicsException" (Obj.repr (("No Name"), Obj.repr (self))))
@@ -94,11 +94,6 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
 
     initializer
       begin
-        parent <- (Obj.repr (Obj.magic 0));
-        dimension <- (Obj.repr (Obj.magic 0));
-        xSizeJTextField <- (Obj.repr (Obj.magic 0));
-        ySizeJTextField <- (Obj.repr (Obj.magic 0));
-        nameJTextField <- (Obj.repr (Obj.magic 0));
         ();
         (* super(...) is the inherit clause *) ();
         (try
@@ -138,6 +133,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             raise e
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog"
   end [@@warning "-20"]
 let () = java_register_constructor "NewWorkAreaJDialog" (fun arguments -> Obj.repr (new newWorkAreaJDialog (Obj.obj arguments)))
 

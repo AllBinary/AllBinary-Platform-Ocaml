@@ -145,9 +145,6 @@ class horizontaRotationManeuverAI ((ownerLayerInterface_arg : AllBinaryLayer.all
         circularIndexUtil <- ((CircularIndexUtil.createInstanceAt (10, 2147483647)) :> CircularIndexUtil.circularIndexUtil);
         currentSpeedDivisor <- 5;
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
         rotationAnimationInterface <- ((!rotationAnimationInterfaceCompositeInterface)#getRotationAnimationInterface ());
@@ -158,6 +155,7 @@ class horizontaRotationManeuverAI ((ownerLayerInterface_arg : AllBinaryLayer.all
         let angleIncrementInfo : AngleIncrementInfo.angleIncrementInfo ref = ref (((((!rotationAnimationInterface_arg)#getAngleInfoP ())#getAngleIncrementInfo ()) :> AngleIncrementInfo.angleIncrementInfo)) in ();
         ignore ((!rotationAnimationInterfaceCompositeInterface)#setFrame ((!angleIncrementInfo)#rIGHT_FRAME))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.HorizontaRotationManeuverAI"
   end
 let () = java_register_constructor "HorizontaRotationManeuverAI" (fun arguments -> Obj.repr (new horizontaRotationManeuverAI (Obj.obj arguments)))
 

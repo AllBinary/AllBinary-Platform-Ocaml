@@ -18,6 +18,7 @@ class openGLImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.platform.graphics.OpenGLImageUtil"
   end
 let () = java_register_constructor "OpenGLImageUtil" (fun arguments -> Obj.repr (new openGLImageUtil (Obj.obj arguments)))
 

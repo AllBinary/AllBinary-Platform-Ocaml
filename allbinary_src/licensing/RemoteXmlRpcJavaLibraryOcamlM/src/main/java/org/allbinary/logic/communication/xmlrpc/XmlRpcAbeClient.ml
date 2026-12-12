@@ -208,13 +208,7 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
         client <- (Obj.repr (NullXmlRpcHandler.get_nULL_XML_RPC_HANDLER ()));
-        ();
-        start <- 0;
-        maxServers <- 0;
-        ();
         sTART_SERVER <- "Start With Server #";
         tRYING <- "Trying Server #";
         sEP <- (CommonLabels.getInstance ())#cOLON_SEP;
@@ -247,6 +241,7 @@ class xmlRpcAbeClient ((clientInfo_arg : AbeClientInformationInterface.abeClient
         ignore ((!stringBuffer)#append (((Obj.magic clientInfo_arg)#getLicenseServer ((self#getServer ())))));
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlRpcAbeClient" (fun arguments -> Obj.repr (new xmlRpcAbeClient (Obj.obj arguments)))
 

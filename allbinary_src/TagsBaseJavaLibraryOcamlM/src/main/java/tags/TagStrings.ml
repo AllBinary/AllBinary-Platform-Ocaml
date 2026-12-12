@@ -34,6 +34,7 @@ class tagStrings () =
         dO_START_TAG <- "doStartTag";
         ()
       end
+    method jvmBinaryClassName () = "tags.TagStrings"
   end
 let () = java_register_constructor "TagStrings" (fun arguments -> Obj.repr (new tagStrings (Obj.obj arguments)))
 

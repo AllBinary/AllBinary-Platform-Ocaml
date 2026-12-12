@@ -107,6 +107,7 @@ class choiceGroupImageFactory () =
         imageArray <- (Obj.repr [| (Obj.magic imgMultiOff); (Obj.magic imgMultiOn); (Obj.magic imgRadioOff); (Obj.magic imgRadioOn) |]);
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.ChoiceGroupImageFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ChoiceGroupImageFactory" (fun arguments -> Obj.repr (new choiceGroupImageFactory (Obj.obj arguments)))
 

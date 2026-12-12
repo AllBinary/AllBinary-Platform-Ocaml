@@ -31,6 +31,7 @@ class paymentTransactionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.transaction.PaymentTransactionData"
   end
 let () = java_register_constructor "PaymentTransactionData" (fun arguments -> Obj.repr (new paymentTransactionData (Obj.obj arguments)))
 

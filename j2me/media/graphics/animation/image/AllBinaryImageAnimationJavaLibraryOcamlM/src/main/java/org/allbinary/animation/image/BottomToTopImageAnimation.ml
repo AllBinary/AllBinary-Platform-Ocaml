@@ -75,13 +75,12 @@ class bottomToTopImageAnimation (image_arg, (animationBehavior : AnimationBehavi
 
     initializer
       begin
-        startHeight <- 0;
-        currentHeight <- 0;
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
         (self#setFrame (((self#getSize ()) - 1)))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.BottomToTopImageAnimation"
   end
 let () = java_register_constructor "BottomToTopImageAnimation" (fun arguments -> Obj.repr (new bottomToTopImageAnimation (Obj.obj arguments)))
 

@@ -73,7 +73,7 @@ class titleBodyValidation () =
             if (not ((StringValidationUtil.getInstance ())#isValidNotRequired (body, (BodyData.getInstance ())#mIN, (AbSqlData.get_mAXBLOB ())))) then begin
                 isValid := false
             end;
-            if (not (java_boolean_value (Obj.repr (titleValidation#isValid ())))) then begin
+            if (not (titleValidation#isValid ())) then begin
                 isValid := false
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -95,7 +95,7 @@ class titleBodyValidation () =
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             begin
                 ignore ((!stringBuffer)#append ("Error: Data submitted is < "));
-                ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr ((BodyData.getInstance ())#mIN)))));
+                ignore ((!stringBuffer)#appendint ((BodyData.getInstance ())#mIN));
                 ignore ((!stringBuffer)#append (" or > "));
                 ignore ((!stringBuffer)#appendint ((AbSqlData.get_mAXBLOB ())))
             end;
@@ -137,8 +137,6 @@ class titleBodyValidation () =
         let jskip = !jskip_titleBodyValidation in jskip_titleBodyValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         if not jskip then begin ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
@@ -148,6 +146,7 @@ class titleBodyValidation () =
         titleValidation <- (new TitleNotRequiredValidation.titleNotRequiredValidation ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_titleBodyValidation_1_Document (jself : Obj.t) (document) : unit =

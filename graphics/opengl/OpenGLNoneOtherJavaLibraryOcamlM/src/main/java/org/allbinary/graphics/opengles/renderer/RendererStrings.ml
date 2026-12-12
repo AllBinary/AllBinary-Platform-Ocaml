@@ -50,6 +50,7 @@ class rendererStrings () =
         oN_DRAW_FRAME_2D <- "onDrawFrame2d";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.renderer.RendererStrings"
   end
 let () = java_register_constructor "RendererStrings" (fun arguments -> Obj.repr (new rendererStrings (Obj.obj arguments)))
 

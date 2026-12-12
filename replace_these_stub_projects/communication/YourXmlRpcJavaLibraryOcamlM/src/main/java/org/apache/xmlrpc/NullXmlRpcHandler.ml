@@ -39,6 +39,7 @@ class nullXmlRpcHandler () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.apache.xmlrpc.NullXmlRpcHandler"
   end
 let () = java_register_constructor "NullXmlRpcHandler" (fun arguments -> Obj.repr (new nullXmlRpcHandler (Obj.obj arguments)))
 

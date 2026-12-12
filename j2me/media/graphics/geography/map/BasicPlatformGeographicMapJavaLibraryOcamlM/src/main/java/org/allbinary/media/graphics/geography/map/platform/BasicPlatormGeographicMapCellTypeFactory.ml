@@ -79,10 +79,6 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
       begin
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
         ();
-        ();
-        ();
-        ();
-        ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#iNIT));
         maxTileId <- maxTileId_arg;
@@ -118,6 +114,7 @@ class basicPlatormGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
         ignore (new GeographicMapCellType.geographicMapCellType ((maxTileId - 1), 0));
         ignore (new GeographicMapCellType.geographicMapCellType ((maxTileId - 2), 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellTypeFactory"
   end
 let () = java_register_constructor "BasicPlatormGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new basicPlatormGeographicMapCellTypeFactory (Obj.obj arguments)))
 

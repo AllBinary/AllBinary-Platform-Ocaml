@@ -111,6 +111,7 @@ class editThemeValidationView ((transformInfoInterface_arg : TransformInfoInterf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.theme.EditThemeValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditThemeValidationView" (fun arguments -> Obj.repr (new editThemeValidationView (Obj.obj arguments)))
 

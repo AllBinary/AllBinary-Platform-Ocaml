@@ -73,12 +73,11 @@ class allBinaryAdjustedAndroidImageRotationAnimation (originalImage_arg, image_a
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#init (dx_arg, dy_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryAdjustedAndroidImageRotationAnimation"
   end
 let () = java_register_constructor "AllBinaryAdjustedAndroidImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryAdjustedAndroidImageRotationAnimation (Obj.obj arguments)))
 

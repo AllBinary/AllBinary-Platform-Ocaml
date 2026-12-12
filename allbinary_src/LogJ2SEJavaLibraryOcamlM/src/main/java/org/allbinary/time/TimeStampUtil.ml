@@ -47,6 +47,7 @@ class timeStampUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeStampUtil"
   end
 let () = java_register_constructor "TimeStampUtil" (fun arguments -> Obj.repr (new timeStampUtil (Obj.obj arguments)))
 

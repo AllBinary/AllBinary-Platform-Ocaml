@@ -61,14 +61,13 @@ class vectorAnimationInterfaceFactory ((currentPoints_arg : int array array arra
 
     initializer
       begin
-        ();
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
-        ();
         ();
         currentPoints <- currentPoints_arg;
         (self#setBasicColorP (basicColor_arg));
         animationBehaviorFactory <- animationBehaviorFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorAnimationInterfaceFactory"
   end
 let () = java_register_constructor "VectorAnimationInterfaceFactory" (fun arguments -> Obj.repr (new vectorAnimationInterfaceFactory (Obj.obj arguments)))
 

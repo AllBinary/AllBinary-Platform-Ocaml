@@ -42,6 +42,7 @@ class demoLimitedCommandTextItemArrayFactory () =
         commandTextItemArrayFactory <- ((new CommandTextItemArrayFactory.commandTextItemArrayFactory (((new LimitCommandsVisitor.limitCommandsVisitor ()) : LimitCommandsVisitor.limitCommandsVisitor :> Visitor.visitor))) :> CommandTextItemArrayFactory.commandTextItemArrayFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoLimitedCommandTextItemArrayFactory"
   end
 let () = java_register_constructor "DemoLimitedCommandTextItemArrayFactory" (fun arguments -> Obj.repr (new demoLimitedCommandTextItemArrayFactory (Obj.obj arguments)))
 

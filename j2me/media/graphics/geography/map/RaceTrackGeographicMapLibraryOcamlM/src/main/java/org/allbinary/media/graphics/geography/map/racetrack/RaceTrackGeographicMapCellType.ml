@@ -39,12 +39,11 @@ class raceTrackGeographicMapCellType ((name_arg : string), (type__arg : int), (t
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         name <- name_arg;
         travelCost <- travelCost_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType"
   end
 let () = java_register_constructor "RaceTrackGeographicMapCellType" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellType (Obj.obj arguments)))
 

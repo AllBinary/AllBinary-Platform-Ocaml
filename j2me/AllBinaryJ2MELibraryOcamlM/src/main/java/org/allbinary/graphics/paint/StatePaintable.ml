@@ -34,6 +34,7 @@ class statePaintable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.StatePaintable"
   end
 let () = java_register_constructor "StatePaintable" (fun arguments -> Obj.repr (new statePaintable (Obj.obj arguments)))
 

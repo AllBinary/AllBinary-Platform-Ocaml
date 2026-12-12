@@ -28,10 +28,10 @@ class fileEmailQueue () =
 
     initializer
       begin
-        domDocumentQueueInterface <- ((Obj.magic 0) :> DomDocumentQueueInterface.domDocumentQueueInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.queue.FileEmailQueue"
   end
 let () = java_register_constructor "FileEmailQueue" (fun arguments -> Obj.repr (new fileEmailQueue (Obj.obj arguments)))
 

@@ -76,9 +76,9 @@ class fileTableMapping (file_arg) =
     initializer
       begin
         ();
-        ();
         file <- Obj.repr (file_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.FileTableMapping"
   end [@@warning "-20"]
 let () = java_register_constructor "FileTableMapping" (fun arguments -> Obj.repr (new fileTableMapping (Obj.obj arguments)))
 

@@ -134,12 +134,7 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
         inputTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (650)) :> TimeDelayHelper.timeDelayHelper);
-        ();
-        ();
-        ();
         abRunnable <- ((new PreGameSelectionRunnable.preGameSelectionRunnable (Obj.repr self) ((Obj.magic self))) :> ABRunnable.aBRunnable);
         ();
         gameCanvas <- gameCanvas_arg;
@@ -148,6 +143,7 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
         playerGameInput <- ((new GameInputProcessorComposite.gameInputProcessorComposite ("Pre Game Selection", (Obj.magic self))) :> PlayerGameInput.playerGameInput);
         lockedIndex <- lockedIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PreGameSelectionGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "PreGameSelectionGameInputProcessor" (fun arguments -> Obj.repr (new preGameSelectionGameInputProcessor (Obj.obj arguments)))
 

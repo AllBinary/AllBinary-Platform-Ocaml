@@ -160,12 +160,10 @@ class inputAutomationModuleConfiguration () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        className <- "";
-        name <- "";
-        inputAutomationModuleInterface <- ((Obj.magic 0) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_inputAutomationModuleConfiguration_2 (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), node) : unit =

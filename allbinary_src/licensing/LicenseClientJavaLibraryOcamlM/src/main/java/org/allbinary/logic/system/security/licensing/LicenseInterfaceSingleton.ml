@@ -46,6 +46,7 @@ class licenseInterfaceSingleton () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseInterfaceSingleton"
   end
 let () = java_register_constructor "LicenseInterfaceSingleton" (fun arguments -> Obj.repr (new licenseInterfaceSingleton (Obj.obj arguments)))
 

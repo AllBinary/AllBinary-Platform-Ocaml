@@ -47,9 +47,9 @@ class repaintRunnable (canvas_arg) =
     initializer
       begin
         ();
-        ();
         canvas <- Obj.repr (canvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.RepaintRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "RepaintRunnable" (fun arguments -> Obj.repr (new repaintRunnable (Obj.obj arguments)))
 

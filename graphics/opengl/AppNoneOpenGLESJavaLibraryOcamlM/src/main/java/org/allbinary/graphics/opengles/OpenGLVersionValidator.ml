@@ -53,6 +53,7 @@ class openGLVersionValidator () =
         eGL_CONTEXT_CLIENT_VERSION_VALUE <- (- 1);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLVersionValidator"
   end
 let () = java_register_constructor "OpenGLVersionValidator" (fun arguments -> Obj.repr (new openGLVersionValidator (Obj.obj arguments)))
 

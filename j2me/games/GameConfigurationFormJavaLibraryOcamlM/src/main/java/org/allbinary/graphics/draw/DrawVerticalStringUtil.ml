@@ -147,11 +147,10 @@ class drawVerticalStringUtil () =
       begin
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
         anchor <- (Anchor.get_tOP_LEFT ());
-        charHeight <- 0;
-        offsetY <- 0;
         offsetXArray <- (NullUtil.getInstance ())#nULL_INT_ARRAY;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.draw.DrawVerticalStringUtil"
   end
 let () = java_register_constructor "DrawVerticalStringUtil" (fun arguments -> Obj.repr (new drawVerticalStringUtil (Obj.obj arguments)))
 

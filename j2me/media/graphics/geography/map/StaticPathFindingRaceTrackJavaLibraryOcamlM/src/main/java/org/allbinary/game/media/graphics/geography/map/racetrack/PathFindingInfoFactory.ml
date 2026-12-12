@@ -53,6 +53,7 @@ class pathFindingInfoFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory"
   end
 let () = java_register_constructor "PathFindingInfoFactory" (fun arguments -> Obj.repr (new pathFindingInfoFactory (Obj.obj arguments)))
 

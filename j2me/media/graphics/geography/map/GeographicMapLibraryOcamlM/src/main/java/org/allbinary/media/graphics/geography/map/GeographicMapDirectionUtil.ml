@@ -192,6 +192,7 @@ class geographicMapDirectionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil"
   end
 let () = java_register_constructor "GeographicMapDirectionUtil" (fun arguments -> Obj.repr (new geographicMapDirectionUtil (Obj.obj arguments)))
 

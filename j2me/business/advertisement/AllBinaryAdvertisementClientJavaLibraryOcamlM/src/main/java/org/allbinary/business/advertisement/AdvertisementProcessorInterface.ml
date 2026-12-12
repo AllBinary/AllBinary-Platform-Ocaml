@@ -42,6 +42,7 @@ class advertisementProcessorInterface () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.AdvertisementProcessorInterface"
   end
 let () = java_register_constructor "AdvertisementProcessorInterface" (fun arguments -> Obj.repr (new advertisementProcessorInterface (Obj.obj arguments)))
 

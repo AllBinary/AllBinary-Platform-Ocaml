@@ -76,6 +76,7 @@ class virtualKeyboardEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.event.VirtualKeyboardEventHandler"
   end
 let () = java_register_constructor "VirtualKeyboardEventHandler" (fun arguments -> Obj.repr (new virtualKeyboardEventHandler (Obj.obj arguments)))
 

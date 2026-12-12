@@ -38,6 +38,7 @@ class special4GameInputInterfaceProcessor ((collidableDestroyableDamageableLayer
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.Special4GameInputInterfaceProcessor"
   end
 let () = java_register_constructor "Special4GameInputInterfaceProcessor" (fun arguments -> Obj.repr (new special4GameInputInterfaceProcessor (Obj.obj arguments)))
 

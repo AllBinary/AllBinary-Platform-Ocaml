@@ -143,17 +143,17 @@ class canvasDom () =
         ignore ((Obj.magic (!angleNode))#appendChild ((Obj.magic !angleTextNode)));
         let sizeNode : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getPointNode (((PointFactory.getInstance ())#createXY (((self#getDimension ())#getWidth ()), ((self#getDimension ())#getHeight ()))), sIZE))))) in ();
         let zoomNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (zOOM))))) in ();
-        let zoomTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (((self#getGrid ())#getZoom ()))))))))))) in ();
+        let zoomTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_int ((self#getGrid ())#getZoom ()))))))) in ();
         ignore ((Obj.magic (!zoomNode))#appendChild ((Obj.magic !zoomTextNode)));
         let gridNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (gRID))))) in ();
         let gridSizeNode : Obj.t ref = ref ((Obj.repr (Obj.magic (self#getPointNode ((self#getGrid ())#grid, sIZE))))) in ();
         ignore ((Obj.magic (!gridNode))#appendChild ((Obj.magic !gridSizeNode)));
         let enableNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (eNABLED))))) in ();
-        let enableTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_bool (Obj.obj (java_new "Boolean" (Obj.repr (((self#getGrid ())#isGridOn ()))))))))))) in ();
+        let enableTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_bool ((self#getGrid ())#isGridOn ()))))))) in ();
         ignore ((Obj.magic (!enableNode))#appendChild ((Obj.magic !enableTextNode)));
         ignore ((Obj.magic (!gridNode))#appendChild ((Obj.magic !enableNode)));
         let possibleNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (pOSSIBLE))))) in ();
-        let possibleTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_bool (Obj.obj (java_new "Boolean" (Obj.repr (((self#getGrid ())#isGridPossible ()))))))))))) in ();
+        let possibleTextNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createTextNode ((string_of_bool ((self#getGrid ())#isGridPossible ()))))))) in ();
         ignore ((Obj.magic (!possibleNode))#appendChild ((Obj.magic !possibleTextNode)));
         ignore ((Obj.magic (!gridNode))#appendChild ((Obj.magic !possibleNode)));
         let realSizeNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!document))#createElement (rEAL_SIZE))))) in ();
@@ -211,13 +211,10 @@ class canvasDom () =
         let jskip = !jskip_canvasDom in jskip_canvasDom := false;
         graphicsStrings <- ((GraphicsStrings.getInstance ()) :> GraphicsStrings.graphicsStrings);
         ();
-        ();
-        ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.CanvasDom"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
@@ -235,29 +232,29 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
             let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let xNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let xTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!xNode))#getFirstChild ()))) in ();
-            let x : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!xTextNode))#getNodeValue ())))))) in ();
+            let x : int ref = ref (((Obj.magic (!xTextNode))#getNodeValue ())) in ();
             let yNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (y, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let yTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!yNode))#getFirstChild ()))) in ();
-            let y : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!yTextNode))#getNodeValue ())))))) in ();
+            let y : int ref = ref (((Obj.magic (!yTextNode))#getNodeValue ())) in ();
             (self#setWorkArea (!x, !y));
             let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let zoomTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!zoomNode))#getFirstChild ()))) in ();
-            ignore (self#grid#setZoom ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!zoomTextNode))#getNodeValue ())))))));
+            ignore (self#grid#setZoom (((Obj.magic (!zoomTextNode))#getNodeValue ())));
             let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let gridSizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let gridXNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridXTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridXNode))#getFirstChild ()))) in ();
-            let gridX : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!gridXTextNode))#getNodeValue ())))))) in ();
+            let gridX : int ref = ref (((Obj.magic (!gridXTextNode))#getNodeValue ())) in ();
             let gridYNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (y, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridYTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridYNode))#getFirstChild ()))) in ();
-            let gridY : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!gridYTextNode))#getNodeValue ())))))) in ();
+            let gridY : int ref = ref (((Obj.magic (!gridYTextNode))#getNodeValue ())) in ();
             (self#setGrid (!gridX, !gridY));
             let enableNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (eNABLED, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let enableTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!enableNode))#getFirstChild ()))) in ();
-            ignore (self#grid#showGrid ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!enableTextNode))#getNodeValue ())))))));
+            ignore (self#grid#showGrid (((Obj.magic (!enableTextNode))#getNodeValue ())));
             let possibleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (pOSSIBLE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
-            self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
+            self#grid#set_isGridPossible (((Obj.magic (!possibleTextNode))#getNodeValue ()));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
@@ -290,29 +287,29 @@ let new_canvasDom_1_Node (canvasNode) =
             let sizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let xNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let xTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!xNode))#getFirstChild ()))) in ();
-            let x : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!xTextNode))#getNodeValue ())))))) in ();
+            let x : int ref = ref (((Obj.magic (!xTextNode))#getNodeValue ())) in ();
             let yNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (y, ((Obj.magic (!sizeNode))#getChildNodes ()))))) in ();
             let yTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!yNode))#getFirstChild ()))) in ();
-            let y : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!yTextNode))#getNodeValue ())))))) in ();
+            let y : int ref = ref (((Obj.magic (!yTextNode))#getNodeValue ())) in ();
             (self#setWorkArea (!x, !y));
             let zoomNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (zOOM, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let zoomTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!zoomNode))#getFirstChild ()))) in ();
-            ignore (self#grid#setZoom ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!zoomTextNode))#getNodeValue ())))))));
+            ignore (self#grid#setZoom (((Obj.magic (!zoomTextNode))#getNodeValue ())));
             let gridNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (gRID, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let gridSizeNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (sIZE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let gridXNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (x, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridXTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridXNode))#getFirstChild ()))) in ();
-            let gridX : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!gridXTextNode))#getNodeValue ())))))) in ();
+            let gridX : int ref = ref (((Obj.magic (!gridXTextNode))#getNodeValue ())) in ();
             let gridYNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (y, ((Obj.magic (!gridSizeNode))#getChildNodes ()))))) in ();
             let gridYTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!gridYNode))#getFirstChild ()))) in ();
-            let gridY : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic (!gridYTextNode))#getNodeValue ())))))) in ();
+            let gridY : int ref = ref (((Obj.magic (!gridYTextNode))#getNodeValue ())) in ();
             (self#setGrid (!gridX, !gridY));
             let enableNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (eNABLED, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let enableTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!enableNode))#getFirstChild ()))) in ();
-            ignore (self#grid#showGrid ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!enableTextNode))#getNodeValue ())))))));
+            ignore (self#grid#showGrid (((Obj.magic (!enableTextNode))#getNodeValue ())));
             let possibleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (pOSSIBLE, ((Obj.magic (!gridNode))#getChildNodes ()))))) in ();
             let possibleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!possibleNode))#getFirstChild ()))) in ();
-            self#grid#set_isGridPossible ((Obj.obj (java_new "Boolean" (Obj.repr (((Obj.magic (!possibleTextNode))#getNodeValue ()))))));
+            self#grid#set_isGridPossible (((Obj.magic (!possibleTextNode))#getNodeValue ()));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
                 self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))

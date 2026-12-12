@@ -70,6 +70,7 @@ class simulatedBuildingPropertiesFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory"
   end
 let () = java_register_constructor "SimulatedBuildingPropertiesFactory" (fun arguments -> Obj.repr (new simulatedBuildingPropertiesFactory (Obj.obj arguments)))
 

@@ -103,13 +103,11 @@ class newPasswordEmail ((abeClientInformation_arg : AbeClientInformationInterfac
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         abeClientInformation <- abeClientInformation_arg;
         userInterface <- userInterface_arg;
         newPassword <- newPassword_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.email.NewPasswordEmail"
   end [@@warning "-20"]
 let () = java_register_constructor "NewPasswordEmail" (fun arguments -> Obj.repr (new newPasswordEmail (Obj.obj arguments)))
 

@@ -70,6 +70,7 @@ class paymentProcessorInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentProcessorInterfaceFactory" (fun arguments -> Obj.repr (new paymentProcessorInterfaceFactory (Obj.obj arguments)))
 

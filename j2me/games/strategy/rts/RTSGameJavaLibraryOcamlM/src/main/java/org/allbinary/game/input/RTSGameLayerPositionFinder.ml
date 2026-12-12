@@ -42,6 +42,7 @@ class rTSGameLayerPositionFinder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSGameLayerPositionFinder"
   end
 let () = java_register_constructor "RTSGameLayerPositionFinder" (fun arguments -> Obj.repr (new rTSGameLayerPositionFinder (Obj.obj arguments)))
 

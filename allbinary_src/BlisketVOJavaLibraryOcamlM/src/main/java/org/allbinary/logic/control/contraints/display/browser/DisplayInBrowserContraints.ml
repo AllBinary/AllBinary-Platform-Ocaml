@@ -84,13 +84,10 @@ class displayInBrowserContraints (_node) =
 
     initializer
       begin
-        frameable <- false;
-        mountable <- false;
-        quickFrameable <- false;
-        mountedLink <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraints"
   end
 let () = java_register_constructor "DisplayInBrowserContraints" (fun arguments -> Obj.repr (new displayInBrowserContraints (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class logUserEmailEventListenerModule () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule"
   end [@@warning "-20"]
 let () = java_register_constructor "LogUserEmailEventListenerModule" (fun arguments -> Obj.repr (new logUserEmailEventListenerModule (Obj.obj arguments)))
 

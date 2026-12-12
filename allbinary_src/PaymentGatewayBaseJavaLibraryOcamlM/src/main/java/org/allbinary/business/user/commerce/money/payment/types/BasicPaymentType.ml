@@ -123,15 +123,12 @@ class basicPaymentType ((paymentMethod : string)) =
     initializer
       begin
         let jskip = !jskip_basicPaymentType in jskip_basicPaymentType := false;
-        name <- "";
-        value <- "";
-        ();
-        ();
         ();
         if not jskip then begin ();
         (self#init (paymentMethod))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicPaymentType_3 (jself : Obj.t) ((paymentMethod : string), (paymentGatewayInterfaceFactoryInterface_arg : PaymentGatewayInterfaceFactoryInterface.paymentGatewayInterfaceFactoryInterface), (paymentGatewayDomNodeFactoryInterface_arg : PaymentGatewayDomNodeFactoryInterface.paymentGatewayDomNodeFactoryInterface)) : unit =

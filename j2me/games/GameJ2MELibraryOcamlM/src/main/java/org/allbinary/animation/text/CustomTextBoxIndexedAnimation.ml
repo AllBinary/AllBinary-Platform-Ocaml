@@ -124,7 +124,6 @@ class customTextBoxIndexedAnimation ((customTextBox_arg : CustomTextBox.customTe
 
     initializer
       begin
-        ();
         lastText <- (StringUtil.getInstance ())#iNIT_STRING;
         hasChanged <- true;
         textChangeListener <- ((TextChangeListener.getInstance ()) :> TextChangeListener.textChangeListener);
@@ -132,6 +131,7 @@ class customTextBoxIndexedAnimation ((customTextBox_arg : CustomTextBox.customTe
         (* super(...) is the inherit clause *) ();
         customTextBox <- customTextBox_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.CustomTextBoxIndexedAnimation"
   end
 let () = java_register_constructor "CustomTextBoxIndexedAnimation" (fun arguments -> Obj.repr (new customTextBoxIndexedAnimation (Obj.obj arguments)))
 

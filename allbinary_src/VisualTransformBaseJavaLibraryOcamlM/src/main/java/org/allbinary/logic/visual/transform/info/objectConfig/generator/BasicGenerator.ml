@@ -44,6 +44,7 @@ class basicGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.generator.BasicGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGenerator" (fun arguments -> Obj.repr (new basicGenerator (Obj.obj arguments)))
 

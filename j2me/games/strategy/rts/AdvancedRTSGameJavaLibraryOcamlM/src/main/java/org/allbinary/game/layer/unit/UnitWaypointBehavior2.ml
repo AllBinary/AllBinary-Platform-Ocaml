@@ -47,9 +47,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.thread.ThreadPool *)
 (* import org.allbinary.time.TimeDelayHelper *)
 
-let runningWaypointPathList : BasicArrayList.basicArrayList = ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
-let get_runningWaypointPathList () = runningWaypointPathList
+let runningWaypointPathList_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_runningWaypointPathList : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !runningWaypointPathList_cell with Lazy.Undefined -> java_null)
+let set_runningWaypointPathList value' = runningWaypointPathList_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "UnitWaypointBehavior2.get_runningWaypointPathList" (fun _ -> Obj.repr (get_runningWaypointPathList ()))
+let () = java_register_static "UnitWaypointBehavior2.set_runningWaypointPathList" (fun value' -> set_runningWaypointPathList value'; Obj.repr ())
 let tARGET_DISTANCE : string = "Target Distance"
 let get_tARGET_DISTANCE () = tARGET_DISTANCE
 let () = java_register_static "UnitWaypointBehavior2.get_tARGET_DISTANCE" (fun _ -> Obj.repr (get_tARGET_DISTANCE ()))
@@ -141,7 +143,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         try
         begin
         if (waypointPathRunnable#isRunning ()) then begin
-            if ((Obj.repr (self#waypointPathsListP)) != (Obj.repr runningWaypointPathList)) then begin
+            if ((Obj.repr (self#waypointPathsListP)) != (Obj.repr (Obj.obj (get_runningWaypointPathList ()) : BasicArrayList.basicArrayList))) then begin
                 ignore (waypointPathRunnable#setRunning (false));
                 if waitingOnTargetPath then begin
                     (self#setTargetPath ())
@@ -454,7 +456,7 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
     method runWaypointPathTask : 'any1. 'any1 -> unit = fun (waypointLayer) ->
         let waypointLayer = Obj.repr waypointLayer in
         begin
-        ignore (self#setWaypointPathsList (runningWaypointPathList));
+        ignore (self#setWaypointPathsList ((Obj.obj (get_runningWaypointPathList ()) : BasicArrayList.basicArrayList)));
         if (waypointPathRunnable#isRunning ()) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Should never be running here")))
         end;
@@ -578,15 +580,10 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         basicColorFactory <- ((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory);
         layerDistanceUtil <- ((LayerDistanceUtil.getInstance ()) :> LayerDistanceUtil.layerDistanceUtil);
         pathFindingThreadPool <- (Obj.repr (PathFindingThreadPool.getInstance ()));
-        ();
-        ();
-        ();
         sensorRange <- 0;
         closeRange <- 0;
         nextUnvisitedPathGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         afterNextUnvisitedPathGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
-        waitingOnTargetPath <- false;
-        waitingOnWaypointPath <- false;
         targetWithoutCachedPathLayerInterface <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
         buildingSteeringVisitor <- ((new BuildingSteeringVisitor.buildingSteeringVisitor (Obj.repr self) ()) :> BuildingSteeringVisitor.buildingSteeringVisitor);
         ();
@@ -596,7 +593,10 @@ class unitWaypointBehavior2 (ownerAdvancedRTSGameLayer, (fakeWaypoint : Advanced
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         waypointPathRunnable <- (if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then ((new MultipassWaypointPathRunnable.multipassWaypointPathRunnable ()) :> WaypointPathRunnableBase.waypointPathRunnableBase) else ((new WaypointPathRunnable.waypointPathRunnable ()) :> WaypointPathRunnableBase.waypointPathRunnableBase))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitWaypointBehavior2"
   end [@@warning "-20"]
 let () = java_register_constructor "UnitWaypointBehavior2" (fun arguments -> Obj.repr (new unitWaypointBehavior2 (Obj.obj arguments)))
+
+let () = runningWaypointPathList_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 

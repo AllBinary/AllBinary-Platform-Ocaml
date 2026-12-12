@@ -49,6 +49,7 @@ class paymentFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.PaymentFactory"
   end
 let () = java_register_constructor "PaymentFactory" (fun arguments -> Obj.repr (new paymentFactory (Obj.obj arguments)))
 

@@ -30,6 +30,7 @@ class demoSetup () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.DemoSetup"
   end
 let () = java_register_constructor "DemoSetup" (fun arguments -> Obj.repr (new demoSetup (Obj.obj arguments)))
 

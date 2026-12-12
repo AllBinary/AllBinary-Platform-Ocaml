@@ -39,6 +39,7 @@ class inputAutomationConfigurationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil"
   end
 let () = java_register_constructor "InputAutomationConfigurationUtil" (fun arguments -> Obj.repr (new inputAutomationConfigurationUtil (Obj.obj arguments)))
 

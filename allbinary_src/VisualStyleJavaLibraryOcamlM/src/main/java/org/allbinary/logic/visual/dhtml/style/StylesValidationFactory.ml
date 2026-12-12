@@ -86,6 +86,7 @@ class stylesValidationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.StylesValidationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StylesValidationFactory" (fun arguments -> Obj.repr (new stylesValidationFactory (Obj.obj arguments)))
 

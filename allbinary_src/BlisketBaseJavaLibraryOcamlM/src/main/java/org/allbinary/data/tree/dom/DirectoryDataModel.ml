@@ -98,13 +98,12 @@ class directoryDataModel (file) =
 
     initializer
       begin
-        ();
-        ();
         nO_TYPE <- 0;
         ();
-        fileBasicArrayList <- ((Directory.getInstance ())#search (file));
+        fileBasicArrayList <- ((Directory.getInstance ())#search_j1 (file));
         transformDocumentInterface <- (Obj.magic (TransformDocumentFactory.getInstance ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.DirectoryDataModel"
   end
 let () = java_register_constructor "DirectoryDataModel" (fun arguments -> Obj.repr (new directoryDataModel (Obj.obj arguments)))
 

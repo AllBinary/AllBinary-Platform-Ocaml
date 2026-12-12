@@ -54,6 +54,7 @@ class categoryEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.category.CategoryEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryEntityFactory" (fun arguments -> Obj.repr (new categoryEntityFactory (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class permissionItemsEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PermissionItemsEntityFactory" (fun arguments -> Obj.repr (new permissionItemsEntityFactory (Obj.obj arguments)))
 

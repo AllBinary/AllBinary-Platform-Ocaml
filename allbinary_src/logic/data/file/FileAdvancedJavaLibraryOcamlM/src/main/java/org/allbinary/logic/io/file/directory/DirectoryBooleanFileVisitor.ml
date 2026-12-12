@@ -54,6 +54,7 @@ class directoryBooleanFileVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor"
   end
 let () = java_register_constructor "DirectoryBooleanFileVisitor" (fun arguments -> Obj.repr (new directoryBooleanFileVisitor (Obj.obj arguments)))
 

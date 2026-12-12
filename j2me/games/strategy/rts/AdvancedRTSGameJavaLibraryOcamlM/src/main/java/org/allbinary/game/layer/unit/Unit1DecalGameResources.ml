@@ -63,6 +63,7 @@ class unit1DecalGameResources () =
         let sIZE : string array ref = ref ([| !sMALL; !mEDIUM; !sIZE_FOUR; !sIZE_FIVE; !sIZE_SIX |]) in ();
         ignore (super#init (!rOOT, !sIZE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.Unit1DecalGameResources"
   end
 let () = java_register_constructor "Unit1DecalGameResources" (fun arguments -> Obj.repr (new unit1DecalGameResources (Obj.obj arguments)))
 

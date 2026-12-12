@@ -128,7 +128,6 @@ class profileActionScriptItem ((label : string)) =
         let jskip = !jskip_profileActionScriptItem in jskip_profileActionScriptItem := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        jPopupMenu <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
@@ -136,6 +135,7 @@ class profileActionScriptItem ((label : string)) =
         ignore ((Obj.magic logUtil)#putF (("Label: " ^ label), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.ProfileActionScriptItem"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_profileActionScriptItem_2 (jself : Obj.t) ((label : string), _node) : unit =

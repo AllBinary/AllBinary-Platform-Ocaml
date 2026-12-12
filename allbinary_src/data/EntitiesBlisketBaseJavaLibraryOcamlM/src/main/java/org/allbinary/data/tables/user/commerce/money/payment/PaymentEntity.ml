@@ -166,9 +166,9 @@ class paymentEntity () =
             ignore ((!vector)#add (((Obj.magic paymentInterface)#getExpiration ())));
             let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
             ignore ((!vector)#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (((Obj.magic paymentInterface)#getNumber ())))));
-            ignore ((!vector)#add ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))));
+            ignore ((!vector)#add ((string_of_int !random)));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((!vector)#add (!time));
             ignore (super#insert (!vector));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
@@ -223,6 +223,7 @@ class paymentEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.money.payment.PaymentEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentEntity" (fun arguments -> Obj.repr (new paymentEntity (Obj.obj arguments)))
 

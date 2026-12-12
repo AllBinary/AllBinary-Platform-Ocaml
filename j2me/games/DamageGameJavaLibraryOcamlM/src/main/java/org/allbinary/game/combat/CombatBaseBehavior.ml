@@ -65,12 +65,10 @@ class combatBaseBehavior ((damageableBaseBehavior_arg : DamageableBaseBehavior.d
     initializer
       begin
         ();
-        ();
-        readyForExplosion <- false;
-        ();
         damageableBaseBehavior <- damageableBaseBehavior_arg;
         destroyableBaseBehavior <- destroyableBaseBehavior_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.CombatBaseBehavior"
   end
 let () = java_register_constructor "CombatBaseBehavior" (fun arguments -> Obj.repr (new combatBaseBehavior (Obj.obj arguments)))
 

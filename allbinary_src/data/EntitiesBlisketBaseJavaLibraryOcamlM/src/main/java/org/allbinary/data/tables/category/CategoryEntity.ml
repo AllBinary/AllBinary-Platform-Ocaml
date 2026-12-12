@@ -138,6 +138,7 @@ class categoryEntity () =
         ignore (self#setTableName (tableName))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.category.CategoryEntity"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_categoryEntity_1 (jself : Obj.t) ((_categoryFactoryInterface : CategoryFactoryInterface.categoryFactoryInterface)) : unit =

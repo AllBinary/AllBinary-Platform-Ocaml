@@ -32,7 +32,7 @@ class addValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
     method isValid () : bool =
         try
         begin
-        (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
+        (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_HttpServletRequest ((self#getRequest ())))));
         if ((Obj.repr ((self#streetAddress)#isValid ())) == (Obj.repr false)) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -69,6 +69,7 @@ class addValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.billing.AddValidationView"
   end
 let () = java_register_constructor "AddValidationView" (fun arguments -> Obj.repr (new addValidationView (Obj.obj arguments)))
 

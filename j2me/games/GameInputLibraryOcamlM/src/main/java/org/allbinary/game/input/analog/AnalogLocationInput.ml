@@ -80,14 +80,10 @@ class analogLocationInput ((playerId_arg : int)) =
     initializer
       begin
         ();
-        ();
-        rz <- 0;
-        rightTrigger <- 0;
-        leftTrigger <- 0;
-        ();
         playerId <- playerId_arg;
         customGPoint <- (new CustomGPoint.customGPoint (0, 0, 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.analog.AnalogLocationInput"
   end
 let () = java_register_constructor "AnalogLocationInput" (fun arguments -> Obj.repr (new analogLocationInput (Obj.obj arguments)))
 

@@ -417,8 +417,6 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
         touchMotionGestureFactory <- (Obj.repr (Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ()))));
         pRESSED <- ((Obj.magic touchMotionGestureFactory)#pRESSED :> MotionGestureInput.motionGestureInput);
         rELEASED <- ((Obj.magic touchMotionGestureFactory)#rELEASED :> MotionGestureInput.motionGestureInput);
-        ();
-        ();
         selectedRtsLayer <- ((CollidableDestroyableDamageableLayer.getNullInstance ()) :> CollidableDestroyableDamageableLayer.collidableDestroyableDamageableLayer);
         startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         endPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
@@ -435,6 +433,7 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
         notYoursGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nOT_YOURS, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
         ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.HumanRTSPlayerGameInput"
   end [@@warning "-20"]
 let () = java_register_constructor "HumanRTSPlayerGameInput" (fun arguments -> Obj.repr (new humanRTSPlayerGameInput (Obj.obj arguments)))
 

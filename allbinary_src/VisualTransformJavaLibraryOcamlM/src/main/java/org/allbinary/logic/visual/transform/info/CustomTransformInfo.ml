@@ -27,6 +27,7 @@ class customTransformInfo ((_outputTypeName : string), (_inputOutputTypeName : s
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.CustomTransformInfo"
   end
 let () = java_register_constructor "CustomTransformInfo" (fun arguments -> Obj.repr (new customTransformInfo (Obj.obj arguments)))
 

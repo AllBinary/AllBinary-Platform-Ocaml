@@ -31,6 +31,7 @@ class postLoadPlatformImage () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.PostLoadPlatformImage"
   end
 let () = java_register_constructor "PostLoadPlatformImage" (fun arguments -> Obj.repr (new postLoadPlatformImage (Obj.obj arguments)))
 

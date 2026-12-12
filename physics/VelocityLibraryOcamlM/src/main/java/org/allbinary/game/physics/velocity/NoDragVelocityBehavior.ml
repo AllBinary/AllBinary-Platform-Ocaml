@@ -31,6 +31,7 @@ class noDragVelocityBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.velocity.NoDragVelocityBehavior"
   end
 let () = java_register_constructor "NoDragVelocityBehavior" (fun arguments -> Obj.repr (new noDragVelocityBehavior (Obj.obj arguments)))
 

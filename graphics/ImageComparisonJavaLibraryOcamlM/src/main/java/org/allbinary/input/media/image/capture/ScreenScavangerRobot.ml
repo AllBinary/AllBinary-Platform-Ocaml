@@ -43,7 +43,7 @@ class screenScavangerRobot () =
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getScreenAsBufferedImages"));
         let dimScreenSize : Obj.t ref = ref ((Obj.repr ((Toolkit.getDefaultToolkit ())#getScreenSize ()))) in ();
         let rectScreenSize : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "Rectangle" (Obj.repr ((Obj.magic !dimScreenSize))))))) in ();
-        let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
+        let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get_j0 ()))) in ();
         let bufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make (1) (Obj.magic 0)))) in ();
         let index : int ref = ref (0) in ();
         let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref (((Obj.magic ((Obj.magic (!robotHashtable))#get ("Java Robot"))) :> InputRobotInterface.inputRobotInterface)) in ();
@@ -59,6 +59,7 @@ class screenScavangerRobot () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.ScreenScavangerRobot"
   end [@@warning "-20"]
 let () = java_register_constructor "ScreenScavangerRobot" (fun arguments -> Obj.repr (new screenScavangerRobot (Obj.obj arguments)))
 

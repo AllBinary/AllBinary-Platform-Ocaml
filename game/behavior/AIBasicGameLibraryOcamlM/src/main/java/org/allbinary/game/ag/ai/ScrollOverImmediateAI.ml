@@ -57,6 +57,7 @@ class scrollOverImmediateAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinary
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ScrollOverImmediateAI"
   end
 let () = java_register_constructor "ScrollOverImmediateAI" (fun arguments -> Obj.repr (new scrollOverImmediateAI (Obj.obj arguments)))
 

@@ -144,6 +144,7 @@ class guiLog () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.GuiLog"
   end [@@warning "-20"]
 let () = java_register_constructor "GuiLog" (fun arguments -> Obj.repr (new guiLog (Obj.obj arguments)))
 

@@ -42,6 +42,7 @@ class processor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.Processor"
   end
 let () = java_register_constructor "Processor" (fun arguments -> Obj.repr (new processor (Obj.obj arguments)))
 

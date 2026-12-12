@@ -41,6 +41,7 @@ class basicFileFilterUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.filter.BasicFileFilterUtil"
   end
 let () = java_register_constructor "BasicFileFilterUtil" (fun arguments -> Obj.repr (new basicFileFilterUtil (Obj.obj arguments)))
 

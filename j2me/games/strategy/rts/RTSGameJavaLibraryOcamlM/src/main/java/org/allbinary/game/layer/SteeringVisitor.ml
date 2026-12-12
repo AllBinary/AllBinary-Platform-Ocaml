@@ -39,6 +39,7 @@ class steeringVisitor () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SteeringVisitor"
   end
 let () = java_register_constructor "SteeringVisitor" (fun arguments -> Obj.repr (new steeringVisitor (Obj.obj arguments)))
 

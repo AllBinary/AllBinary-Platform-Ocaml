@@ -106,9 +106,9 @@ class formInputProcessor (allBinaryGameCanvas_arg) =
         inputFactory <- ((InputFactory.getInstance ()) :> InputFactory.inputFactory);
         platformKeyFactory <- (Obj.repr (Obj.magic (java_call_static "PlatformKeyFactory.getInstance" (Obj.repr ()))));
         ();
-        ();
         allBinaryGameCanvas <- Obj.repr (allBinaryGameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.FormInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "FormInputProcessor" (fun arguments -> Obj.repr (new formInputProcessor (Obj.obj arguments)))
 

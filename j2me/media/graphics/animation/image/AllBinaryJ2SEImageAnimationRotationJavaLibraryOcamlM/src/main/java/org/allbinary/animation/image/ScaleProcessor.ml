@@ -60,6 +60,7 @@ class scaleProcessor () =
         imageScaleUtil <- (Obj.repr (Obj.magic (java_call_static "ImageScaleUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ScaleProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ScaleProcessor" (fun arguments -> Obj.repr (new scaleProcessor (Obj.obj arguments)))
 

@@ -47,6 +47,7 @@ class webappClassLoaderInfo () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.WebappClassLoaderInfo"
   end
 let () = java_register_constructor "WebappClassLoaderInfo" (fun arguments -> Obj.repr (new webappClassLoaderInfo (Obj.obj arguments)))
 

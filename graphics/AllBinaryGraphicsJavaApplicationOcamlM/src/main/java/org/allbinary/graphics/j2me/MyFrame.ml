@@ -776,7 +776,7 @@ class myFrame () =
         (try
             ignore ((Obj.magic logUtil)#putF (("Reading: " ^ java_string_of (Obj.repr (files))), (Obj.magic self), "onFiles"));
             for index = 0 to (Array.length files) - 1 do
-                let document : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#createDocument (files.(index))))) in ();
+                let document : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#createDocument_j1 (files.(index))))) in ();
                 let workAreaJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "WorkAreaJPanel" (Obj.repr ((new WorkAreaDom.workAreaDom ((Obj.magic !document))), (self#getSize ()))))))) in ();
                 ignore ((Obj.magic (!workAreaJPanel))#setLayout ((new GridLayout.gridLayout (1, 1))));
                 (self#add ((Obj.magic (Obj.magic !workAreaJPanel))))
@@ -921,54 +921,6 @@ class myFrame () =
         sAVEEXTENSION <- ".gxml";
         jAVAEXTENSION <- ".javax";
         ();
-        ();
-        animateJButton <- (Obj.repr (Obj.magic 0));
-        autoDamageJMenuItem <- (Obj.repr (Obj.magic 0));
-        autoExplodeJMenuItem <- (Obj.repr (Obj.magic 0));
-        autoGrowJMenuItem <- (Obj.repr (Obj.magic 0));
-        autoRotateGenerationJMenuItem <- (Obj.repr (Obj.magic 0));
-        autoSheildMenuItem <- (Obj.repr (Obj.magic 0));
-        autoShrinkJMenuItem <- (Obj.repr (Obj.magic 0));
-        centerJMenuItem <- (Obj.repr (Obj.magic 0));
-        copyJMenuItem1 <- (Obj.repr (Obj.magic 0));
-        exitJMenuItem <- (Obj.repr (Obj.magic 0));
-        explodeAllJMenuItem <- (Obj.repr (Obj.magic 0));
-        exportJMenuItem1 <- (Obj.repr (Obj.magic 0));
-        fileJMenu <- (Obj.repr (Obj.magic 0));
-        frameJMenu <- (Obj.repr (Obj.magic 0));
-        generateJMenu <- (Obj.repr (Obj.magic 0));
-        insertAfterJMenuItem <- (Obj.repr (Obj.magic 0));
-        insertBeforeJMenuItem <- (Obj.repr (Obj.magic 0));
-        jButton1 <- (Obj.repr (Obj.magic 0));
-        jButton2 <- (Obj.repr (Obj.magic 0));
-        jButton3 <- (Obj.repr (Obj.magic 0));
-        jButton4 <- (Obj.repr (Obj.magic 0));
-        jButton41 <- (Obj.repr (Obj.magic 0));
-        jButton5 <- (Obj.repr (Obj.magic 0));
-        jMenu1 <- (Obj.repr (Obj.magic 0));
-        jMenuItem1 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jTabbedPane <- (Obj.repr (Obj.magic 0));
-        jToolBar1 <- (Obj.repr (Obj.magic 0));
-        mainJPanel <- (Obj.repr (Obj.magic 0));
-        menuJMenuBar <- (Obj.repr (Obj.magic 0));
-        newJMenuItem <- (Obj.repr (Obj.magic 0));
-        nextFrameJMenuItem <- (Obj.repr (Obj.magic 0));
-        objectJMenu <- (Obj.repr (Obj.magic 0));
-        openJButton <- (Obj.repr (Obj.magic 0));
-        openJMenuItem <- (Obj.repr (Obj.magic 0));
-        playJButton <- (Obj.repr (Obj.magic 0));
-        previousFrameJMenuItem <- (Obj.repr (Obj.magic 0));
-        removeJMenuItem <- (Obj.repr (Obj.magic 0));
-        saveAsJMenuItem <- (Obj.repr (Obj.magic 0));
-        saveJButton <- (Obj.repr (Obj.magic 0));
-        saveJMenuItem <- (Obj.repr (Obj.magic 0));
-        statusJPanel <- (Obj.repr (Obj.magic 0));
-        stopJjButton <- (Obj.repr (Obj.magic 0));
-        viewJMenu <- (Obj.repr (Obj.magic 0));
-        zoomInJMenuItem <- (Obj.repr (Obj.magic 0));
-        zoomOutJMenuItem <- (Obj.repr (Obj.magic 0));
-        ();
         (self#initComponents ());
         ignore (self#setSize ((new Dimension.dimension (550, 400))));
         ignore ((Obj.magic mainJPanel)#setSize ((new Dimension.dimension (550, 400))));
@@ -977,6 +929,7 @@ class myFrame () =
         ignore (fileJDialog#addFinishedListener ((Obj.magic self)));
         rotateJDialog <- (new RotateJDialog.rotateJDialog ((Obj.magic self), false))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.MyFrame"
   end [@@warning "-20"]
 let () = java_register_constructor "MyFrame" (fun arguments -> Obj.repr (new myFrame (Obj.obj arguments)))
 

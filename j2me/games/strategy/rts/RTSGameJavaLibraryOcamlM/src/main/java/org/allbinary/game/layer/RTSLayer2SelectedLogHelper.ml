@@ -115,6 +115,7 @@ class rTSLayer2SelectedLogHelper () =
         bUILDING_CHASE <- "buildingChase";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayer2SelectedLogHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayer2SelectedLogHelper" (fun arguments -> Obj.repr (new rTSLayer2SelectedLogHelper (Obj.obj arguments)))
 

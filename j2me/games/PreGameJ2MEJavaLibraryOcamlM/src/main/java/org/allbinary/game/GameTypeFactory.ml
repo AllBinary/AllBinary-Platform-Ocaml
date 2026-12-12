@@ -51,6 +51,7 @@ class gameTypeFactory () =
         bOT <- ((new GameType.gameType ("Artificial Player")) :> GameType.gameType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameTypeFactory"
   end
 let () = java_register_constructor "GameTypeFactory" (fun arguments -> Obj.repr (new gameTypeFactory (Obj.obj arguments)))
 

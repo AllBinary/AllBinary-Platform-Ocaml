@@ -100,6 +100,7 @@ class orderedObjectArrayPermutationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil"
   end
 let () = java_register_constructor "OrderedObjectArrayPermutationUtil" (fun arguments -> Obj.repr (new orderedObjectArrayPermutationUtil (Obj.obj arguments)))
 

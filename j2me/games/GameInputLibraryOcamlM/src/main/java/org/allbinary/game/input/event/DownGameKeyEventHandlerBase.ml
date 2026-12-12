@@ -126,6 +126,7 @@ class downGameKeyEventHandlerBase () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.DownGameKeyEventHandlerBase"
   end
 let () = java_register_constructor "DownGameKeyEventHandlerBase" (fun arguments -> Obj.repr (new downGameKeyEventHandlerBase (Obj.obj arguments)))
 

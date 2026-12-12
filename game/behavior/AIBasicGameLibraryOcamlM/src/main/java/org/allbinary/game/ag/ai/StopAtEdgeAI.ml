@@ -66,6 +66,7 @@ class stopAtEdgeAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.StopAtEdgeAI"
   end
 let () = java_register_constructor "StopAtEdgeAI" (fun arguments -> Obj.repr (new stopAtEdgeAI (Obj.obj arguments)))
 

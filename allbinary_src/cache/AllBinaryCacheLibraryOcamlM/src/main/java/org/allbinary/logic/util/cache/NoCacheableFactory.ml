@@ -32,6 +32,7 @@ class noCacheableFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.NoCacheableFactory"
   end
 let () = java_register_constructor "NoCacheableFactory" (fun arguments -> Obj.repr (new noCacheableFactory (Obj.obj arguments)))
 

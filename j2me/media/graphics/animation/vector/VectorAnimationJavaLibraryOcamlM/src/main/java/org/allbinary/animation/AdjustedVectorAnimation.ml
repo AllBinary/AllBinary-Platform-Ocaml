@@ -41,12 +41,11 @@ class adjustedVectorAnimation ((currentPoints_arg : int array array array), (bas
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.AdjustedVectorAnimation"
   end
 let () = java_register_constructor "AdjustedVectorAnimation" (fun arguments -> Obj.repr (new adjustedVectorAnimation (Obj.obj arguments)))
 

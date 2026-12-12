@@ -106,6 +106,7 @@ class adminConfigurationHelper ((_hashMap : java_hash_map), _pageContext) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AdminConfigurationHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "AdminConfigurationHelper" (fun arguments -> Obj.repr (new adminConfigurationHelper (Obj.obj arguments)))
 

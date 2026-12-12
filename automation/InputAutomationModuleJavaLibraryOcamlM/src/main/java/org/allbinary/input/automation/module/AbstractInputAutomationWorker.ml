@@ -194,16 +194,10 @@ class abstractInputAutomationWorker ((_inputAutomationActionInterface_arg : Inpu
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        index <- 0;
-        running <- false;
-        inputAutomationActionInterface <- ((Obj.magic 0) :> InputAutomationActionInterface.inputAutomationActionInterface);
-        captureWorkerInterface <- ((Obj.magic 0) :> CaptureWorkerInterface.captureWorkerInterface);
-        imageComparisonWorker <- ((Obj.magic 0) :> ImageComparisonWorker.imageComparisonWorker);
-        motionRectanglesWorker <- ((Obj.magic 0) :> MotionRectanglesWorker.motionRectanglesWorker);
-        captureThread <- ((Obj.magic 0) :> java_thread);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.AbstractInputAutomationWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "AbstractInputAutomationWorker" (fun arguments -> Obj.repr (new abstractInputAutomationWorker (Obj.obj arguments)))
 

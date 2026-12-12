@@ -310,6 +310,7 @@ class logConfigTypeFactory () =
         ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("FreeBlisket", (Obj.magic self), (CommonStrings.getInstance ())#cONSTRUCTOR))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LogConfigTypeFactory" (fun arguments -> Obj.repr (new logConfigTypeFactory (Obj.obj arguments)))
 

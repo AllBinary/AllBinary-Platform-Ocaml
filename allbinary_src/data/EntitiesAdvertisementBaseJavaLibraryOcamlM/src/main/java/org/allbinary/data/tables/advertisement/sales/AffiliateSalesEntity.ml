@@ -102,6 +102,7 @@ class affiliateSalesEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "AffiliateSalesEntity" (fun arguments -> Obj.repr (new affiliateSalesEntity (Obj.obj arguments)))
 

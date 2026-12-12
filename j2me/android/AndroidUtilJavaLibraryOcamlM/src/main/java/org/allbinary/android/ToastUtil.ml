@@ -33,6 +33,7 @@ class toastUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.ToastUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ToastUtil" (fun arguments -> Obj.repr (new toastUtil (Obj.obj arguments)))
 

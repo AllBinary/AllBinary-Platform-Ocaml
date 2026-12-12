@@ -36,6 +36,7 @@ class baseImageLoadingProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.BaseImageLoadingProcessor"
   end
 let () = java_register_constructor "BaseImageLoadingProcessor" (fun arguments -> Obj.repr (new baseImageLoadingProcessor (Obj.obj arguments)))
 

@@ -63,11 +63,10 @@ class shaderManager ((gL_VERTEX_SHADER_arg : int), (gL_FRAGMENT_SHADER_arg : int
         lOAD_SHADER <- "loadShader";
         __VERSION__ <- "__VERSION__";
         ();
-        ();
-        ();
         gL_VERTEX_SHADER <- gL_VERTEX_SHADER_arg;
         gL_FRAGMENT_SHADER <- gL_FRAGMENT_SHADER_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderManager"
   end
 let () = java_register_constructor "ShaderManager" (fun arguments -> Obj.repr (new shaderManager (Obj.obj arguments)))
 

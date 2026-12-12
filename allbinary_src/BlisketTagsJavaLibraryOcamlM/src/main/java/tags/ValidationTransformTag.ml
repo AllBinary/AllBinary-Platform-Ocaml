@@ -157,12 +157,11 @@ class validationTransformTag () =
       begin
         ignore (TransformTag.jinit_transformTag_1 (Obj.repr self) (Obj.magic ((new ValidatedViewHelperFactory.validatedViewHelperFactory ()))));
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        xslFile <- "";
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         logic <- true
       end
+    method jvmBinaryClassName () = "tags.ValidationTransformTag"
   end [@@warning "-20"]
 let () = java_register_constructor "ValidationTransformTag" (fun arguments -> Obj.repr (new validationTransformTag (Obj.obj arguments)))
 

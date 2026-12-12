@@ -48,6 +48,7 @@ class advancedRTSGameLayerPositionFinder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.AdvancedRTSGameLayerPositionFinder"
   end
 let () = java_register_constructor "AdvancedRTSGameLayerPositionFinder" (fun arguments -> Obj.repr (new advancedRTSGameLayerPositionFinder (Obj.obj arguments)))
 

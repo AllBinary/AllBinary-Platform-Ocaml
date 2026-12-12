@@ -190,13 +190,13 @@ class waypointBehaviorBase () =
 
     initializer
       begin
-        ();
         waypointOverridesAttacking <- true;
         waypoint <- (Obj.repr (Obj.magic (java_call_static "WaypointBase.get_nULL_WAYPOINT_BASE" (Obj.repr ()))));
         steeringVisitorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         ownedWaypointList <- ((new BasicArrayListS.basicArrayListS (1)) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.WaypointBehaviorBase"
   end [@@warning "-20"]
 let () = java_register_constructor "WaypointBehaviorBase" (fun arguments -> Obj.repr (new waypointBehaviorBase (Obj.obj arguments)))
 

@@ -38,6 +38,7 @@ class openGLESGL11ExtImageFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESGL11ExtImageFactory"
   end
 let () = java_register_constructor "OpenGLESGL11ExtImageFactory" (fun arguments -> Obj.repr (new openGLESGL11ExtImageFactory (Obj.obj arguments)))
 

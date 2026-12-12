@@ -666,41 +666,18 @@ class inputAutomationJFrame () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         inputAutomationModuleConfigurations <- ((new InputAutomationModuleConfigurations.inputAutomationModuleConfigurations ()) :> InputAutomationModuleConfigurations.inputAutomationModuleConfigurations);
-        inputAutomationModuleFactory <- ((Obj.magic 0) :> InputAutomationModuleFactoryFactory.inputAutomationModuleFactoryFactory);
-        inputAutomationModuleInterface <- ((Obj.magic 0) :> InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface);
-        runnableInterface <- ((Obj.magic 0) :> RunnableInterface.runnableInterface);
-        thread <- ((Obj.magic 0) :> java_thread);
-        ();
         uri <- ((new java_uri ("http://geocities.com/allbinary/")) :> java_uri);
-        aboutJMenuItem <- (Obj.repr (Obj.magic 0));
-        automationModuleConfigurationJPanel <- (Obj.repr (Obj.magic 0));
-        gameRobotJTabbedPane <- (Obj.repr (Obj.magic 0));
-        helpJMenuItem <- (Obj.repr (Obj.magic 0));
-        inputAutomationModuleJList <- (Obj.repr (Obj.magic 0));
-        inputAutomationModuleJPanel <- (Obj.repr (Obj.magic 0));
-        jScrollPane1 <- (Obj.repr (Obj.magic 0));
-        mainJMenuBar <- (Obj.repr (Obj.magic 0));
-        modulesJMenuItem <- (Obj.repr (Obj.magic 0));
-        noModuleSelectedJDialog <- (Obj.repr (Obj.magic 0));
-        noModuleSelectedJLabel <- (Obj.repr (Obj.magic 0));
-        optionsJMenu <- (Obj.repr (Obj.magic 0));
-        processingJMenu <- (Obj.repr (Obj.magic 0));
-        startJMenuItem <- (Obj.repr (Obj.magic 0));
-        stopJMenuItem <- (Obj.repr (Obj.magic 0));
-        stopOnFocusJCheckBoxMenuItem <- (Obj.repr (Obj.magic 0));
-        subscriptionJMenuItem <- (Obj.repr (Obj.magic 0));
-        toolsJMenu <- (Obj.repr (Obj.magic 0));
-        updatesJMenuItem <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ());
         let url : java_uri ref = ref ((((java_get_class (Obj.repr self))#getResource ("/help/Help.hs")) :> java_uri)) in ();
         ignore ((Obj.magic logUtil)#putF (("URL: " ^ java_string_of (Obj.repr (!url))), (Obj.magic self), commonStrings#cONSTRUCTOR));
-        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet (!url)));
+        helpSet <- Obj.repr (((JavaHelpUtil.getInstance ())#getHelpSet_j1_URL (!url)));
         url := ((java_get_class (Obj.repr self))#getResource ("/resources/allbinaryicon8bit.jpg"));
         let imageIcon : Obj.t ref = ref ((Obj.repr (new ImageIcon.imageIcon (!url)))) in ();
         ignore (self#setIconImage (((Obj.magic (!imageIcon))#getImage ())));
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.InputAutomationJFrame"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationJFrame" (fun arguments -> Obj.repr (new inputAutomationJFrame (Obj.obj arguments)))
 

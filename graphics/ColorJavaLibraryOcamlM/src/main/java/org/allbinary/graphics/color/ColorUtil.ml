@@ -55,6 +55,7 @@ class colorUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorUtil"
   end
 let () = java_register_constructor "ColorUtil" (fun arguments -> Obj.repr (new colorUtil (Obj.obj arguments)))
 

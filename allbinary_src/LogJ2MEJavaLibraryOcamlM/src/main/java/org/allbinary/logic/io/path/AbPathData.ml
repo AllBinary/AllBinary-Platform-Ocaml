@@ -47,6 +47,7 @@ class abPathData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.path.AbPathData"
   end
 let () = java_register_constructor "AbPathData" (fun arguments -> Obj.repr (new abPathData (Obj.obj arguments)))
 

@@ -16,6 +16,7 @@ class openGLESNullGraphicsFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.device.OpenGLESNullGraphicsFactory"
   end
 let () = java_register_constructor "OpenGLESNullGraphicsFactory" (fun arguments -> Obj.repr (new openGLESNullGraphicsFactory (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class echoResponseTypeOneData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeOneData"
   end
 let () = java_register_constructor "EchoResponseTypeOneData" (fun arguments -> Obj.repr (new echoResponseTypeOneData (Obj.obj arguments)))
 

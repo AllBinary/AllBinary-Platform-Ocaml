@@ -88,12 +88,6 @@ class raceTrackGeographicMapCellPositionFactoryInitVisitor (jcaptured : (string 
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         pathFindingInfoFactory <- Obj.repr (pathFindingInfoFactory_arg);
         geographicMapInterface <- geographicMapInterface_arg;
         pathFindingInfo <- pathFindingInfo_arg;
@@ -102,6 +96,7 @@ class raceTrackGeographicMapCellPositionFactoryInitVisitor (jcaptured : (string 
         startLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
         finishLineId <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellPositionFactoryInitVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "RaceTrackGeographicMapCellPositionFactoryInitVisitor" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellPositionFactoryInitVisitor [] (Obj.obj arguments)))
 

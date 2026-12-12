@@ -50,6 +50,7 @@ class weblisketSessionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.session.WeblisketSessionData"
   end
 let () = java_register_constructor "WeblisketSessionData" (fun arguments -> Obj.repr (new weblisketSessionData (Obj.obj arguments)))
 

@@ -156,6 +156,7 @@ class rootCategoryPropertiesAbstract () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.root.RootCategoryPropertiesAbstract"
   end
 let () = java_register_constructor "RootCategoryPropertiesAbstract" (fun arguments -> Obj.repr (new rootCategoryPropertiesAbstract (Obj.obj arguments)))
 

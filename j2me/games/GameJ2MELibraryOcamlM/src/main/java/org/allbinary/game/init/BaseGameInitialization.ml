@@ -194,19 +194,15 @@ class baseGameInitialization ((resourceInitializationArray_arg : ResourceInitial
 
     initializer
       begin
-        ();
-        ();
-        initialized <- false;
         eARLY_RESOURCES <- 0;
         gAME_RESOURCES <- 1;
         eARLY_CHANGABLE_RESOURCES <- 2;
         gAME_CHANGABLE_RESOURCES <- 3;
-        gameInitialized <- false;
-        allLoaded <- false;
         ();
         resourceInitializationArray <- resourceInitializationArray_arg;
         portion <- portion_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.init.BaseGameInitialization"
   end
 let () = java_register_constructor "BaseGameInitialization" (fun arguments -> Obj.repr (new baseGameInitialization (Obj.obj arguments)))
 

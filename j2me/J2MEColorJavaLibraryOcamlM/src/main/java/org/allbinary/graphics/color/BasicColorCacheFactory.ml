@@ -36,7 +36,7 @@ class basicColorCacheFactory () =
     method add : 'any1. 'any1 -> unit = fun (basicDefaultColor) ->
         let basicDefaultColor = Obj.repr basicDefaultColor in
         begin
-        ignore ((Obj.magic hashtable)#put ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic basicDefaultColor)#intValue ()))))), (Obj.magic basicDefaultColor)))
+        ignore ((Obj.magic hashtable)#put (((Obj.magic basicDefaultColor)#intValue ()), (Obj.magic basicDefaultColor)))
         end [@@warning "-20"]
     
 
@@ -56,6 +56,7 @@ class basicColorCacheFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorCacheFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicColorCacheFactory" (fun arguments -> Obj.repr (new basicColorCacheFactory (Obj.obj arguments)))
 

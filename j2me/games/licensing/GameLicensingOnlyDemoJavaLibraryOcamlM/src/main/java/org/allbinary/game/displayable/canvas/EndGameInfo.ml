@@ -85,6 +85,7 @@ class endGameInfo () =
         winStr <- gameOverStr;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.EndGameInfo"
   end
 let () = java_register_constructor "EndGameInfo" (fun arguments -> Obj.repr (new endGameInfo (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class quoteRequestData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.quoterequest.QuoteRequestData"
   end
 let () = java_register_constructor "QuoteRequestData" (fun arguments -> Obj.repr (new quoteRequestData (Obj.obj arguments)))
 

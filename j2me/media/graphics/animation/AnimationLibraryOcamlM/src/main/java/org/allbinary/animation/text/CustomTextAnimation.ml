@@ -109,16 +109,14 @@ class customTextAnimation ((text : string), (fontSize_arg : int), (animationBeha
     initializer
       begin
         fontDebugFactory <- (Obj.repr (Obj.magic (java_call_static "FontDebugFactory.getInstance" (Obj.repr ()))));
-        ();
-        ();
         lastText <- (StringUtil.getInstance ())#iNIT_STRING;
         hasChanged <- true;
-        textWidth <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         fontSize <- fontSize_arg;
         font <- Obj.repr ((Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), fontSize_arg)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.CustomTextAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomTextAnimation" (fun arguments -> Obj.repr (new customTextAnimation (Obj.obj arguments)))
 

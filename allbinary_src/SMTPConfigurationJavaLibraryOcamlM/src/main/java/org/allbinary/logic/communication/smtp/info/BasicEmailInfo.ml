@@ -89,9 +89,6 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        emailServerConfigurationInterface <- ((Obj.magic 0) :> EmailServerConfigurationInterface.emailServerConfigurationInterface);
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
@@ -99,6 +96,7 @@ class basicEmailInfo ((subject_arg : string), (textBody_arg : string)) =
         subject <- subject_arg;
         textBody <- textBody_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.info.BasicEmailInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicEmailInfo" (fun arguments -> Obj.repr (new basicEmailInfo (Obj.obj arguments)))
 

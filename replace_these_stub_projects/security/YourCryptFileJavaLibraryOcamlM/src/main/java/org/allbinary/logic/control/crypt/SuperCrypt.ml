@@ -30,6 +30,7 @@ class superCrypt ((_key : int)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.crypt.SuperCrypt"
   end
 let () = java_register_constructor "SuperCrypt" (fun arguments -> Obj.repr (new superCrypt (Obj.obj arguments)))
 

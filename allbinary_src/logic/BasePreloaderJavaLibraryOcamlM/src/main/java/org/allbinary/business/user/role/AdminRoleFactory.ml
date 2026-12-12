@@ -179,6 +179,7 @@ class adminRoleFactory () =
         ignore (webManagementRoles#add ((!basicUserRoleFactory)#wORKFLOWEDITOR));
         ignore (webManagementRoles#add ((!basicUserRoleFactory)#vIEWEDITOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.AdminRoleFactory"
   end
 let () = java_register_constructor "AdminRoleFactory" (fun arguments -> Obj.repr (new adminRoleFactory (Obj.obj arguments)))
 

@@ -194,7 +194,6 @@ class raceTrackData ((id_arg : int), (cellWidth_arg : int), (cellHeight_arg : in
         nO_OVER_PASSES_ARRAY <- (Array.make (0) (Obj.magic 0));
         overPassGeographicMapCellPositionArray <- nO_OVER_PASSES_ARRAY;
         ();
-        ();
         id <- id_arg;
         cellWidth <- cellWidth_arg;
         cellHeight <- cellHeight_arg;
@@ -203,6 +202,7 @@ class raceTrackData ((id_arg : int), (cellWidth_arg : int), (cellHeight_arg : in
         mapArray <- mapArray_arg;
         cellTypeIdToGeographicMapCellTypeArray <- cellTypeIdToGeographicMapCellTypeArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData"
   end [@@warning "-20"]
 let () = java_register_constructor "RaceTrackData" (fun arguments -> Obj.repr (new raceTrackData (Obj.obj arguments)))
 

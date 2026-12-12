@@ -45,6 +45,7 @@ class transformInfoHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "taghelpers.transform.info.TransformInfoHelperFactory"
   end
 let () = java_register_constructor "TransformInfoHelperFactory" (fun arguments -> Obj.repr (new transformInfoHelperFactory (Obj.obj arguments)))
 

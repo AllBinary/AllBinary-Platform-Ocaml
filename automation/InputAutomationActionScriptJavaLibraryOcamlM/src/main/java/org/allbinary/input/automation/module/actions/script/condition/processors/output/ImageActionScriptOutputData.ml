@@ -51,6 +51,7 @@ class imageActionScriptOutputData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData"
   end
 let () = java_register_constructor "ImageActionScriptOutputData" (fun arguments -> Obj.repr (new imageActionScriptOutputData (Obj.obj arguments)))
 

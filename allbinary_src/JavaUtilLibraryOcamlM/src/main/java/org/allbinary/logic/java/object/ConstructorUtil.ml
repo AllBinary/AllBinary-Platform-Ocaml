@@ -55,6 +55,7 @@ class constructorUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.ConstructorUtil"
   end
 let () = java_register_constructor "ConstructorUtil" (fun arguments -> Obj.repr (new constructorUtil (Obj.obj arguments)))
 

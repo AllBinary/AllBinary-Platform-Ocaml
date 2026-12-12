@@ -44,6 +44,7 @@ class topULayerBounds ((rectangle_arg : Rectangle.rectangle)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bounds.TopULayerBounds"
   end
 let () = java_register_constructor "TopULayerBounds" (fun arguments -> Obj.repr (new topULayerBounds (Obj.obj arguments)))
 

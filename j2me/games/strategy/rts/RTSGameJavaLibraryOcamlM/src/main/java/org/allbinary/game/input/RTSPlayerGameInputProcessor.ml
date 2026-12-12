@@ -29,9 +29,9 @@ class rTSPlayerGameInputProcessor (rtsPlayerGameInput_arg) =
     initializer
       begin
         ();
-        ();
         rtsPlayerGameInput <- Obj.repr (rtsPlayerGameInput_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSPlayerGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSPlayerGameInputProcessor" (fun arguments -> Obj.repr (new rTSPlayerGameInputProcessor (Obj.obj arguments)))
 

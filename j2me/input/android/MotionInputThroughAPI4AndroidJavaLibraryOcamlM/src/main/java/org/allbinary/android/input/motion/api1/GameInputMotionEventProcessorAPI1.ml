@@ -67,6 +67,7 @@ class gameInputMotionEventProcessorAPI1 () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1"
   end [@@warning "-20"]
 let () = java_register_constructor "GameInputMotionEventProcessorAPI1" (fun arguments -> Obj.repr (new gameInputMotionEventProcessorAPI1 (Obj.obj arguments)))
 

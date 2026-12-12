@@ -52,6 +52,7 @@ class preResourceImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.PreResourceImageUtil"
   end
 let () = java_register_constructor "PreResourceImageUtil" (fun arguments -> Obj.repr (new preResourceImageUtil (Obj.obj arguments)))
 

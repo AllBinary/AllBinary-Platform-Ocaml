@@ -29,9 +29,9 @@ class openGLBitmapConfig (bitmapConfig_arg) =
     initializer
       begin
         ();
-        ();
         bitmapConfig <- Obj.repr (bitmapConfig_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.OpenGLBitmapConfig"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLBitmapConfig" (fun arguments -> Obj.repr (new openGLBitmapConfig (Obj.obj arguments)))
 

@@ -75,6 +75,7 @@ class xmlValidationTransformTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.XmlValidationTransformTag"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlValidationTransformTag" (fun arguments -> Obj.repr (new xmlValidationTransformTag (Obj.obj arguments)))
 

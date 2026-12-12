@@ -62,10 +62,10 @@ class gameInitializedEvent ((anyType : Obj.t)) =
     initializer
       begin
         resourceLoadingLevel <- ((ResourceLoadingLevelFactory.getInstance ())#lEVEL :> ResourceLoadingLevel.resourceLoadingLevel);
-        level <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.GameInitializedEvent"
   end
 let () = java_register_constructor "GameInitializedEvent" (fun arguments -> Obj.repr (new gameInitializedEvent (Obj.obj arguments)))
 

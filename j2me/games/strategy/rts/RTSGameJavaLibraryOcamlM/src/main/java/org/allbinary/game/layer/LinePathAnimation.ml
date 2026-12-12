@@ -42,6 +42,7 @@ class linePathAnimation () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LinePathAnimation"
   end
 let () = java_register_constructor "LinePathAnimation" (fun arguments -> Obj.repr (new linePathAnimation (Obj.obj arguments)))
 

@@ -44,6 +44,7 @@ class basicGravityConstantVelocityMovement ((speedBasicDecimal_arg : BasicDecima
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.BasicGravityConstantVelocityMovement"
   end
 let () = java_register_constructor "BasicGravityConstantVelocityMovement" (fun arguments -> Obj.repr (new basicGravityConstantVelocityMovement (Obj.obj arguments)))
 

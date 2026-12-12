@@ -40,6 +40,7 @@ class errorData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.error.ErrorData"
   end
 let () = java_register_constructor "ErrorData" (fun arguments -> Obj.repr (new errorData (Obj.obj arguments)))
 

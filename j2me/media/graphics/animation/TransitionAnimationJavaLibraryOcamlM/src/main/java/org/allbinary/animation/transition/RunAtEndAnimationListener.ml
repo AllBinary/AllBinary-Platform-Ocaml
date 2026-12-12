@@ -46,9 +46,9 @@ class runAtEndAnimationListener ((runnable_arg : java_runnable)) =
     initializer
       begin
         ();
-        ();
         runnable <- runnable_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.transition.RunAtEndAnimationListener"
   end
 let () = java_register_constructor "RunAtEndAnimationListener" (fun arguments -> Obj.repr (new runAtEndAnimationListener (Obj.obj arguments)))
 

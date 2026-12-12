@@ -63,6 +63,7 @@ class domSearchHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.DomSearchHelper"
   end
 let () = java_register_constructor "DomSearchHelper" (fun arguments -> Obj.repr (new domSearchHelper (Obj.obj arguments)))
 

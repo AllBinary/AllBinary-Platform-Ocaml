@@ -91,6 +91,7 @@ class allBinaryMediaManager () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AllBinaryMediaManager"
   end
 let () = java_register_constructor "AllBinaryMediaManager" (fun arguments -> Obj.repr (new allBinaryMediaManager (Obj.obj arguments)))
 
@@ -143,12 +144,12 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
 
 and createPlayerFromInputStream : 'any1 'return. 'any1 * string -> 'return = fun (_stream, (_type_ : string)) ->
         begin
-        raise (Obj.magic ((Obj.obj (java_new "MediaException" (Obj.repr ("No Input Stream Player"))))) : exn)
+        raise (Obj.magic ((Obj.obj (java_new "MediaException:1" (Obj.repr ("No Input Stream Player"))))) : exn)
         end [@@warning "-20"]
 
 and playTone ((_frequency : int), (_time : int), (_volume : int)) : unit =
         begin
-        raise (Obj.magic ((Obj.obj (java_new "MediaException" (Obj.repr ("No Tone Player"))))) : exn)
+        raise (Obj.magic ((Obj.obj (java_new "MediaException:1" (Obj.repr ("No Tone Player"))))) : exn)
         end
 let () = java_register_static "AllBinaryMediaManager.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))

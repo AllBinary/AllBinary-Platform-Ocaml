@@ -163,6 +163,7 @@ class imageCache () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCache"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCache" (fun arguments -> Obj.repr (new imageCache (Obj.obj arguments)))
 

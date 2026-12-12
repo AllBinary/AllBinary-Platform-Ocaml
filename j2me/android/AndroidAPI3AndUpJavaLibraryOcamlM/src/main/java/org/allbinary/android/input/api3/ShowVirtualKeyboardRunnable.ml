@@ -57,9 +57,9 @@ class showVirtualKeyboardRunnable (activity_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         activity <- Obj.repr (activity_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.api3.ShowVirtualKeyboardRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "ShowVirtualKeyboardRunnable" (fun arguments -> Obj.repr (new showVirtualKeyboardRunnable (Obj.obj arguments)))
 

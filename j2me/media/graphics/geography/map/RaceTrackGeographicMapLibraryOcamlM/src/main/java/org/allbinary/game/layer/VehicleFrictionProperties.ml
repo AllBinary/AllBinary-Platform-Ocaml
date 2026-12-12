@@ -63,15 +63,12 @@ class vehicleFrictionProperties ((tireFriction : int), (brakeFriction : int), (a
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         tIRE_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - tireFriction);
         bRAKE_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - brakeFriction);
         aIR_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - airFriction);
         cRASH_FRICTION_NOMINATOR <- ((FrictionData.getFrictionDenominator ()) - crashFriction)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.VehicleFrictionProperties"
   end
 let () = java_register_constructor "VehicleFrictionProperties" (fun arguments -> Obj.repr (new vehicleFrictionProperties (Obj.obj arguments)))
 

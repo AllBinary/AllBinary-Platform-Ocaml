@@ -59,6 +59,7 @@ class noPlayer () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.NoPlayer"
   end
 let () = java_register_constructor "NoPlayer" (fun arguments -> Obj.repr (new noPlayer (Obj.obj arguments)))
 

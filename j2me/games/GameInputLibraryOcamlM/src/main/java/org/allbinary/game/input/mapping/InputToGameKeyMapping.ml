@@ -242,6 +242,7 @@ class inputToGameKeyMapping () =
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         (self#clear ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.InputToGameKeyMapping"
   end
 let () = java_register_constructor "InputToGameKeyMapping" (fun arguments -> Obj.repr (new inputToGameKeyMapping (Obj.obj arguments)))
 

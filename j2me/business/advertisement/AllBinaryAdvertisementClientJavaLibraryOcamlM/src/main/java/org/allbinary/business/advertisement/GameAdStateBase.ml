@@ -164,12 +164,11 @@ class gameAdStateBase ((adConfiguration : AdConfiguration.adConfiguration)) =
 
     initializer
       begin
-        ();
         advertisementsP <- ((new Advertisements.advertisements ()) :> Advertisements.advertisements);
-        okayToShowAdsP <- false;
         ();
         adConfigurationP <- adConfiguration
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.GameAdStateBase"
   end
 let () = java_register_constructor "GameAdStateBase" (fun arguments -> Obj.repr (new gameAdStateBase (Obj.obj arguments)))
 

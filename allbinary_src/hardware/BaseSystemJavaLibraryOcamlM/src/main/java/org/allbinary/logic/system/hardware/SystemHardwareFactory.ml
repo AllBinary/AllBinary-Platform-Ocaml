@@ -64,6 +64,7 @@ class systemHardwareFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.SystemHardwareFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "SystemHardwareFactory" (fun arguments -> Obj.repr (new systemHardwareFactory (Obj.obj arguments)))
 

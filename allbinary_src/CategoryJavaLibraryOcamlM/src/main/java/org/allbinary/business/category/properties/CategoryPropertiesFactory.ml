@@ -56,10 +56,10 @@ class categoryPropertiesFactory () =
         let jskip = !jskip_categoryPropertiesFactory in jskip_categoryPropertiesFactory := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.CategoryPropertiesFactory"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_categoryPropertiesFactory_1_String (jself : Obj.t) ((name : string)) : unit =

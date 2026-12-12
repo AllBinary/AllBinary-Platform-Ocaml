@@ -36,6 +36,7 @@ class gameKeyEventUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.GameKeyEventUtil"
   end
 let () = java_register_constructor "GameKeyEventUtil" (fun arguments -> Obj.repr (new gameKeyEventUtil (Obj.obj arguments)))
 

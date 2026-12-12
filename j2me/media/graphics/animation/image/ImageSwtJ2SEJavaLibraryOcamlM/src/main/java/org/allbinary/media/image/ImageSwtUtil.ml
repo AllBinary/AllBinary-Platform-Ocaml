@@ -33,6 +33,7 @@ class imageSwtUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageSwtUtil"
   end
 let () = java_register_constructor "ImageSwtUtil" (fun arguments -> Obj.repr (new imageSwtUtil (Obj.obj arguments)))
 

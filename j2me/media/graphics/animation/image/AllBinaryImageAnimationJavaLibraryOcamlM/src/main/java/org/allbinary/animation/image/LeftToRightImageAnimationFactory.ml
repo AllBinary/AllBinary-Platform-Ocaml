@@ -45,6 +45,7 @@ class leftToRightImageAnimationFactory (image_arg, (sequenceArray_arg : int arra
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.LeftToRightImageAnimationFactory"
   end
 let () = java_register_constructor "LeftToRightImageAnimationFactory" (fun arguments -> Obj.repr (new leftToRightImageAnimationFactory (Obj.obj arguments)))
 

@@ -47,6 +47,7 @@ class openGLESGraphicsCompositeFactory () =
         openGLESGraphicsFactory <- (Obj.repr (Obj.obj (java_new "OpenGLESGraphicsFactory" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.device.OpenGLESGraphicsCompositeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGraphicsCompositeFactory" (fun arguments -> Obj.repr (new openGLESGraphicsCompositeFactory (Obj.obj arguments)))
 

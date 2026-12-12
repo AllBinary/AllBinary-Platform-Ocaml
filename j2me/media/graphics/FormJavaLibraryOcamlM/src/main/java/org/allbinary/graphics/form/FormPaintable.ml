@@ -44,9 +44,9 @@ class formPaintable ((form_arg : PaintableForm.paintableForm)) =
     initializer
       begin
         ();
-        ();
         form <- form_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.FormPaintable"
   end
 let () = java_register_constructor "FormPaintable" (fun arguments -> Obj.repr (new formPaintable (Obj.obj arguments)))
 

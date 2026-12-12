@@ -96,11 +96,11 @@ class saveCapturedImageWorker () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        running <- false;
         capturedImageWorkerResultsEventVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.SaveCapturedImageWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "SaveCapturedImageWorker" (fun arguments -> Obj.repr (new saveCapturedImageWorker (Obj.obj arguments)))
 

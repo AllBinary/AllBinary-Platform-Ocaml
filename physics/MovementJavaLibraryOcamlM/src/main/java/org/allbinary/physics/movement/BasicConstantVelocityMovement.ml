@@ -106,13 +106,13 @@ class basicConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal),
 
     initializer
       begin
-        ();
         speedBasicDecimal <- ((BasicDecimal.get_zERO_BIGDECIMAL ()) :> BasicDecimal.basicDecimal);
         axisMathVectorUtil <- ((AxisMathVectorUtil.getInstance ()) :> AxisMathVectorUtil.axisMathVectorUtil);
         ();
         (self#setSpeedBasicDecimal (basicDecimal));
         velocityProperties <- velocityProperties_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.BasicConstantVelocityMovement"
   end
 let () = java_register_constructor "BasicConstantVelocityMovement" (fun arguments -> Obj.repr (new basicConstantVelocityMovement (Obj.obj arguments)))
 

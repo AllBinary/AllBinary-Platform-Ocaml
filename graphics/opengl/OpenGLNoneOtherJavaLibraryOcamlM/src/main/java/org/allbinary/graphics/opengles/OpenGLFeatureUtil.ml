@@ -38,6 +38,7 @@ class openGLFeatureUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLFeatureUtil"
   end
 let () = java_register_constructor "OpenGLFeatureUtil" (fun arguments -> Obj.repr (new openGLFeatureUtil (Obj.obj arguments)))
 

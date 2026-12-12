@@ -40,6 +40,7 @@ class disposalUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.DisposalUtil"
   end
 let () = java_register_constructor "DisposalUtil" (fun arguments -> Obj.repr (new disposalUtil (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class fileExtensionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.FileExtensionData"
   end
 let () = java_register_constructor "FileExtensionData" (fun arguments -> Obj.repr (new fileExtensionData (Obj.obj arguments)))
 

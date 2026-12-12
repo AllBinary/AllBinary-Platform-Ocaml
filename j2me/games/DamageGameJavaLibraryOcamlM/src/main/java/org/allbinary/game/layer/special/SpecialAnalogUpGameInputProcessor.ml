@@ -35,6 +35,7 @@ class specialAnalogUpGameInputProcessor ((collidableDestroyableDamageableLayer_a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialAnalogUpGameInputProcessor"
   end
 let () = java_register_constructor "SpecialAnalogUpGameInputProcessor" (fun arguments -> Obj.repr (new specialAnalogUpGameInputProcessor (Obj.obj arguments)))
 

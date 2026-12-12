@@ -88,16 +88,15 @@ class timeHudWidget ((location_arg : int), (direction_arg : int), (bufferZone_ar
       begin
         tIME_STRING <- "Time ";
         tIME_CHAR_ARRAY <- [| 'T'; 'i'; 'm'; 'e'; ' ' |];
-        offset <- 0;
         string <- (PrimitiveLongSingleton.getInstance ())#zERO;
         totalDigits <- 1;
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         timer <- timer_arg;
         (self#set ());
         (self#set_updateMaxHeight) (14)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.time.TimeHudWidget"
   end
 let () = java_register_constructor "TimeHudWidget" (fun arguments -> Obj.repr (new timeHudWidget (Obj.obj arguments)))
 

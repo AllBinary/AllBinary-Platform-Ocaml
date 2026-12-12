@@ -79,11 +79,10 @@ class lapInfo ((totalLaps_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
         totalLaps <- totalLaps_arg;
         numberOfLaps <- 1
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.LapInfo"
   end
 let () = java_register_constructor "LapInfo" (fun arguments -> Obj.repr (new lapInfo (Obj.obj arguments)))
 

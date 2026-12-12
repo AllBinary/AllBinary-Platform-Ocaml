@@ -82,6 +82,7 @@ class editCssStyleValidation () =
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.EditCssStyleValidation"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_editCssStyleValidation_1_Document (jself : Obj.t) (document) : unit =

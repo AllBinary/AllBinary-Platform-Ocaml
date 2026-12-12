@@ -138,11 +138,10 @@ class xmlDocumentHelper () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         iNDENT_NUMBER <- "indent-number";
-        indent <- 0;
-        ignoreDeclaration <- false;
         ();
         (self#init (4, true))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.document.XmlDocumentHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlDocumentHelper" (fun arguments -> Obj.repr (new xmlDocumentHelper (Obj.obj arguments)))
 

@@ -47,6 +47,7 @@ class noPlayerGameInput () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.NoPlayerGameInput"
   end
 let () = java_register_constructor "NoPlayerGameInput" (fun arguments -> Obj.repr (new noPlayerGameInput (Obj.obj arguments)))
 

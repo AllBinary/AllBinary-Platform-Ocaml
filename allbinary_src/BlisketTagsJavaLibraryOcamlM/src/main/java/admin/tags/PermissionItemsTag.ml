@@ -30,6 +30,7 @@ class permissionItemsTag () =
         ignore (self#setTagHelperFactory ((new PermissionItemsHelperFactory.permissionItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new PermissionItemsRequestHelperFactory.permissionItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.PermissionItemsTag"
   end
 let () = java_register_constructor "PermissionItemsTag" (fun arguments -> Obj.repr (new permissionItemsTag (Obj.obj arguments)))
 

@@ -53,6 +53,7 @@ class artificialIntelligenceLayerProcessor () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ai.ArtificialIntelligenceLayerProcessor"
   end
 let () = java_register_constructor "ArtificialIntelligenceLayerProcessor" (fun arguments -> Obj.repr (new artificialIntelligenceLayerProcessor (Obj.obj arguments)))
 

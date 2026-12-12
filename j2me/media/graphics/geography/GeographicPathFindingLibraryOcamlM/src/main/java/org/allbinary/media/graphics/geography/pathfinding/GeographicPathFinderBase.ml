@@ -48,6 +48,7 @@ class geographicPathFinderBase () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase"
   end
 let () = java_register_constructor "GeographicPathFinderBase" (fun arguments -> Obj.repr (new geographicPathFinderBase (Obj.obj arguments)))
 

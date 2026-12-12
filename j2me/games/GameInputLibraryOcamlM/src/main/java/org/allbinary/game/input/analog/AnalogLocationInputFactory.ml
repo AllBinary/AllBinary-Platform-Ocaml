@@ -49,6 +49,7 @@ class analogLocationInputFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.analog.AnalogLocationInputFactory"
   end
 let () = java_register_constructor "AnalogLocationInputFactory" (fun arguments -> Obj.repr (new analogLocationInputFactory (Obj.obj arguments)))
 

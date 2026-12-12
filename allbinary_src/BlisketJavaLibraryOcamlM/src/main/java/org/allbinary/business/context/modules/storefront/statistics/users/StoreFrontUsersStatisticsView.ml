@@ -42,9 +42,9 @@ class storeFrontUsersStatisticsView ((storeFrontUsersStatisticsInterface_arg : S
     initializer
       begin
         ();
-        ();
         storeFrontUsersStatisticsInterface <- storeFrontUsersStatisticsInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView"
   end
 let () = java_register_constructor "StoreFrontUsersStatisticsView" (fun arguments -> Obj.repr (new storeFrontUsersStatisticsView (Obj.obj arguments)))
 

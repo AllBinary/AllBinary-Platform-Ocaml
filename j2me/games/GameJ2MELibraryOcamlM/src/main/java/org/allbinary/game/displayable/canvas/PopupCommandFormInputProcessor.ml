@@ -45,6 +45,7 @@ class popupCommandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.bas
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor"
   end
 let () = java_register_constructor "PopupCommandFormInputProcessor" (fun arguments -> Obj.repr (new popupCommandFormInputProcessor (Obj.obj arguments)))
 

@@ -153,8 +153,6 @@ class allBinaryJ2METiledLayer ((dataId_arg : int), tiledLayer, (mapTwoDArray : i
 
     initializer
       begin
-        ();
-        ();
         font2 <- (Obj.repr (Obj.magic (java_call_static "Font.getFont" (Obj.repr ((Obj.magic (java_call_static "Font.get_fACE_SYSTEM" (Obj.repr ()))), (Obj.magic (java_call_static "Font.get_sTYLE_PLAIN" (Obj.repr ()))), 4)))));
         ();
         (* super(...) is the inherit clause *) ();
@@ -162,6 +160,7 @@ class allBinaryJ2METiledLayer ((dataId_arg : int), tiledLayer, (mapTwoDArray : i
         debugColor <- debugColor_arg;
         ignore (self#setCells (mapTwoDArray))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AllBinaryJ2METiledLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryJ2METiledLayer" (fun arguments -> Obj.repr (new allBinaryJ2METiledLayer (Obj.obj arguments)))
 

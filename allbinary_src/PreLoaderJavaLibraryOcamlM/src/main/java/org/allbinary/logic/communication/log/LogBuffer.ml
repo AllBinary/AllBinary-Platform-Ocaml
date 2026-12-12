@@ -52,9 +52,9 @@ class logBuffer () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         logEntryVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogBuffer"
   end [@@warning "-20"]
 let () = java_register_constructor "LogBuffer" (fun arguments -> Obj.repr (new logBuffer (Obj.obj arguments)))
 

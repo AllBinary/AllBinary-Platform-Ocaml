@@ -113,15 +113,13 @@ class highScores ((name_arg : string), (heading_arg : string), (columnTwoHeading
     initializer
       begin
         orderedHighScoresList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ();
-        ();
         columnOneHeading <- "Name";
-        ();
         ();
         name <- name_arg;
         heading <- heading_arg;
         columnTwoHeading <- columnTwoHeading_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScores"
   end
 let () = java_register_constructor "HighScores" (fun arguments -> Obj.repr (new highScores (Obj.obj arguments)))
 

@@ -55,7 +55,7 @@ class inventoryView ((transformInfoInterface_arg : TransformInfoInterface.transf
             let inventoryEntityInterface : InventoryEntity.inventoryEntity ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntity.inventoryEntity)) in ();
             let inventoryNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((InventoryData.get_iNVENTORY ()))))) in ();
             let itemVector : BasicArrayList.basicArrayList ref = ref ((((!inventoryEntityInterface)#getItems ((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))))) :> BasicArrayList.basicArrayList)) in ();
-            ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (((!itemVector)#size ()))))))))));
+            ignore ((Obj.magic (!inventoryNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (SearchData.get_tOTAL_NUMBER_ITEMS_ON_THIS_PAGE ()), (string_of_int ((!itemVector)#size ()))))));
             let size : int ref = ref (((!itemVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic ((!itemVector)#get (index))) :> ItemInterface.itemInterface)) in ();
@@ -102,6 +102,7 @@ class inventoryView ((transformInfoInterface_arg : TransformInfoInterface.transf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventoryView"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryView" (fun arguments -> Obj.repr (new inventoryView (Obj.obj arguments)))
 

@@ -78,6 +78,7 @@ class databaseEncoder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.DatabaseEncoder"
   end
 let () = java_register_constructor "DatabaseEncoder" (fun arguments -> Obj.repr (new databaseEncoder (Obj.obj arguments)))
 

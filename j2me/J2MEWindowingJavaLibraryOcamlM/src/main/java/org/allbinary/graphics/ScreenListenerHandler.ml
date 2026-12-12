@@ -53,6 +53,7 @@ class screenListenerHandler () =
         screenListenerInterface <- ((new ScreenEmptyListener.screenEmptyListener ()) :> ScreenListenerInterface.screenListenerInterface);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ScreenListenerHandler"
   end
 let () = java_register_constructor "ScreenListenerHandler" (fun arguments -> Obj.repr (new screenListenerHandler (Obj.obj arguments)))
 

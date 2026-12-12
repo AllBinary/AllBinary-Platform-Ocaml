@@ -24,6 +24,7 @@ class jNDIUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.JNDIUtil"
   end
 let () = java_register_constructor "JNDIUtil" (fun arguments -> Obj.repr (new jNDIUtil (Obj.obj arguments)))
 

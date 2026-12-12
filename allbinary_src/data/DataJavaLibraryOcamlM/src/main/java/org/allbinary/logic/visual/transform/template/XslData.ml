@@ -40,6 +40,7 @@ class xslData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.XslData"
   end
 let () = java_register_constructor "XslData" (fun arguments -> Obj.repr (new xslData (Obj.obj arguments)))
 

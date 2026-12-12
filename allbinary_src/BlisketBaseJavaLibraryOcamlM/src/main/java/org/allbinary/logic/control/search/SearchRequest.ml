@@ -117,11 +117,6 @@ class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface),
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         storeFront <- storeFront_arg;
         searchParams <- searchParams_arg;
@@ -129,6 +124,7 @@ class searchRequest ((storeFront_arg : StoreFrontInterface.storeFrontInterface),
         pageName <- pageName;
         contentType <- contentType_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.search.SearchRequest"
   end
 let () = java_register_constructor "SearchRequest" (fun arguments -> Obj.repr (new searchRequest (Obj.obj arguments)))
 

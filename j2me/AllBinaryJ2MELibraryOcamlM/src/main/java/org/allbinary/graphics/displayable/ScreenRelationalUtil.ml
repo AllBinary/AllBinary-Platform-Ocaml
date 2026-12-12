@@ -57,6 +57,7 @@ class screenRelationalUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.ScreenRelationalUtil"
   end
 let () = java_register_constructor "ScreenRelationalUtil" (fun arguments -> Obj.repr (new screenRelationalUtil (Obj.obj arguments)))
 

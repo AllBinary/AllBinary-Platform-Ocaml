@@ -80,11 +80,9 @@ class multipartRequestParamForwardTag () =
 
     initializer
       begin
-        page <- "";
-        command <- "";
-        paramVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.MultipartRequestParamForwardTag"
   end
 let () = java_register_constructor "MultipartRequestParamForwardTag" (fun arguments -> Obj.repr (new multipartRequestParamForwardTag (Obj.obj arguments)))
 

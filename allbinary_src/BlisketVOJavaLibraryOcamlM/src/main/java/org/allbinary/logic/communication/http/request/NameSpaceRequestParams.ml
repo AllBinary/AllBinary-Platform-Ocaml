@@ -294,9 +294,9 @@ class nameSpaceRequestParams () =
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                         ignore ((Obj.magic logUtil)#putF (((("Not NameSpace key: " ^ !key) ^ " Value: ") ^ !value), (Obj.magic self), "toHashMap()"))
                     end;
-                    ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!value))))))
+                    ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!value)))))
                 end else begin
-                    document := Obj.repr ((self#addNameSpace ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!value)))), (Obj.magic !document))))
+                    document := Obj.repr ((self#addNameSpace ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!value))), (Obj.magic !document))))
                 end
             end else if (java_instanceof (Obj.repr ((self#getMap ())#get (!key))) "") then begin
                 let values : string array ref = ref ((Obj.magic ((self#getMap ())#get (!key)))) in ();
@@ -304,9 +304,9 @@ class nameSpaceRequestParams () =
                     if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                         ignore ((Obj.magic logUtil)#putF (((("Not NameSpace key: " ^ !key) ^ " Value: ") ^ !values.(0)), (Obj.magic self), "toHashMap()"))
                     end;
-                    ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
+                    ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))))
                 end else begin
-                    document := Obj.repr ((self#addNameSpace ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0))))), (Obj.magic !document))))
+                    document := Obj.repr ((self#addNameSpace ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0)))), (Obj.magic !document))))
                 end
             end
         done;
@@ -329,6 +329,7 @@ class nameSpaceRequestParams () =
         end
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.NameSpaceRequestParams"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_nameSpaceRequestParams_1_HttpServletRequest (jself : Obj.t) (httpServletRequest) : unit =

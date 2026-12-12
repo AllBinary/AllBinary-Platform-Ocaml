@@ -48,6 +48,7 @@ class intermissionFactory () =
         sHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE <- (((GameStateFactory.getInstance ())#createGameState ("SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE")) :> GameState.gameState);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.IntermissionFactory"
   end
 let () = java_register_constructor "IntermissionFactory" (fun arguments -> Obj.repr (new intermissionFactory (Obj.obj arguments)))
 

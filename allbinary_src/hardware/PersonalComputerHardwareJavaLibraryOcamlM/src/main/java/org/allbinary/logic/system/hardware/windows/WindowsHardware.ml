@@ -210,18 +210,6 @@ class windowsHardware () =
 
     initializer
       begin
-        componentInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        videoInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        hardDriveControllerInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        cpuInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        usbInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        ethernetInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        multimediaInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        fireWireInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        bridgeInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        hardDriveInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        macInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        monitorInterfaceVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         nAME <- "Windows Hardware Profile";
         mINHARDWARE <- 0;
         componentFactory <- ((ComponentFactory.getInstance ()) :> ComponentFactory.componentFactory);
@@ -246,6 +234,7 @@ class windowsHardware () =
             raise e
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.windows.WindowsHardware"
   end
 let () = java_register_constructor "WindowsHardware" (fun arguments -> Obj.repr (new windowsHardware (Obj.obj arguments)))
 

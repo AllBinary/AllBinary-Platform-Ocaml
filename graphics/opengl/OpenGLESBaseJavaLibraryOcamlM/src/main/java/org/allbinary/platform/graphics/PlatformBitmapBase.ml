@@ -60,6 +60,7 @@ class platformBitmapBase () =
         basicColor <- ((BasicColorFactory.getInstance ())#nULL_COLOR :> BasicColor.basicColor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.platform.graphics.PlatformBitmapBase"
   end
 let () = java_register_constructor "PlatformBitmapBase" (fun arguments -> Obj.repr (new platformBitmapBase (Obj.obj arguments)))
 

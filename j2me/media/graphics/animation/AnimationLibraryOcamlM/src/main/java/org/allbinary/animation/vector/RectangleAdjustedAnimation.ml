@@ -93,16 +93,13 @@ class rectangleAdjustedAnimation ((width_arg : int), (height_arg : int), (offset
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         width <- width_arg;
         height <- height_arg;
         offsetX <- offsetX_arg;
         offsetY <- offsetY_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.RectangleAdjustedAnimation"
   end
 let () = java_register_constructor "RectangleAdjustedAnimation" (fun arguments -> Obj.repr (new rectangleAdjustedAnimation (Obj.obj arguments)))
 

@@ -165,6 +165,7 @@ class baseMusicService () =
         rightVolume <- (- 1);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.BaseMusicService"
   end [@@warning "-20"]
 let () = java_register_constructor "BaseMusicService" (fun arguments -> Obj.repr (new baseMusicService (Obj.obj arguments)))
 

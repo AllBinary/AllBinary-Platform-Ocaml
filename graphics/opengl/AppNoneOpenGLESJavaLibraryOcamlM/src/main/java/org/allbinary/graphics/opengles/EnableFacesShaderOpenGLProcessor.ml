@@ -27,6 +27,7 @@ class enableFacesShaderOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.EnableFacesShaderOpenGLProcessor"
   end
 let () = java_register_constructor "EnableFacesShaderOpenGLProcessor" (fun arguments -> Obj.repr (new enableFacesShaderOpenGLProcessor (Obj.obj arguments)))
 

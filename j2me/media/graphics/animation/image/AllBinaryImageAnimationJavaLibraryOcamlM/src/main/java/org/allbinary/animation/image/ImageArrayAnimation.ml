@@ -122,13 +122,13 @@ class imageArrayAnimation (imageArray_arg, (animationBehavior : AnimationBehavio
     initializer
       begin
         imageArray <- (Obj.repr (NullImage.get_nULL_IMAGE_ARRAY ()));
-        totalFrames <- 0;
         circularIndexUtil <- ((CircularIndexUtil.get_nULL_CIRCULAR_INDEX_UTIL ()) :> CircularIndexUtil.circularIndexUtil);
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
         (self#setImageArray (imageArray_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageArrayAnimation" (fun arguments -> Obj.repr (new imageArrayAnimation (Obj.obj arguments)))
 

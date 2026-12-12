@@ -103,6 +103,7 @@ class basicArrayListUtil () =
         immutableInstance <- ((new ImmutableBasicArrayList.immutableBasicArrayList ("Immutable", 0)) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.BasicArrayListUtil"
   end
 let () = java_register_constructor "BasicArrayListUtil" (fun arguments -> Obj.repr (new basicArrayListUtil (Obj.obj arguments)))
 

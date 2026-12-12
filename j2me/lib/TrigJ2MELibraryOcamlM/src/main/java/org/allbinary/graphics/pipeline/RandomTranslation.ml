@@ -41,6 +41,7 @@ class randomTranslation () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.pipeline.RandomTranslation"
   end
 let () = java_register_constructor "RandomTranslation" (fun arguments -> Obj.repr (new randomTranslation (Obj.obj arguments)))
 

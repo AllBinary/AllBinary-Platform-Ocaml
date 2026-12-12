@@ -179,11 +179,10 @@ class vectorCenterGenerator () =
         maxY <- (-2147483648);
         dx <- 0;
         dy <- 0;
-        width <- 0;
-        height <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.VectorCenterGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "VectorCenterGenerator" (fun arguments -> Obj.repr (new vectorCenterGenerator (Obj.obj arguments)))
 

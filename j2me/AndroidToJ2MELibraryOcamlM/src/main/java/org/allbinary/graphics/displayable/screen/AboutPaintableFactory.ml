@@ -36,6 +36,7 @@ class aboutPaintableFactory () =
         paintableArray <- [| (NullPaintable.getInstance ()) |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.AboutPaintableFactory"
   end
 let () = java_register_constructor "AboutPaintableFactory" (fun arguments -> Obj.repr (new aboutPaintableFactory (Obj.obj arguments)))
 

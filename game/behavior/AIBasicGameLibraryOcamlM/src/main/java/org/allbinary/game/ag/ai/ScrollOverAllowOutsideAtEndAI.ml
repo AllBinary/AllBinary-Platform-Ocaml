@@ -55,6 +55,7 @@ class scrollOverAllowOutsideAtEndAI ((ownerLayerInterface_arg : AllBinaryLayer.a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ScrollOverAllowOutsideAtEndAI"
   end
 let () = java_register_constructor "ScrollOverAllowOutsideAtEndAI" (fun arguments -> Obj.repr (new scrollOverAllowOutsideAtEndAI (Obj.obj arguments)))
 

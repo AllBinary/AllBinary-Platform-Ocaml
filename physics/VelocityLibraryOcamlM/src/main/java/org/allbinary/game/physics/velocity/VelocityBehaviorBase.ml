@@ -42,6 +42,7 @@ class velocityBehaviorBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.velocity.VelocityBehaviorBase"
   end
 let () = java_register_constructor "VelocityBehaviorBase" (fun arguments -> Obj.repr (new velocityBehaviorBase (Obj.obj arguments)))
 

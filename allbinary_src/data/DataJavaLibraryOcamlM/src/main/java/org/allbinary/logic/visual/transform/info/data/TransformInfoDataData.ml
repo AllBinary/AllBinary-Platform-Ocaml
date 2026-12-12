@@ -41,6 +41,7 @@ class transformInfoDataData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.data.TransformInfoDataData"
   end
 let () = java_register_constructor "TransformInfoDataData" (fun arguments -> Obj.repr (new transformInfoDataData (Obj.obj arguments)))
 

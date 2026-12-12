@@ -169,10 +169,10 @@ class gameMotionGestureListener ((signed_arg : CompleteMotionGestureListenerInte
         motionGestureCollection <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         touchGestureCollection <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         signed <- signed_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.GameMotionGestureListener"
   end [@@warning "-20"]
 let () = java_register_constructor "GameMotionGestureListener" (fun arguments -> Obj.repr (new gameMotionGestureListener (Obj.obj arguments)))
 

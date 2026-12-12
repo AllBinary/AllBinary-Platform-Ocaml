@@ -37,6 +37,7 @@ class imageCacheFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCacheFactory"
   end
 let () = java_register_constructor "ImageCacheFactory" (fun arguments -> Obj.repr (new imageCacheFactory (Obj.obj arguments)))
 

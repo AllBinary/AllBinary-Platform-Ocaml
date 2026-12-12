@@ -47,6 +47,7 @@ class midletExitProcessorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.MidletExitProcessorFactory"
   end
 let () = java_register_constructor "MidletExitProcessorFactory" (fun arguments -> Obj.repr (new midletExitProcessorFactory (Obj.obj arguments)))
 

@@ -69,6 +69,7 @@ class graphicsFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GraphicsFeatureFactory"
   end
 let () = java_register_constructor "GraphicsFeatureFactory" (fun arguments -> Obj.repr (new graphicsFeatureFactory (Obj.obj arguments)))
 

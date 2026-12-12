@@ -34,6 +34,7 @@ class animationEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.AnimationEventHandler"
   end
 let () = java_register_constructor "AnimationEventHandler" (fun arguments -> Obj.repr (new animationEventHandler (Obj.obj arguments)))
 

@@ -74,13 +74,12 @@ class rectangleFilledAdjustedAnimation ((width : int), (height : int), (offsetX_
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         offsetX <- offsetX_arg;
         offsetY <- offsetY_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.RectangleFilledAdjustedAnimation"
   end
 let () = java_register_constructor "RectangleFilledAdjustedAnimation" (fun arguments -> Obj.repr (new rectangleFilledAdjustedAnimation (Obj.obj arguments)))
 

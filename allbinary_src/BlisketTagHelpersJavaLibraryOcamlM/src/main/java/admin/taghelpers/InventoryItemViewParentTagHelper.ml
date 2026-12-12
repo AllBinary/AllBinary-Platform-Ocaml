@@ -120,6 +120,7 @@ class inventoryItemViewParentTagHelper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.InventoryItemViewParentTagHelper"
   end
 let () = java_register_constructor "InventoryItemViewParentTagHelper" (fun arguments -> Obj.repr (new inventoryItemViewParentTagHelper (Obj.obj arguments)))
 

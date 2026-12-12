@@ -45,6 +45,7 @@ class abCrypt ((_algorithm : string), (_key : string)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.crypt.jcehelper.AbCrypt"
   end
 let () = java_register_constructor "AbCrypt" (fun arguments -> Obj.repr (new abCrypt (Obj.obj arguments)))
 

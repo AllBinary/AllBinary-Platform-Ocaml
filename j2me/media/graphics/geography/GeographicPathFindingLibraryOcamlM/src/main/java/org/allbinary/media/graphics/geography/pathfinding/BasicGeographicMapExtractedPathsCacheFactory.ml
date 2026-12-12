@@ -60,11 +60,10 @@ class basicGeographicMapExtractedPathsCacheFactory () =
 
     initializer
       begin
-        maxConcurrentPaths <- 0;
-        maxPaths <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathsCacheFactory"
   end
 let () = java_register_constructor "BasicGeographicMapExtractedPathsCacheFactory" (fun arguments -> Obj.repr (new basicGeographicMapExtractedPathsCacheFactory (Obj.obj arguments)))
 

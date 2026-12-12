@@ -44,6 +44,7 @@ class logConfigData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.LogConfigData"
   end
 let () = java_register_constructor "LogConfigData" (fun arguments -> Obj.repr (new logConfigData (Obj.obj arguments)))
 

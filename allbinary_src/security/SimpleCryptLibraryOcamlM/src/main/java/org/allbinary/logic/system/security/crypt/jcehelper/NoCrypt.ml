@@ -37,6 +37,7 @@ class noCrypt () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt"
   end
 let () = java_register_constructor "NoCrypt" (fun arguments -> Obj.repr (new noCrypt (Obj.obj arguments)))
 

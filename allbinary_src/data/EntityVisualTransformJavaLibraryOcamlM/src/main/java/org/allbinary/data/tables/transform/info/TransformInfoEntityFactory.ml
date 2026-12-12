@@ -53,6 +53,7 @@ class transformInfoEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.transform.info.TransformInfoEntityFactory"
   end
 let () = java_register_constructor "TransformInfoEntityFactory" (fun arguments -> Obj.repr (new transformInfoEntityFactory (Obj.obj arguments)))
 

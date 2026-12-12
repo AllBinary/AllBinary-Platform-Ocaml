@@ -100,7 +100,7 @@ class openGLUtil () =
         begin
         (try
             ignore ((Obj.magic loadTextures)#load ((Obj.magic gl)));
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic gl)))
+            ignore ((OpenGLLogUtil.getInstance ())#logError_j1 ((Obj.magic gl)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), renderStrings#oN_SURFACE_CREATED, e))
         end)
@@ -200,6 +200,7 @@ class openGLUtil () =
         surfaceCreatedAndInitialized <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLUtil" (fun arguments -> Obj.repr (new openGLUtil (Obj.obj arguments)))
 

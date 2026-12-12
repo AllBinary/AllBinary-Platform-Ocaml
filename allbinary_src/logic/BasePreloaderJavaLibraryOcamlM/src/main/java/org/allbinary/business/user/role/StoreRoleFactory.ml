@@ -69,6 +69,7 @@ class storeRoleFactory () =
         ignore (subscriberRoles#add ((!basicUserRoleFactory)#sUBSCRIBERCUSTOMER));
         ignore (wholesaleRoles#add ((!basicUserRoleFactory)#wHOLESALECUSTOMER))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.StoreRoleFactory"
   end
 let () = java_register_constructor "StoreRoleFactory" (fun arguments -> Obj.repr (new storeRoleFactory (Obj.obj arguments)))
 

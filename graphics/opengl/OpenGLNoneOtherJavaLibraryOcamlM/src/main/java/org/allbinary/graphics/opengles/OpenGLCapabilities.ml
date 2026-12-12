@@ -117,6 +117,7 @@ class openGLCapabilities () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLCapabilities"
   end
 let () = java_register_constructor "OpenGLCapabilities" (fun arguments -> Obj.repr (new openGLCapabilities (Obj.obj arguments)))
 

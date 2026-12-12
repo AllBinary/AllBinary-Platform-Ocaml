@@ -98,6 +98,7 @@ class usersValidationView ((transformInfoInterface_arg : TransformInfoInterface.
         let userRole : UserRole.userRole ref = ref (((UserRoleB.getRole (!role)) :> UserRole.userRole)) in ();
         (self#set_userVector) (Obj.magic (((UserEntityFactory.getInstance ())#getUsersWithRole (!userRole))))
       end
+    method jvmBinaryClassName () = "views.admin.user.UsersValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "UsersValidationView" (fun arguments -> Obj.repr (new usersValidationView (Obj.obj arguments)))
 

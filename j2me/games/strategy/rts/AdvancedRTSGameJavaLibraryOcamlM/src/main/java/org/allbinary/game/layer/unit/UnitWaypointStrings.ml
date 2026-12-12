@@ -103,6 +103,7 @@ class unitWaypointStrings () =
         rETURNING_AS_WAYPOINT_PATH_LIST <- " returning as waypointPathsList was runningWaypointPathList";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitWaypointStrings"
   end
 let () = java_register_constructor "UnitWaypointStrings" (fun arguments -> Obj.repr (new unitWaypointStrings (Obj.obj arguments)))
 

@@ -70,6 +70,7 @@ class linuxOperatingSystemFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LinuxOperatingSystemFactory" (fun arguments -> Obj.repr (new linuxOperatingSystemFactory (Obj.obj arguments)))
 

@@ -58,6 +58,7 @@ class captionAnimationHelperBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.caption.CaptionAnimationHelperBase"
   end
 let () = java_register_constructor "CaptionAnimationHelperBase" (fun arguments -> Obj.repr (new captionAnimationHelperBase (Obj.obj arguments)))
 

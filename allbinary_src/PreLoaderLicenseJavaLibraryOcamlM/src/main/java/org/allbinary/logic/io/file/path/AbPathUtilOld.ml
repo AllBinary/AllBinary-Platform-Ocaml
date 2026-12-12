@@ -254,6 +254,7 @@ class abPathUtilOld () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.path.AbPathUtilOld"
   end [@@warning "-20"]
 let () = java_register_constructor "AbPathUtilOld" (fun arguments -> Obj.repr (new abPathUtilOld (Obj.obj arguments)))
 

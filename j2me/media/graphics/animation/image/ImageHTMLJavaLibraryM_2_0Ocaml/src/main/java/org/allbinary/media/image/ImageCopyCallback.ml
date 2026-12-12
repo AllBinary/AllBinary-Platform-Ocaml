@@ -71,17 +71,13 @@ class imageCopyCallback (jouter : Obj.t) (imageModifierUtil_arg, imageArray_arg,
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         imageModifierUtil <- Obj.repr (imageModifierUtil_arg);
         imageArray <- Obj.repr (imageArray_arg);
         index <- index_arg;
         image <- Obj.repr (image_arg);
         image3 <- Obj.repr (image3_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageModifierUtil$ImageCopyCallback"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCopyCallback" (fun arguments -> Obj.repr (new imageCopyCallback (Obj.repr 0) (Obj.obj arguments)))
 

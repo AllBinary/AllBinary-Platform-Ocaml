@@ -54,10 +54,10 @@ class timedFireAI ((delay_arg : int), (ownerLayerInterface_arg : AllBinaryLayer.
       begin
         maxFireDelayTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         delay <- delay_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.TimedFireAI"
   end
 let () = java_register_constructor "TimedFireAI" (fun arguments -> Obj.repr (new timedFireAI (Obj.obj arguments)))
 

@@ -34,6 +34,7 @@ class timeCreated ((time : string)) =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.time.created.TimeCreated"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_timeCreated_1_long (jself : Obj.t) ((time : int)) : unit =

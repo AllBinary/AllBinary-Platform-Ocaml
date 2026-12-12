@@ -120,12 +120,6 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         firstTime <- true;
         ();
         highScoresFactoryInterface <- highScoresFactoryInterface_arg;
@@ -135,6 +129,7 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
         abeClientInformation <- abeClientInformation_arg;
         gameInfo <- gameInfo_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.displayable.HighScoreUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreUtil" (fun arguments -> Obj.repr (new highScoreUtil (Obj.obj arguments)))
 

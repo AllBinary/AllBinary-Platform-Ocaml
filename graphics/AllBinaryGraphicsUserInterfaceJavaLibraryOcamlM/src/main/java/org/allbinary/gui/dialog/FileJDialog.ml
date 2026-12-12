@@ -107,8 +107,6 @@ class fileJDialog () =
       begin
         let jskip = !jskip_fileJDialog in jskip_fileJDialog := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        finishedListenerInterface <- ((Obj.magic 0) :> FileJDialogListenerInterface.fileJDialogListenerInterface);
-        jFileChooser1 <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
@@ -116,6 +114,7 @@ class fileJDialog () =
         ignore ((self#getJFileChooser1 ())#setMultiSelectionEnabled (true))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.gui.dialog.FileJDialog"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_fileJDialog_2 (jself : Obj.t) (parent, (modal : bool)) : unit =

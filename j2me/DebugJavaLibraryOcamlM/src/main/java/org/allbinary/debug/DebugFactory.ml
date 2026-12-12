@@ -32,6 +32,7 @@ class debugFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.debug.DebugFactory"
   end
 let () = java_register_constructor "DebugFactory" (fun arguments -> Obj.repr (new debugFactory (Obj.obj arguments)))
 

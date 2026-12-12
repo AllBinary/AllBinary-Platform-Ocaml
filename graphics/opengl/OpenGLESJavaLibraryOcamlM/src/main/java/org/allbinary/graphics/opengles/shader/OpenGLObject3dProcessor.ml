@@ -34,6 +34,7 @@ class openGLObject3dProcessor () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.OpenGLObject3dProcessor"
   end
 let () = java_register_constructor "OpenGLObject3dProcessor" (fun arguments -> Obj.repr (new openGLObject3dProcessor (Obj.obj arguments)))
 

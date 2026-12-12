@@ -37,6 +37,7 @@ class downTouchInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction"
   end
 let () = java_register_constructor "DownTouchInputToGameKeyEventAction" (fun arguments -> Obj.repr (new downTouchInputToGameKeyEventAction (Obj.obj arguments)))
 

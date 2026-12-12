@@ -45,6 +45,7 @@ class overrideStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeCli
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.OverrideStoreTransformInfoObjectConfig"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_overrideStoreTransformInfoObjectConfig_3 (jself : Obj.t) ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

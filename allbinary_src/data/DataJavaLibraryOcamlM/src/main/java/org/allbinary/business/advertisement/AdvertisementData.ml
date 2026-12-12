@@ -40,6 +40,7 @@ class advertisementData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.AdvertisementData"
   end
 let () = java_register_constructor "AdvertisementData" (fun arguments -> Obj.repr (new advertisementData (Obj.obj arguments)))
 

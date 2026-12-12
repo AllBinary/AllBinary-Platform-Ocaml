@@ -95,12 +95,10 @@ class shippingTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        command <- "";
-        storeName <- "";
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.ShippingTag"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingTag" (fun arguments -> Obj.repr (new shippingTag (Obj.obj arguments)))
 

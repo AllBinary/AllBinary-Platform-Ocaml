@@ -54,12 +54,12 @@ class propertiesTag () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())
       end
+    method jvmBinaryClassName () = "tags.PropertiesTag"
   end [@@warning "-20"]
 let () = java_register_constructor "PropertiesTag" (fun arguments -> Obj.repr (new propertiesTag (Obj.obj arguments)))
 

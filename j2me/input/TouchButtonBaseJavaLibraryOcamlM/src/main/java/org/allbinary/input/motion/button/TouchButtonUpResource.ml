@@ -33,6 +33,7 @@ class touchButtonUpResource () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonUpResource"
   end
 let () = java_register_constructor "TouchButtonUpResource" (fun arguments -> Obj.repr (new touchButtonUpResource (Obj.obj arguments)))
 

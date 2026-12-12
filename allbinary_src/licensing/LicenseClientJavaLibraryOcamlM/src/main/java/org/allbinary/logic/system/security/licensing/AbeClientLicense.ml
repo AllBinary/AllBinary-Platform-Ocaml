@@ -141,11 +141,6 @@ class abeClientLicense (hashtable_arg) =
     initializer
       begin
         ();
-        ();
-        ();
-        special <- "";
-        ();
-        ();
         hashtable <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         let abeClientInformationData : AbeClientInformationData.abeClientInformationData ref = ref (((AbeClientInformationData.getInstance ()) :> AbeClientInformationData.abeClientInformationData)) in ();
         let keyValue : Obj.t ref = ref ((Obj.repr ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#kEY)))) in ();
@@ -166,6 +161,7 @@ class abeClientLicense (hashtable_arg) =
         let licenseTypeString : string ref = ref (((!stringUtil)#getNonNull ((Obj.magic ((Obj.magic hashtable_arg)#get ((!abeClientInformationData)#lICENSE_TYPE)))))) in ();
         licenseType <- ((LicenseTypeFactory.getInstance ())#getInstance (!licenseTypeString))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.AbeClientLicense"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClientLicense" (fun arguments -> Obj.repr (new abeClientLicense (Obj.obj arguments)))
 

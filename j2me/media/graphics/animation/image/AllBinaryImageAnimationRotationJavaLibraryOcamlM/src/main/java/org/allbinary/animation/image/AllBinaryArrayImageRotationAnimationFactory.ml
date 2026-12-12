@@ -41,7 +41,7 @@ class allBinaryArrayImageRotationAnimationFactory (image_arg, (width : int), (he
 
     method init () : unit =
         begin
-        (self#setImageArray (((ImageToRotationImageArrayUtil.getInstance ())#generate ((self#getImage ()), (self#getAngleIncrement ()), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))))))
+        (self#setImageArray (((ImageToRotationImageArrayUtil.getInstance ())#generate ((self#getImage ()), (self#getAngleIncrement ()), (AngleFactory.getInstance ())#tOTAL_ANGLE))))
         end [@@warning "-7"]
     
 
@@ -65,9 +65,9 @@ class allBinaryArrayImageRotationAnimationFactory (image_arg, (width : int), (he
         done;
         if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
-            raise (Java_return (Obj.repr ((new AdjustedImageArrayRotationAnimation.adjustedImageArrayRotationAnimation ((Obj.magic !scaledImageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE))), (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
+            raise (Java_return (Obj.repr ((new AdjustedImageArrayRotationAnimation.adjustedImageArrayRotationAnimation ((Obj.magic !scaledImageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end else begin
-            raise (Java_return (Obj.repr ((new ImageArrayRotationAnimation.imageArrayRotationAnimation ((Obj.magic !scaledImageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE))), ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
+            raise (Java_return (Obj.repr ((new ImageArrayRotationAnimation.imageArrayRotationAnimation ((Obj.magic !scaledImageArray), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (AngleFactory.getInstance ())#tOTAL_ANGLE, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))
         end
         end
         with Java_return value -> Obj.obj value [@@warning "-7"]
@@ -89,11 +89,11 @@ class allBinaryArrayImageRotationAnimationFactory (image_arg, (width : int), (he
       begin
         imageArray <- (Obj.repr (NullImage.get_nULL_IMAGE_ARRAY ()));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleIncrement <- angleIncrement_arg;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryArrayImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryArrayImageRotationAnimationFactory (Obj.obj arguments)))
 

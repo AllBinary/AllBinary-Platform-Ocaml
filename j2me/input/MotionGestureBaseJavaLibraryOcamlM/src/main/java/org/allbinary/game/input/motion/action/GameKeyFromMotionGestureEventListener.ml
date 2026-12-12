@@ -72,6 +72,7 @@ class gameKeyFromMotionGestureEventListener () =
         previousGameKeyEvent <- ((GameKeyEvent.get_nONE ()) :> GameKeyEvent.gameKeyEvent);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener"
   end [@@warning "-20"]
 let () = java_register_constructor "GameKeyFromMotionGestureEventListener" (fun arguments -> Obj.repr (new gameKeyFromMotionGestureEventListener (Obj.obj arguments)))
 

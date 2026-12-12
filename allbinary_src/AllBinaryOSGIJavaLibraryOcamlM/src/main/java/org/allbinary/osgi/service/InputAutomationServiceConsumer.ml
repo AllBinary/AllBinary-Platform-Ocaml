@@ -113,14 +113,12 @@ class inputAutomationServiceConsumer ((registryName_arg : string), bundleContext
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         osgiServiceUtil <- ((OSGIServiceUtil.getInstance ()) :> OSGIServiceUtil.oSGIServiceUtil);
-        registryName <- "";
-        bundleContext <- (Obj.repr (Obj.magic 0));
-        osgiServiceVisitorInterface <- ((Obj.magic 0) :> OSGIServiceVisitorInterface.oSGIServiceVisitorInterface);
         ();
         (self#setRegistryName (registryName_arg));
         (self#setBundleContext (bundleContext_arg));
         (self#setOsgiServiceVisitorInterface (osgiServiceVisitorInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.osgi.service.InputAutomationServiceConsumer"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationServiceConsumer" (fun arguments -> Obj.repr (new inputAutomationServiceConsumer (Obj.obj arguments)))
 

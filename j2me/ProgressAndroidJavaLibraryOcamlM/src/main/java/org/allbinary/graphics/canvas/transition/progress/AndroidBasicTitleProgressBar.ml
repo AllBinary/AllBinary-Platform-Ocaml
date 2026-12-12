@@ -97,7 +97,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
         begin
         (try
             if (!background <> 0) then begin
-                ignore ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#addResource (rESOURCE, (Obj.obj (java_new "Integer" (Obj.repr (!background))))));
+                ignore ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#addResource (rESOURCE, !background));
                 ignore (Obj.magic (java_call_static "GameFeatureImageCacheFactory.init" (Obj.repr ())));
                 image <- Obj.repr (((ImageCacheFactory.getInstance ())#getWithKey (rESOURCE)))
             end
@@ -389,6 +389,7 @@ class androidBasicTitleProgressBar ((title_arg : string), (backgroundBasicColor_
             (Obj.magic iMAGE).(index) <- (NullImage.get_nULL_IMAGE ())
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.AndroidBasicTitleProgressBar"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidBasicTitleProgressBar" (fun arguments -> Obj.repr (new androidBasicTitleProgressBar (Obj.obj arguments)))
 

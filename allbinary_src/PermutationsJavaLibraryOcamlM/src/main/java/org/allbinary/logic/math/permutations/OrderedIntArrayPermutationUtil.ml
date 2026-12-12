@@ -98,6 +98,7 @@ class orderedIntArrayPermutationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil"
   end
 let () = java_register_constructor "OrderedIntArrayPermutationUtil" (fun arguments -> Obj.repr (new orderedIntArrayPermutationUtil (Obj.obj arguments)))
 

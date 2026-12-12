@@ -50,6 +50,7 @@ class affiliateSalesEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntityFactory"
   end
 let () = java_register_constructor "AffiliateSalesEntityFactory" (fun arguments -> Obj.repr (new affiliateSalesEntityFactory (Obj.obj arguments)))
 

@@ -95,12 +95,12 @@ class imageBaseRotationAnimation (image_arg, (angleInfo_arg : AngleInfo.angleInf
 
     initializer
       begin
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
         image <- Obj.repr (image_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageBaseRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageBaseRotationAnimation" (fun arguments -> Obj.repr (new imageBaseRotationAnimation (Obj.obj arguments)))
 

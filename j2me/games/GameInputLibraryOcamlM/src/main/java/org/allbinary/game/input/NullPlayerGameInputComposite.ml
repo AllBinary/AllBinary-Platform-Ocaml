@@ -56,6 +56,7 @@ class nullPlayerGameInputComposite () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.NullPlayerGameInputComposite"
   end
 let () = java_register_constructor "NullPlayerGameInputComposite" (fun arguments -> Obj.repr (new nullPlayerGameInputComposite (Obj.obj arguments)))
 

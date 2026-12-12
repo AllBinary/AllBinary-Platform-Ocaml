@@ -119,6 +119,7 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation_arg : AbeC
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "views.compound.objectConfig.CompoundContextTransformInfoObjectConfig"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_compoundContextTransformInfoObjectConfig_3 (jself : Obj.t) ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

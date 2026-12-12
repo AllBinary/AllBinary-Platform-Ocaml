@@ -34,6 +34,7 @@ class gameEventHandlerUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameEventHandlerUtil"
   end
 let () = java_register_constructor "GameEventHandlerUtil" (fun arguments -> Obj.repr (new gameEventHandlerUtil (Obj.obj arguments)))
 

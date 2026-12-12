@@ -62,6 +62,7 @@ class uRLGLOBALS () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.URLGLOBALS"
   end
 let () = java_register_constructor "URLGLOBALS" (fun arguments -> Obj.repr (new uRLGLOBALS (Obj.obj arguments)))
 

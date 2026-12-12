@@ -29,6 +29,7 @@ class midletIcon () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.MidletIcon"
   end
 let () = java_register_constructor "MidletIcon" (fun arguments -> Obj.repr (new midletIcon (Obj.obj arguments)))
 

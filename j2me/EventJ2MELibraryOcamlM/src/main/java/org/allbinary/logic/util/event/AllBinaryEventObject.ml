@@ -51,9 +51,9 @@ class allBinaryEventObject ((anyType : Obj.t)) =
     initializer
       begin
         ();
-        ();
         source <- (Obj.repr (anyType))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.event.AllBinaryEventObject"
   end
 let () = java_register_constructor "AllBinaryEventObject" (fun arguments -> Obj.repr (new allBinaryEventObject (Obj.obj arguments)))
 

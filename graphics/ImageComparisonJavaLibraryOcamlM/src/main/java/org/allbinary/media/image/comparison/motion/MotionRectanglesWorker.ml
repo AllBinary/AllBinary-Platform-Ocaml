@@ -115,11 +115,9 @@ class motionRectanglesWorker ((motionRectangleConstraintsInterface_arg : MotionR
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         imageComparisonInfoVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        index <- 0;
-        running <- false;
-        ();
         motionRectangleConstraintsInterface <- motionRectangleConstraintsInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectanglesWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "MotionRectanglesWorker" (fun arguments -> Obj.repr (new motionRectanglesWorker (Obj.obj arguments)))
 

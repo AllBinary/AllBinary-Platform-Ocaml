@@ -64,9 +64,9 @@ class layerBounds ((rectangle_arg : Rectangle.rectangle)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         rectangle <- rectangle_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.bounds.LayerBounds"
   end [@@warning "-20"]
 let () = java_register_constructor "LayerBounds" (fun arguments -> Obj.repr (new layerBounds (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class dbInitInfo ((_initFileName : string), (_read : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.DbInitInfo"
   end
 let () = java_register_constructor "DbInitInfo" (fun arguments -> Obj.repr (new dbInitInfo (Obj.obj arguments)))
 

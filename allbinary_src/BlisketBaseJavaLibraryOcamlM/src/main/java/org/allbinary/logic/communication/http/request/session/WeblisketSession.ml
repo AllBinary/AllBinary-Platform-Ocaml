@@ -224,7 +224,6 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
     initializer
       begin
         ();
-        ();
         let propertiesHashMap : java_hash_map ref = ref ((hashMap :> java_hash_map)) in ();
         let request : Obj.t ref = ref ((Obj.repr httpServletRequest)) in ();
         session <- Obj.repr (((Obj.magic (!request))#getSession (true)));
@@ -232,6 +231,7 @@ class weblisketSession ((hashMap : java_hash_map), httpServletRequest) =
             (self#setStoreName ((Obj.magic ((!propertiesHashMap)#get ((StoreFrontData.getInstance ())#nAME)))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.session.WeblisketSession"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "WeblisketSession" (fun arguments -> Obj.repr (new weblisketSession (Obj.obj arguments)))

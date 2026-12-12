@@ -728,15 +728,12 @@ class jOGL10 (_gl, gl2) =
         fACE <- "face: ";
         tARGET <- "target: ";
         ();
-        ();
-        ();
-        ();
-        ();
         gl10 <- Obj.repr (gl2);
         glu <- Obj.repr ((GLU.createGLU ((Obj.magic gl10))));
         gL_LINE <- (GL2.get_gL_LINE ());
         gL_QUAD_STRIP <- (GL2.get_gL_QUAD_STRIP ())
       end
+    method jvmBinaryClassName () = "org.allbinary.opengles.JOGL10"
   end [@@warning "-20"]
 let () = java_register_constructor "JOGL10" (fun arguments -> Obj.repr (new jOGL10 (Obj.obj arguments)))
 

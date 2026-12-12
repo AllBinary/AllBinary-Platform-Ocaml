@@ -121,6 +121,7 @@ class comparisonImageInputOutput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ComparisonImageInputOutput"
   end [@@warning "-20"]
 let () = java_register_constructor "ComparisonImageInputOutput" (fun arguments -> Obj.repr (new comparisonImageInputOutput (Obj.obj arguments)))
 

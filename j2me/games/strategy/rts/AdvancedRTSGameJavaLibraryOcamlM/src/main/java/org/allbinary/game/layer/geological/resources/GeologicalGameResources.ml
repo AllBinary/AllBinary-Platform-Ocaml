@@ -63,6 +63,7 @@ class geologicalGameResources () =
         let sIZE : string array ref = ref ([| !sMALL; !mEDIUM; !sIZE_FOUR; !sIZE_FIVE; !sIZE_SIX |]) in ();
         ignore (super#init (!rOOT, !sIZE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalGameResources"
   end
 let () = java_register_constructor "GeologicalGameResources" (fun arguments -> Obj.repr (new geologicalGameResources (Obj.obj arguments)))
 

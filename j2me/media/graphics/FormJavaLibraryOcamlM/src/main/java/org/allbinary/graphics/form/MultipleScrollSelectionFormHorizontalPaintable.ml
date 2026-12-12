@@ -39,9 +39,9 @@ class multipleScrollSelectionFormHorizontalPaintable (multipleScrollSelectionFor
     initializer
       begin
         ();
-        ();
         multipleScrollSelectionForm <- Obj.repr (multipleScrollSelectionForm_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.MultipleScrollSelectionFormHorizontalPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "MultipleScrollSelectionFormHorizontalPaintable" (fun arguments -> Obj.repr (new multipleScrollSelectionFormHorizontalPaintable (Obj.obj arguments)))
 

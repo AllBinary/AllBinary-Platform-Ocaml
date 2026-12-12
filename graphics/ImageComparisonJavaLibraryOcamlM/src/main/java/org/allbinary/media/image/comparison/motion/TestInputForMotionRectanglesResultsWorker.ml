@@ -96,7 +96,7 @@ class testInputForMotionRectanglesResultsWorker () =
             let motionRectangleVector : BasicArrayList.basicArrayList ref = ref ((((!motionRectangles)#getVector ()) :> BasicArrayList.basicArrayList)) in ();
             if (((!motionRectangleVector)#size ()) > 0) then begin
                 let rectangle : Obj.t ref = ref ((Obj.repr (Obj.magic ((!motionRectangleVector)#get (0))))) in ();
-                let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
+                let robotHashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get_j0 ()))) in ();
                 let inputTypeNameArray : Obj.t array ref = ref ((((Obj.magic (!robotHashtable))#keySet ())#toArray ())) in ();
                 let size : int ref = ref ((Array.length (!inputTypeNameArray))) in ();
                 for index_arg = 0 to !size - 1 do
@@ -144,12 +144,10 @@ class testInputForMotionRectanglesResultsWorker () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        index <- 0;
-        running <- false;
-        ();
         ();
         motionRectanglesVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.TestInputForMotionRectanglesResultsWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "TestInputForMotionRectanglesResultsWorker" (fun arguments -> Obj.repr (new testInputForMotionRectanglesResultsWorker (Obj.obj arguments)))
 

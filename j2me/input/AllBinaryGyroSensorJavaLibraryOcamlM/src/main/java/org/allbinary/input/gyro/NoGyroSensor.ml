@@ -42,6 +42,7 @@ class noGyroSensor () =
         ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.NoGyroSensor"
   end
 let () = java_register_constructor "NoGyroSensor" (fun arguments -> Obj.repr (new noGyroSensor (Obj.obj arguments)))
 

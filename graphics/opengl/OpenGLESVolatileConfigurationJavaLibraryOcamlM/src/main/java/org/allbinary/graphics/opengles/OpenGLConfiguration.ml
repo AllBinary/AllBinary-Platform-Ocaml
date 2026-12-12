@@ -248,6 +248,7 @@ class openGLConfiguration () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLConfiguration"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLConfiguration" (fun arguments -> Obj.repr (new openGLConfiguration (Obj.obj arguments)))
 

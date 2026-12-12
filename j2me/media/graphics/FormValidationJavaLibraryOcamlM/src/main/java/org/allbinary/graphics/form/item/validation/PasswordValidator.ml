@@ -28,6 +28,7 @@ class passwordValidator (textFieldItem_arg, (min_arg : int), (max_arg : int), (a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.PasswordValidator"
   end
 let () = java_register_constructor "PasswordValidator" (fun arguments -> Obj.repr (new passwordValidator (Obj.obj arguments)))
 

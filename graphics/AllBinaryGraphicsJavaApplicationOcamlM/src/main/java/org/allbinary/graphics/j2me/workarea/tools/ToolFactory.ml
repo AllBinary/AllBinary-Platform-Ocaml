@@ -79,6 +79,7 @@ class toolFactory () =
         sELECTED_LABEL <- "Selected: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.ToolFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ToolFactory" (fun arguments -> Obj.repr (new toolFactory (Obj.obj arguments)))
 

@@ -105,14 +105,11 @@ class orderView ((transformInfoInterface_arg : TransformInfoInterface.transformI
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        order <- ((Obj.magic 0) :> Order.order);
-        orderHistory <- ((Obj.magic 0) :> OrderHistory.orderHistory);
-        basketReview <- ((Obj.magic 0) :> BasketReview.basketReview);
-        ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "views.generic.order.OrderView"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderView" (fun arguments -> Obj.repr (new orderView (Obj.obj arguments)))
 

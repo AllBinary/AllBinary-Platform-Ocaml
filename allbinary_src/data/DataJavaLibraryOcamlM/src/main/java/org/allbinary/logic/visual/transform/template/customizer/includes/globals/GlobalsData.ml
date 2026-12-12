@@ -29,6 +29,7 @@ class globalsData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsData"
   end
 let () = java_register_constructor "GlobalsData" (fun arguments -> Obj.repr (new globalsData (Obj.obj arguments)))
 

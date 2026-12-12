@@ -63,6 +63,7 @@ class displaysUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.DisplaysUtil"
   end
 let () = java_register_constructor "DisplaysUtil" (fun arguments -> Obj.repr (new displaysUtil (Obj.obj arguments)))
 

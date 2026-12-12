@@ -72,12 +72,10 @@ class imageAnalysisResults () =
     initializer
       begin
         ();
-        ();
-        averageAmbientLevel <- 0.0;
-        ();
         imageColorRangeResults <- (new ImageColorRangeResults.imageColorRangeResults ());
         imageColorResults <- (new ImageColorResults.imageColorResults ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ImageAnalysisResults"
   end
 let () = java_register_constructor "ImageAnalysisResults" (fun arguments -> Obj.repr (new imageAnalysisResults (Obj.obj arguments)))
 

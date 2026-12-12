@@ -62,6 +62,7 @@ class fileUtil2 () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileUtil2"
   end [@@warning "-20"]
 let () = java_register_constructor "FileUtil2" (fun arguments -> Obj.repr (new fileUtil2 (Obj.obj arguments)))
 

@@ -67,6 +67,7 @@ class hTMLEndProcessor (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCache$HTMLEndProcessor"
   end
 let () = java_register_constructor "HTMLEndProcessor" (fun arguments -> Obj.repr (new hTMLEndProcessor (Obj.repr 0) (Obj.obj arguments)))
 

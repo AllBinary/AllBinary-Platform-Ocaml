@@ -41,6 +41,7 @@ class genericProfileActionScriptInputData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData"
   end
 let () = java_register_constructor "GenericProfileActionScriptInputData" (fun arguments -> Obj.repr (new genericProfileActionScriptInputData (Obj.obj arguments)))
 

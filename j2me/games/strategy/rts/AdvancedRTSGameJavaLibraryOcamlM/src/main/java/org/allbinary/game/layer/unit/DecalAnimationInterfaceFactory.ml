@@ -50,6 +50,7 @@ class decalAnimationInterfaceFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.DecalAnimationInterfaceFactory"
   end
 let () = java_register_constructor "DecalAnimationInterfaceFactory" (fun arguments -> Obj.repr (new decalAnimationInterfaceFactory (Obj.obj arguments)))
 

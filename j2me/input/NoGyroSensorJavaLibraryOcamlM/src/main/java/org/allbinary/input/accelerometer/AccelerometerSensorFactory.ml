@@ -33,6 +33,7 @@ class accelerometerSensorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.accelerometer.AccelerometerSensorFactory"
   end
 let () = java_register_constructor "AccelerometerSensorFactory" (fun arguments -> Obj.repr (new accelerometerSensorFactory (Obj.obj arguments)))
 

@@ -310,11 +310,6 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
-        ();
         scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
@@ -328,6 +323,7 @@ class lazyImageRotationAnimation ((layoutIndex_arg : int), (instanceId_arg : int
         (* Java nested class ActualRotationAnimation: move it to its own module *) ();
         animation <- ((new ActualRotationAnimation.actualRotationAnimation [("animationBehavior", Obj.repr (animationBehavior))] ((Obj.magic self))) :> IndexedAnimation.indexedAnimation)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.LazyImageRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "LazyImageRotationAnimation" (fun arguments -> Obj.repr (new lazyImageRotationAnimation (Obj.obj arguments)))
 

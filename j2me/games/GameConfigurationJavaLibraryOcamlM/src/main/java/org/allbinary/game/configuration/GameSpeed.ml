@@ -30,20 +30,21 @@ class gameSpeed () =
     method getSpeed () : int =
         begin
         let speedGameConfiguration : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sPEED :> GameConfiguration.gameConfiguration)) in ();
-        ((((java_int_value (Obj.repr ((!speedGameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((!speedGameConfiguration)#getValue ())))) + 1))
+        (((((!speedGameConfiguration)#getMaxValue ()) - ((!speedGameConfiguration)#getValue ())) + 1))
         end
     
 
     method getDelay () : int =
         begin
         let speedGameConfiguration : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sPEED :> GameConfiguration.gameConfiguration)) in ();
-        (19 * (((java_int_value (Obj.repr ((!speedGameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((!speedGameConfiguration)#getValue ()))))))
+        (19 * ((((!speedGameConfiguration)#getMaxValue ()) - ((!speedGameConfiguration)#getValue ()))))
         end
 
     initializer
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameSpeed"
   end
 let () = java_register_constructor "GameSpeed" (fun arguments -> Obj.repr (new gameSpeed (Obj.obj arguments)))
 

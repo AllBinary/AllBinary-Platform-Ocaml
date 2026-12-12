@@ -349,12 +349,9 @@ class geographicMapCellHistory () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         booleanFactory <- ((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory);
-        ();
-        ();
         mISSED_INFO <- "Missed";
         animation <- ((new TextAnimation.textAnimation (mISSED_INFO, (AnimationBehavior.getInstance ()))) :> Animation.animation);
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        totalVisited <- 0;
         halfWidth <- 0;
         fontHeight <- 0;
         rED <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED));
@@ -363,6 +360,7 @@ class geographicMapCellHistory () =
         visitedList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellHistory"
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellHistory" (fun arguments -> Obj.repr (new geographicMapCellHistory (Obj.obj arguments)))
 

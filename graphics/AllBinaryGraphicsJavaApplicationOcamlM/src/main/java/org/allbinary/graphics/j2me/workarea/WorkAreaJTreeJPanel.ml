@@ -459,21 +459,13 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        workAreaJTree <- (Obj.repr (Obj.magic 0));
-        ();
-        copyJMenuItem <- (Obj.repr (Obj.magic 0));
-        deleteJMenuItem <- (Obj.repr (Obj.magic 0));
-        itemJPopupMenu <- (Obj.repr (Obj.magic 0));
-        itemJScrollPane1 <- (Obj.repr (Obj.magic 0));
-        rotateJMenuItem <- (Obj.repr (Obj.magic 0));
-        workAreaPropertiesJPanel <- (Obj.repr (Obj.magic 0));
-        ();
         (self#initComponents ());
         rootTreeNode <- Obj.repr ((new DefaultMutableTreeNode.defaultMutableTreeNode (workAreaName)));
         ignore ((Obj.magic workAreaPropertiesJPanel)#removeAll ());
         (self#updateTree ());
         highlightedBasicArrayList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkAreaJTreeJPanel" (fun arguments -> Obj.repr (new workAreaJTreeJPanel (Obj.obj arguments)))
 

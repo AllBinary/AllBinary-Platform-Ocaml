@@ -52,12 +52,10 @@ class advertisementThumbnail () =
 
     initializer
       begin
-        imageFileName <- "";
-        imageUrl <- "";
-        constraint_ <- ((Obj.magic 0) :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnail"
   end
 let () = java_register_constructor "AdvertisementThumbnail" (fun arguments -> Obj.repr (new advertisementThumbnail (Obj.obj arguments)))
 

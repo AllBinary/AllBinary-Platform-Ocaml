@@ -70,12 +70,11 @@ class advertisementAreaConstraints (document) =
     initializer
       begin
         ();
-        ();
-        ();
         let node : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((AdvertisementAreaData.getInstance ())#nAME, ((Obj.magic document)#getChildNodes ()))))) in ();
         displayInBrowserContraintsInterface <- ((new DisplayInBrowserContraints.displayInBrowserContraints ((Obj.magic !node))) :> DisplayInBrowserContraintsInterface.displayInBrowserContraintsInterface);
         twoDimensionConstraintsInterface <- ((new TwoDimensionalConstraint.twoDimensionalConstraint ((Obj.magic !node))) :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface)
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.area.AdvertisementAreaConstraints"
   end
 let () = java_register_constructor "AdvertisementAreaConstraints" (fun arguments -> Obj.repr (new advertisementAreaConstraints (Obj.obj arguments)))
 

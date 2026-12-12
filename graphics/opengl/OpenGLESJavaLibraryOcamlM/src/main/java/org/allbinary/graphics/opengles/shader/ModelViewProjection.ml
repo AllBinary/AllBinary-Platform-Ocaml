@@ -36,6 +36,7 @@ class modelViewProjection () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ModelViewProjection"
   end
 let () = java_register_constructor "ModelViewProjection" (fun arguments -> Obj.repr (new modelViewProjection (Obj.obj arguments)))
 

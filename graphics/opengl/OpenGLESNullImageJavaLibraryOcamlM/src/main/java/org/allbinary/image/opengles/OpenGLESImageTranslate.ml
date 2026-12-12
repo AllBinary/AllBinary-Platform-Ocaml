@@ -45,6 +45,7 @@ class openGLESImageTranslate () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImageTranslate"
   end
 let () = java_register_constructor "OpenGLESImageTranslate" (fun arguments -> Obj.repr (new openGLESImageTranslate (Obj.obj arguments)))
 

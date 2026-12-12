@@ -54,6 +54,7 @@ class workFlowEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.workflow.WorkFlowEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowEntityFactory" (fun arguments -> Obj.repr (new workFlowEntityFactory (Obj.obj arguments)))
 

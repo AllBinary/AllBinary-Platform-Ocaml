@@ -33,6 +33,7 @@ class highScoresCanvasChangeLevelInputProcessorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresCanvasChangeLevelInputProcessorFactory"
   end
 let () = java_register_constructor "HighScoresCanvasChangeLevelInputProcessorFactory" (fun arguments -> Obj.repr (new highScoresCanvasChangeLevelInputProcessorFactory (Obj.obj arguments)))
 

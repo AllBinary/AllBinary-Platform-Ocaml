@@ -44,6 +44,7 @@ class simultaneousCompoundIndexedAnimationInterfaceFactory ((basicAnimationInter
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimationInterfaceFactory"
   end
 let () = java_register_constructor "SimultaneousCompoundIndexedAnimationInterfaceFactory" (fun arguments -> Obj.repr (new simultaneousCompoundIndexedAnimationInterfaceFactory (Obj.obj arguments)))
 

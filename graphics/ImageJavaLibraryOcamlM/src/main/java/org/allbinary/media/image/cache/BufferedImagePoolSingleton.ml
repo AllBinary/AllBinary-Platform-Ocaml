@@ -45,6 +45,7 @@ class bufferedImagePoolSingleton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.cache.BufferedImagePoolSingleton"
   end
 let () = java_register_constructor "BufferedImagePoolSingleton" (fun arguments -> Obj.repr (new bufferedImagePoolSingleton (Obj.obj arguments)))
 

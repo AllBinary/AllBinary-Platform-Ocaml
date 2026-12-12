@@ -88,6 +88,7 @@ class gameKeyEventFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.GameKeyEventFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GameKeyEventFactory" (fun arguments -> Obj.repr (new gameKeyEventFactory (Obj.obj arguments)))
 

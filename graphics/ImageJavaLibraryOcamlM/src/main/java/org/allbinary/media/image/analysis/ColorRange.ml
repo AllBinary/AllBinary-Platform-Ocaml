@@ -155,12 +155,6 @@ class colorRange () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         minRed <- 0;
         maxRed <- 0;
         minGreen <- 0;
@@ -168,6 +162,7 @@ class colorRange () =
         minBlue <- 0;
         maxBlue <- 0
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ColorRange"
   end
 let () = java_register_constructor "ColorRange" (fun arguments -> Obj.repr (new colorRange (Obj.obj arguments)))
 

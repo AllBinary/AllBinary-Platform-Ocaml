@@ -37,6 +37,7 @@ class rightTouchInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.touch.action.RightTouchInputToGameKeyEventAction"
   end
 let () = java_register_constructor "RightTouchInputToGameKeyEventAction" (fun arguments -> Obj.repr (new rightTouchInputToGameKeyEventAction (Obj.obj arguments)))
 

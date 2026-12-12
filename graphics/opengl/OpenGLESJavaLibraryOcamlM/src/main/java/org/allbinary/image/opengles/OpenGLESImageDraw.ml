@@ -43,6 +43,7 @@ class openGLESImageDraw () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImageDraw"
   end
 let () = java_register_constructor "OpenGLESImageDraw" (fun arguments -> Obj.repr (new openGLESImageDraw (Obj.obj arguments)))
 

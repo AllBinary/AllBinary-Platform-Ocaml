@@ -41,9 +41,9 @@ class video ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.Video"
   end
 let () = java_register_constructor "Video" (fun arguments -> Obj.repr (new video (Obj.obj arguments)))
 

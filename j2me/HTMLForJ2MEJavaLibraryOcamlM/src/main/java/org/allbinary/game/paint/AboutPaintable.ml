@@ -110,14 +110,8 @@ class aboutPaintable ((info_arg : string array), (developers_arg : string array)
       begin
         displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         aBOUT <- (CanvasStrings.getInstance ())#aBOUT;
-        ();
-        ();
         paintableArray <- [| (Obj.magic self) |];
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        charHeight <- 0;
-        aboutBeginWidth <- 0;
-        ();
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         info <- info_arg;
@@ -125,6 +119,7 @@ class aboutPaintable ((info_arg : string array), (developers_arg : string array)
         developers <- developers_arg;
         developersBeginWidth <- (Array.make ((Array.length developers)) 0)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.AboutPaintable"
   end
 let () = java_register_constructor "AboutPaintable" (fun arguments -> Obj.repr (new aboutPaintable (Obj.obj arguments)))
 

@@ -75,12 +75,12 @@ class graphicItemFactory () =
 
     initializer
       begin
-        ();
         dEFAULT <- (Obj.repr (Obj.obj (java_new "SelectionToolFactory" (Obj.repr ()))));
         ();
         graphicItems <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         ignore (graphicItems#put ((Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ()))), (Obj.obj (java_new "LinesGraphicItemFactory" (Obj.repr ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GraphicItemFactory" (fun arguments -> Obj.repr (new graphicItemFactory (Obj.obj arguments)))
 

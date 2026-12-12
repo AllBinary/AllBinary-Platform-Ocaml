@@ -16,6 +16,7 @@ class allBinaryCustomDisplayable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.CustomDisplayable"
   end
 let () = java_register_constructor "AllBinaryCustomDisplayable" (fun arguments -> Obj.repr (new allBinaryCustomDisplayable (Obj.obj arguments)))
 

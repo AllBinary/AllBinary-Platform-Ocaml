@@ -74,8 +74,6 @@ class transformDocument () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        baseNode <- (Obj.repr (Obj.magic 0));
-        document <- (Obj.repr (Obj.magic 0));
         ();
         (try
             document <- Obj.repr ((DomDocumentHelper.create_j0 ()));
@@ -92,6 +90,7 @@ class transformDocument () =
             raise e
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.data.TransformDocument"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformDocument" (fun arguments -> Obj.repr (new transformDocument (Obj.obj arguments)))
 

@@ -34,6 +34,7 @@ class sWTUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SWTUtil"
   end
 let () = java_register_constructor "SWTUtil" (fun arguments -> Obj.repr (new sWTUtil (Obj.obj arguments)))
 

@@ -66,13 +66,11 @@ class createGameRunnable (demoGameMidlet_arg, hashtable_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         demoGameMidlet <- Obj.repr (demoGameMidlet_arg);
         hashtable <- Obj.repr (hashtable_arg);
         startGameMidletEvent <- (new DemoGameMidletEvent.demoGameMidletEvent ((Obj.magic self), (DemoGameMidletStateFactory.getInstance ())#sTART_GAME))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.CreateGameRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "CreateGameRunnable" (fun arguments -> Obj.repr (new createGameRunnable (Obj.obj arguments)))
 

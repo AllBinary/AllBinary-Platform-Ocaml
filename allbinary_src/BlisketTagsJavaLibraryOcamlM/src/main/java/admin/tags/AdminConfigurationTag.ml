@@ -30,6 +30,7 @@ class adminConfigurationTag () =
         ignore (self#setTagHelperFactory ((new AdminConfigurationHelperFactory.adminConfigurationHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new AdminConfigurationRequestHelperFactory.adminConfigurationRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.AdminConfigurationTag"
   end
 let () = java_register_constructor "AdminConfigurationTag" (fun arguments -> Obj.repr (new adminConfigurationTag (Obj.obj arguments)))
 

@@ -22,6 +22,7 @@ class resource () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.eclipse.swt.graphics.Resource"
   end
 let () = java_register_constructor "Resource" (fun arguments -> Obj.repr (new resource (Obj.obj arguments)))
 

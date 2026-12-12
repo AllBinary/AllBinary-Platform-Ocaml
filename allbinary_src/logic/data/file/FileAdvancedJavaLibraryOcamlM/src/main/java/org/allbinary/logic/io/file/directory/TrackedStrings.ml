@@ -74,6 +74,7 @@ class trackedStrings () =
         sEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE <- "-z";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.TrackedStrings"
   end
 let () = java_register_constructor "TrackedStrings" (fun arguments -> Obj.repr (new trackedStrings (Obj.obj arguments)))
 

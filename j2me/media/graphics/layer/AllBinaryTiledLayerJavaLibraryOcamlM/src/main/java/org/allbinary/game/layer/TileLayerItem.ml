@@ -96,10 +96,10 @@ class tileLayerItem ((label : string), (tiledLayer_arg : AllBinaryTiledLayer.all
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         tiledLayer <- tiledLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.TileLayerItem"
   end
 let () = java_register_constructor "TileLayerItem" (fun arguments -> Obj.repr (new tileLayerItem (Obj.obj arguments)))
 

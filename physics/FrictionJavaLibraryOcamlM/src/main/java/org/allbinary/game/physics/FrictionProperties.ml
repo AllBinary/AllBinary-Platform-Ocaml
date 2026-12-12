@@ -37,6 +37,7 @@ class frictionProperties () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.FrictionProperties"
   end
 let () = java_register_constructor "FrictionProperties" (fun arguments -> Obj.repr (new frictionProperties (Obj.obj arguments)))
 

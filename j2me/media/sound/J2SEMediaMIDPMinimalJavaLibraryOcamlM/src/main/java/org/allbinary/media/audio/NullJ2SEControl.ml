@@ -28,6 +28,7 @@ class nullJ2SEControl (type_) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.NullJ2SEControl"
   end
 let () = java_register_constructor "NullJ2SEControl" (fun arguments -> Obj.repr (new nullJ2SEControl (Obj.obj arguments)))
 

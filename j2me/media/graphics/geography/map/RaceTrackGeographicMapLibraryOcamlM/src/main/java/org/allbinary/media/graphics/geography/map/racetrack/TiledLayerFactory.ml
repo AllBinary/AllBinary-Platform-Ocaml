@@ -42,6 +42,7 @@ class tiledLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory"
   end
 let () = java_register_constructor "TiledLayerFactory" (fun arguments -> Obj.repr (new tiledLayerFactory (Obj.obj arguments)))
 

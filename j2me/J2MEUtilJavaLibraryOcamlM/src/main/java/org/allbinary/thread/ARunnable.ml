@@ -32,6 +32,7 @@ class aRunnable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ARunnable"
   end
 let () = java_register_constructor "ARunnable" (fun arguments -> Obj.repr (new aRunnable (Obj.obj arguments)))
 

@@ -41,9 +41,9 @@ class initGameProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGameCanv
     initializer
       begin
         ();
-        ();
         gameCanvas <- gameCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.InitGameProcessor"
   end
 let () = java_register_constructor "InitGameProcessor" (fun arguments -> Obj.repr (new initGameProcessor (Obj.obj arguments)))
 

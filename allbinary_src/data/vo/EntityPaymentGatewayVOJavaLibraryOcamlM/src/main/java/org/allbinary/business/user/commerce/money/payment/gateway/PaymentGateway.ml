@@ -911,43 +911,10 @@ class paymentGateway ((hashMap : java_hash_map)) =
 
     initializer
       begin
-        storeName <- "";
-        name <- "";
-        enable <- "";
-        paymentMethod <- "";
-        mode <- "";
-        testProtocol <- "";
-        testServer <- "";
-        testPort <- "";
-        testPath <- "";
-        serverProtocol <- "";
-        server <- "";
-        serverPort <- "";
-        serverPath <- "";
-        timeout <- "";
-        userName <- "";
-        password <- "";
-        proxyProtocol <- "";
-        proxyServer <- "";
-        proxyPort <- "";
-        proxyPath <- "";
-        proxyUserName <- "";
-        proxyPassword <- "";
-        proxyTimeout <- "";
-        special1 <- "";
-        special2 <- "";
-        special3 <- "";
-        special4 <- "";
-        special5 <- "";
-        special6 <- "";
-        special7 <- "";
-        special8 <- "";
-        special9 <- "";
-        lastModified <- "";
-        timeEntered <- "";
         ();
         (self#getFormData (hashMap))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway"
   end
 let () = java_register_constructor "PaymentGateway" (fun arguments -> Obj.repr (new paymentGateway (Obj.obj arguments)))
 

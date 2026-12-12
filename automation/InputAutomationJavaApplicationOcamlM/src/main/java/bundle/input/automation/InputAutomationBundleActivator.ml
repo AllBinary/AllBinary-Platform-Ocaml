@@ -103,6 +103,7 @@ class inputAutomationBundleActivator () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "bundle.input.automation.InputAutomationBundleActivator"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationBundleActivator" (fun arguments -> Obj.repr (new inputAutomationBundleActivator (Obj.obj arguments)))
 

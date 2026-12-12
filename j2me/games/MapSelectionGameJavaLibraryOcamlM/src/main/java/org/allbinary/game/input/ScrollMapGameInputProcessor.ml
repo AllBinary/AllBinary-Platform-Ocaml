@@ -29,9 +29,9 @@ class scrollMapGameInputProcessor (scrollMapPlayerGameInput_arg) =
     initializer
       begin
         ();
-        ();
         scrollMapPlayerGameInput <- Obj.repr (scrollMapPlayerGameInput_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.ScrollMapGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ScrollMapGameInputProcessor" (fun arguments -> Obj.repr (new scrollMapGameInputProcessor (Obj.obj arguments)))
 

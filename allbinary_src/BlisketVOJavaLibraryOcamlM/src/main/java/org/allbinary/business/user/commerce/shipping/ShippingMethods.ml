@@ -80,11 +80,10 @@ class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abe
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         defaultShippingMethodInterface <- ((new ShippingMethodsFactory.shippingMethodsFactory (abeClientInformation, storeFrontInterface))#getDefaultInstance ());
         shippingVector <- ((new ShippingMethodsFactory.shippingMethodsFactory (abeClientInformation, storeFrontInterface))#getInstance ())
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.ShippingMethods"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingMethods" (fun arguments -> Obj.repr (new shippingMethods (Obj.obj arguments)))
 

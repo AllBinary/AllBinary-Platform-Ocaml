@@ -241,6 +241,7 @@ class groupLayerManagerListener () =
         ();
         ignore ((LayerManagerEventHandler.getInstance ())#addListener ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.identification.GroupLayerManagerListener"
   end [@@warning "-20"]
 let () = java_register_constructor "GroupLayerManagerListener" (fun arguments -> Obj.repr (new groupLayerManagerListener (Obj.obj arguments)))
 

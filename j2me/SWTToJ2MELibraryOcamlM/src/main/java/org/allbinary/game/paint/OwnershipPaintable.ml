@@ -105,11 +105,10 @@ class ownershipPaintable () =
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
         color <- (basicColor#intValue ());
         anchor <- (Anchor.get_tOP_LEFT ());
-        cOPYRIGHT_Y <- 0;
-        beginWidth <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.OwnershipPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "OwnershipPaintable" (fun arguments -> Obj.repr (new ownershipPaintable (Obj.obj arguments)))
 

@@ -104,6 +104,7 @@ class resourceUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.resource.ResourceUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ResourceUtil" (fun arguments -> Obj.repr (new resourceUtil (Obj.obj arguments)))
 

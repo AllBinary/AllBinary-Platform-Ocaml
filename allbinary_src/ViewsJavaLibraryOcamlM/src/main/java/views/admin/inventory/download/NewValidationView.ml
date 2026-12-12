@@ -73,6 +73,7 @@ class newValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         (self#set_itemInterface) (Obj.magic ((Obj.magic (new BasicItem.basicItem ()))));
         (self#set_downloadableItem) (Obj.magic ((DownloadableItem.new_downloadableItem_1_String (((self#itemInterface)#getId ())))))
       end
+    method jvmBinaryClassName () = "views.admin.inventory.download.NewValidationView"
   end
 let () = java_register_constructor "NewValidationView" (fun arguments -> Obj.repr (new newValidationView (Obj.obj arguments)))
 

@@ -36,6 +36,7 @@ class animationBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.AnimationBehavior"
   end
 let () = java_register_constructor "AnimationBehavior" (fun arguments -> Obj.repr (new animationBehavior (Obj.obj arguments)))
 

@@ -79,6 +79,7 @@ class touchJ2ME () =
         let motionGesturesHandler : Obj.t ref = ref ((Obj.repr (((Obj.magic motionRecognizer)#getMotionGestureRecognizer ())#getMotionGesturesHandler ()))) in ();
         ignore ((Obj.magic (!motionGesturesHandler))#addListenerInterface ((new GameMotionGestureListener.gameMotionGestureListener ((MotionGestureReceiveInterfaceFactory.getInstance ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.TouchJ2ME"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchJ2ME" (fun arguments -> Obj.repr (new touchJ2ME (Obj.obj arguments)))
 

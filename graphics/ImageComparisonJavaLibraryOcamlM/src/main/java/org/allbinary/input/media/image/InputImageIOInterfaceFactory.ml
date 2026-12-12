@@ -49,6 +49,7 @@ class inputImageIOInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.InputImageIOInterfaceFactory"
   end
 let () = java_register_constructor "InputImageIOInterfaceFactory" (fun arguments -> Obj.repr (new inputImageIOInterfaceFactory (Obj.obj arguments)))
 

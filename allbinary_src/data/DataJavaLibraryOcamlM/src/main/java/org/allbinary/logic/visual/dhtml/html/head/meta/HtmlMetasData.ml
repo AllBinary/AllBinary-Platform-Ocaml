@@ -36,6 +36,7 @@ class htmlMetasData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData"
   end
 let () = java_register_constructor "HtmlMetasData" (fun arguments -> Obj.repr (new htmlMetasData (Obj.obj arguments)))
 

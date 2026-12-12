@@ -90,13 +90,11 @@ class pathFindingInfo ((pathFindingNodeCostInfoFactoryInterface_arg : PathFindin
       begin
         pathFinder <- ((GeographicPathFinderBase.get_nULL_GEOGRAPHIC_PATH_FINDER_BASE ()) :> GeographicPathFinderBase.geographicPathFinderBase);
         ();
-        ();
-        ();
-        ();
         pathFindingNodeCostInfoFactoryInterface <- pathFindingNodeCostInfoFactoryInterface_arg;
         startPathFindingNodeList <- startPathFindingNodeList_arg;
         endPathFindingNodeList <- endPathFindingNodeList_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo"
   end
 let () = java_register_constructor "PathFindingInfo" (fun arguments -> Obj.repr (new pathFindingInfo (Obj.obj arguments)))
 

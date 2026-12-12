@@ -46,9 +46,9 @@ class categoriesView ((categoryInterface_arg : CategoryInterface.categoryInterfa
     initializer
       begin
         ();
-        ();
         categoryInterface <- categoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.CategoriesView"
   end
 let () = java_register_constructor "CategoriesView" (fun arguments -> Obj.repr (new categoriesView (Obj.obj arguments)))
 

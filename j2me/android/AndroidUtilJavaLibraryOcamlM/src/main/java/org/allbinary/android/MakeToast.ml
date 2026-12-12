@@ -37,13 +37,11 @@ class makeToast (context_arg, (string_arg : string), (time_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         context <- Obj.repr (context_arg);
         string <- string_arg;
         time <- time_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.android.ToastUtil$MakeToast"
   end [@@warning "-20"]
 let () = java_register_constructor "MakeToast" (fun arguments -> Obj.repr (new makeToast (Obj.obj arguments)))
 

@@ -219,6 +219,7 @@ class gLOBALS2 () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.GLOBALS2"
   end
 let () = java_register_constructor "GLOBALS2" (fun arguments -> Obj.repr (new gLOBALS2 (Obj.obj arguments)))
 

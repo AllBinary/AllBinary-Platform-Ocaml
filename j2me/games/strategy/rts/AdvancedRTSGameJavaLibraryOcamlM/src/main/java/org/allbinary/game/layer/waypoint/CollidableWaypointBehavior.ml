@@ -54,6 +54,7 @@ class collidableWaypointBehavior ((collidable_arg : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.CollidableWaypointBehavior"
   end
 let () = java_register_constructor "CollidableWaypointBehavior" (fun arguments -> Obj.repr (new collidableWaypointBehavior (Obj.obj arguments)))
 

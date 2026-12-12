@@ -75,6 +75,7 @@ class playerStateUtil () =
         cLOSED <- "CLOSED";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.PlayerStateUtil"
   end
 let () = java_register_constructor "PlayerStateUtil" (fun arguments -> Obj.repr (new playerStateUtil (Obj.obj arguments)))
 

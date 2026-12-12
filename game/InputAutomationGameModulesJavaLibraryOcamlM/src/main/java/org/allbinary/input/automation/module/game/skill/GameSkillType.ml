@@ -74,10 +74,10 @@ class gameSkillType ((name_arg : string)) =
     initializer
       begin
         sPELL_GAME_SKILL_TYPE <- "SpellGameSkillType: ";
-        name <- "";
         ();
         (self#setName (name_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.skill.GameSkillType"
   end
 let () = java_register_constructor "GameSkillType" (fun arguments -> Obj.repr (new gameSkillType (Obj.obj arguments)))
 

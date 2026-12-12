@@ -29,6 +29,7 @@ class generatorTransformInfoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData"
   end
 let () = java_register_constructor "GeneratorTransformInfoData" (fun arguments -> Obj.repr (new generatorTransformInfoData (Obj.obj arguments)))
 

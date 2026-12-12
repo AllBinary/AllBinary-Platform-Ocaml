@@ -204,9 +204,6 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        weblisketSession <- ((Obj.magic 0) :> WeblisketSession.weblisketSession);
-        httpServletRequest <- (Obj.repr (Obj.magic 0));
-        portion <- ((Obj.magic 0) :> Portion.portion);
         ();
         (try
             weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
@@ -219,6 +216,7 @@ class paymentGatewayHelper ((hashMap : java_hash_map), pageContext) =
             raise e
         end)
       end
+    method jvmBinaryClassName () = "admin.taghelpers.PaymentGatewayHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewayHelper" (fun arguments -> Obj.repr (new paymentGatewayHelper (Obj.obj arguments)))
 

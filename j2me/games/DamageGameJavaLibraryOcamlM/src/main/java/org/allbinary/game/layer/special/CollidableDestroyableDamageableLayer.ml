@@ -379,15 +379,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
 
     initializer
       begin
-        ();
-        readyForExplosion <- false;
-        ();
-        ();
-        initX <- 0;
-        initY <- 0;
-        initZ <- 0;
         partInterfaceArrayP <- (PartInterfaceUtil.getZeroArray ());
-        ();
         allBinaryGameLayerManagerP <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         isDraggable <- false;
         isDragged <- false;
@@ -399,6 +391,7 @@ class collidableDestroyableDamageableLayer ((groupInterface_arg : Group.group ar
         groupInterface <- groupInterface_arg;
         pickupBehavior <- Obj.repr ((Obj.magic (java_call_static "PickupBehavior.getNullInstance" (Obj.repr ()))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "CollidableDestroyableDamageableLayer" (fun arguments -> Obj.repr (new collidableDestroyableDamageableLayer (Obj.obj arguments)))
 

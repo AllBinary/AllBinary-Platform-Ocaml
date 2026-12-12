@@ -238,10 +238,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
         groupCommonFactory <- ((GroupCommonFactory.getInstance ()) :> GroupCommonFactory.groupCommonFactory);
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         newUnconstructedRTSLayerInterfaceArray <- (Array.make (7) (Obj.magic 0));
-        ();
         selectedGeographicCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
-        stickyItemSelected <- false;
-        selectedStickyItemIndex <- 0;
         selectedStickyItem <- (Obj.repr (Obj.magic (java_call_static "ABCustomItem.getNullInstance" (Obj.repr ()))));
         ();
         let size : int ref = ref ((Array.length newUnconstructedRTSLayerInterfaceArray)) in ();
@@ -254,6 +251,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
             ignore ((Obj.magic hashtable)#put (groupCommonFactory#iD, groupInterfaceArray_arg))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.RTSFormInput"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSFormInput" (fun arguments -> Obj.repr (new rTSFormInput (Obj.obj arguments)))
 

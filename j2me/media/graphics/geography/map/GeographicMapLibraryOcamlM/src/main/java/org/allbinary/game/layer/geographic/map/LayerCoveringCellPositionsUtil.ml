@@ -68,6 +68,7 @@ class layerCoveringCellPositionsUtil () =
         cellPositionsUtil <- ((CellPositionsUtil.getInstance ()) :> CellPositionsUtil.cellPositionsUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil"
   end
 let () = java_register_constructor "LayerCoveringCellPositionsUtil" (fun arguments -> Obj.repr (new layerCoveringCellPositionsUtil (Obj.obj arguments)))
 

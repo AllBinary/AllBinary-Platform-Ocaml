@@ -120,13 +120,7 @@ class countedLayersHudPaintable ((partInterfaceArray_arg : PartInterface.partInt
     initializer
       begin
         displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
-        ();
-        ();
-        ();
-        ();
-        ();
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        height <- 0;
         ();
         partInterfaceArray <- partInterfaceArray_arg;
         startIndex <- startIndex_arg;
@@ -134,6 +128,7 @@ class countedLayersHudPaintable ((partInterfaceArray_arg : PartInterface.partInt
         countedPartsBorder <- countedPartsBorder_arg;
         dropSize <- dropSize_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.CountedLayersHudPaintable"
   end
 let () = java_register_constructor "CountedLayersHudPaintable" (fun arguments -> Obj.repr (new countedLayersHudPaintable (Obj.obj arguments)))
 

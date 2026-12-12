@@ -199,11 +199,11 @@ class compoundRotationAnimation ((animationInterfaceArray_arg : RotationAnimatio
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterfaceArray <- animationInterfaceArray_arg;
         (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance ((Array.length animationInterfaceArray)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.CompoundRotationAnimation"
   end
 let () = java_register_constructor "CompoundRotationAnimation" (fun arguments -> Obj.repr (new compoundRotationAnimation (Obj.obj arguments)))
 

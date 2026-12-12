@@ -68,6 +68,7 @@ class statesView () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "views.generic.address.StatesView"
   end [@@warning "-20"]
 let () = java_register_constructor "StatesView" (fun arguments -> Obj.repr (new statesView (Obj.obj arguments)))
 

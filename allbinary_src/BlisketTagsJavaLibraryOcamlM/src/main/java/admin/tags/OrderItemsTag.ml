@@ -96,11 +96,11 @@ class orderItemsTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        status <- "";
         ();
         ignore (self#setTagHelperFactory ((new OrderItemsHelperFactory.orderItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new OrderItemsRequestHelperFactory.orderItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.OrderItemsTag"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderItemsTag" (fun arguments -> Obj.repr (new orderItemsTag (Obj.obj arguments)))
 

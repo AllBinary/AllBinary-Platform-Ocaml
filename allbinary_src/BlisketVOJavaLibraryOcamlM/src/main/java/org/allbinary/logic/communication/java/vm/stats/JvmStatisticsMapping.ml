@@ -73,6 +73,7 @@ class jvmStatisticsMapping () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping"
   end
 let () = java_register_constructor "JvmStatisticsMapping" (fun arguments -> Obj.repr (new jvmStatisticsMapping (Obj.obj arguments)))
 

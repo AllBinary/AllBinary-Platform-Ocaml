@@ -33,6 +33,7 @@ class raceTrackPickupLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.RaceTrackPickupLayerFactory"
   end
 let () = java_register_constructor "RaceTrackPickupLayerFactory" (fun arguments -> Obj.repr (new raceTrackPickupLayerFactory (Obj.obj arguments)))
 

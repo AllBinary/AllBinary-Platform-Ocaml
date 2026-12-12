@@ -70,8 +70,6 @@ class userEmailEventConfiguration () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        name <- "";
-        eventListenerClassPath <- "";
         ();
         (self#setName ((StringUtil.getInstance ())#eMPTY_STRING));
         (self#setEventListenerClassPath ((StringUtil.getInstance ())#eMPTY_STRING));
@@ -79,6 +77,7 @@ class userEmailEventConfiguration () =
             ignore ((Obj.magic logUtil)#putF ("New", (Obj.magic self), " Constructor"))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailEventConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

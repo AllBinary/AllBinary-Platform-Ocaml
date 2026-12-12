@@ -71,6 +71,7 @@ class keySpecFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory"
   end
 let () = java_register_constructor "KeySpecFactory" (fun arguments -> Obj.repr (new keySpecFactory (Obj.obj arguments)))
 

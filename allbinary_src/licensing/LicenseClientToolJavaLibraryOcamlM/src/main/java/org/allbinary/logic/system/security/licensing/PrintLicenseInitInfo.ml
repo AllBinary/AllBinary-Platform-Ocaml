@@ -38,7 +38,7 @@ class printLicenseInitInfo ((_options : string array)) =
         if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))) then begin
             raise (Java_return (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#read ()))))
         end else begin
-            (print_endline (java_string_of (Obj.repr (("No Licence File at: " ^ java_string_of (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))))))));
+            (print_endline (java_string_of (Obj.repr (("No Licence File at: " ^ ((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))))));
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))))
         end
         end
@@ -49,7 +49,7 @@ class printLicenseInitInfo ((_options : string array)) =
         begin
         (try
             let licenseInitInfo : Obj.t ref = ref ((Obj.repr (self#getLicenseInitInfo ()))) in ();
-            (print_endline (java_string_of (Obj.repr (("License ID: " ^ java_string_of (Obj.repr (((Obj.magic (!licenseInitInfo))#getLicenseId ()))))))));
+            (print_endline (java_string_of (Obj.repr (("License ID: " ^ ((Obj.magic (!licenseInitInfo))#getLicenseId ()))))));
             let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (!licenseInitInfo))#getServerList ()) :> BasicArrayList.basicArrayList)) in ();
             let size : int ref = ref (((!list)#size ())) in ();
             for index = 0 to !size - 1 do
@@ -66,6 +66,7 @@ class printLicenseInitInfo ((_options : string array)) =
         ();
         ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath ((pATH + (PATH_GLOBALS.getInstance ())#iNIT_PATH)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo"
   end
 let () = java_register_constructor "PrintLicenseInitInfo" (fun arguments -> Obj.repr (new printLicenseInitInfo (Obj.obj arguments)))
 

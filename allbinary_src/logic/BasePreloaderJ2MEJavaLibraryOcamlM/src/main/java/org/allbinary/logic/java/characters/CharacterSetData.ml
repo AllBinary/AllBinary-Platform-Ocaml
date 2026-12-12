@@ -56,6 +56,7 @@ class characterSetData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.characters.CharacterSetData"
   end
 let () = java_register_constructor "CharacterSetData" (fun arguments -> Obj.repr (new characterSetData (Obj.obj arguments)))
 

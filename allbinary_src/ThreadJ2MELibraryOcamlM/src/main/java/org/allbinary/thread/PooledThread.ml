@@ -77,13 +77,13 @@ class pooledThread (threadPool_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
-        ();
         iNTERRUPT_EXCEPTION <- "Exit InterruptedException";
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), commonStrings#cONSTRUCTOR));
         threadPool <- Obj.repr (threadPool_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.PooledThread"
   end [@@warning "-20"]
 let () = java_register_constructor "PooledThread" (fun arguments -> Obj.repr (new pooledThread (Obj.obj arguments)))
 

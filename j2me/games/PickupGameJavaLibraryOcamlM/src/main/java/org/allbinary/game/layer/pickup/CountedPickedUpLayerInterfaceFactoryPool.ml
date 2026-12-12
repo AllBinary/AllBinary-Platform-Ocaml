@@ -41,9 +41,9 @@ class countedPickedUpLayerInterfaceFactoryPool () =
     initializer
       begin
         ();
-        ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool"
   end
 let () = java_register_constructor "CountedPickedUpLayerInterfaceFactoryPool" (fun arguments -> Obj.repr (new countedPickedUpLayerInterfaceFactoryPool (Obj.obj arguments)))
 

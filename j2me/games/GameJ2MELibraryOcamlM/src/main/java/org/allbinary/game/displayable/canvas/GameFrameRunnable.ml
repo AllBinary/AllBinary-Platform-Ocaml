@@ -61,11 +61,11 @@ class gameFrameRunnable ((allBinaryGameCanvas_arg : AllBinaryGameCanvas.allBinar
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         gameTickDisplayInfoSingleton <- ((GameTickDisplayInfoSingleton.getInstance ()) :> GameTickDisplayInfoSingleton.gameTickDisplayInfoSingleton);
-        ();
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         ();
         allBinaryGameCanvas <- allBinaryGameCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameFrameRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "GameFrameRunnable" (fun arguments -> Obj.repr (new gameFrameRunnable (Obj.obj arguments)))
 

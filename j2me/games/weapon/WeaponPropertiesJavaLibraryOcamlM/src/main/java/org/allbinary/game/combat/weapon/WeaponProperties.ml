@@ -133,8 +133,6 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
 
     initializer
       begin
-        reloadTime <- 0;
-        targetingTime <- 0;
         speed <- ((BasicDecimal.get_zERO_BIGDECIMAL ()) :> BasicDecimal.basicDecimal);
         mAX <- 10240;
         zERO <- 0;
@@ -157,6 +155,7 @@ class weaponProperties ((reloadTime_arg : int), (targetingTime_arg : int), (spee
             ignore (self#setRange (((java_int32 (((!value * 9)))) / 10)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.weapon.WeaponProperties"
   end
 let () = java_register_constructor "WeaponProperties" (fun arguments -> Obj.repr (new weaponProperties (Obj.obj arguments)))
 

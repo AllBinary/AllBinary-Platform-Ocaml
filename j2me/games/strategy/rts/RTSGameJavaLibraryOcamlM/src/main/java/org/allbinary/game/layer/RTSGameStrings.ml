@@ -94,6 +94,7 @@ class rTSGameStrings () =
         dRAGGABLE <- "Draggable";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSGameStrings"
   end
 let () = java_register_constructor "RTSGameStrings" (fun arguments -> Obj.repr (new rTSGameStrings (Obj.obj arguments)))
 

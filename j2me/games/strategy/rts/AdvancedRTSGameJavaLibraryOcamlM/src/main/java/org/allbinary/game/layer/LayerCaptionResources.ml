@@ -36,6 +36,7 @@ class layerCaptionResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LayerCaptionResources"
   end
 let () = java_register_constructor "LayerCaptionResources" (fun arguments -> Obj.repr (new layerCaptionResources (Obj.obj arguments)))
 

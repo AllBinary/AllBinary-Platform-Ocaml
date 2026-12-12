@@ -39,6 +39,7 @@ class allBinaryThreedTiledLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.threed.AllBinaryThreedTiledLayerFactory"
   end
 let () = java_register_constructor "AllBinaryThreedTiledLayerFactory" (fun arguments -> Obj.repr (new allBinaryThreedTiledLayerFactory (Obj.obj arguments)))
 

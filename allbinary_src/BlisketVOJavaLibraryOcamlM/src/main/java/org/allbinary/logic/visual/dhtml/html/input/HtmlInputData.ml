@@ -66,6 +66,7 @@ class htmlInputData () =
         tYPES <- [| tEXT; rADIO; cHECKBOX; hIDDEN; iMAGE; pASSWORD; rADIO; rESET; sUBMIT |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlInputData"
   end
 let () = java_register_constructor "HtmlInputData" (fun arguments -> Obj.repr (new htmlInputData (Obj.obj arguments)))
 

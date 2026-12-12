@@ -53,7 +53,6 @@ class basicPlatormGeographicMapCellType ((types_arg : BasicArrayList.basicArrayL
     initializer
       begin
         ();
-        ();
         let size : int ref = ref (((Obj.magic types_arg)#size ())) in ();
         let typeArray : int array ref = ref ((Array.make (!size) 0)) in ();
         let typeAsInteger : int ref = ref ((Obj.magic 0)) in ();
@@ -66,6 +65,7 @@ class basicPlatormGeographicMapCellType ((types_arg : BasicArrayList.basicArrayL
         done;
         types <- !typeArray
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType"
   end
 let () = java_register_constructor "BasicPlatormGeographicMapCellType" (fun arguments -> Obj.repr (new basicPlatormGeographicMapCellType (Obj.obj arguments)))
 

@@ -91,6 +91,7 @@ class inputFactory () =
             inputIntegerArray.(index) <- (nO_INPUT :> AllBinaryInput.allBinaryInput)
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.InputFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputFactory" (fun arguments -> Obj.repr (new inputFactory (Obj.obj arguments)))
 

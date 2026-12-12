@@ -187,17 +187,6 @@ class titleAnimation ((animationInterfaceArray_arg : IndexedAnimation.indexedAni
     initializer
       begin
         systemWrapper <- ((ABSystemWrapper.getInstance ()) :> ABSystemWrapper.aBSystemWrapper);
-        deltaX <- 0.0;
-        deltaY <- 0.0;
-        deltaZ <- 0.0;
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         displayInfoSingleton <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         cLEAR_COLOR <- ((BasicColorFactory.getInstance ())#cLEAR_COLOR :> BasicColor.basicColor);
         ();
@@ -212,6 +201,7 @@ class titleAnimation ((animationInterfaceArray_arg : IndexedAnimation.indexedAni
         widthP <- width;
         (self#reset ())
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.special.TitleAnimation"
   end
 let () = java_register_constructor "TitleAnimation" (fun arguments -> Obj.repr (new titleAnimation (Obj.obj arguments)))
 

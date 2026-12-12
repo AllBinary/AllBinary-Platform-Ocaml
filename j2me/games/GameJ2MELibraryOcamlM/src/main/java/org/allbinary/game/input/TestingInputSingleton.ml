@@ -158,6 +158,7 @@ class testingInputSingleton () =
         (* super(...) is the inherit clause *) ();
         ignore (GameInputProcessorUtil.init (inputProcessorArray))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.TestingInputSingleton"
   end
 let () = java_register_constructor "TestingInputSingleton" (fun arguments -> Obj.repr (new testingInputSingleton (Obj.obj arguments)))
 

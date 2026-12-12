@@ -56,6 +56,7 @@ class shippingMethodsTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.shipping.ShippingMethodsTag"
   end
 let () = java_register_constructor "ShippingMethodsTag" (fun arguments -> Obj.repr (new shippingMethodsTag (Obj.obj arguments)))
 

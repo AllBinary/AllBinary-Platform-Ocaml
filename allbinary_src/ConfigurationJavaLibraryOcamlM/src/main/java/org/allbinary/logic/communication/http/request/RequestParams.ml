@@ -84,7 +84,7 @@ class requestParams () =
                 ignore ((!stringBuffer)#append (vALUE));
                 ignore ((!stringBuffer)#append (!values.(0)));
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "toXmlNode(document)"));
-                ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (RequestData.get_pARAMETER ()), (Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))))
+                ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j4_Document_String_String_String ((Obj.magic document), (RequestData.get_pARAMETER ()), (java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))))))
             done;
             (Obj.magic ((Obj.magic !node)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -104,7 +104,7 @@ class requestParams () =
         for i = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))))
+            ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))))
         done;
         ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
         ignore ((!stringBuffer)#append ("RequestParams: "));
@@ -120,7 +120,6 @@ class requestParams () =
         let jskip = !jskip_requestParams in jskip_requestParams := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         kEY <- "Key: ";
         vALUE <- " Value: ";
         ();
@@ -128,6 +127,7 @@ class requestParams () =
         ignore ((Obj.magic logUtil)#putF ("New RequestParams Size: 0", (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.RequestParams"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_requestParams_1_HttpServletRequest (jself : Obj.t) (request) : unit =

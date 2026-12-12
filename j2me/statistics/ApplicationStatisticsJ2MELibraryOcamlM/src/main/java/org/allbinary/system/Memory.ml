@@ -37,6 +37,7 @@ class memory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.system.Memory"
   end
 let () = java_register_constructor "Memory" (fun arguments -> Obj.repr (new memory (Obj.obj arguments)))
 

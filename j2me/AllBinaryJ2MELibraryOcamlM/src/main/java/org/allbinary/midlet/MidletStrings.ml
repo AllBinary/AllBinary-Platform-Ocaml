@@ -34,6 +34,7 @@ class midletStrings () =
         cOMMAND_ACTION <- "commandAction";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.MidletStrings"
   end
 let () = java_register_constructor "MidletStrings" (fun arguments -> Obj.repr (new midletStrings (Obj.obj arguments)))
 

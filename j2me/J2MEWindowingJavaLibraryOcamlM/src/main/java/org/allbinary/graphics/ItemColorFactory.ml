@@ -42,6 +42,7 @@ class itemColorFactory () =
         tEXT_FIELD_NO_FOCUS <- 0x7F7F7F;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ItemColorFactory"
   end
 let () = java_register_constructor "ItemColorFactory" (fun arguments -> Obj.repr (new itemColorFactory (Obj.obj arguments)))
 

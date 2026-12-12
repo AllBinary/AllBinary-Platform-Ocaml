@@ -111,6 +111,7 @@ class transformGeneratorUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformGeneratorUtil" (fun arguments -> Obj.repr (new transformGeneratorUtil (Obj.obj arguments)))
 

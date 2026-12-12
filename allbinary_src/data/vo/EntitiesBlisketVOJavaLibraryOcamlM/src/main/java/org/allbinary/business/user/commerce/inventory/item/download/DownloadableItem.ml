@@ -78,7 +78,7 @@ class downloadableItem () =
     method toVector : 'return. unit -> 'return = fun () ->
         begin
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))) in ();
+        let time : string ref = ref ((string_of_int ((!calendar)#getTimeInMillis ()))) in ();
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
         ignore ((!values)#add ((self#getId ())));
         ignore ((!values)#add (basicItemId));
@@ -116,7 +116,7 @@ class downloadableItem () =
         ignore ((!values)#put ((DownloadItemData.get_vALID_TIME ()), (string_of_int (self#getValidTime ()))));
         ignore ((!values)#put ((DownloadItemData.get_rETRIES ()), (self#getRetries ())));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end
@@ -191,22 +191,10 @@ class downloadableItem () =
       begin
         let jskip = !jskip_downloadableItem in jskip_downloadableItem := false;
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_downloadableItem_1_String (jself : Obj.t) ((id_arg : string)) : unit =
@@ -242,7 +230,7 @@ let jinit_downloadableItem_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map))
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!value))) then begin
             self#set_size ((int_of_string (Stdlib.String.trim (!value))))
         end else begin
-            self#set_size ((Obj.obj (java_new "Long" (Obj.repr (0)))))
+            self#set_size (0)
         end;
         let validTime_arg : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME ()))))) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!validTime_arg))) then begin
@@ -255,7 +243,7 @@ let jinit_downloadableItem_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map))
             let totalMinutes : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME_MINUTES ()))))) in ();
             let totalSeconds : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME_SECONDS ()))))) in ();
             let totalTime : int ref = ref (((TimeUtil.getInstance ())#getTotalTime (!totalYears, !totalMonths, !totalDays, !totalHours, !totalMinutes, !totalSeconds))) in ();
-            self#set_validTime ((Obj.obj (java_new "Long" (Obj.repr (!totalTime)))))
+            self#set_validTime (!totalTime)
         end;
         self#set_retries ((Obj.magic (hashMap#get ((DownloadItemData.get_rETRIES ())))));
   ignore self [@@warning "-26-27-32"]
@@ -293,7 +281,7 @@ let new_downloadableItem_1_HashMap ((hashMap : java_hash_map)) =
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!value))) then begin
             self#set_size ((int_of_string (Stdlib.String.trim (!value))))
         end else begin
-            self#set_size ((Obj.obj (java_new "Long" (Obj.repr (0)))))
+            self#set_size (0)
         end;
         let validTime_arg : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME ()))))) in ();
         if (not ((StringValidationUtil.getInstance ())#isEmpty (!validTime_arg))) then begin
@@ -306,7 +294,7 @@ let new_downloadableItem_1_HashMap ((hashMap : java_hash_map)) =
             let totalMinutes : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME_MINUTES ()))))) in ();
             let totalSeconds : string ref = ref ((Obj.magic (hashMap#get ((DownloadItemData.get_vALID_TIME_SECONDS ()))))) in ();
             let totalTime : int ref = ref (((TimeUtil.getInstance ())#getTotalTime (!totalYears, !totalMonths, !totalDays, !totalHours, !totalMinutes, !totalSeconds))) in ();
-            self#set_validTime ((Obj.obj (java_new "Long" (Obj.repr (!totalTime)))))
+            self#set_validTime (!totalTime)
         end;
         self#set_retries ((Obj.magic (hashMap#get ((DownloadItemData.get_rETRIES ())))));
   self [@@warning "-26-27"]

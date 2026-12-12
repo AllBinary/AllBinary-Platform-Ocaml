@@ -36,6 +36,7 @@ class textChangeListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.TextChangeListener"
   end
 let () = java_register_constructor "TextChangeListener" (fun arguments -> Obj.repr (new textChangeListener (Obj.obj arguments)))
 

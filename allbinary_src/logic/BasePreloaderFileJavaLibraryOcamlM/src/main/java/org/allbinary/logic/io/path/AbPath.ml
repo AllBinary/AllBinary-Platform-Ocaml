@@ -190,6 +190,7 @@ class abPath ((aPath : string), (name : string)) =
             end
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.path.AbPath"
   end [@@warning "-20"]
 let () = java_register_constructor "AbPath" (fun arguments -> Obj.repr (new abPath (Obj.obj arguments)))
 

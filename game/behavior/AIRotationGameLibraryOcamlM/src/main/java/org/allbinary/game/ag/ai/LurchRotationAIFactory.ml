@@ -38,6 +38,7 @@ class lurchRotationAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.LurchRotationAIFactory"
   end
 let () = java_register_constructor "LurchRotationAIFactory" (fun arguments -> Obj.repr (new lurchRotationAIFactory (Obj.obj arguments)))
 

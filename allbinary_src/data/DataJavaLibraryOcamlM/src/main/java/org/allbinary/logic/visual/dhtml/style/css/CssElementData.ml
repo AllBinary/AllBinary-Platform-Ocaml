@@ -36,6 +36,7 @@ class cssElementData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.CssElementData"
   end
 let () = java_register_constructor "CssElementData" (fun arguments -> Obj.repr (new cssElementData (Obj.obj arguments)))
 

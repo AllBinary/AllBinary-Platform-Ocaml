@@ -118,16 +118,13 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
-        ();
         abeClientInformation <- abeClientInformation_arg;
         orderHistory <- orderHistory_arg;
         let storeName : string ref = ref (((Obj.magic orderHistory_arg)#getStoreName ())) in ();
         storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName));
         user <- ((UserEntityFactory.getInstance ())#getUser (((Obj.magic orderHistory_arg)#getUserName ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderStatusEmail" (fun arguments -> Obj.repr (new orderStatusEmail (Obj.obj arguments)))
 

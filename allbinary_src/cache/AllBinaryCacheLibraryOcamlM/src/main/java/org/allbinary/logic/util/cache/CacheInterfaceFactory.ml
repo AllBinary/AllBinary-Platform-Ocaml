@@ -35,6 +35,7 @@ class cacheInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.CacheInterfaceFactory"
   end
 let () = java_register_constructor "CacheInterfaceFactory" (fun arguments -> Obj.repr (new cacheInterfaceFactory (Obj.obj arguments)))
 

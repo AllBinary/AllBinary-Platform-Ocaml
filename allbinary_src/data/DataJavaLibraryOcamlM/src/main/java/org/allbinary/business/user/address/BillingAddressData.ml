@@ -77,6 +77,7 @@ class billingAddressData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.address.BillingAddressData"
   end
 let () = java_register_constructor "BillingAddressData" (fun arguments -> Obj.repr (new billingAddressData (Obj.obj arguments)))
 

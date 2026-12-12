@@ -120,6 +120,7 @@ class licenseRegistrationTextBox (cmdListener, (backgrounBasicColor : BasicColor
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.screen.LicenseRegistrationTextBox"
   end [@@warning "-20"]
 let () = java_register_constructor "LicenseRegistrationTextBox" (fun arguments -> Obj.repr (new licenseRegistrationTextBox (Obj.obj arguments)))
 

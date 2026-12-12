@@ -78,15 +78,12 @@ class log ((specialMessage_arg : string), (anyType_arg : Obj.t), (functionName_a
       begin
         logFormatUtil <- (Obj.repr (Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
         specialMessage <- specialMessage_arg;
         anyType <- (Obj.repr (anyType_arg));
         functionName <- functionName_arg;
         exception_ <- (Obj.repr (exception__arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.Log"
   end [@@warning "-20"]
 let () = java_register_constructor "Log" (fun arguments -> Obj.repr (new log (Obj.obj arguments)))
 

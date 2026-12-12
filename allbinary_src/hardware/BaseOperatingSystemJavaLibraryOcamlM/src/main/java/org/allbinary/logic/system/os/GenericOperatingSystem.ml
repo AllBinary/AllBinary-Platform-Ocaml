@@ -115,9 +115,6 @@ class genericOperatingSystem () =
 
     initializer
       begin
-        osName <- "";
-        osArch <- "";
-        osVersion <- "";
         characterSet <- ((new CharacterSet.characterSet ()) :> CharacterSet.characterSet);
         scalable <- false;
         ();
@@ -140,6 +137,7 @@ class genericOperatingSystem () =
             osVersion <- ((Obj.magic (!systemProperties))#getVersion ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.GenericOperatingSystem"
   end
 let () = java_register_constructor "GenericOperatingSystem" (fun arguments -> Obj.repr (new genericOperatingSystem (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class wholesaleUser () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.customer.wholesale.WholesaleUser"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_wholesaleUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =

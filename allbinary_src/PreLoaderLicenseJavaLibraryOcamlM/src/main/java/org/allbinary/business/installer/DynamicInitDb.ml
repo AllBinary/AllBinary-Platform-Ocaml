@@ -37,6 +37,7 @@ class dynamicInitDb ((abeClientInformation : AbeClientInformationInterface.abeCl
         ignore (self#setHelper ((InitDbHelperFactory.getInstance_j1 (abeClientInformation))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.DynamicInitDb"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_dynamicInitDb_2 (jself : Obj.t) ((abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface), (databaseConnectionInfoInterface : DatabaseConnectionInfoInterface.databaseConnectionInfoInterface)) : unit =

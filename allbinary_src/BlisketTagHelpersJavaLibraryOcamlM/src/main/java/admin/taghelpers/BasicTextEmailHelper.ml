@@ -57,11 +57,10 @@ class basicTextEmailHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
       begin
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
-        ();
         pageContext <- Obj.repr (pageContext_arg);
         hashMap <- hashMap_arg
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicTextEmailHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTextEmailHelper" (fun arguments -> Obj.repr (new basicTextEmailHelper (Obj.obj arguments)))
 

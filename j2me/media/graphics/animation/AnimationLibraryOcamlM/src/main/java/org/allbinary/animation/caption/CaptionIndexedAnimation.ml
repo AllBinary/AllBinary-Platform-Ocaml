@@ -141,16 +141,6 @@ class captionIndexedAnimation ((animationInterface_arg : Animation.animation), (
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterface <- animationInterface_arg;
         movieIndexedAnimationInterface <- movieIndexedAnimationInterface_arg;
@@ -165,6 +155,7 @@ class captionIndexedAnimation ((animationInterface_arg : Animation.animation), (
         player <- Obj.repr (player_arg);
         ignore ((Obj.magic player)#start ())
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.caption.CaptionIndexedAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "CaptionIndexedAnimation" (fun arguments -> Obj.repr (new captionIndexedAnimation (Obj.obj arguments)))
 

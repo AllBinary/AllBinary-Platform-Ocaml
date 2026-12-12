@@ -95,9 +95,6 @@ class emailServerConfiguration () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        accountName <- "";
-        password <- "";
-        smtpServer <- "";
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
@@ -105,6 +102,7 @@ class emailServerConfiguration () =
         end;
         (self#setSmtpServer ((StringUtil.getInstance ())#eMPTY_STRING))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_emailServerConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

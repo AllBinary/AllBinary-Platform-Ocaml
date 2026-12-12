@@ -137,6 +137,7 @@ class j2MEKeyFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.J2MEKeyFactory"
   end
 let () = java_register_constructor "J2MEKeyFactory" (fun arguments -> Obj.repr (new j2MEKeyFactory (Obj.obj arguments)))
 

@@ -30,21 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-let toggleList : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList))
-let get_toggleList () = !toggleList
-let set_toggleList value' = toggleList := value'
+let toggleList_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_toggleList : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !toggleList_cell with Lazy.Undefined -> java_null)
+let set_toggleList value' = toggleList_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GameFeatureItemStateListener.get_toggleList" (fun _ -> Obj.repr (get_toggleList ()))
-let () = java_register_static "GameFeatureItemStateListener.set_toggleList" (fun value' -> set_toggleList (Obj.obj value'); Obj.repr ())
-
-let add : 'any1. 'any1 -> unit = fun (gameFeature) ->
-        let gameFeature = Obj.repr gameFeature in
-        begin
-        if (not (!toggleList#contains ((Obj.magic gameFeature)))) then begin
-            ignore (!toggleList#add ((Obj.magic gameFeature)))
-        end
-        end [@@warning "-20"]
-
-let () = java_register_static "GameFeatureItemStateListener.add" (fun arguments -> Obj.repr (add (Obj.obj arguments)))
+let () = java_register_static "GameFeatureItemStateListener.set_toggleList" (fun value' -> set_toggleList value'; Obj.repr ())
 class gameFeatureItemStateListener (gameOptionsForm_arg) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -82,19 +72,30 @@ class gameFeatureItemStateListener (gameOptionsForm_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         gameOptionsForm <- Obj.repr (gameOptionsForm_arg);
         let gameFeatureFactory : GameFeatureFactory.gameFeatureFactory ref = ref (((GameFeatureFactory.getInstance ()) :> GameFeatureFactory.gameFeatureFactory)) in ();
-        ignore (add ((!gameFeatureFactory)#aRTIFICIAL_INTELLEGENCE_PROCESSOR));
-        ignore (add ((!gameFeatureFactory)#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR));
-        ignore (add ((!gameFeatureFactory)#dAMAGE_FLOATERS));
-        ignore (add ((!gameFeatureFactory)#dROPPED_ITEMS));
-        ignore (add ((!gameFeatureFactory)#gAME_INPUT_LAYER_PROCESSOR));
-        ignore (add ((!gameFeatureFactory)#hEALTH_BARS));
-        ignore (add ((!gameFeatureFactory)#sOUND));
-        ignore (add ((!gameFeatureFactory)#tICKABLE_LAYER_PROCESSOR))
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#aRTIFICIAL_INTELLEGENCE_PROCESSOR))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#cOLLIDABLE_INTERFACE_LAYER_PROCESSOR))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#dAMAGE_FLOATERS))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#dROPPED_ITEMS))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#gAME_INPUT_LAYER_PROCESSOR))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#hEALTH_BARS))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#sOUND))));
+        ignore (Obj.magic (java_call_static "GameFeatureItemStateListener.add" (Obj.repr ((!gameFeatureFactory)#tICKABLE_LAYER_PROCESSOR))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GameFeatureItemStateListener"
   end [@@warning "-20"]
 let () = java_register_constructor "GameFeatureItemStateListener" (fun arguments -> Obj.repr (new gameFeatureItemStateListener (Obj.obj arguments)))
+
+let add : 'any1. 'any1 -> unit = fun (gameFeature) ->
+        let gameFeature = Obj.repr gameFeature in
+        begin
+        if (not ((Obj.obj (get_toggleList ()) : BasicArrayList.basicArrayList)#contains ((Obj.magic gameFeature)))) then begin
+            ignore ((Obj.obj (get_toggleList ()) : BasicArrayList.basicArrayList)#add ((Obj.magic gameFeature)))
+        end
+        end [@@warning "-20"]
+let () = java_register_static "GameFeatureItemStateListener.add" (fun arguments -> Obj.repr (add (Obj.obj arguments)))
+
+let () = toggleList_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 

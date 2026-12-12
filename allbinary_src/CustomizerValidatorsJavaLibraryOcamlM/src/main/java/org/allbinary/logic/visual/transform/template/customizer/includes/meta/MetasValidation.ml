@@ -110,11 +110,10 @@ class metasValidation () =
         let jskip = !jskip_metasValidation in jskip_metasValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_metasValidation_1_String (jself : Obj.t) ((storeName : string)) : unit =

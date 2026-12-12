@@ -66,6 +66,7 @@ class terrainEvent ((basicTerrainInfo_arg : Obj.t)) =
         (* super(...) is the inherit clause *) ();
         (self#setBasicTerrainInfo (basicTerrainInfo))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.TerrainEvent"
   end
 let () = java_register_constructor "TerrainEvent" (fun arguments -> Obj.repr (new terrainEvent (Obj.obj arguments)))
 

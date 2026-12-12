@@ -81,6 +81,7 @@ class destroyedEvent ((combatGameCanvas : AllBinaryGameCanvas.allBinaryGameCanva
         (* super(...) is the inherit clause *) ();
         (self#setAllBinaryGameCanvas (combatGameCanvas))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.event.DestroyedEvent"
   end
 let () = java_register_constructor "DestroyedEvent" (fun arguments -> Obj.repr (new destroyedEvent (Obj.obj arguments)))
 

@@ -115,9 +115,9 @@ class paymentTransactionHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.PaymentTransactionHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTransactionHelper" (fun arguments -> Obj.repr (new paymentTransactionHelper (Obj.obj arguments)))
 

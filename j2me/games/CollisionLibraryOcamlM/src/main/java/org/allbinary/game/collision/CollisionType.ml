@@ -33,9 +33,9 @@ class collisionType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollisionType"
   end
 let () = java_register_constructor "CollisionType" (fun arguments -> Obj.repr (new collisionType (Obj.obj arguments)))
 

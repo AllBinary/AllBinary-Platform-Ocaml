@@ -39,9 +39,9 @@ class touchScreenType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchScreenType"
   end
 let () = java_register_constructor "TouchScreenType" (fun arguments -> Obj.repr (new touchScreenType (Obj.obj arguments)))
 

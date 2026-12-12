@@ -62,6 +62,7 @@ class geographicMapCellHistoryProgress ((geographicMapCellHistoryArray_arg : Geo
         geographicMapCellHistoryArray <- geographicMapCellHistoryArray_arg;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgress"
   end
 let () = java_register_constructor "GeographicMapCellHistoryProgress" (fun arguments -> Obj.repr (new geographicMapCellHistoryProgress (Obj.obj arguments)))
 

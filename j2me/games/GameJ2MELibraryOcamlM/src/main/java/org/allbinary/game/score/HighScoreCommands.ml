@@ -44,6 +44,7 @@ class highScoreCommands () =
         wORLD <- (Obj.repr (Obj.obj (java_new "Command:4" (Obj.repr ("World", (StringUtil.getInstance ())#eMPTY_STRING, (Obj.magic (java_call_static "Command.get_sCREEN" (Obj.repr ()))), 1)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoreCommands"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreCommands" (fun arguments -> Obj.repr (new highScoreCommands (Obj.obj arguments)))
 

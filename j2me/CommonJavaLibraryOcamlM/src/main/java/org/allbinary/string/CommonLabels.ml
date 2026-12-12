@@ -93,6 +93,7 @@ class commonLabels () =
         cOLON_SEP <- ": ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.string.CommonLabels"
   end
 let () = java_register_constructor "CommonLabels" (fun arguments -> Obj.repr (new commonLabels (Obj.obj arguments)))
 

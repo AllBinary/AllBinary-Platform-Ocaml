@@ -206,21 +206,13 @@ class dbConnectionInfo () =
 
     initializer
       begin
-        jdbcDriver <- "";
-        name <- "";
-        userName <- "";
-        password <- "";
-        schema <- "";
-        server <- "";
-        port <- "";
-        url <- "";
-        host <- "";
         sCHEMA_SEP <- "://";
         uSER_NAME_KEY <- "?user=";
         pASSWORD_KEY <- "&password=";
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.DbConnectionInfo"
   end
 let () = java_register_constructor "DbConnectionInfo" (fun arguments -> Obj.repr (new dbConnectionInfo (Obj.obj arguments)))
 

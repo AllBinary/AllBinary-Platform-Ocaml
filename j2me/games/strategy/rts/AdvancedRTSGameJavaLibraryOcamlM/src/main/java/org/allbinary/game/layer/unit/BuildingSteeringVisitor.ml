@@ -91,6 +91,7 @@ class buildingSteeringVisitor (jouter : Obj.t) () =
         positionList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitWaypointBehavior2$BuildingSteeringVisitor"
   end
 let () = java_register_constructor "BuildingSteeringVisitor" (fun arguments -> Obj.repr (new buildingSteeringVisitor (Obj.repr 0) (Obj.obj arguments)))
 

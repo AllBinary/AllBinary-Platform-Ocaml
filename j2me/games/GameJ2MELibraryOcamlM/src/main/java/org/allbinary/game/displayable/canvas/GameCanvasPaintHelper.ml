@@ -44,9 +44,9 @@ class gameCanvasPaintHelper ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGame
     initializer
       begin
         ();
-        ();
         gameCanvas <- gameCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameCanvasPaintHelper"
   end
 let () = java_register_constructor "GameCanvasPaintHelper" (fun arguments -> Obj.repr (new gameCanvasPaintHelper (Obj.obj arguments)))
 

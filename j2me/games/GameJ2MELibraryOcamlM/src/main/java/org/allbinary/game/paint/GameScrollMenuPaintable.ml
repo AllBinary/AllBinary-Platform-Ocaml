@@ -71,6 +71,7 @@ class gameScrollMenuPaintable ((mainDemoStatePaintable_arg : Paintable.paintable
         (self#setColor (basicColor));
         ignore ((ColorChangeEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.GameScrollMenuPaintable"
   end
 let () = java_register_constructor "GameScrollMenuPaintable" (fun arguments -> Obj.repr (new gameScrollMenuPaintable (Obj.obj arguments)))
 

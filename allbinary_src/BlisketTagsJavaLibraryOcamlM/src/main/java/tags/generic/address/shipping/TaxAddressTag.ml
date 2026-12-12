@@ -64,6 +64,7 @@ class taxAddressTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.address.shipping.TaxAddressTag"
   end
 let () = java_register_constructor "TaxAddressTag" (fun arguments -> Obj.repr (new taxAddressTag (Obj.obj arguments)))
 

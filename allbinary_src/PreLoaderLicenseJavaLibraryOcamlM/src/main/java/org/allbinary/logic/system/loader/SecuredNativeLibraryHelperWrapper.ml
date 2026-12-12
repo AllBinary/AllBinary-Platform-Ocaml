@@ -39,10 +39,10 @@ class securedNativeLibraryHelperWrapper ((securedNativeLibraryInterface_arg : Se
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         securedNativeLibraryInterface <- securedNativeLibraryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.SecuredNativeLibraryHelperWrapper"
   end
 let () = java_register_constructor "SecuredNativeLibraryHelperWrapper" (fun arguments -> Obj.repr (new securedNativeLibraryHelperWrapper (Obj.obj arguments)))
 

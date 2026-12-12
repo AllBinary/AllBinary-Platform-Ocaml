@@ -42,10 +42,10 @@ class blankModuleConfigurationJPanel () =
 
     initializer
       begin
-        jLabel1 <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "BlankModuleConfigurationJPanel" (fun arguments -> Obj.repr (new blankModuleConfigurationJPanel (Obj.obj arguments)))
 

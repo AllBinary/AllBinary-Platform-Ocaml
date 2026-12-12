@@ -157,10 +157,7 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo_arg : 
     initializer
       begin
         imageModifierUtil <- (Obj.repr (Obj.magic (java_call_static "ImageModifierUtil.getInstanceOrCreate" (Obj.repr ()))));
-        ();
         imageArray <- (Obj.repr (NullImage.get_nULL_IMAGE_ARRAY ()));
-        ();
-        totalFrames <- 0;
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
@@ -168,6 +165,7 @@ class imageArrayBaseRotationAnimation (originalImageArray_arg, (angleInfo_arg : 
         (self#setImageArray (((Obj.magic imageModifierUtil)#getImageArray (originalImageArray_arg))));
         currentImage <- Obj.repr ((Obj.magic imageArray).(((self#circularIndexUtil)#getIndex ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayBaseRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageArrayBaseRotationAnimation" (fun arguments -> Obj.repr (new imageArrayBaseRotationAnimation (Obj.obj arguments)))
 

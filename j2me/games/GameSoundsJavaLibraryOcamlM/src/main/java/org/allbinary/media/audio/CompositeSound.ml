@@ -34,6 +34,7 @@ class compositeSound ((resource_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.CompositeSound"
   end
 let () = java_register_constructor "CompositeSound" (fun arguments -> Obj.repr (new compositeSound (Obj.obj arguments)))
 

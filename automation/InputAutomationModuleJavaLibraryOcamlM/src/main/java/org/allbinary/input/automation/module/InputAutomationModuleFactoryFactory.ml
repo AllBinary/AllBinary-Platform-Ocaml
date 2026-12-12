@@ -83,9 +83,6 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         helpSetListenerInterface <- Obj.repr (helpSetListenerInterface_arg);
         defaultListModelHelper <- (new DefaultListModelHelper.defaultListModelHelper ());
         hashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
@@ -99,6 +96,7 @@ class inputAutomationModuleFactoryFactory ((inputAutomationModuleConfigurations 
         ignore (defaultListModelHelper#initDefaultModelList ());
         ignore ((Obj.magic logUtil)#putF ((((("Loaded " ^ java_string_of (Obj.repr ((hashMap#size ())))) ^ "/") ^ java_string_of (Obj.repr (((defaultListModelHelper#getListModel ())#getSize ())))) ^ " Input Automation Modules"), (Obj.magic self), "Contructor"))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationModuleFactoryFactory" (fun arguments -> Obj.repr (new inputAutomationModuleFactoryFactory (Obj.obj arguments)))
 

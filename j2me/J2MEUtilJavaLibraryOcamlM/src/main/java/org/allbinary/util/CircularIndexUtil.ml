@@ -110,6 +110,7 @@ class circularIndexUtil ((index_arg : int), (size_arg : int)) =
         (self#setSize (size_arg));
         (self#setIndex (index_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.util.CircularIndexUtil"
   end
 let () = java_register_constructor "CircularIndexUtil" (fun arguments -> Obj.repr (new circularIndexUtil (Obj.obj arguments)))
 

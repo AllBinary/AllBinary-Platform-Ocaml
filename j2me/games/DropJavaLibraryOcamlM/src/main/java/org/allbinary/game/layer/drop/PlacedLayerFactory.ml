@@ -55,6 +55,7 @@ class placedLayerFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.drop.PlacedLayerFactory"
   end
 let () = java_register_constructor "PlacedLayerFactory" (fun arguments -> Obj.repr (new placedLayerFactory (Obj.obj arguments)))
 

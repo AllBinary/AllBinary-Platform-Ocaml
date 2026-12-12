@@ -119,13 +119,7 @@ class levelHudWidget ((maxlevel_arg : int), (location_arg : int), (direction_arg
 
     initializer
       begin
-        ();
-        ();
-        ();
         levelNumberCharArray <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
-        levelNumberTotalDigits <- 0;
-        offset <- 0;
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (1000));
@@ -136,6 +130,7 @@ class levelHudWidget ((maxlevel_arg : int), (location_arg : int), (direction_arg
         (self#update ());
         (self#set_updateMaxHeight) (14)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget"
   end
 let () = java_register_constructor "LevelHudWidget" (fun arguments -> Obj.repr (new levelHudWidget (Obj.obj arguments)))
 

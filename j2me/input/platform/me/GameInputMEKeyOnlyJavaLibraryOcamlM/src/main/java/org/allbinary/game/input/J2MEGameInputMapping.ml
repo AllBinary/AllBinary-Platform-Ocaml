@@ -63,6 +63,7 @@ class j2MEGameInputMapping () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.J2MEGameInputMapping"
   end
 let () = java_register_constructor "J2MEGameInputMapping" (fun arguments -> Obj.repr (new j2MEGameInputMapping (Obj.obj arguments)))
 

@@ -54,13 +54,13 @@ class storeFrontComponent ((transformInfoInterface_arg : TransformInfoInterface.
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         newStoreFrontInterface <- (Obj.magic (StoreFront.new_storeFront_1_HttpServletRequest ((Obj.magic ((self#getPageContext ())#getRequest ())))));
         if ((Obj.repr ((newStoreFrontInterface#getName ()))) == (Obj.repr ((Obj.magic 0)))) then begin
             ignore (newStoreFrontInterface#setName (((self#getWeblisketSession ())#getStoreName ())))
         end
       end
+    method jvmBinaryClassName () = "views.admin.storefront.StoreFrontComponent"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontComponent" (fun arguments -> Obj.repr (new storeFrontComponent (Obj.obj arguments)))
 

@@ -140,6 +140,7 @@ class modifyTag (tagHelperFactoryInterface_arg) =
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "tags.ModifyTag"
   end [@@warning "-20"]
 let () = java_register_constructor "ModifyTag" (fun arguments -> Obj.repr (new modifyTag (Obj.obj arguments)))
 

@@ -237,17 +237,12 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image_arg, (angleInfo_
       begin
         imageRotationUtil <- (Obj.repr (Obj.magic (java_call_static "ImageRotationUtil.getInstance" (Obj.repr ()))));
         imageModifierUtil <- (Obj.repr (Obj.magic (java_call_static "ImageModifierUtil.getInstanceOrCreate" (Obj.repr ()))));
-        ();
         originalImageArray <- (Obj.repr (Array.make (1) (Obj.magic 0)));
         twoImages <- (Obj.repr (Array.make (2) (Obj.magic 0)));
-        ();
-        bufferedImageIndex <- 0;
         lastScaleX <- 1.0;
         lastScaleY <- 1.0;
         scaleX <- 1.0;
         scaleY <- 1.0;
-        maxScaleX <- 0.0;
-        maxScaleY <- 0.0;
         alphaProcessor <- ((ModifierBaseProcessor.getInstance ()) :> ModifierBaseProcessor.modifierBaseProcessor);
         setColorProcessor <- ((ModifierBaseProcessor.getInstance ()) :> ModifierBaseProcessor.modifierBaseProcessor);
         changeColorProcessor <- ((ModifierBaseProcessor.getInstance ()) :> ModifierBaseProcessor.modifierBaseProcessor);
@@ -260,6 +255,7 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image_arg, (angleInfo_
         (Obj.magic twoImages).(0) <- image_arg;
         (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageForRotation (image_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryJ2SEImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryJ2SEImageRotationAnimation (Obj.obj arguments)))
 

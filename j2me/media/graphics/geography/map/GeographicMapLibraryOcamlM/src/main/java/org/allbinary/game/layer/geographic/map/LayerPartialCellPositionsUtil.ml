@@ -87,6 +87,7 @@ class layerPartialCellPositionsUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil"
   end
 let () = java_register_constructor "LayerPartialCellPositionsUtil" (fun arguments -> Obj.repr (new layerPartialCellPositionsUtil (Obj.obj arguments)))
 

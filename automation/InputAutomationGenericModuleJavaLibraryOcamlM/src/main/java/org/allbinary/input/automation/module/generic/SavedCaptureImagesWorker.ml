@@ -88,7 +88,7 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
             let timeHelper : TimeDelayHelper.timeDelayHelper ref = ref (((new TimeDelayHelper.timeDelayHelper (1000)) :> TimeDelayHelper.timeDelayHelper)) in ();
             while (self#isRunning ()) do
                 ignore ((!timeHelper)#setStartTimeTNT ());
-                let frame : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!index))))) in ();
+                let frame : int ref = ref (!index) in ();
                 let filePathStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!filePathStringBuffer)#append ((savedCaptureGenericProfileDataWorkerType#getPath ())));
                 ignore ((!filePathStringBuffer)#append ((LongUtil.fillIn ((string_of_int (!frame))))));
@@ -118,14 +118,12 @@ class savedCaptureImagesWorker ((savedCaptureGenericProfileDataWorkerType_arg : 
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        running <- false;
-        ();
-        ();
         ();
         savedCaptureGenericProfileDataWorkerType <- savedCaptureGenericProfileDataWorkerType_arg;
         screenScavangerRobot <- (new ScreenScavangerRobot.screenScavangerRobot ());
         index := (ProcessingFrameIndexFactory.next ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "SavedCaptureImagesWorker" (fun arguments -> Obj.repr (new savedCaptureImagesWorker (Obj.obj arguments)))
 

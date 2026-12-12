@@ -60,7 +60,7 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
     method getAIKeyPressed ((frame : int)) : int =
         try
         begin
-        let angle : int ref = ref ((java_to_int (Obj.repr (((angleInfo#getAngleIncrementInfo ())#getFrameAngle (frame)))))) in ();
+        let angle : int ref = ref (((angleInfo#getAngleIncrementInfo ())#getFrameAngle (frame))) in ();
         if ((angleInfo#getAngle ()) <> !angle) then begin
             raise (Java_return (Obj.repr ((self#turnAI (frame)))))
         end else begin
@@ -103,11 +103,10 @@ class basicDirectionAIHelper ((name_arg : string), (angleInfo_arg : AngleInfo.an
     initializer
       begin
         ();
-        ();
-        ();
         name <- name_arg;
         angleInfo <- angleInfo_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ai.path.BasicDirectionAIHelper"
   end
 let () = java_register_constructor "BasicDirectionAIHelper" (fun arguments -> Obj.repr (new basicDirectionAIHelper (Obj.obj arguments)))
 

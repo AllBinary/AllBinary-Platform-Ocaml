@@ -35,6 +35,7 @@ class closeLoopRaceTrackGeographicMapCellTypeFactory () =
         (self#set_eASY_CELL_TYPE) (Obj.magic ((self#eMPTY_CELL_TYPE)));
         (self#set_fINISH_LINE_ROAD_CELL_TYPE) (Obj.magic ((self#sTART_LINE_ROAD_CELL_TYPE)))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.CloseLoopRaceTrackGeographicMapCellTypeFactory"
   end
 let () = java_register_constructor "CloseLoopRaceTrackGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new closeLoopRaceTrackGeographicMapCellTypeFactory (Obj.obj arguments)))
 

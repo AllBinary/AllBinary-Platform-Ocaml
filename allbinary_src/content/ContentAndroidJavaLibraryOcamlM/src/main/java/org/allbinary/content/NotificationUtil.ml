@@ -70,7 +70,6 @@ class notificationUtil () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         notificationManager <- (Obj.repr (Obj.magic (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getSystemService ((Context.get_nOTIFICATION_SERVICE ())))));
-        notificationBuilder <- ((Obj.magic 0) :> NotificationBuilder.notificationBuilder);
         ();
         let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
         if (!sDK_VERSION > 22) then begin
@@ -79,6 +78,7 @@ class notificationUtil () =
             notificationBuilder <- (NotificationBuilder.get_nULL_NOTIFICATION_BUILDER ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.content.NotificationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "NotificationUtil" (fun arguments -> Obj.repr (new notificationUtil (Obj.obj arguments)))
 

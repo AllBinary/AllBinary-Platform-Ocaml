@@ -42,6 +42,7 @@ class notificationBuilderAPI23 () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.content.NotificationBuilderAPI23"
   end
 let () = java_register_constructor "NotificationBuilderAPI23" (fun arguments -> Obj.repr (new notificationBuilderAPI23 (Obj.obj arguments)))
 

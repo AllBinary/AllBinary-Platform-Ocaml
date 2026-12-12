@@ -38,6 +38,7 @@ class specialFireGameInputInterfaceProcessor ((collidableDestroyableDamageableLa
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialFireGameInputInterfaceProcessor"
   end
 let () = java_register_constructor "SpecialFireGameInputInterfaceProcessor" (fun arguments -> Obj.repr (new specialFireGameInputInterfaceProcessor (Obj.obj arguments)))
 

@@ -35,6 +35,7 @@ class collidableAlwaysPickupNeverCollideBehavior () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior"
   end
 let () = java_register_constructor "CollidableAlwaysPickupNeverCollideBehavior" (fun arguments -> Obj.repr (new collidableAlwaysPickupNeverCollideBehavior (Obj.obj arguments)))
 

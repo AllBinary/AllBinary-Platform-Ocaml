@@ -33,9 +33,9 @@ class basicAdvertisementWebsite ((websiteId_arg : string)) =
     initializer
       begin
         ();
-        ();
         websiteId <- websiteId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.search.website.BasicAdvertisementWebsite"
   end
 let () = java_register_constructor "BasicAdvertisementWebsite" (fun arguments -> Obj.repr (new basicAdvertisementWebsite (Obj.obj arguments)))
 

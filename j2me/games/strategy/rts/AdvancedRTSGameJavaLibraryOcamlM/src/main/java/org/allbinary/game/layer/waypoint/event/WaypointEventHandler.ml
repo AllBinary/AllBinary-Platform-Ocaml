@@ -40,6 +40,7 @@ class waypointEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.event.WaypointEventHandler"
   end
 let () = java_register_constructor "WaypointEventHandler" (fun arguments -> Obj.repr (new waypointEventHandler (Obj.obj arguments)))
 

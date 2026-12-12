@@ -53,6 +53,7 @@ class orderHistoryFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryFactory" (fun arguments -> Obj.repr (new orderHistoryFactory (Obj.obj arguments)))
 

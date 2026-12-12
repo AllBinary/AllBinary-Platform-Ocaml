@@ -202,6 +202,7 @@ class imageCacheBase () =
             availableListOfList.(index) <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCacheBase"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCacheBase" (fun arguments -> Obj.repr (new imageCacheBase (Obj.obj arguments)))
 

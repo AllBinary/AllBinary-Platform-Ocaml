@@ -44,6 +44,7 @@ class magicGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_arg
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.MagicGameObject"
   end
 let () = java_register_constructor "MagicGameObject" (fun arguments -> Obj.repr (new magicGameObject (Obj.obj arguments)))
 

@@ -75,15 +75,12 @@ class relativeRelationship ((point : GPoint.gPoint), (typesAllowedList_arg : Bas
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         x <- ((Obj.magic point)#getX ());
         y <- ((Obj.magic point)#getY ());
         z <- ((Obj.magic point)#getZ ());
         typesAllowedList <- typesAllowedList_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.RelativeRelationship"
   end
 let () = java_register_constructor "RelativeRelationship" (fun arguments -> Obj.repr (new relativeRelationship (Obj.obj arguments)))
 

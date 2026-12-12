@@ -42,9 +42,9 @@ class storeFrontOrdersHistoryStatisticsView ((storeFrontOrdersHistoryStatisticsI
     initializer
       begin
         ();
-        ();
         storeFrontOrdersHistoryStatisticsInterface <- storeFrontOrdersHistoryStatisticsInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsView"
   end
 let () = java_register_constructor "StoreFrontOrdersHistoryStatisticsView" (fun arguments -> Obj.repr (new storeFrontOrdersHistoryStatisticsView (Obj.obj arguments)))
 

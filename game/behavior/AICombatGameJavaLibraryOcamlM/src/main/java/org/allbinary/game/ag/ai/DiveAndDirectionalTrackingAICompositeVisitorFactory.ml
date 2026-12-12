@@ -32,6 +32,7 @@ class diveAndDirectionalTrackingAICompositeVisitorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAICompositeVisitorFactory"
   end
 let () = java_register_constructor "DiveAndDirectionalTrackingAICompositeVisitorFactory" (fun arguments -> Obj.repr (new diveAndDirectionalTrackingAICompositeVisitorFactory (Obj.obj arguments)))
 

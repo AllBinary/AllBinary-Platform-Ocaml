@@ -50,10 +50,10 @@ class immutableBasicArrayList ((name_arg : string), (size : int)) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ImmutableBasicArrayList"
   end
 let () = java_register_constructor "ImmutableBasicArrayList" (fun arguments -> Obj.repr (new immutableBasicArrayList (Obj.obj arguments)))
 

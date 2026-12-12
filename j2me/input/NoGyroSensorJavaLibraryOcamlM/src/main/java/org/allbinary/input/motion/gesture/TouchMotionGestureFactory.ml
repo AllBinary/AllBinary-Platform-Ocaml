@@ -74,20 +74,6 @@ class touchMotionGestureFactory () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let mAX : int ref = ref ((InputFactory.getInstance ())#mAX) in ();
         lEFT <- (new MotionGestureInput.motionGestureInput ((!mAX - 3), "Left Touch"));
         rIGHT <- (new MotionGestureInput.motionGestureInput ((!mAX - 4), "Right Touch"));
@@ -104,6 +90,7 @@ class touchMotionGestureFactory () =
         nO_MOTION <- (new MotionGestureInput.motionGestureInput ((!mAX - 2), "No Motion"));
         lAST_MOTION <- (new MotionGestureInput.motionGestureInput ((!mAX - 19), "Last Motion"))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.TouchMotionGestureFactory"
   end
 let () = java_register_constructor "TouchMotionGestureFactory" (fun arguments -> Obj.repr (new touchMotionGestureFactory (Obj.obj arguments)))
 

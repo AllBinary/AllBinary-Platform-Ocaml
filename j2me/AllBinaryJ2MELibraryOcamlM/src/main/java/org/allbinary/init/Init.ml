@@ -36,6 +36,7 @@ class init () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.init.Init"
   end
 let () = java_register_constructor "Init" (fun arguments -> Obj.repr (new init (Obj.obj arguments)))
 

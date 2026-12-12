@@ -124,13 +124,10 @@ class orderItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        id <- "";
-        groupId <- "";
-        status <- "";
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderItemsRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderItemsRequestHelper" (fun arguments -> Obj.repr (new orderItemsRequestHelper (Obj.obj arguments)))
 

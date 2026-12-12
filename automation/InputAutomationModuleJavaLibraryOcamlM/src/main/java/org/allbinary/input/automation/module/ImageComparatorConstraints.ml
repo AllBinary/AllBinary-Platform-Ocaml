@@ -156,13 +156,11 @@ class imageComparatorConstraints ((doImageComparisonEveryNthFrame_arg : int)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        avoidVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        maxNonMatchingPixelDeltas <- 0;
-        ();
         ();
         doImageComparisonEveryNthFrame <- doImageComparisonEveryNthFrame_arg;
         (self#setAvoidVector ((new BasicArrayListD.basicArrayListD ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.ImageComparatorConstraints"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparatorConstraints" (fun arguments -> Obj.repr (new imageComparatorConstraints (Obj.obj arguments)))
 

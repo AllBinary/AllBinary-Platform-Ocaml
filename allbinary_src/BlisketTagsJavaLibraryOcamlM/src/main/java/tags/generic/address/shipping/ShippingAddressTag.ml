@@ -74,10 +74,10 @@ class shippingAddressTag () =
 
     initializer
       begin
-        value <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.address.shipping.ShippingAddressTag"
   end
 let () = java_register_constructor "ShippingAddressTag" (fun arguments -> Obj.repr (new shippingAddressTag (Obj.obj arguments)))
 

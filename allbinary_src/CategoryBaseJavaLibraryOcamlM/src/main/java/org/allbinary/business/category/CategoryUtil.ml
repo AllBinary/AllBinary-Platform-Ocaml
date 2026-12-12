@@ -64,6 +64,7 @@ class categoryUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.CategoryUtil"
   end
 let () = java_register_constructor "CategoryUtil" (fun arguments -> Obj.repr (new categoryUtil (Obj.obj arguments)))
 

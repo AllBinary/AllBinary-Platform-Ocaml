@@ -253,6 +253,7 @@ class nullVehicleLayer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.NullVehicleLayer"
   end
 let () = java_register_constructor "NullVehicleLayer" (fun arguments -> Obj.repr (new nullVehicleLayer (Obj.obj arguments)))
 

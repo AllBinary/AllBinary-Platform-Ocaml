@@ -41,6 +41,7 @@ class classLoaderUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.clazz.loader.ClassLoaderUtil"
   end
 let () = java_register_constructor "ClassLoaderUtil" (fun arguments -> Obj.repr (new classLoaderUtil (Obj.obj arguments)))
 

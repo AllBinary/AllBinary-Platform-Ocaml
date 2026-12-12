@@ -26,6 +26,7 @@ class aBHashSet () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABHashSet"
   end
 let () = java_register_constructor "ABHashSet" (fun arguments -> Obj.repr (new aBHashSet (Obj.obj arguments)))
 

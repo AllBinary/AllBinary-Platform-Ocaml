@@ -35,6 +35,7 @@ class specialStrafeRightGameInputInterfaceProcessor ((collidableDestroyableDamag
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialStrafeRightGameInputInterfaceProcessor"
   end
 let () = java_register_constructor "SpecialStrafeRightGameInputInterfaceProcessor" (fun arguments -> Obj.repr (new specialStrafeRightGameInputInterfaceProcessor (Obj.obj arguments)))
 

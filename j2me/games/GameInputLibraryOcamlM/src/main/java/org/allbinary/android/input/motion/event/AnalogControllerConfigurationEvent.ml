@@ -28,6 +28,7 @@ class analogControllerConfigurationEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent"
   end
 let () = java_register_constructor "AnalogControllerConfigurationEvent" (fun arguments -> Obj.repr (new analogControllerConfigurationEvent (Obj.obj arguments)))
 

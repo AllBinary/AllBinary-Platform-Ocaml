@@ -51,6 +51,7 @@ class layerPlacementTypeFactory () =
         rIGHT <- ((new LayerPlacementType.layerPlacementType (((DirectionFactory.getInstance ())#rIGHT#getValue ()))) :> LayerPlacementType.layerPlacementType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LayerPlacementTypeFactory"
   end
 let () = java_register_constructor "LayerPlacementTypeFactory" (fun arguments -> Obj.repr (new layerPlacementTypeFactory (Obj.obj arguments)))
 

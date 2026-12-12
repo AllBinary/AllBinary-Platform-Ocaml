@@ -25,6 +25,7 @@ class exceptionFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.ExceptionFactory"
   end
 let () = java_register_constructor "ExceptionFactory" (fun arguments -> Obj.repr (new exceptionFactory (Obj.obj arguments)))
 

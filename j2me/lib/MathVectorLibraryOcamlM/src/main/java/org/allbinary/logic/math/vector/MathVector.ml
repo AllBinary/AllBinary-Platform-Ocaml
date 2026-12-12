@@ -53,12 +53,10 @@ class mathVector ((magnitudeBasicDecimal_arg : BasicDecimal.basicDecimal), (dire
     initializer
       begin
         ();
-        ();
-        resultBasicDecimal <- ((Obj.magic 0) :> BasicDecimal.basicDecimal);
-        ();
         magnitudeBasicDecimal <- magnitudeBasicDecimal_arg;
         direction <- direction_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.vector.MathVector"
   end
 let () = java_register_constructor "MathVector" (fun arguments -> Obj.repr (new mathVector (Obj.obj arguments)))
 

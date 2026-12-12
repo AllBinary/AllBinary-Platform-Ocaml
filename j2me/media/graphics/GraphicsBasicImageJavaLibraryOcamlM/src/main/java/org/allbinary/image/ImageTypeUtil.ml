@@ -68,6 +68,7 @@ class imageTypeUtil () =
         ignore (list#add (gIF));
         ignore (list#add (pNG))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageTypeUtil"
   end
 let () = java_register_constructor "ImageTypeUtil" (fun arguments -> Obj.repr (new imageTypeUtil (Obj.obj arguments)))
 

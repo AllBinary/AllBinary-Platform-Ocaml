@@ -49,6 +49,7 @@ class threadObjectUtil () =
         nULL_PRIORITY_RUNNABLE <- ((new NullPriorityRunnable.nullPriorityRunnable ()) :> PriorityRunnable.priorityRunnable);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadObjectUtil"
   end
 let () = java_register_constructor "ThreadObjectUtil" (fun arguments -> Obj.repr (new threadObjectUtil (Obj.obj arguments)))
 

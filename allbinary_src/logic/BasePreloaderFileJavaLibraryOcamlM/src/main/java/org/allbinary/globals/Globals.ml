@@ -74,6 +74,7 @@ class globals () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.Globals"
   end [@@warning "-20"]
 let () = java_register_constructor "Globals" (fun arguments -> Obj.repr (new globals (Obj.obj arguments)))
 

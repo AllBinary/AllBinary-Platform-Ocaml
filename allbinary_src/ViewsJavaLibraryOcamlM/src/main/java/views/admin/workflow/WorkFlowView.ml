@@ -74,10 +74,10 @@ class workFlowView ((transformInfoInterface_arg : TransformInfoInterface.transfo
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        workFlowInterface <- ((Obj.magic 0) :> WorkFlowInterface.workFlowInterface);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.workflow.WorkFlowView"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowView" (fun arguments -> Obj.repr (new workFlowView (Obj.obj arguments)))
 

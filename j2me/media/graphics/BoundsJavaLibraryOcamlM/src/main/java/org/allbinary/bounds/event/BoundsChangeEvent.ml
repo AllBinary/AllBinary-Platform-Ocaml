@@ -36,6 +36,7 @@ class boundsChangeEvent ((rectangle : Rectangle.rectangle)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bounds.event.BoundsChangeEvent"
   end
 let () = java_register_constructor "BoundsChangeEvent" (fun arguments -> Obj.repr (new boundsChangeEvent (Obj.obj arguments)))
 

@@ -97,10 +97,10 @@ class horizontalManeuverAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryL
       begin
         currentRelativeAngle <- 0;
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         currentSpeed <- 5
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.tactical.HorizontalManeuverAI"
   end
 let () = java_register_constructor "HorizontalManeuverAI" (fun arguments -> Obj.repr (new horizontalManeuverAI (Obj.obj arguments)))
 

@@ -146,6 +146,7 @@ class basicItemData () =
         sPECIALS <- "BASICITEM_SPECIALS";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.BasicItemData"
   end
 let () = java_register_constructor "BasicItemData" (fun arguments -> Obj.repr (new basicItemData (Obj.obj arguments)))
 

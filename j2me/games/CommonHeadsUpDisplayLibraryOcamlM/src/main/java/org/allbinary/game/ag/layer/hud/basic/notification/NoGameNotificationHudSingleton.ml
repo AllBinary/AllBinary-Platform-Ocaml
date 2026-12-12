@@ -56,6 +56,7 @@ class noGameNotificationHudSingleton () =
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "NoGameNotificationHudSingleton" (fun arguments -> Obj.repr (new noGameNotificationHudSingleton (Obj.obj arguments)))
 

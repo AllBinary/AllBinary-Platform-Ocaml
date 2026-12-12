@@ -33,6 +33,7 @@ class propertyInitUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.PropertyInitUtil"
   end
 let () = java_register_constructor "PropertyInitUtil" (fun arguments -> Obj.repr (new propertyInitUtil (Obj.obj arguments)))
 

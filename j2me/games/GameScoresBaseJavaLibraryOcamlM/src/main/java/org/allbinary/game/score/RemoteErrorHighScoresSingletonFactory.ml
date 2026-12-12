@@ -31,6 +31,7 @@ class remoteErrorHighScoresSingletonFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory"
   end
 let () = java_register_constructor "RemoteErrorHighScoresSingletonFactory" (fun arguments -> Obj.repr (new remoteErrorHighScoresSingletonFactory (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class titleProgressBarSetProgressRunnable (midletActivity_arg, (progressCanvas_a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.TitleProgressBarSetProgressRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "TitleProgressBarSetProgressRunnable" (fun arguments -> Obj.repr (new titleProgressBarSetProgressRunnable (Obj.obj arguments)))
 

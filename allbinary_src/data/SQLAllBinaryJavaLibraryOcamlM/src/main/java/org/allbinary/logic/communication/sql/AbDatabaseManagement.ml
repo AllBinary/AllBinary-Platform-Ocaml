@@ -193,6 +193,7 @@ class abDatabaseManagement ((databaseConnectionInfoInterface_arg : DatabaseConne
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbDatabaseManagement"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_abDatabaseManagement_1_DbConnectionInfo (jself : Obj.t) ((connectionInfo : DbConnectionInfo.dbConnectionInfo)) : unit =

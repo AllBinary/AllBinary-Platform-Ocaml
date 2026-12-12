@@ -68,9 +68,9 @@ class jarUtil ((jarURL_arg : java_uri)) =
     initializer
       begin
         ();
-        ();
         jarURL <- jarURL_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.jar.JarUtil"
   end
 let () = java_register_constructor "JarUtil" (fun arguments -> Obj.repr (new jarUtil (Obj.obj arguments)))
 

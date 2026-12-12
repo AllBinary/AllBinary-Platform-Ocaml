@@ -76,9 +76,10 @@ class nonPlayerTopViewCharacterBehavior () =
     initializer
       begin
         geographicMapBehavior <- ((new MultiGeographicMapBehavior.multiGeographicMapBehavior ()) :> MultiGeographicMapBehavior.multiGeographicMapBehavior);
-        cLIFF <- ((new BasicTerrainInfo.basicTerrainInfo ((AngleFactory.getInstance ())#dOWN)) :> BasicTerrainInfo.basicTerrainInfo);
+        cLIFF <- ((new BasicTerrainInfo.basicTerrainInfo (((AngleFactory.getInstance ())#dOWN : NamedAngle.namedAngle :> Angle.angle))) :> BasicTerrainInfo.basicTerrainInfo);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.NonPlayerTopViewCharacterBehavior"
   end
 let () = java_register_constructor "NonPlayerTopViewCharacterBehavior" (fun arguments -> Obj.repr (new nonPlayerTopViewCharacterBehavior (Obj.obj arguments)))
 

@@ -98,6 +98,7 @@ class motionLaptopDefaultGameInputMapping () =
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#lEVEL_DOWN, (Obj.magic (Obj.magic (!pcKeyFactory)))#cOMMA));
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#lEVEL_UP, (Obj.magic (Obj.magic (!pcKeyFactory)))#pERIOD))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.MotionLaptopDefaultGameInputMapping"
   end
 let () = java_register_constructor "MotionLaptopDefaultGameInputMapping" (fun arguments -> Obj.repr (new motionLaptopDefaultGameInputMapping (Obj.obj arguments)))
 

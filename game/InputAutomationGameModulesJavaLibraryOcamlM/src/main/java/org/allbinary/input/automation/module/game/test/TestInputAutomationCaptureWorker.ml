@@ -102,7 +102,6 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface_arg : In
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        genericProfileActions <- ((Obj.magic 0) :> GenericProfileActions.genericProfileActions);
         mESSAGE <- "GenericInputAutomationCaptureWorker";
         pROCESS_DATA_WORKER_RESULTS <- "processDataWorkerResults";
         iMAGE_AVAILABLE_SO_PROCESSING <- "Image Available so processing";
@@ -112,6 +111,7 @@ class testInputAutomationCaptureWorker ((inputAutomationActionInterface_arg : In
         ignore ((Obj.magic logUtil)#putF (mESSAGE, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         (self#setGenericProfileActions (genericProfileActions_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.test.TestInputAutomationCaptureWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "TestInputAutomationCaptureWorker" (fun arguments -> Obj.repr (new testInputAutomationCaptureWorker (Obj.obj arguments)))
 

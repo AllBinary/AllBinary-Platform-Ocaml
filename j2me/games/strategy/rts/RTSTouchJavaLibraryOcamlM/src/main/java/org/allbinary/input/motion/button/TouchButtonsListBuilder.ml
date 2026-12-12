@@ -51,6 +51,7 @@ class touchButtonsListBuilder () =
         baseTouchInputList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsListBuilder"
   end
 let () = java_register_constructor "TouchButtonsListBuilder" (fun arguments -> Obj.repr (new touchButtonsListBuilder (Obj.obj arguments)))
 

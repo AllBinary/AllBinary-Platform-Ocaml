@@ -66,6 +66,7 @@ class classUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.clazz.ClassUtil"
   end
 let () = java_register_constructor "ClassUtil" (fun arguments -> Obj.repr (new classUtil (Obj.obj arguments)))
 

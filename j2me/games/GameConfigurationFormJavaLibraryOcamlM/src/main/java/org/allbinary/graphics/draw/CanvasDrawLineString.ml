@@ -68,13 +68,12 @@ class canvasDrawLineString ((x_arg : int), (y_arg : int)) =
       begin
         drawStringUtil <- ((DrawStringUtil.getInstance ()) :> DrawStringUtil.drawStringUtil);
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        ();
-        ();
         fontHeight <- 0;
         ();
         x <- x_arg;
         y <- y_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.draw.CanvasDrawLineString"
   end
 let () = java_register_constructor "CanvasDrawLineString" (fun arguments -> Obj.repr (new canvasDrawLineString (Obj.obj arguments)))
 

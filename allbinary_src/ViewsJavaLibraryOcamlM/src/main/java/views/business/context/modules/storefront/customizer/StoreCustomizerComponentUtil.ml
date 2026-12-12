@@ -103,6 +103,7 @@ class storeCustomizerComponentUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreCustomizerComponentUtil" (fun arguments -> Obj.repr (new storeCustomizerComponentUtil (Obj.obj arguments)))
 

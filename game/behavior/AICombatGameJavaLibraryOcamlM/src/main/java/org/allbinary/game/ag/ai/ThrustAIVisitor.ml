@@ -56,6 +56,7 @@ class thrustAIVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ThrustAIVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "ThrustAIVisitor" (fun arguments -> Obj.repr (new thrustAIVisitor (Obj.obj arguments)))
 

@@ -63,12 +63,12 @@ class playerGameInputGameLayer ((playerInputId : int)) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         playerGameInput <- (new PlayerGameInput.playerGameInput ((self#getGameKeyEventList ()), ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList), playerInputId));
         let canvasStrings : CanvasStrings.canvasStrings ref = ref (((CanvasStrings.getInstance ()) :> CanvasStrings.canvasStrings)) in ();
         ignore ((self#logUtil)#putF ("Danger Danger Danger: Should Not Be Called Except For Testing Input", (Obj.magic self), (!canvasStrings)#pAINT))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.PlayerGameInputGameLayer"
   end
 let () = java_register_constructor "PlayerGameInputGameLayer" (fun arguments -> Obj.repr (new playerGameInputGameLayer (Obj.obj arguments)))
 

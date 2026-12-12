@@ -103,6 +103,7 @@ class imageArraySpecialAnimation (imageArray_arg, (animationBehavior : Animation
         (* super(...) is the inherit clause *) ();
         (self#reset ())
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArraySpecialAnimation"
   end
 let () = java_register_constructor "ImageArraySpecialAnimation" (fun arguments -> Obj.repr (new imageArraySpecialAnimation (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class shakeEvent () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.transition.shake.ShakeEvent"
   end
 let () = java_register_constructor "ShakeEvent" (fun arguments -> Obj.repr (new shakeEvent (Obj.obj arguments)))
 

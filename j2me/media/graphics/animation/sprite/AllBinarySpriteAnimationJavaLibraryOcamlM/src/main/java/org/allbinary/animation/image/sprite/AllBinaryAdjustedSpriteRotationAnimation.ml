@@ -44,12 +44,11 @@ class allBinaryAdjustedSpriteRotationAnimation (sprite_arg, image_arg, (dx_arg :
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.AllBinaryAdjustedSpriteRotationAnimation"
   end
 let () = java_register_constructor "AllBinaryAdjustedSpriteRotationAnimation" (fun arguments -> Obj.repr (new allBinaryAdjustedSpriteRotationAnimation (Obj.obj arguments)))
 

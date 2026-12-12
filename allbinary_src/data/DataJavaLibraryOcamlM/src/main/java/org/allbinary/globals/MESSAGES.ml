@@ -31,6 +31,7 @@ class mESSAGES () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.MESSAGES"
   end
 let () = java_register_constructor "MESSAGES" (fun arguments -> Obj.repr (new mESSAGES (Obj.obj arguments)))
 

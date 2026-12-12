@@ -44,6 +44,7 @@ class gameFeatureImageCacheFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.GameFeatureImageCacheFactory"
   end
 let () = java_register_constructor "GameFeatureImageCacheFactory" (fun arguments -> Obj.repr (new gameFeatureImageCacheFactory (Obj.obj arguments)))
 

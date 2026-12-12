@@ -50,6 +50,7 @@ class authorizeNetAimData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.aim.AuthorizeNetAimData"
   end
 let () = java_register_constructor "AuthorizeNetAimData" (fun arguments -> Obj.repr (new authorizeNetAimData (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class nullGL10 () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.device.NullGL10"
   end
 let () = java_register_constructor "NullGL10" (fun arguments -> Obj.repr (new nullGL10 (Obj.obj arguments)))
 

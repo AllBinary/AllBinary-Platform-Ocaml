@@ -24,6 +24,7 @@ class synchObject () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.SynchObject"
   end
 let () = java_register_constructor "SynchObject" (fun arguments -> Obj.repr (new synchObject (Obj.obj arguments)))
 

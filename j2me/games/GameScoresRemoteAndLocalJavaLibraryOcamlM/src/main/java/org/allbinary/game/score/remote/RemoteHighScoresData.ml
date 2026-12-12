@@ -54,6 +54,7 @@ class remoteHighScoresData () =
         gAME_CONFIGURATION <- "GAME_CONFIGURATION";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.RemoteHighScoresData"
   end
 let () = java_register_constructor "RemoteHighScoresData" (fun arguments -> Obj.repr (new remoteHighScoresData (Obj.obj arguments)))
 

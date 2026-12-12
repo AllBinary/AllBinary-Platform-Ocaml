@@ -32,6 +32,7 @@ class basicColorUtilFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorUtilFactory"
   end
 let () = java_register_constructor "BasicColorUtilFactory" (fun arguments -> Obj.repr (new basicColorUtilFactory (Obj.obj arguments)))
 

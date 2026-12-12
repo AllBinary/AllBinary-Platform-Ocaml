@@ -35,6 +35,7 @@ class testRemoteLogUtil () =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic (!logUtil))#put ((!commonStrings)#eXCEPTION, "Test", "TestClass", (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Pretend Exception")))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.TestRemoteLogUtil"
   end
 let () = java_register_constructor "TestRemoteLogUtil" (fun arguments -> Obj.repr (new testRemoteLogUtil (Obj.obj arguments)))
 

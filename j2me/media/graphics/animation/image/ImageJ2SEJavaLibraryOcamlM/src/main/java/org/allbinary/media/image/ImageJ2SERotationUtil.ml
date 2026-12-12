@@ -141,6 +141,7 @@ class imageJ2SERotationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageJ2SERotationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageJ2SERotationUtil" (fun arguments -> Obj.repr (new imageJ2SERotationUtil (Obj.obj arguments)))
 

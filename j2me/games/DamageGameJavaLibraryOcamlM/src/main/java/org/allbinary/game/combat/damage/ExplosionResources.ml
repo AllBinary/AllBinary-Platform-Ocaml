@@ -48,6 +48,7 @@ class explosionResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.ExplosionResources"
   end
 let () = java_register_constructor "ExplosionResources" (fun arguments -> Obj.repr (new explosionResources (Obj.obj arguments)))
 

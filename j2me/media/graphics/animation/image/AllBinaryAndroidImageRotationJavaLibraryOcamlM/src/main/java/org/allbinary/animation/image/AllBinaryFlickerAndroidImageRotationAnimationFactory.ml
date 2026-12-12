@@ -77,12 +77,11 @@ class allBinaryFlickerAndroidImageRotationAnimationFactory (image_arg, (_width :
       begin
         image <- (Obj.repr (NullImage.get_nULL_IMAGE ()));
         ();
-        ();
-        ();
         (self#setImage (image_arg));
         angleIncrement <- angleIncrement_arg;
         animationBehaviorFactory <- animationBehaviorFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryFlickerAndroidImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryFlickerAndroidImageRotationAnimationFactory (Obj.obj arguments)))
 

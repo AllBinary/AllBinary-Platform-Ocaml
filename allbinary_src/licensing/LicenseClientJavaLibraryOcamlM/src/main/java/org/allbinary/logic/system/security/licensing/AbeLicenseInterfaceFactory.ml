@@ -121,6 +121,7 @@ class abeLicenseInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeLicenseInterfaceFactory" (fun arguments -> Obj.repr (new abeLicenseInterfaceFactory (Obj.obj arguments)))
 

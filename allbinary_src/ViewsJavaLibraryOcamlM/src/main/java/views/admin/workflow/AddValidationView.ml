@@ -100,6 +100,7 @@ class addValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         (* super(...) is the inherit clause *) ();
         (self#set_workFlowInterface) (Obj.magic (((NewWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, (self#getPropertiesHashMap ()), (self#getPageContext ())))))
       end
+    method jvmBinaryClassName () = "views.admin.workflow.AddValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "AddValidationView" (fun arguments -> Obj.repr (new addValidationView (Obj.obj arguments)))
 

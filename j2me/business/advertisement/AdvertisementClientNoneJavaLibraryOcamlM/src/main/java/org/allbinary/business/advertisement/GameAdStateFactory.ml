@@ -45,6 +45,7 @@ class gameAdStateFactory () =
         gameAdState <- (Obj.repr (Obj.magic gameAdStateArray).(0));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.GameAdStateFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GameAdStateFactory" (fun arguments -> Obj.repr (new gameAdStateFactory (Obj.obj arguments)))
 

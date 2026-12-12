@@ -70,6 +70,7 @@ class simpleSteeringVisitor (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.CollidableUnitBehavior$SimpleSteeringVisitor"
   end
 let () = java_register_constructor "SimpleSteeringVisitor" (fun arguments -> Obj.repr (new simpleSteeringVisitor (Obj.repr 0) (Obj.obj arguments)))
 

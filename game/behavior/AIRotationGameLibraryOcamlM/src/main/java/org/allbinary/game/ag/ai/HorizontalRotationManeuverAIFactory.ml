@@ -38,6 +38,7 @@ class horizontalRotationManeuverAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.HorizontalRotationManeuverAIFactory"
   end
 let () = java_register_constructor "HorizontalRotationManeuverAIFactory" (fun arguments -> Obj.repr (new horizontalRotationManeuverAIFactory (Obj.obj arguments)))
 

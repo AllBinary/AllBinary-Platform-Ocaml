@@ -44,6 +44,7 @@ class cachingGeographicMapCellPositionFactory ((geographicMapInterface_arg : Bas
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.CachingGeographicMapCellPositionFactory"
   end
 let () = java_register_constructor "CachingGeographicMapCellPositionFactory" (fun arguments -> Obj.repr (new cachingGeographicMapCellPositionFactory (Obj.obj arguments)))
 

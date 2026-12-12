@@ -58,6 +58,7 @@ class basicUserRoles () =
         roleVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.BasicUserRoles"
   end
 let () = java_register_constructor "BasicUserRoles" (fun arguments -> Obj.repr (new basicUserRoles (Obj.obj arguments)))
 

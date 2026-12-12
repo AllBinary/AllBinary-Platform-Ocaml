@@ -149,7 +149,6 @@ class inputRobotFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
-        helpSetListenerInterface <- (Obj.repr (Obj.magic 0));
         ();
         (try
             let graphenv : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();
@@ -165,6 +164,7 @@ class inputRobotFactory () =
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.InputRobotFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputRobotFactory" (fun arguments -> Obj.repr (new inputRobotFactory (Obj.obj arguments)))
 

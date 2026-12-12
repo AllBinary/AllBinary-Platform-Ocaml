@@ -41,6 +41,7 @@ class pointHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.PointHelper"
   end
 let () = java_register_constructor "PointHelper" (fun arguments -> Obj.repr (new pointHelper (Obj.obj arguments)))
 

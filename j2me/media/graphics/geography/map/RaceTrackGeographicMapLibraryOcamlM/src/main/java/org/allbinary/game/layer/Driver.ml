@@ -79,11 +79,11 @@ class driver ((turnSpeed_arg : int), (trackPathSelectionSkill_arg : int), (aggre
         turnSpeed <- ((SmallIntegerSingletonFactory.getInstance ())#getAt (0));
         trackPathSelectionSkill <- ((SmallIntegerSingletonFactory.getInstance ())#getAt (0));
         ();
-        ();
         (self#setTurnSpeed (turnSpeed_arg));
         (self#setTrackPathSelectionSkill (trackPathSelectionSkill_arg));
         aggression <- aggression_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.Driver"
   end
 let () = java_register_constructor "Driver" (fun arguments -> Obj.repr (new driver (Obj.obj arguments)))
 

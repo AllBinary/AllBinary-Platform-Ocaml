@@ -211,15 +211,11 @@ class initDbCrypted ((databaseConnectionInfoInterface_arg : DatabaseConnectionIn
       begin
         ignore (AbDatabaseManagement.jinit_abDatabaseManagement_1_DbConnectionInfo (Obj.repr self) (Obj.magic (((Obj.magic databaseConnectionInfoInterface_arg) : DbConnectionInfo.dbConnectionInfo :> DatabaseConnectionInfoInterface.databaseConnectionInfoInterface))));
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        userDbInitInfo <- (Obj.repr (Obj.magic 0));
-        inventoryDbInitInfo <- ((Obj.magic 0) :> InventoryDbInitInfo.inventoryDbInitInfo);
-        historyDbInitInfo <- ((Obj.magic 0) :> HistoryDbInitInfo.historyDbInitInfo);
-        staticpagesDbInitInfo <- ((Obj.magic 0) :> StaticPagesDbInitInfo.staticPagesDbInitInfo);
-        logDbInitInfo <- ((Obj.magic 0) :> LogDbInitInfo.logDbInitInfo);
         sQL_FILE <- "initWeblisket.sql";
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.InitDbCrypted"
   end [@@warning "-20"]
 let () = java_register_constructor "InitDbCrypted" (fun arguments -> Obj.repr (new initDbCrypted (Obj.obj arguments)))
 

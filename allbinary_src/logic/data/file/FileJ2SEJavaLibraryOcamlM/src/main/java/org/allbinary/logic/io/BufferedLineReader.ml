@@ -62,9 +62,9 @@ class bufferedLineReader (file) =
     initializer
       begin
         ();
-        ();
         tmpIn <- (new java_buffered_reader (Obj.repr ((new java_file_reader (Obj.repr ((AbFileNativeUtil.get (file))))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.BufferedLineReader"
   end
 let () = java_register_constructor "BufferedLineReader" (fun arguments -> Obj.repr (new bufferedLineReader (Obj.obj arguments)))
 

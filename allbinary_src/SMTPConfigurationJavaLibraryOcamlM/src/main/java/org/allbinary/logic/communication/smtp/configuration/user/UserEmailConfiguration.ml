@@ -56,13 +56,13 @@ class userEmailConfiguration () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        userEmailEventsConfigurationInterface <- ((Obj.magic 0) :> UserEmailEventsConfigurationInterface.userEmailEventsConfigurationInterface);
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         (self#setUserEmailEventsConfigurationInterface ((new UserEmailEventsConfiguration.userEmailEventsConfiguration ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

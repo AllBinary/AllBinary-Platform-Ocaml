@@ -80,8 +80,6 @@ class basicRandomAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), 
     initializer
       begin
         i_random <- 0;
-        ();
-        ();
         keyArray <- [| (Obj.magic (java_call_static "Canvas.get_uP" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_dOWN" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_lEFT" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_rIGHT" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_kEY_NUM1" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_kEY_NUM7" (Obj.repr ()))); (Obj.magic (java_call_static "Canvas.get_kEY_NUM9" (Obj.repr ()))) |];
         myRandomFactory <- ((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory);
         ();
@@ -89,6 +87,7 @@ class basicRandomAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), 
         inputProbability <- inputProbability_arg;
         visitor <- visitor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.tactical.BasicRandomAI"
   end
 let () = java_register_constructor "BasicRandomAI" (fun arguments -> Obj.repr (new basicRandomAI (Obj.obj arguments)))
 

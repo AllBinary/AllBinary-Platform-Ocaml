@@ -33,6 +33,7 @@ class appletUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AppletUtil"
   end
 let () = java_register_constructor "AppletUtil" (fun arguments -> Obj.repr (new appletUtil (Obj.obj arguments)))
 

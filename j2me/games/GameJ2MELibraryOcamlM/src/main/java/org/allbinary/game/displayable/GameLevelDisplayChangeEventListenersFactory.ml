@@ -60,6 +60,7 @@ class gameLevelDisplayChangeEventListenersFactory () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory"
   end
 let () = java_register_constructor "GameLevelDisplayChangeEventListenersFactory" (fun arguments -> Obj.repr (new gameLevelDisplayChangeEventListenersFactory (Obj.obj arguments)))
 

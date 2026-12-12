@@ -50,9 +50,9 @@ class paymentGatewayMapping ((paymentGatewayInterface_arg : PaymentGatewayInterf
     initializer
       begin
         ();
-        ();
         paymentGatewayInterface <- paymentGatewayInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayMapping"
   end
 let () = java_register_constructor "PaymentGatewayMapping" (fun arguments -> Obj.repr (new paymentGatewayMapping (Obj.obj arguments)))
 

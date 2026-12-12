@@ -112,6 +112,7 @@ class geographicMapCellPathHistoryInfo () =
         nextChosenOnPathGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo"
   end
 let () = java_register_constructor "GeographicMapCellPathHistoryInfo" (fun arguments -> Obj.repr (new geographicMapCellPathHistoryInfo (Obj.obj arguments)))
 

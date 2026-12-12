@@ -39,6 +39,7 @@ class noMotionRectangleConstraints () =
         ignore (self#setMaxDimension ((new Dimension.dimension (2147483647, 2147483647))));
         ignore (self#setMaxMotionRectangles (2147483647))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints"
   end
 let () = java_register_constructor "NoMotionRectangleConstraints" (fun arguments -> Obj.repr (new noMotionRectangleConstraints (Obj.obj arguments)))
 

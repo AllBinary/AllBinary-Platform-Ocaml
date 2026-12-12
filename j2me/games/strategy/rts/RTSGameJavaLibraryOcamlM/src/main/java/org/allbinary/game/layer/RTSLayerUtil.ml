@@ -204,6 +204,7 @@ class rTSLayerUtil () =
         mAX_RELOAD_TIME <- ((java_to_int (Obj.repr (2147483647))) / 100000);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerUtil" (fun arguments -> Obj.repr (new rTSLayerUtil (Obj.obj arguments)))
 

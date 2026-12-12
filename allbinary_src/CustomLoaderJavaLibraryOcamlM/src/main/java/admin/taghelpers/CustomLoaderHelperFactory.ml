@@ -60,6 +60,7 @@ class customLoaderHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.CustomLoaderHelperFactory"
   end
 let () = java_register_constructor "CustomLoaderHelperFactory" (fun arguments -> Obj.repr (new customLoaderHelperFactory (Obj.obj arguments)))
 

@@ -88,6 +88,7 @@ class pointsUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.vector.PointsUtil"
   end
 let () = java_register_constructor "PointsUtil" (fun arguments -> Obj.repr (new pointsUtil (Obj.obj arguments)))
 

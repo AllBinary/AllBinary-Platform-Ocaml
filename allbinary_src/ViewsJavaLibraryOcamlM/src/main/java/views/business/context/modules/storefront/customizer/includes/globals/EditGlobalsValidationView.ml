@@ -86,6 +86,7 @@ class editGlobalsValidationView ((transformInfoInterface_arg : TransformInfoInte
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.globals.EditGlobalsValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditGlobalsValidationView" (fun arguments -> Obj.repr (new editGlobalsValidationView (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class htmlImageInput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlImageInput"
   end
 let () = java_register_constructor "HtmlImageInput" (fun arguments -> Obj.repr (new htmlImageInput (Obj.obj arguments)))
 

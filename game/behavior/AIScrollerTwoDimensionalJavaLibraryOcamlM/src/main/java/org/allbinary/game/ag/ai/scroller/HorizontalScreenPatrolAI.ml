@@ -111,13 +111,13 @@ class horizontalScreenPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryL
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (240)) :> TimeDelayHelper.timeDelayHelper);
         secondaryPlayerQueue <- ((SecondaryPlayerQueueFactory.getInstance ()) :> PlayerQueue.playerQueue);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         sound <- (Obj.magic ((Obj.magic hashtable)#get (sOUND)));
         if ((Obj.repr (sound)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Sound Provided!!")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolAI"
   end
 let () = java_register_constructor "HorizontalScreenPatrolAI" (fun arguments -> Obj.repr (new horizontalScreenPatrolAI (Obj.obj arguments)))
 

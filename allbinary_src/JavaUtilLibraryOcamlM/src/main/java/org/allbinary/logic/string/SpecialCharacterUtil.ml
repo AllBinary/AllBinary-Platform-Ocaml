@@ -66,6 +66,7 @@ class specialCharacterUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.SpecialCharacterUtil"
   end
 let () = java_register_constructor "SpecialCharacterUtil" (fun arguments -> Obj.repr (new specialCharacterUtil (Obj.obj arguments)))
 

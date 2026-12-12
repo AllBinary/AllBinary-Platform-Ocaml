@@ -118,6 +118,7 @@ class userRoleFactory () =
         vIEWEDITOR <- ((Obj.obj (java_new "UserRoleB" (Obj.repr (basicUserRoleFactory#vIEWEDITOR, (Obj.obj (java_new "ViewEditorWebStoreAdminUserFactory" (Obj.repr ()))))))) :> UserRole.userRole);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.UserRoleFactory"
   end
 let () = java_register_constructor "UserRoleFactory" (fun arguments -> Obj.repr (new userRoleFactory (Obj.obj arguments)))
 

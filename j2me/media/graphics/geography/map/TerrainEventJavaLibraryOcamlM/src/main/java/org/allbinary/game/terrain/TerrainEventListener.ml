@@ -40,6 +40,7 @@ class terrainEventListener () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.TerrainEventListener"
   end
 let () = java_register_constructor "TerrainEventListener" (fun arguments -> Obj.repr (new terrainEventListener (Obj.obj arguments)))
 

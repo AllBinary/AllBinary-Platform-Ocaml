@@ -46,6 +46,7 @@ class motionEventCircularPool ((id : int)) =
         ();
         ignore (eventPool#initAllBinaryEventCircularPool ((new MotionEventFactory.motionEventFactory ((Obj.repr (eventPool)), id))))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.MotionEventCircularPool"
   end
 let () = java_register_constructor "MotionEventCircularPool" (fun arguments -> Obj.repr (new motionEventCircularPool (Obj.obj arguments)))
 

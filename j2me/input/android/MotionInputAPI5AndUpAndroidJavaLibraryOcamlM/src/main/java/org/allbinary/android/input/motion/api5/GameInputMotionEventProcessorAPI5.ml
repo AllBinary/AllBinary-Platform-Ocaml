@@ -118,8 +118,6 @@ class gameInputMotionEventProcessorAPI5 () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         ();
-        ();
-        ();
         let size : int ref = ref ((GameInputMotionInfoAPI5.getInstance ())#mAX_POINTERS) in ();
         motionRecognizerArray <- (Array.make (!size) (Obj.magic 0));
         tOTAL_MINUS_ONE <- !size;
@@ -127,6 +125,7 @@ class gameInputMotionEventProcessorAPI5 () =
             motionRecognizerArray.(index) <- ((Obj.obj (java_new "AllMotionRecognizer" (Obj.repr ()))) :> MotionRecognizer.motionRecognizer)
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5"
   end [@@warning "-20"]
 let () = java_register_constructor "GameInputMotionEventProcessorAPI5" (fun arguments -> Obj.repr (new gameInputMotionEventProcessorAPI5 (Obj.obj arguments)))
 

@@ -69,6 +69,7 @@ class fullScreenUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.FullScreenUtil"
   end
 let () = java_register_constructor "FullScreenUtil" (fun arguments -> Obj.repr (new fullScreenUtil (Obj.obj arguments)))
 

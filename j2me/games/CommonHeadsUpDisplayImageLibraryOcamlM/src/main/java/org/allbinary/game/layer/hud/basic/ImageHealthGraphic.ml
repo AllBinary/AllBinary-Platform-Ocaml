@@ -42,7 +42,6 @@ class imageHealthGraphic ((animationInterface : AnimationInterface.animationInte
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         image <- Obj.repr ((Array.make (((self#healthInterface)#getMaxHealth ())) (Obj.magic 0)));
         let imageCacheFactory : ImageCacheFactory.imageCacheFactory ref = ref (((ImageCacheFactory.getInstance ()) :> ImageCacheFactory.imageCacheFactory)) in ();
@@ -55,6 +54,7 @@ class imageHealthGraphic ((animationInterface : AnimationInterface.animationInte
             done
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.basic.ImageHealthGraphic"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageHealthGraphic" (fun arguments -> Obj.repr (new imageHealthGraphic (Obj.obj arguments)))
 

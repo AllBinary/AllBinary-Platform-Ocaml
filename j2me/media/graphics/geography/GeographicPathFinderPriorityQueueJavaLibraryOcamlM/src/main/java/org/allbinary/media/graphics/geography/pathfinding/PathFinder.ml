@@ -325,6 +325,7 @@ class pathFinder () =
         costArray <- (PathFindingNodeCost.get_nULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY ());
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFinder"
   end [@@warning "-20"]
 let () = java_register_constructor "PathFinder" (fun arguments -> Obj.repr (new pathFinder (Obj.obj arguments)))
 

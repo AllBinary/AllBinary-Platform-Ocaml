@@ -109,6 +109,7 @@ class basicWeightShippingModuleView () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicWeightShippingModuleView" (fun arguments -> Obj.repr (new basicWeightShippingModuleView (Obj.obj arguments)))
 

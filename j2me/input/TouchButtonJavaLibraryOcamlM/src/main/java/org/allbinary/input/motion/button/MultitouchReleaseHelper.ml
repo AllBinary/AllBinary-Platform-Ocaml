@@ -47,6 +47,7 @@ class multitouchReleaseHelper (touchButtonRecognizer_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.MultitouchReleaseHelper"
   end
 let () = java_register_constructor "MultitouchReleaseHelper" (fun arguments -> Obj.repr (new multitouchReleaseHelper (Obj.obj arguments)))
 

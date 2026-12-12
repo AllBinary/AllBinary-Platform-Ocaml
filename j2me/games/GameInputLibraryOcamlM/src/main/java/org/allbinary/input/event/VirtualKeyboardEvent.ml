@@ -28,6 +28,7 @@ class virtualKeyboardEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.event.VirtualKeyboardEvent"
   end
 let () = java_register_constructor "VirtualKeyboardEvent" (fun arguments -> Obj.repr (new virtualKeyboardEvent (Obj.obj arguments)))
 

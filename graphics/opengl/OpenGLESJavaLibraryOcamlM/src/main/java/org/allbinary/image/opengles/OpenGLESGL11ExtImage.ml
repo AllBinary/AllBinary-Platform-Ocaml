@@ -64,7 +64,7 @@ class openGLESGL11ExtImage (image, bitmapFactory, (textureFactory_arg : Platform
             ignore ((self#textureFactory)#load ((Obj.magic !gl11), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
             ignore ((Obj.magic (!gl11))#glTexParameteriv ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), (Obj.magic (java_call_static "GL11Ext.get_gL_TEXTURE_CROP_RECT_OES" (Obj.repr ()))), rectangle, 0));
             ignore ((Obj.magic (!gl11))#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl11), (Obj.magic self)))
+            ignore ((OpenGLLogUtil.getInstance ())#logError_j2 ((Obj.magic !gl11), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
     
@@ -82,13 +82,12 @@ class openGLESGL11ExtImage (image, bitmapFactory, (textureFactory_arg : Platform
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        a <- 0;
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         (self#onDisplayChangeEvent ((DisplayInfoSingleton.getInstance ())#displayChangeEvent));
         rectangle <- [| 0; (self#getHeight ()); (self#getWidth ()); (- (self#getHeight ())) |]
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESGL11ExtImage"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGL11ExtImage" (fun arguments -> Obj.repr (new openGLESGL11ExtImage (Obj.obj arguments)))
 

@@ -113,11 +113,6 @@ class gameKeyEvent ((anyType : Obj.t), (sourceId_arg : int), (originalKey_arg : 
     initializer
       begin
         ();
-        repeated <- false;
-        ();
-        gameActionKey <- 0;
-        originalKey <- 0;
-        ();
         (* super(...) is the inherit clause *) ();
         sourceId <- sourceId_arg;
         (self#setOriginalKey (originalKey_arg));
@@ -125,6 +120,7 @@ class gameKeyEvent ((anyType : Obj.t), (sourceId_arg : int), (originalKey_arg : 
         (self#setGameActionKey (gameActionKey_arg));
         (self#setRepeatEvents (repeated_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.GameKeyEvent"
   end
 let () = java_register_constructor "GameKeyEvent" (fun arguments -> Obj.repr (new gameKeyEvent (Obj.obj arguments)))
 

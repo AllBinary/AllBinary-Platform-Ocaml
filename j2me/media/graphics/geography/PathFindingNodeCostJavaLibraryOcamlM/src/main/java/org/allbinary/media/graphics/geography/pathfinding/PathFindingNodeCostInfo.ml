@@ -102,13 +102,11 @@ class pathFindingNodeCostInfo ((costFromStart : int), (costToGoal : int)) =
       begin
         pathFindingNodeCostInfoData <- ((PathFindingNodeCostInfoData.getInstance ()) :> PathFindingNodeCostInfoData.pathFindingNodeCostInfoData);
         ();
-        ();
-        totalCostP <- 0;
-        ();
         costFromStartP <- costFromStart;
         costToEndP <- costToGoal;
         (self#setCalculatedTotalCost ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo"
   end
 let () = java_register_constructor "PathFindingNodeCostInfo" (fun arguments -> Obj.repr (new pathFindingNodeCostInfo (Obj.obj arguments)))
 

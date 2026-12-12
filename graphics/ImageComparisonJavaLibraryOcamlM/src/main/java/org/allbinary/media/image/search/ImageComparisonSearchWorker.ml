@@ -107,13 +107,10 @@ class imageComparisonSearchWorker ((imageSearchConstraintsInterface_arg : ImageC
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        index <- 0;
-        running <- false;
-        ();
-        ();
         imageComparisonInfoVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         imageSearchConstraintsInterface <- imageSearchConstraintsInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.search.ImageComparisonSearchWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparisonSearchWorker" (fun arguments -> Obj.repr (new imageComparisonSearchWorker (Obj.obj arguments)))
 

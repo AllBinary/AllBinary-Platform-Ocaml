@@ -38,9 +38,9 @@ class endGamePaintable (gameCanvas_arg) =
     initializer
       begin
         ();
-        ();
         gameCanvas <- Obj.repr (gameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.EndGamePaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "EndGamePaintable" (fun arguments -> Obj.repr (new endGamePaintable (Obj.obj arguments)))
 

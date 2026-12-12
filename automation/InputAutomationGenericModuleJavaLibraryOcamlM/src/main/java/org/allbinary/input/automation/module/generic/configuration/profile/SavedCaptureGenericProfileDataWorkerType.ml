@@ -61,13 +61,12 @@ class savedCaptureGenericProfileDataWorkerType ((name_arg : string), (path_arg :
 
     initializer
       begin
-        path <- "";
-        lastFrame <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#setPath (path_arg));
         (self#setLastFrame (lastFrame_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType"
   end
 let () = java_register_constructor "SavedCaptureGenericProfileDataWorkerType" (fun arguments -> Obj.repr (new savedCaptureGenericProfileDataWorkerType (Obj.obj arguments)))
 

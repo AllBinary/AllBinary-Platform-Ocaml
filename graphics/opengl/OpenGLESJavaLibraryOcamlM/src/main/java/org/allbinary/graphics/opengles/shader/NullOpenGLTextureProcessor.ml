@@ -18,16 +18,11 @@
 open Allbinary_java [@@warning "-33"]
 [@@@warning "-20"]
 
-let instance : OpenGLObject3dProcessor.openGLObject3dProcessor = ((new OpenGLObject3dProcessor.openGLObject3dProcessor ()) :> OpenGLObject3dProcessor.openGLObject3dProcessor)
-let get_instance () = instance
+let instance_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_instance : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !instance_cell with Lazy.Undefined -> java_null)
+let set_instance value' = instance_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "NullOpenGLTextureProcessor.get_instance" (fun _ -> Obj.repr (get_instance ()))
-
-let getInstance : 'return. unit -> 'return = fun () ->
-        begin
-        (Obj.magic (instance))
-        end
-
-let () = java_register_static "NullOpenGLTextureProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+let () = java_register_static "NullOpenGLTextureProcessor.set_instance" (fun value' -> set_instance value'; Obj.repr ())
 class nullOpenGLTextureProcessor () =
   object
 
@@ -35,7 +30,16 @@ class nullOpenGLTextureProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.NullOpenGLTextureProcessor"
   end
 let () = java_register_constructor "NullOpenGLTextureProcessor" (fun arguments -> Obj.repr (new nullOpenGLTextureProcessor (Obj.obj arguments)))
+
+let getInstance : 'return. unit -> 'return = fun () ->
+        begin
+        (Obj.magic ((Obj.obj (get_instance ()) : OpenGLObject3dProcessor.openGLObject3dProcessor)))
+        end
+let () = java_register_static "NullOpenGLTextureProcessor.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
+
+let () = instance_cell := lazy (Obj.repr ((new OpenGLObject3dProcessor.openGLObject3dProcessor ())))
 
 

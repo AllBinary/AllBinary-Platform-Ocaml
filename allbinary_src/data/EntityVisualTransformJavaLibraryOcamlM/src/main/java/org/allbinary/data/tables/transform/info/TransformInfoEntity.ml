@@ -130,7 +130,7 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         for i = 0 to !size - 1 do
             let objectConfigString : string ref = ref ((Obj.magic ((!objectConfigColumnVector)#get (i)))) in ();
             objectConfigString := (Obj.obj (java_new "String" (Obj.repr ((Obj.magic (java_call_static "Encoder.decode" (Obj.repr (!objectConfigString))))))));
-            ignore ((!objectConfigVector)#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance_j3 (abeClientInformation, (Obj.magic (Obj.magic self)), (DomDocumentHelper.create_j1_String (!objectConfigString))))))
+            ignore ((!objectConfigVector)#add ((transformInfoObjectConfigAndManipulatorFactoryInterface#getInstance_j3_AbeClientInformationInterface_TransformInfoInterface_Document (abeClientInformation, (Obj.magic (Obj.magic self)), (DomDocumentHelper.create_j1_String (!objectConfigString))))))
         done;
         (Obj.magic (!objectConfigVector))
         end [@@warning "-7"]
@@ -209,15 +209,13 @@ class transformInfoEntity ((transformInfoObjectConfigGeneratorFactoryInterface_a
         tableName <- "transforminfo";
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName));
         transformInfoObjectConfigGeneratorFactoryInterface <- transformInfoObjectConfigGeneratorFactoryInterface_arg;
         transformInfoObjectConfigAndManipulatorFactoryInterface <- transformInfoObjectConfigAndManipulatorFactoryInterface_arg;
         transformInfoFactoryInterface <- transformInfoFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.transform.info.TransformInfoEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoEntity" (fun arguments -> Obj.repr (new transformInfoEntity (Obj.obj arguments)))
 

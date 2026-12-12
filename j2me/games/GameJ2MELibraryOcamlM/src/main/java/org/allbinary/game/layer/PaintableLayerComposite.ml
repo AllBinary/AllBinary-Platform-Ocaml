@@ -55,9 +55,9 @@ class paintableLayerComposite ((paintableArray_arg : Layer.layer array)) =
     initializer
       begin
         ();
-        ();
         paintableArray <- paintableArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.PaintableLayerComposite"
   end
 let () = java_register_constructor "PaintableLayerComposite" (fun arguments -> Obj.repr (new paintableLayerComposite (Obj.obj arguments)))
 

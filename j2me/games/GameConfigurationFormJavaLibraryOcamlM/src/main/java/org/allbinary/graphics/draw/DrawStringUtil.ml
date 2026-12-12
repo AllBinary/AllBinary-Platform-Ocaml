@@ -98,6 +98,7 @@ class drawStringUtil () =
         anchor <- (Anchor.get_tOP_LEFT ());
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.draw.DrawStringUtil"
   end
 let () = java_register_constructor "DrawStringUtil" (fun arguments -> Obj.repr (new drawStringUtil (Obj.obj arguments)))
 

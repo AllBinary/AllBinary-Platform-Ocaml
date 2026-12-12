@@ -114,17 +114,13 @@ class tableSearchRequest ((keywords_arg : string), (searchParams_arg : SearchPar
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         keywords <- keywords_arg;
         searchParams <- searchParams_arg;
         xslFile <- xslFile_arg;
         pageName <- pageName;
         contentType <- contentType_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.search.TableSearchRequest"
   end
 let () = java_register_constructor "TableSearchRequest" (fun arguments -> Obj.repr (new tableSearchRequest (Obj.obj arguments)))
 

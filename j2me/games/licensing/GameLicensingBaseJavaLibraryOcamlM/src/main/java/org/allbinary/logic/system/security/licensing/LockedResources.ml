@@ -34,6 +34,7 @@ class lockedResources () =
         lOCKED_DEMO_GAME_FEATURE_RESOURCE <- "/locked_demo_game_feature_64_by_64.png";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LockedResources"
   end
 let () = java_register_constructor "LockedResources" (fun arguments -> Obj.repr (new lockedResources (Obj.obj arguments)))
 

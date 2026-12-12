@@ -98,11 +98,10 @@ class saveMotionRectanglesResultsWorker () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        running <- false;
-        ();
         ();
         motionRectanglesVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.SaveMotionRectanglesResultsWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "SaveMotionRectanglesResultsWorker" (fun arguments -> Obj.repr (new saveMotionRectanglesResultsWorker (Obj.obj arguments)))
 

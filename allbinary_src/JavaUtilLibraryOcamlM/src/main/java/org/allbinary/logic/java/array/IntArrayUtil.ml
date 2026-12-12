@@ -100,6 +100,7 @@ class intArrayUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.array.IntArrayUtil"
   end
 let () = java_register_constructor "IntArrayUtil" (fun arguments -> Obj.repr (new intArrayUtil (Obj.obj arguments)))
 

@@ -59,6 +59,7 @@ class notHTMLProcessor (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCache$NotHTMLProcessor"
   end
 let () = java_register_constructor "NotHTMLProcessor" (fun arguments -> Obj.repr (new notHTMLProcessor (Obj.repr 0) (Obj.obj arguments)))
 

@@ -42,6 +42,7 @@ class thirdPartyMessageFactory () =
         lINKAGE_ERROR <- "Linkage Error";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thirdparty.store.ThirdPartyMessageFactory"
   end
 let () = java_register_constructor "ThirdPartyMessageFactory" (fun arguments -> Obj.repr (new thirdPartyMessageFactory (Obj.obj arguments)))
 

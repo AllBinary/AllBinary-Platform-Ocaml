@@ -32,6 +32,7 @@ class imageIOUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.ImageIOUtil"
   end
 let () = java_register_constructor "ImageIOUtil" (fun arguments -> Obj.repr (new imageIOUtil (Obj.obj arguments)))
 

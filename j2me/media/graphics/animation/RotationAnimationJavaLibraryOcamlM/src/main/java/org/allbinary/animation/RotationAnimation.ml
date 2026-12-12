@@ -143,12 +143,11 @@ class rotationAnimation ((angleInfo_arg : AngleInfo.angleInfo), (circularIndexUt
         frameUtil <- ((FrameUtil.getInstance ()) :> FrameUtil.frameUtil);
         directionUtil <- ((DirectionUtil.getInstance ()) :> DirectionUtil.directionUtil);
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleInfo <- angleInfo_arg;
         circularIndexUtil <- circularIndexUtil_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.RotationAnimation"
   end
 let () = java_register_constructor "RotationAnimation" (fun arguments -> Obj.repr (new rotationAnimation (Obj.obj arguments)))
 

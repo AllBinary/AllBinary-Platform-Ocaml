@@ -60,6 +60,7 @@ class noShippingModule () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.modules.NoShippingModule"
   end
 let () = java_register_constructor "NoShippingModule" (fun arguments -> Obj.repr (new noShippingModule (Obj.obj arguments)))
 

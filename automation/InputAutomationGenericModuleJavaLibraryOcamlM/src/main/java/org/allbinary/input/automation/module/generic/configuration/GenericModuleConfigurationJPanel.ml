@@ -508,33 +508,12 @@ class genericModuleConfigurationJPanel () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        genericProfiles <- ((Obj.magic 0) :> GenericProfiles.genericProfiles);
-        selectedGenericProfile <- ((Obj.magic 0) :> GenericProfile.genericProfile);
-        blankGenericProfileActionsJPanel <- (Obj.repr (Obj.magic 0));
-        buttonGroup2 <- (Obj.repr (Obj.magic 0));
-        captureComparisonJCheckBox <- (Obj.repr (Obj.magic 0));
-        captureMotionAnalysisJCheckBox <- (Obj.repr (Obj.magic 0));
-        deleteProfileJButton <- (Obj.repr (Obj.magic 0));
-        genericJTabbedPane <- (Obj.repr (Obj.magic 0));
-        genericProfilesJList <- (Obj.repr (Obj.magic 0));
-        genericProfilesJPanel <- (Obj.repr (Obj.magic 0));
-        genericProfilesJScrollPane <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        newProfileJButton <- (Obj.repr (Obj.magic 0));
-        newProfileJDialog <- (Obj.repr (Obj.magic 0));
-        newProfileNameJLabel <- (Obj.repr (Obj.magic 0));
-        newProfileNameJTextField <- (Obj.repr (Obj.magic 0));
-        okNewProfileJButton <- (Obj.repr (Obj.magic 0));
-        savedCaptureJRadioButton <- (Obj.repr (Obj.magic 0));
-        screenCaptureJRadioButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ());
         (self#setGenericProfiles ((new GenericProfiles.genericProfiles ((GenericProfiles.get_dEFAULT_FILE ())))));
         (self#selectFirstElement ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericModuleConfigurationJPanel" (fun arguments -> Obj.repr (new genericModuleConfigurationJPanel (Obj.obj arguments)))
 

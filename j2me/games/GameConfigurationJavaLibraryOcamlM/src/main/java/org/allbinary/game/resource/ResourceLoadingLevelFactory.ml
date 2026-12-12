@@ -71,6 +71,7 @@ class resourceLoadingLevelFactory () =
         rESOURCE_LOADING_LEVEL_ARRAY <- [| lOAD_ALL; mAX_LEVEL; lEVEL; lOAD_GAME; lOAD_TOUCH; lOAD_EARLY |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.ResourceLoadingLevelFactory"
   end
 let () = java_register_constructor "ResourceLoadingLevelFactory" (fun arguments -> Obj.repr (new resourceLoadingLevelFactory (Obj.obj arguments)))
 

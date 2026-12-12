@@ -64,6 +64,7 @@ class transformInfo () =
     method abeClientInformation = abeClientInformation
     method set_abeClientInformation value' = abeClientInformation <- value'
     val mutable isChild : bool = false
+    method jfield_isChild = isChild
     method set_isChild value' = isChild <- value'
     val mutable name : string = ""
     method name = name
@@ -451,7 +452,7 @@ class transformInfo () =
         ignore ((!hashMap)#put ((!transformInfoData)#dATAFILENAME, dataFileName));
         ignore ((!hashMap)#put ((!transformInfoData)#dATA, (Obj.magic (java_call_static "Encoder.encode" (Obj.repr ((java_string_get_bytes data)))))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!hashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!hashMap :> java_hash_map)
         end
@@ -471,7 +472,7 @@ class transformInfo () =
         ignore ((!vector)#add (dataFileName));
         ignore ((!vector)#add ((Obj.magic (java_call_static "Encoder.encode" (Obj.repr ((java_string_get_bytes data)))))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!vector)#add (!time));
         ignore ((!vector)#add (!time));
         (Obj.magic (!vector))
@@ -514,19 +515,11 @@ class transformInfo () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         isChild <- false;
-        name <- "";
-        storeName <- "";
-        objectFileName <- "";
-        anyType <- (Obj.repr (Obj.magic 0));
-        objectConfigFileName <- "";
-        objectConfigInterface <- ((Obj.magic 0) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface);
-        template <- "";
-        templateFileName <- "";
-        dataFileName <- "";
         data <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfo"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfo_1 (jself : Obj.t) ((name_arg : string)) : unit =

@@ -31,6 +31,7 @@ class echoResponseTypeTwoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeTwoData"
   end
 let () = java_register_constructor "EchoResponseTypeTwoData" (fun arguments -> Obj.repr (new echoResponseTypeTwoData (Obj.obj arguments)))
 

@@ -50,6 +50,7 @@ class notificationUtil () =
         notificationManager <- ((Obj.magic (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getSystemService ((Context.get_nOTIFICATION_SERVICE ())))) :> NotificationManager.notificationManager);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.content.NotificationUtil"
   end
 let () = java_register_constructor "NotificationUtil" (fun arguments -> Obj.repr (new notificationUtil (Obj.obj arguments)))
 

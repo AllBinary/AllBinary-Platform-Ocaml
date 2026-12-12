@@ -51,6 +51,7 @@ class fallingPickupLayer (remoteInfo) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.FallingPickupLayer"
   end
 let () = java_register_constructor "FallingPickupLayer" (fun arguments -> Obj.repr (new fallingPickupLayer (Obj.obj arguments)))
 

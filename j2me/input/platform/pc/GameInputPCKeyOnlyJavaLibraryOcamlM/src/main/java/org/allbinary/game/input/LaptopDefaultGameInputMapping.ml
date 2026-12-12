@@ -81,6 +81,7 @@ class laptopDefaultGameInputMapping () =
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#lEVEL_DOWN, (Obj.magic (Obj.magic (!pcKeyFactory)))#cOMMA));
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#lEVEL_UP, (Obj.magic (Obj.magic (!pcKeyFactory)))#pERIOD))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.LaptopDefaultGameInputMapping"
   end
 let () = java_register_constructor "LaptopDefaultGameInputMapping" (fun arguments -> Obj.repr (new laptopDefaultGameInputMapping (Obj.obj arguments)))
 

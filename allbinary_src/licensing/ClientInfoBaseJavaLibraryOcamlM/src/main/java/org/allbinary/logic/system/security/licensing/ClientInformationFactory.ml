@@ -38,6 +38,7 @@ class clientInformationFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.ClientInformationFactory"
   end
 let () = java_register_constructor "ClientInformationFactory" (fun arguments -> Obj.repr (new clientInformationFactory (Obj.obj arguments)))
 

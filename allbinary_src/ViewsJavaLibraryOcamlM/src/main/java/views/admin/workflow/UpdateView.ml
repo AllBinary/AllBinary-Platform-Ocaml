@@ -85,6 +85,7 @@ class updateView ((transformInfoInterface_arg : TransformInfoInterface.transform
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.workflow.UpdateView"
   end [@@warning "-20"]
 let () = java_register_constructor "UpdateView" (fun arguments -> Obj.repr (new updateView (Obj.obj arguments)))
 

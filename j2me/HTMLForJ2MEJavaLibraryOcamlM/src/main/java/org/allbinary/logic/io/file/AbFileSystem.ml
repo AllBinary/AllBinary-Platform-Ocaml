@@ -95,6 +95,7 @@ class abFileSystem () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.AbFileSystem"
   end [@@warning "-20"]
 let () = java_register_constructor "AbFileSystem" (fun arguments -> Obj.repr (new abFileSystem (Obj.obj arguments)))
 

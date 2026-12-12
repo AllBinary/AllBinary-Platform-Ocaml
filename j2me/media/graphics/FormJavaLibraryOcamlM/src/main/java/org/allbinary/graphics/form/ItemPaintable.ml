@@ -31,6 +31,7 @@ class itemPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ItemPaintable"
   end
 let () = java_register_constructor "ItemPaintable" (fun arguments -> Obj.repr (new itemPaintable (Obj.obj arguments)))
 

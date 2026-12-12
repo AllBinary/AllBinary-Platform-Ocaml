@@ -48,6 +48,7 @@ class oSGIActivatorUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.osgi.OSGIActivatorUtil"
   end
 let () = java_register_constructor "OSGIActivatorUtil" (fun arguments -> Obj.repr (new oSGIActivatorUtil (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class htmlAnchor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlAnchor"
   end
 let () = java_register_constructor "HtmlAnchor" (fun arguments -> Obj.repr (new htmlAnchor (Obj.obj arguments)))
 

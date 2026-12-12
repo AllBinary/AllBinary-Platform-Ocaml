@@ -146,13 +146,10 @@ class orderHistoryRequestHelper ((_hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        id <- "";
-        groupId <- "";
-        status <- "";
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderHistoryRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryRequestHelper" (fun arguments -> Obj.repr (new orderHistoryRequestHelper (Obj.obj arguments)))
 

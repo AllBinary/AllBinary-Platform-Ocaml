@@ -58,6 +58,7 @@ class pathFindingThreadPool ((poolName : string), (numThreads_arg : int), (_prio
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.PathFindingThreadPool"
   end
 let () = java_register_constructor "PathFindingThreadPool" (fun arguments -> Obj.repr (new pathFindingThreadPool (Obj.obj arguments)))
 

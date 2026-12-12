@@ -32,6 +32,7 @@ class openGLTextureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.platform.opengl.OpenGLTextureFactory"
   end
 let () = java_register_constructor "OpenGLTextureFactory" (fun arguments -> Obj.repr (new openGLTextureFactory (Obj.obj arguments)))
 

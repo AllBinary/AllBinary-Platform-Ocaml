@@ -60,6 +60,7 @@ class basicProbabilityAIDataFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.BasicProbabilityAIDataFactory"
   end
 let () = java_register_constructor "BasicProbabilityAIDataFactory" (fun arguments -> Obj.repr (new basicProbabilityAIDataFactory (Obj.obj arguments)))
 

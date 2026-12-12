@@ -124,6 +124,7 @@ class allMotionRectangles ((imageComparisonResult_arg : ImageComparisonResult.im
         (* super(...) is the inherit clause *) ();
         (self#createMotionRectangles (imageComparisonResult_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.AllMotionRectangles"
   end
 let () = java_register_constructor "AllMotionRectangles" (fun arguments -> Obj.repr (new allMotionRectangles (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class primitiveIntUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.PrimitiveIntUtil"
   end
 let () = java_register_constructor "PrimitiveIntUtil" (fun arguments -> Obj.repr (new primitiveIntUtil (Obj.obj arguments)))
 

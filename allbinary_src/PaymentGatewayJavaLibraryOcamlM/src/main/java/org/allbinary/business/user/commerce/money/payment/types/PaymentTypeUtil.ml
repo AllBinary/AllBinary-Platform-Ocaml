@@ -162,7 +162,6 @@ class paymentTypeUtil () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         sHIPPINGMETHODSFILENAME <- "paymentGatewayTypes.xml";
         defaultName <- (Obj.magic 0);
         paymentTypeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
@@ -184,6 +183,7 @@ class paymentTypeUtil () =
         ignore ((!stringBuffer)#append (!sep));
         pAYMENTGATEWAYFILEPATHSTRING <- (java_string_of (Obj.repr (!stringBuffer)))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTypeUtil" (fun arguments -> Obj.repr (new paymentTypeUtil (Obj.obj arguments)))
 

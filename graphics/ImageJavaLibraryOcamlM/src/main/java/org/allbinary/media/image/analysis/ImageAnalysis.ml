@@ -97,6 +97,7 @@ class imageAnalysis () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ImageAnalysis"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageAnalysis" (fun arguments -> Obj.repr (new imageAnalysis (Obj.obj arguments)))
 

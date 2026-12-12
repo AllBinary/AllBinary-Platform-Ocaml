@@ -66,7 +66,7 @@ class openGLESGL10Image (image, bitmapFactory, (textureFactory_arg : PlatformTex
             ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
             ignore ((Obj.magic (!gl10))#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
             openGLESImageDraw <- realOpenGLESImageDraw;
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), (Obj.magic self)))
+            ignore ((OpenGLLogUtil.getInstance ())#logError_j2 ((Obj.magic !gl10), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
     
@@ -211,6 +211,7 @@ class openGLESGL10Image (image, bitmapFactory, (textureFactory_arg : PlatformTex
         (* super(...) is the inherit clause *) ();
         (self#initVertices ())
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESGL10Image"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGL10Image" (fun arguments -> Obj.repr (new openGLESGL10Image (Obj.obj arguments)))
 

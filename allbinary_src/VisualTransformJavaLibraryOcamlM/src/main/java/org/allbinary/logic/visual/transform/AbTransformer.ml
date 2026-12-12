@@ -97,7 +97,7 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
             if ((Obj.repr ((self#getURIResolver ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No URIResolver")))
             end;
-            let result : string ref = ref (((XslHelper.getInstance ())#translate ((self#getURIResolver ()), (new StreamSource.streamSource ((self#getInputStream ()))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream (xmlDocumentStr))))))) in ();
+            let result : string ref = ref (((XslHelper.getInstance ())#translate_j3_URIResolver_StreamSource_StreamSource ((self#getURIResolver ()), (new StreamSource.streamSource ((self#getInputStream ()))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream (xmlDocumentStr))))))) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("translated xml: " ^ !result), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
@@ -116,11 +116,9 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        inputStream <- (Obj.repr (Obj.magic 0));
-        uriResolver <- (Obj.repr (Obj.magic 0));
-        ();
         transformInfoInterface <- transformInfoInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.AbTransformer"
   end [@@warning "-20"]
 let () = java_register_constructor "AbTransformer" (fun arguments -> Obj.repr (new abTransformer (Obj.obj arguments)))
 

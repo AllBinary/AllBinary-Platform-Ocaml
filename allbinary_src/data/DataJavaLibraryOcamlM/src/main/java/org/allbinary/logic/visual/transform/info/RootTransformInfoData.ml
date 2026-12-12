@@ -29,6 +29,7 @@ class rootTransformInfoData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.RootTransformInfoData"
   end
 let () = java_register_constructor "RootTransformInfoData" (fun arguments -> Obj.repr (new rootTransformInfoData (Obj.obj arguments)))
 

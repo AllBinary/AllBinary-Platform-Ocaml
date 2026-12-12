@@ -91,11 +91,11 @@ class flockingAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBinary
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let allowedDistance_arg : int ref = ref ((Obj.magic ((Obj.magic hashtable)#get ((BasePatrolAI.get_mAX_DISTANCE ()))))) in ();
         allowedDistance <- (!allowedDistance_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.FlockingAI"
   end
 let () = java_register_constructor "FlockingAI" (fun arguments -> Obj.repr (new flockingAI (Obj.obj arguments)))
 

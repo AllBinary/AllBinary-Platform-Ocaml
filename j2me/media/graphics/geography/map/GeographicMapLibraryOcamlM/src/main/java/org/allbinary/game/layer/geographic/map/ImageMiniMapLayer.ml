@@ -59,6 +59,7 @@ class imageMiniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeogr
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geographic.map.ImageMiniMapLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageMiniMapLayer" (fun arguments -> Obj.repr (new imageMiniMapLayer (Obj.obj arguments)))
 

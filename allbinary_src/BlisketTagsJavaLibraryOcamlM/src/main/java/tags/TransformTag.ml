@@ -93,6 +93,7 @@ class transformTag () =
         end
         end
       end
+    method jvmBinaryClassName () = "tags.TransformTag"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformTag_1 (jself : Obj.t) (tagHelperFactoryInterface_arg) : unit =

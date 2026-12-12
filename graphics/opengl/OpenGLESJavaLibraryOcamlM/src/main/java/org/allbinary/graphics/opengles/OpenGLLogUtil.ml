@@ -101,6 +101,7 @@ class openGLLogUtil () =
         iMAGE <- " Image: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLLogUtil"
   end
 let () = java_register_constructor "OpenGLLogUtil" (fun arguments -> Obj.repr (new openGLLogUtil (Obj.obj arguments)))
 

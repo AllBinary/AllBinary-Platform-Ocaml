@@ -140,10 +140,6 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
       begin
         mAX_DIRECTIONS <- 4;
         ();
-        ();
-        ();
-        ();
-        ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ("Using Dynamic Path Finding", (Obj.magic self), (!commonStrings)#gET_INSTANCE))));
         basicGeographicMapPathFinder <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapPathFinder" (Obj.repr (max)))));
@@ -151,6 +147,7 @@ class pathFindingInfoFactory ((pathFinderGraphVisitorFactoryInterface_arg : Path
         basicGeographicMapGraph <- Obj.repr ((Obj.obj (java_new "BasicGeographicMapGraph" (Obj.repr ((Obj.magic (pathFindingInfo#getPathFindingNodeCostInfoFactoryInterface ())))))));
         pathFinderGraphVisitorFactoryInterface <- pathFinderGraphVisitorFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PathFindingInfoFactory" (fun arguments -> Obj.repr (new pathFindingInfoFactory (Obj.obj arguments)))
 

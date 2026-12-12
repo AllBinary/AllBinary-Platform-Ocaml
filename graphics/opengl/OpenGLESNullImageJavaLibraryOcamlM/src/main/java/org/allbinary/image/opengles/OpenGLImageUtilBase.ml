@@ -57,6 +57,7 @@ class openGLImageUtilBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLImageUtilBase"
   end
 let () = java_register_constructor "OpenGLImageUtilBase" (fun arguments -> Obj.repr (new openGLImageUtilBase (Obj.obj arguments)))
 

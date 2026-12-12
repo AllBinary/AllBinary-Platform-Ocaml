@@ -42,9 +42,6 @@ class commonButtons () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let commonButtonSize : int ref = ref (128) in ();
         (try while (!commonButtonSize > 64) do
@@ -63,6 +60,7 @@ class commonButtons () =
         nORMAL_BUTTON <- (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, sTANDARD_BUTTON_SIZE, sTANDARD_BUTTON_SIZE));
         lARGE_BUTTON <- (new Rectangle.rectangle ((PointFactory.getInstance ())#zERO_ZERO, (sTANDARD_BUTTON_SIZE lsl 1), (sTANDARD_BUTTON_SIZE lsl 1)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.CommonButtons"
   end
 let () = java_register_constructor "CommonButtons" (fun arguments -> Obj.repr (new commonButtons (Obj.obj arguments)))
 

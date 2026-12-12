@@ -110,10 +110,10 @@ class customizersView ((transformInfoInterface_arg : TransformInfoInterface.tran
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         customizersVector <- ((TransformInfoEntityBuilder.getInstance ())#getNames (((self#getWeblisketSession ())#getStoreName ())))
       end
+    method jvmBinaryClassName () = "views.admin.customizers.CustomizersView"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomizersView" (fun arguments -> Obj.repr (new customizersView (Obj.obj arguments)))
 

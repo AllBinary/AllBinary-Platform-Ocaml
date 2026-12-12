@@ -68,6 +68,7 @@ class lapWidget ((location_arg : int), (direction_arg : int), (basicColor_arg : 
         (self#set_updateMaxHeight) (15);
         (self#set_updateMaxWidth) (40)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.basic.LapWidget"
   end
 let () = java_register_constructor "LapWidget" (fun arguments -> Obj.repr (new lapWidget (Obj.obj arguments)))
 

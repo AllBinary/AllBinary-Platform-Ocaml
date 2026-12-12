@@ -59,6 +59,7 @@ class firstProcessor (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCache$FirstProcessor"
   end
 let () = java_register_constructor "FirstProcessor" (fun arguments -> Obj.repr (new firstProcessor (Obj.repr 0) (Obj.obj arguments)))
 

@@ -38,9 +38,11 @@ let get_nULL_OPENGL_IMAGE : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force
 let set_nULL_OPENGL_IMAGE value' = nULL_OPENGL_IMAGE_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "OpenGLESImage.get_nULL_OPENGL_IMAGE" (fun _ -> Obj.repr (get_nULL_OPENGL_IMAGE ()))
 let () = java_register_static "OpenGLESImage.set_nULL_OPENGL_IMAGE" (fun value' -> set_nULL_OPENGL_IMAGE value'; Obj.repr ())
-let texture2dList : BasicArrayList.basicArrayList = ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
-let get_texture2dList () = texture2dList
+let texture2dList_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_texture2dList : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !texture2dList_cell with Lazy.Undefined -> java_null)
+let set_texture2dList value' = texture2dList_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "OpenGLESImage.get_texture2dList" (fun _ -> Obj.repr (get_texture2dList ()))
+let () = java_register_static "OpenGLESImage.set_texture2dList" (fun value' -> set_texture2dList value'; Obj.repr ())
 let tYPE : int = 4
 let get_tYPE () = tYPE
 let () = java_register_static "OpenGLESImage.get_tYPE" (fun _ -> Obj.repr (get_tYPE ()))
@@ -93,8 +95,8 @@ class openGLESImage (image, bitmapFactory, (textureFactory_arg : PlatformTexture
         let gl = Obj.repr gl in
         try
         begin
-        if (not (texture2dList#contains ((Obj.magic self)))) then begin
-            ignore (texture2dList#add ((Obj.magic self)));
+        if (not ((Obj.obj (get_texture2dList ()) : BasicArrayList.basicArrayList)#contains ((Obj.magic self)))) then begin
+            ignore ((Obj.obj (get_texture2dList ()) : BasicArrayList.basicArrayList)#add ((Obj.magic self)));
             let textures : int array ref = ref ((Array.make (1) 0)) in ();
             ignore ((Obj.magic gl)#glEnable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
             if ((Obj.magic openGLESImageProperties)#textureID <> (- 1)) then begin
@@ -142,8 +144,6 @@ class openGLESImage (image, bitmapFactory, (textureFactory_arg : PlatformTexture
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
         imageProcessor <- (Obj.repr (Obj.magic (java_call_static "OpenGLESImageProcessor.getInstance" (Obj.repr ()))));
         openGLESImageTranslate <- (Obj.repr (Obj.magic (java_call_static "OpenGLESImageTranslate.getInstance" (Obj.repr ()))));
         openGLESImageProperties <- (Obj.repr (Obj.obj (java_new "OpenGLESImageProperties" (Obj.repr ()))));
@@ -154,9 +154,12 @@ class openGLESImage (image, bitmapFactory, (textureFactory_arg : PlatformTexture
         ignore ((Obj.magic (java_call_static "OpenGLImageCacheFactory.getInstance" (Obj.repr ())))#init ((Obj.magic self)));
         (self#set_platformImage) ((OpenGLESPostLoadPlatformImage.getInstance ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImage"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESImage" (fun arguments -> Obj.repr (new openGLESImage (Obj.obj arguments)))
 
 let () = nULL_OPENGL_IMAGE_cell := lazy (Obj.repr ((new openGLESImage ((NullImage.get_nULL_IMAGE ()), (Obj.magic (java_call_static "PlatformBitmapBaseFactory.get_nULL_PLATFORM_BITMAP_BASE_FACTORY" (Obj.repr ()))), (PlatformTextureBaseFactory.get_nULL_PLATFORM_TEXTURE_BASE_FACTORY ())))))
+
+let () = texture2dList_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 

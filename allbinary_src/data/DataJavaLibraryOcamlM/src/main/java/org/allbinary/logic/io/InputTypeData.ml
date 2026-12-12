@@ -36,6 +36,7 @@ class inputTypeData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.InputTypeData"
   end
 let () = java_register_constructor "InputTypeData" (fun arguments -> Obj.repr (new inputTypeData (Obj.obj arguments)))
 

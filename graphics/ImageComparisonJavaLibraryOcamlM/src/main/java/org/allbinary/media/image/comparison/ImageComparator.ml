@@ -112,9 +112,9 @@ class imageComparator (imageComparatorConstraintsInterface_arg) =
     initializer
       begin
         ();
-        ();
         imageComparatorConstraintsInterface <- Obj.repr (imageComparatorConstraintsInterface_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparator"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparator" (fun arguments -> Obj.repr (new imageComparator (Obj.obj arguments)))
 

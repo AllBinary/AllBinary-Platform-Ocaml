@@ -57,6 +57,7 @@ class abCryptUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.AbCryptUtil"
   end
 let () = java_register_constructor "AbCryptUtil" (fun arguments -> Obj.repr (new abCryptUtil (Obj.obj arguments)))
 

@@ -43,6 +43,7 @@ class permissionItemsHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.PermissionItemsHelperFactory"
   end
 let () = java_register_constructor "PermissionItemsHelperFactory" (fun arguments -> Obj.repr (new permissionItemsHelperFactory (Obj.obj arguments)))
 

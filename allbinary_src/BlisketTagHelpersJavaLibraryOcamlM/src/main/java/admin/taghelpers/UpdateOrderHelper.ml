@@ -260,47 +260,10 @@ class updateOrderHelper ((_hashMap : java_hash_map), pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        entryId <- "";
-        orderId <- "";
-        userName <- "";
-        storeName <- "";
-        shipDate <- "";
-        orderDate <- "";
-        transDate <- "";
-        cancelDate <- "";
-        status <- "";
-        paymentMethod <- "";
-        name <- "";
-        type_ <- "";
-        expiration <- "";
-        number <- "";
-        encryption <- "";
-        billingName <- "";
-        billingStreet <- "";
-        billingCity <- "";
-        billingState <- "";
-        billingCode <- "";
-        billingCountry <- "";
-        shippingName <- "";
-        shippingStreet <- "";
-        shippingCity <- "";
-        shippingState <- "";
-        shippingCode <- "";
-        shippingCountry <- "";
-        shippingMethodName <- "";
-        subTotal <- "";
-        shippingCost <- "";
-        tax <- "";
-        total <- "";
-        special <- "";
-        userComment <- "";
-        userCancelComment <- "";
-        storeComment <- "";
-        storeCancelComment <- "";
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.UpdateOrderHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "UpdateOrderHelper" (fun arguments -> Obj.repr (new updateOrderHelper (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class storeFrontStatisticsTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.storefront.statistics.StoreFrontStatisticsTag"
   end
 let () = java_register_constructor "StoreFrontStatisticsTag" (fun arguments -> Obj.repr (new storeFrontStatisticsTag (Obj.obj arguments)))
 

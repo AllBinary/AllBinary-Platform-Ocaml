@@ -30,6 +30,7 @@ class gyroSensorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.GyroSensorFactory"
   end
 let () = java_register_constructor "GyroSensorFactory" (fun arguments -> Obj.repr (new gyroSensorFactory (Obj.obj arguments)))
 

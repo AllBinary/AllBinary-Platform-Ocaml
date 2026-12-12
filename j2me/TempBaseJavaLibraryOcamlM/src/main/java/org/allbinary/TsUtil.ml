@@ -63,6 +63,7 @@ class tsUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.TsUtil"
   end
 let () = java_register_constructor "TsUtil" (fun arguments -> Obj.repr (new tsUtil (Obj.obj arguments)))
 

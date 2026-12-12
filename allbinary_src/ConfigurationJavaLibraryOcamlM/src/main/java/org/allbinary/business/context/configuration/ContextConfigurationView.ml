@@ -55,10 +55,10 @@ class contextConfigurationView () =
       begin
         let jskip = !jskip_contextConfigurationView in jskip_contextConfigurationView := false;
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_contextConfigurationView_1_Node (jself : Obj.t) (node) : unit =

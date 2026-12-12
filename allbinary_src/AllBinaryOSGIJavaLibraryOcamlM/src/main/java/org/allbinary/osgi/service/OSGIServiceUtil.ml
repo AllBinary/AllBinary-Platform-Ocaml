@@ -66,6 +66,7 @@ class oSGIServiceUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.osgi.service.OSGIServiceUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "OSGIServiceUtil" (fun arguments -> Obj.repr (new oSGIServiceUtil (Obj.obj arguments)))
 

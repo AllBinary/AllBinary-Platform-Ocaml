@@ -100,11 +100,11 @@ class billingAddressTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        value <- "";
         ();
         ignore (self#setTagHelperFactory ((new BillingAddressHelperFactory.billingAddressHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new BillingAddressHelperFactory.billingAddressHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.BillingAddressTag"
   end [@@warning "-20"]
 let () = java_register_constructor "BillingAddressTag" (fun arguments -> Obj.repr (new billingAddressTag (Obj.obj arguments)))
 

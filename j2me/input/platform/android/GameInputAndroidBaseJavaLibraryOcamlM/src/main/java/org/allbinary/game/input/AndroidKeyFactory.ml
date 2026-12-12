@@ -589,6 +589,7 @@ class androidKeyFactory () =
         sEARCH <- ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_SEARCH ()), "SEARCH")) :> AndroidGameKey.androidGameKey);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.AndroidKeyFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidKeyFactory" (fun arguments -> Obj.repr (new androidKeyFactory (Obj.obj arguments)))
 

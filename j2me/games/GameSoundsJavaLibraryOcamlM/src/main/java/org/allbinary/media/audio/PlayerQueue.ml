@@ -97,9 +97,9 @@ class playerQueue ((max_arg : int)) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
         max <- max_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.PlayerQueue"
   end
 let () = java_register_constructor "PlayerQueue" (fun arguments -> Obj.repr (new playerQueue (Obj.obj arguments)))
 

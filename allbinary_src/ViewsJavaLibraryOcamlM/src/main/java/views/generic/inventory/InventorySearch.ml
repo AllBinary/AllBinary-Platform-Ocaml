@@ -92,7 +92,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         begin
         (try
             let str : string array ref = ref ((self#search ())) in ();
-            !str.((java_int_value (Obj.repr ((searchRequest#getParams ())#getStartPageInt ()))))
+            !str.(((searchRequest#getParams ())#getStartPageInt ()))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleDynamicPage", e))
@@ -123,10 +123,10 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         searchRequest <- searchRequest_arg
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventorySearch"
   end [@@warning "-20"]
 let () = java_register_constructor "InventorySearch" (fun arguments -> Obj.repr (new inventorySearch (Obj.obj arguments)))
 

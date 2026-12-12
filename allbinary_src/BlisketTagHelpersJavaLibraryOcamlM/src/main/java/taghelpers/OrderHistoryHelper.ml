@@ -123,16 +123,6 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        weblisketSession <- ((Obj.magic 0) :> WeblisketSession.weblisketSession);
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
-        ();
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        id <- "";
-        groupId <- "";
-        status <- "";
-        ();
         ();
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
@@ -144,6 +134,7 @@ class orderHistoryHelper ((propertiesHashMap_arg : java_hash_map), pageContext_a
         end;
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "taghelpers.OrderHistoryHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryHelper" (fun arguments -> Obj.repr (new orderHistoryHelper (Obj.obj arguments)))
 

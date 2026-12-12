@@ -28,7 +28,7 @@ class userFactory () =
 
     method getInstance : 'return. java_hash_map -> 'return = fun ((hashMap : java_hash_map)) ->
         begin
-        (Obj.magic ((Obj.obj (java_new "User" (Obj.repr (hashMap))))))
+        (Obj.magic ((Obj.obj (java_new "User:1_HashMap" (Obj.repr (hashMap))))))
         end
 
     initializer
@@ -36,6 +36,7 @@ class userFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.UserFactory"
   end
 let () = java_register_constructor "UserFactory" (fun arguments -> Obj.repr (new userFactory (Obj.obj arguments)))
 

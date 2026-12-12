@@ -31,6 +31,7 @@ class middleRelativeLayerRelationship ((layer_arg : AllBinaryLayer.allBinaryLaye
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.relationship.MiddleRelativeLayerRelationship"
   end
 let () = java_register_constructor "MiddleRelativeLayerRelationship" (fun arguments -> Obj.repr (new middleRelativeLayerRelationship (Obj.obj arguments)))
 

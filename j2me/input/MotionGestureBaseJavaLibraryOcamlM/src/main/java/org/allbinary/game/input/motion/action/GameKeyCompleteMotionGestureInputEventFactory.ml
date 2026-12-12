@@ -60,6 +60,7 @@ class gameKeyCompleteMotionGestureInputEventFactory () =
         eventList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GameKeyCompleteMotionGestureInputEventFactory" (fun arguments -> Obj.repr (new gameKeyCompleteMotionGestureInputEventFactory (Obj.obj arguments)))
 

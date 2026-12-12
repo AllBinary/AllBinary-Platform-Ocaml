@@ -42,6 +42,7 @@ class stringValidationJSEUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.StringValidationJSEUtil"
   end
 let () = java_register_constructor "StringValidationJSEUtil" (fun arguments -> Obj.repr (new stringValidationJSEUtil (Obj.obj arguments)))
 

@@ -62,6 +62,7 @@ class transformInfoObjectConfigAndManipulatorFactoryBase () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase"
   end
 let () = java_register_constructor "TransformInfoObjectConfigAndManipulatorFactoryBase" (fun arguments -> Obj.repr (new transformInfoObjectConfigAndManipulatorFactoryBase (Obj.obj arguments)))
 

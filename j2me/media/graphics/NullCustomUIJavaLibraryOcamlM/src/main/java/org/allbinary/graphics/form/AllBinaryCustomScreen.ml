@@ -11,6 +11,7 @@ class allBinaryCustomScreen () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.CustomScreen"
   end
 let () = java_register_constructor "AllBinaryCustomScreen" (fun arguments -> Obj.repr (new allBinaryCustomScreen (Obj.obj arguments)))
 

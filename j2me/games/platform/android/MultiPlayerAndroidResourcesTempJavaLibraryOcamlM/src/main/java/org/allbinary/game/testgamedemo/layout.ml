@@ -26,6 +26,7 @@ class layout () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$layout"
   end
 let () = java_register_constructor "layout" (fun arguments -> Obj.repr (new layout (Obj.obj arguments)))
 

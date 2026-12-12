@@ -150,6 +150,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
             rectPaintable <- ((Obj.obj (java_new "MultipleScrollSelectionFormRectPaintable" (Obj.repr ((Obj.magic self))))) :> Paintable.paintable)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm"
   end
 let () = java_register_constructor "MultipleScrollSelectionHorizontalForm" (fun arguments -> Obj.repr (new multipleScrollSelectionHorizontalForm (Obj.obj arguments)))
 

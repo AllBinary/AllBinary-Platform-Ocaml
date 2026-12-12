@@ -51,6 +51,7 @@ class adjustOrderStoreAdminUser () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.store.order.adjust.AdjustOrderStoreAdminUser"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_adjustOrderStoreAdminUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =

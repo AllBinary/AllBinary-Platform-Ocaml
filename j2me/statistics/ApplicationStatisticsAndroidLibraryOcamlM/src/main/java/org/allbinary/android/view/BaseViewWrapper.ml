@@ -42,6 +42,7 @@ class baseViewWrapper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.view.BaseViewWrapper"
   end
 let () = java_register_constructor "BaseViewWrapper" (fun arguments -> Obj.repr (new baseViewWrapper (Obj.obj arguments)))
 

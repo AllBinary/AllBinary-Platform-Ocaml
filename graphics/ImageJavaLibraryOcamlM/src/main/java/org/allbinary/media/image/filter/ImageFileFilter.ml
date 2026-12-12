@@ -52,6 +52,7 @@ class imageFileFilter () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.filter.ImageFileFilter"
   end
 let () = java_register_constructor "ImageFileFilter" (fun arguments -> Obj.repr (new imageFileFilter (Obj.obj arguments)))
 

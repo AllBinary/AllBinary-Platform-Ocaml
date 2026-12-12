@@ -179,14 +179,14 @@ class insertCustomizerValidationView ((transformInfoInterface_arg : TransformInf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
-        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
+        let requestHashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_PageContext ((self#getPageContext ())))#toHashMap ()) :> java_hash_map)) in ();
         viewName <- (Obj.magic ((!requestHashMap)#get ((TransformInfoData.getInstance ())#nAME)))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.template.InsertCustomizerValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertCustomizerValidationView" (fun arguments -> Obj.repr (new insertCustomizerValidationView (Obj.obj arguments)))
 

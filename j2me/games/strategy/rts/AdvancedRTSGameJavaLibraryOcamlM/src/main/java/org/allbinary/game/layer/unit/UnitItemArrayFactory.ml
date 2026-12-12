@@ -106,9 +106,9 @@ class unitItemArrayFactory ((resources_arg : BasicGameResources.basicGameResourc
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
         ();
-        ();
         resources <- resources_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitItemArrayFactory"
   end
 let () = java_register_constructor "UnitItemArrayFactory" (fun arguments -> Obj.repr (new unitItemArrayFactory (Obj.obj arguments)))
 

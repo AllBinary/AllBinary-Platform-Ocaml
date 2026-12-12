@@ -115,7 +115,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
     method generate : 'return. string * java_hash_map -> 'return = fun ((objectConfigDocumentString : string), (hashMap : java_hash_map)) ->
         begin
         let replace : Replace.replace ref = ref (((new Replace.replace (hashMap)) :> Replace.replace)) in ();
-        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((!replace)#all (objectConfigDocumentString)))))) in ();
+        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (objectConfigDocumentString)))))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
@@ -125,7 +125,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
     method generate_j2 : 'return. string * java_hash_map -> 'return = fun ((objectConfigDocumentString : string), (hashMap : java_hash_map)) ->
         begin
         let replace : Replace.replace ref = ref (((new Replace.replace (hashMap)) :> Replace.replace)) in ();
-        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((!replace)#all (objectConfigDocumentString)))))) in ();
+        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (objectConfigDocumentString)))))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
@@ -137,12 +137,12 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
         let jskip = !jskip_genericStoreTransformInfoObjectConfig in jskip_genericStoreTransformInfoObjectConfig := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         abeClientInformation <- abeClientInformation_arg
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericStoreTransformInfoObjectConfig_3 (jself : Obj.t) ((abeClientInformation_arg : AbeClientInformationInterface.abeClientInformationInterface), (transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

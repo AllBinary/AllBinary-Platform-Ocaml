@@ -65,16 +65,16 @@ class basketView ((transformInfoInterface_arg : TransformInfoInterface.transform
             let productArray : Obj.t array ref = ref (((Obj.magic (!items))#toArray ())) in ();
             let size : int ref = ref ((Array.length (!productArray))) in ();
             for index = 0 to !size - 1 do
-                let product : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic !productArray.(index))))))) in ();
+                let product : string ref = ref ((java_string_of (Obj.repr ((Obj.magic !productArray.(index)))))) in ();
                 let itemInterface : ItemInterface.itemInterface ref = ref ((((!inventoryEntity)#getItem (!product)) :> ItemInterface.itemInterface)) in ();
                 if ((Obj.repr (!itemInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
                     let basicItemView : BasicItemView.basicItemView ref = ref (((new BasicItemView.basicItemView (!itemInterface, ((new BasicArrayListD.basicArrayListD ()) : BasicArrayListD.basicArrayListD :> BasicArrayList.basicArrayList))) :> BasicItemView.basicItemView)) in ();
                     let node : Obj.t ref = ref ((Obj.repr ((!basicItemView)#toXmlNode ((Obj.magic document))))) in ();
-                    let numberInBasket : string ref = ref ((java_string_of (Obj.repr ((!basketInterface)#getNumberOf (!product))))) in ();
+                    let numberInBasket : string ref = ref ((string_of_int ((!basketInterface)#getNumberOf (!product)))) in ();
                     ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTALINBASKET ()), !numberInBasket))));
                     let itemPrice : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
                     let itemTotal : Money.money ref = ref (((Money.new_money_1_Money (!itemPrice)) :> Money.money)) in ();
-                    ignore ((!itemTotal)#multiply_j1_int ((java_int_value (Obj.repr ((!basketInterface)#getNumberOf (!product))))));
+                    ignore ((!itemTotal)#multiply_j1_int (((!basketInterface)#getNumberOf (!product))));
                     ignore ((Obj.magic (!node))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (BasketData.get_iTEMTOTAL ()), (java_string_of (Obj.repr (!itemTotal)))))));
                     ignore ((Obj.magic (!basketNode))#appendChild ((Obj.magic !node)))
                 end else begin
@@ -83,7 +83,7 @@ class basketView ((transformInfoInterface_arg : TransformInfoInterface.transform
                 numberOfResults := !numberOfResults + 1
             done;
             let totalNumberNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((SearchData.get_tOTAL_NUMBER_ITEMS ()))))) in ();
-            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getNumberOfItems ()))))))) in ();
+            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((string_of_int ((!basketInterface)#getNumberOfItems ())))))) in ();
             ignore ((Obj.magic (!totalNumberNode))#appendChild ((Obj.magic !totalNumberTextNode)));
             let totalWeightNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_tOTALWEIGHT ()))))) in ();
             let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode (((!basketInterface)#getTotalWeight ()))))) in ();
@@ -127,10 +127,10 @@ class basketView ((transformInfoInterface_arg : TransformInfoInterface.transform
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((self#getPageContext ())#getRequest ())))
       end
+    method jvmBinaryClassName () = "views.generic.basket.BasketView"
   end [@@warning "-20"]
 let () = java_register_constructor "BasketView" (fun arguments -> Obj.repr (new basketView (Obj.obj arguments)))
 

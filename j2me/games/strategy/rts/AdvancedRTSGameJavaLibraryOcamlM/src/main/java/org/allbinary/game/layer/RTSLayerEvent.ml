@@ -56,6 +56,7 @@ class rTSLayerEvent ((rtsLayer_arg : PathFindingLayerInterface.pathFindingLayerI
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerEvent"
   end
 let () = java_register_constructor "RTSLayerEvent" (fun arguments -> Obj.repr (new rTSLayerEvent (Obj.obj arguments)))
 

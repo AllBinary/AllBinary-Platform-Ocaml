@@ -85,9 +85,6 @@ class basicGameDemoPaintable ((mainDemoStatePaintable_arg : Paintable.paintable)
 
     initializer
       begin
-        ();
-        ();
-        ();
         currentStatePaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         ();
         mainDemoStatePaintable <- mainDemoStatePaintable_arg;
@@ -95,6 +92,7 @@ class basicGameDemoPaintable ((mainDemoStatePaintable_arg : Paintable.paintable)
         ownershipPaintable <- ownershipPaintable_arg;
         helpPaintableInterface <- helpPaintableInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.BasicGameDemoPaintable"
   end
 let () = java_register_constructor "BasicGameDemoPaintable" (fun arguments -> Obj.repr (new basicGameDemoPaintable (Obj.obj arguments)))
 

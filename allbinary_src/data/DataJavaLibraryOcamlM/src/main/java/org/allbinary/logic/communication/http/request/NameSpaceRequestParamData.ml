@@ -44,6 +44,7 @@ class nameSpaceRequestParamData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.NameSpaceRequestParamData"
   end
 let () = java_register_constructor "NameSpaceRequestParamData" (fun arguments -> Obj.repr (new nameSpaceRequestParamData (Obj.obj arguments)))
 

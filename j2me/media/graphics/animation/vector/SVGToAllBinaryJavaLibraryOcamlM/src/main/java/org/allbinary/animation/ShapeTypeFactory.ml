@@ -55,13 +55,11 @@ class shapeTypeFactory () =
         kEY_RECTANGLE <- "rectangle";
         kEY_RECT <- "rect";
         ();
-        ();
-        ();
-        ();
         lINE <- (new ShapeType.shapeType (kEY_LINE));
         cIRCLE <- (new ShapeType.shapeType (kEY_CIRCLE));
         rECTANGLE <- (new ShapeType.shapeType (kEY_RECTANGLE))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.ShapeTypeFactory"
   end
 let () = java_register_constructor "ShapeTypeFactory" (fun arguments -> Obj.repr (new shapeTypeFactory (Obj.obj arguments)))
 

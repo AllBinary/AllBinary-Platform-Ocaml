@@ -62,6 +62,7 @@ class basicTopViewGeographicMapStrings () =
         sTAIRS_DOWN <- "StairsDown";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings"
   end
 let () = java_register_constructor "BasicTopViewGeographicMapStrings" (fun arguments -> Obj.repr (new basicTopViewGeographicMapStrings (Obj.obj arguments)))
 

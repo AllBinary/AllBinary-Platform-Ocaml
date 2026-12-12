@@ -43,6 +43,7 @@ class orderHistoryRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderHistoryRequestHelperFactory"
   end
 let () = java_register_constructor "OrderHistoryRequestHelperFactory" (fun arguments -> Obj.repr (new orderHistoryRequestHelperFactory (Obj.obj arguments)))
 

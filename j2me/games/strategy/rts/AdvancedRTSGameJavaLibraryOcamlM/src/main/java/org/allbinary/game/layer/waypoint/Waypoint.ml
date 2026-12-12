@@ -225,13 +225,13 @@ class waypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLayerInte
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicArrayListUtil <- ((BasicArrayListUtil.getInstance ()) :> BasicArrayListUtil.basicArrayListUtil);
-        ();
         endList <- ((basicArrayListUtil#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         paths <- basicArrayListUtil#nULL_ARRAY_OF_ARRAY;
         ();
         (* super(...) is the inherit clause *) ();
         ownerLayer <- ownerLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.Waypoint"
   end [@@warning "-20"]
 let () = java_register_constructor "Waypoint" (fun arguments -> Obj.repr (new waypoint (Obj.obj arguments)))
 

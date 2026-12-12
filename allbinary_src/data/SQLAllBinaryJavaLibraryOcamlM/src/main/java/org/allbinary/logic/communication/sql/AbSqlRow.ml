@@ -304,7 +304,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             let size : int ref = ref ((Array.length (!keyArray))) in ();
             for i = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(i))) in ();
-                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                let value : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))))) in ();
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append ((self#getValue (!value))));
@@ -371,7 +371,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             let size : int ref = ref ((Array.length (!keyArray))) in ();
             for index = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                let value : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))))) in ();
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append ((self#getValue (!value))));
@@ -432,7 +432,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             let size : int ref = ref ((Array.length (!keyArray))) in ();
             for index = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                let value : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))))) in ();
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append ((self#getValue (!value))));
@@ -484,7 +484,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             let size : int ref = ref ((Array.length (!keyArray))) in ();
             for index = 0 to !size - 1 do
                 let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
-                let value : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (keysAndValues#get (!key)))))))) in ();
+                let value : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (keysAndValues#get (!key))))))) in ();
                 ignore ((!stringBuffer)#append (!key));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#eQUAL_QUOTE));
                 ignore ((!stringBuffer)#append ((self#getValue (!value))));
@@ -762,6 +762,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlRow"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlRow" (fun arguments -> Obj.repr (new abSqlRow (Obj.obj arguments)))
 

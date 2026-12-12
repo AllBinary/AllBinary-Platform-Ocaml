@@ -63,6 +63,7 @@ class myGraphicItemEvent ((source : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent"
   end
 let () = java_register_constructor "MyGraphicItemEvent" (fun arguments -> Obj.repr (new myGraphicItemEvent (Obj.obj arguments)))
 

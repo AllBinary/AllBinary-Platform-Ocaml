@@ -41,6 +41,7 @@ class androidInfoFactory () =
         version <- (Allbinary_java_exception.java_parse_int ((Build.get_vERSION ())#sDK));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.AndroidInfoFactory"
   end
 let () = java_register_constructor "AndroidInfoFactory" (fun arguments -> Obj.repr (new androidInfoFactory (Obj.obj arguments)))
 

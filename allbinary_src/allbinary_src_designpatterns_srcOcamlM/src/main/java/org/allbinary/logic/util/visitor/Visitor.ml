@@ -41,6 +41,7 @@ class visitor () =
         nullUtil <- ((NullUtil.getInstance ()) :> NullUtil.nullUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.visitor.Visitor"
   end
 let () = java_register_constructor "Visitor" (fun arguments -> Obj.repr (new visitor (Obj.obj arguments)))
 

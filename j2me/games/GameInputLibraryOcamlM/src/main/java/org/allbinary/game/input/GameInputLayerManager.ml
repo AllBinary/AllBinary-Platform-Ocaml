@@ -29,6 +29,7 @@ class gameInputLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameInputLayerManager"
   end
 let () = java_register_constructor "GameInputLayerManager" (fun arguments -> Obj.repr (new gameInputLayerManager (Obj.obj arguments)))
 

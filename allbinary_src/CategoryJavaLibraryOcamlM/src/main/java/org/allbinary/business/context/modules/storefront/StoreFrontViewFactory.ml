@@ -55,6 +55,7 @@ class storeFrontViewFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.StoreFrontViewFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontViewFactory" (fun arguments -> Obj.repr (new storeFrontViewFactory (Obj.obj arguments)))
 

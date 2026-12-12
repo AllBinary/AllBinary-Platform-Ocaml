@@ -160,6 +160,7 @@ class waypoint2LogHelper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.Waypoint2LogHelper"
   end
 let () = java_register_constructor "Waypoint2LogHelper" (fun arguments -> Obj.repr (new waypoint2LogHelper (Obj.obj arguments)))
 

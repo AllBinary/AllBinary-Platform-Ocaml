@@ -125,14 +125,13 @@ class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : 
     method getSelectedText () : int =
         begin
         let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.magic (self#get (0))))) in ();
-        let value : int ref = ref ((java_int_value (Obj.repr (((Obj.magic (!choiceGroup))#getString (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))))) in ();
+        let value : int ref = ref ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (((Obj.magic (!choiceGroup))#getString (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))))))) in ();
         !value
         end [@@warning "-7"]
 
     initializer
       begin
         meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
@@ -142,6 +141,7 @@ class gameDifficultyOptions (commandListener, (title_arg : string), (list_arg : 
         let gameDifficultyFactory : GameDifficultyFactory.gameDifficultyFactory ref = ref (((GameDifficultyFactory.getInstance ()) :> GameDifficultyFactory.gameDifficultyFactory)) in ();
         (self#setSelectedId (((!gameDifficultyFactory)#getLevel ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameDifficultyOptions"
   end [@@warning "-20"]
 let () = java_register_constructor "GameDifficultyOptions" (fun arguments -> Obj.repr (new gameDifficultyOptions (Obj.obj arguments)))
 

@@ -66,12 +66,11 @@ class storeFrontStatisticsComponent ((transformInfoInterface_arg : TransformInfo
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         newStoreFrontInterface <- (Obj.magic (StoreFrontFactory.getInstance (((Obj.magic transformInfoInterface_arg)#getStoreName ()))));
         domNodeInterface <- ((new RealTimeStoreFrontStatisticsView.realTimeStoreFrontStatisticsView (((new RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics (newStoreFrontInterface)) : RealTimeStoreFrontStatistics.realTimeStoreFrontStatistics :> StoreFrontStatisticsInterface.storeFrontStatisticsInterface), ((self#getWeblisketSession ())#getRole ()))) :> DomNodeInterface.domNodeInterface)
       end
+    method jvmBinaryClassName () = "views.admin.storefront.statistics.StoreFrontStatisticsComponent"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontStatisticsComponent" (fun arguments -> Obj.repr (new storeFrontStatisticsComponent (Obj.obj arguments)))
 

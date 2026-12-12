@@ -48,11 +48,6 @@ class pATH_GLOBALS () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let abPathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         ignore ((!stringBuffer)#append ("data"));
@@ -79,6 +74,7 @@ class pATH_GLOBALS () =
         ignore ((!stringBuffer)#append ((Obj.magic (Obj.magic (!abPathData)))#sEPARATOR));
         vIEWS_PATH <- (java_string_of (Obj.repr (!stringBuffer)))
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.PATH_GLOBALS"
   end
 let () = java_register_constructor "PATH_GLOBALS" (fun arguments -> Obj.repr (new pATH_GLOBALS (Obj.obj arguments)))
 

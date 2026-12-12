@@ -65,6 +65,7 @@ class basicLayerProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.BasicLayerProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicLayerProcessor" (fun arguments -> Obj.repr (new basicLayerProcessor (Obj.obj arguments)))
 

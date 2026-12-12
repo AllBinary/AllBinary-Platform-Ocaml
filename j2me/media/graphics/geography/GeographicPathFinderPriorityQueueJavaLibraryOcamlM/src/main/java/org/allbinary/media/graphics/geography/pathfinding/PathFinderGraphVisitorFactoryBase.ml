@@ -31,6 +31,7 @@ class pathFinderGraphVisitorFactoryBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase"
   end
 let () = java_register_constructor "PathFinderGraphVisitorFactoryBase" (fun arguments -> Obj.repr (new pathFinderGraphVisitorFactoryBase (Obj.obj arguments)))
 

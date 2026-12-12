@@ -52,6 +52,7 @@ class workFlowHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.WorkFlowHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowHelperFactory" (fun arguments -> Obj.repr (new workFlowHelperFactory (Obj.obj arguments)))
 

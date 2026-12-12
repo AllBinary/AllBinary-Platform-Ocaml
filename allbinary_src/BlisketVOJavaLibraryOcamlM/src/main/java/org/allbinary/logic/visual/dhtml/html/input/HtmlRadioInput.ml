@@ -38,6 +38,7 @@ class htmlRadioInput ((before_arg : string), (name_arg : string), (value_arg : s
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlRadioInput"
   end
 let () = java_register_constructor "HtmlRadioInput" (fun arguments -> Obj.repr (new htmlRadioInput (Obj.obj arguments)))
 

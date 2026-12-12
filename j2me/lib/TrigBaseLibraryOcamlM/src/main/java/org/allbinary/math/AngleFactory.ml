@@ -107,10 +107,6 @@ class angleFactory () =
         angleArray <- (Array.make (tOTAL_ANGLE) (Obj.magic 0));
         nEGATIVE_ONE <- (- 1);
         nOT_ANGLE <- ((new NamedAngle.namedAngle (nEGATIVE_ONE, (CommonStrings.getInstance ())#eMPTY)) :> NamedAngle.namedAngle);
-        ();
-        ();
-        ();
-        ();
         frameUtil <- (Obj.repr (Obj.magic (java_call_static "FrameUtil.getInstance" (Obj.repr ()))));
         ();
         let commonPhoneStrings : CommonPhoneStrings.commonPhoneStrings ref = ref (((CommonPhoneStrings.getInstance ()) :> CommonPhoneStrings.commonPhoneStrings)) in ();
@@ -136,6 +132,7 @@ class angleFactory () =
             angleArray.(index) <- ((new Angle.angle (index)) :> Angle.angle)
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.math.AngleFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AngleFactory" (fun arguments -> Obj.repr (new angleFactory (Obj.obj arguments)))
 

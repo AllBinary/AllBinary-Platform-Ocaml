@@ -79,10 +79,6 @@ class directionFactory () =
         rIGHT <- ((new Direction.direction ((CommonPhoneStrings.getInstance ())#rIGHT, "EAST", 1, 0)) :> Direction.direction);
         dOWN <- ((new Direction.direction ((CommonPhoneStrings.getInstance ())#dOWN, "SOUTH", 2, 0)) :> Direction.direction);
         uP <- ((new Direction.direction ((CommonPhoneStrings.getInstance ())#uP, "NORTH", 3, 0)) :> Direction.direction);
-        ();
-        ();
-        ();
-        ();
         nOT_BORDERED_WITH <- ((new Direction.direction ("NOT_BORDERED_WITH", "NOT_BORDERED_WITH", 8, 0)) :> Direction.direction);
         nO_DIRECTION <- ((new Direction.direction ("NO_DIRECTION", "NO_DIRECTION", 9, 0)) :> Direction.direction);
         tOP <- ((new Direction.direction ("TOP", "TOP", 10, 0)) :> Direction.direction);
@@ -99,6 +95,7 @@ class directionFactory () =
         ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
         dOWN_RIGHT <- (new Direction.direction ("DOWN RIGHT", (java_string_of (Obj.repr ((((!stringBuffer)#append ((dOWN#getOtherName ())))#append ((!commonSeps)#sPACE))#append ((rIGHT#getOtherName ()))))), 7, 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.direction.DirectionFactory"
   end
 let () = java_register_constructor "DirectionFactory" (fun arguments -> Obj.repr (new directionFactory (Obj.obj arguments)))
 

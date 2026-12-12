@@ -103,9 +103,9 @@ class transformInfoRequestHelper ((propertiesHashMap : java_hash_map), pageConte
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         transformInfoInterface <- ((new TransformInfoHttpStoreNoManipulation.transformInfoHttpStoreNoManipulation (propertiesHashMap, pageContext)) :> TransformInfoHttpInterface.transformInfoHttpInterface)
       end
+    method jvmBinaryClassName () = "taghelpers.transform.info.TransformInfoRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoRequestHelper" (fun arguments -> Obj.repr (new transformInfoRequestHelper (Obj.obj arguments)))
 

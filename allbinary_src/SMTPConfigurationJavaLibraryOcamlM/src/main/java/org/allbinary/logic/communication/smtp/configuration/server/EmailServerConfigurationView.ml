@@ -54,10 +54,10 @@ class emailServerConfigurationView () =
       begin
         let jskip = !jskip_emailServerConfigurationView in jskip_emailServerConfigurationView := false;
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_emailServerConfigurationView_1_Node (jself : Obj.t) (node) : unit =

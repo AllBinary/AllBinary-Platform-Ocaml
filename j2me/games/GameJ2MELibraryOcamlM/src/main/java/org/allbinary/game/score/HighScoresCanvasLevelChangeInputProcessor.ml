@@ -109,6 +109,7 @@ class highScoresCanvasLevelChangeInputProcessor ((highScoresCanvas_arg : HighSco
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor"
   end
 let () = java_register_constructor "HighScoresCanvasLevelChangeInputProcessor" (fun arguments -> Obj.repr (new highScoresCanvasLevelChangeInputProcessor (Obj.obj arguments)))
 

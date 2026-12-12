@@ -39,9 +39,9 @@ class scrollSelectionFormHorizontalPaintable (scrollSelectionForm_arg) =
     initializer
       begin
         ();
-        ();
         scrollSelectionForm <- Obj.repr (scrollSelectionForm_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ScrollSelectionFormHorizontalPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "ScrollSelectionFormHorizontalPaintable" (fun arguments -> Obj.repr (new scrollSelectionFormHorizontalPaintable (Obj.obj arguments)))
 

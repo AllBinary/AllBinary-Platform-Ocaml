@@ -116,7 +116,7 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
         begin
         if areChoices then begin
             let choiceGroup : Obj.t ref = ref ((Obj.repr (Obj.magic (self#get (0))))) in ();
-            let value : int ref = ref ((java_int_value (Obj.repr (((Obj.magic (!choiceGroup))#getString (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))))) in ();
+            let value : int ref = ref ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (((Obj.magic (!choiceGroup))#getString (((Obj.magic (!choiceGroup))#getSelectedIndex ()))))))))) in ();
             raise (Java_return (Obj.repr (!value)))
         end else begin
             raise (Java_return (Obj.repr ((- 1))))
@@ -127,13 +127,13 @@ class loadGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
     initializer
       begin
         meUtil <- (Obj.repr (Obj.magic (java_call_static "MIDPUtil.getInstance" (Obj.repr ()))));
-        areChoices <- false;
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         (self#update ());
         (self#initCommands (commandListener))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.LoadGameForm"
   end [@@warning "-20"]
 let () = java_register_constructor "LoadGameForm" (fun arguments -> Obj.repr (new loadGameForm (Obj.obj arguments)))
 

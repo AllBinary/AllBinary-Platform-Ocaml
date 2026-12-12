@@ -53,12 +53,11 @@ class capturedImageWorkerResultsEvent ((anyType : Obj.t), (frame_arg : int), buf
     initializer
       begin
         ();
-        bufferedImage <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         frame <- frame_arg;
         (self#setBufferedImage (bufferedImage_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent"
   end [@@warning "-20"]
 let () = java_register_constructor "CapturedImageWorkerResultsEvent" (fun arguments -> Obj.repr (new capturedImageWorkerResultsEvent (Obj.obj arguments)))
 

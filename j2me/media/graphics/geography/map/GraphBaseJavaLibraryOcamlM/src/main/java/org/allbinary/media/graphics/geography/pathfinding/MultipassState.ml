@@ -31,11 +31,9 @@ class multipassState () =
 
     initializer
       begin
-        step <- 0;
-        iteration <- 0;
-        iteration2 <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.MultipassState"
   end
 let () = java_register_constructor "MultipassState" (fun arguments -> Obj.repr (new multipassState (Obj.obj arguments)))
 

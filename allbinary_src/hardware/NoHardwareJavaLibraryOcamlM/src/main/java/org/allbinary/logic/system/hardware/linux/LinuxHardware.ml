@@ -139,6 +139,7 @@ class linuxHardware () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.linux.LinuxHardware"
   end
 let () = java_register_constructor "LinuxHardware" (fun arguments -> Obj.repr (new linuxHardware (Obj.obj arguments)))
 

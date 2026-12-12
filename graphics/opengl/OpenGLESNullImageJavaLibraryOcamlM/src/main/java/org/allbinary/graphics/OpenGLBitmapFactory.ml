@@ -50,6 +50,7 @@ class openGLBitmapFactory () =
         aRGB_8888 <- (Obj.repr (Obj.obj (java_new "OpenGLBitmapConfig" (Obj.repr ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.OpenGLBitmapFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLBitmapFactory" (fun arguments -> Obj.repr (new openGLBitmapFactory (Obj.obj arguments)))
 

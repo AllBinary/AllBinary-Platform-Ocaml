@@ -40,6 +40,7 @@ class gameInfoCopyFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameInfoCopyFactory"
   end
 let () = java_register_constructor "GameInfoCopyFactory" (fun arguments -> Obj.repr (new gameInfoCopyFactory (Obj.obj arguments)))
 

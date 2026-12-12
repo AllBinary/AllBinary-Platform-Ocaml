@@ -103,6 +103,7 @@ class thirdPartyInApplicationPurchase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchase"
   end
 let () = java_register_constructor "ThirdPartyInApplicationPurchase" (fun arguments -> Obj.repr (new thirdPartyInApplicationPurchase (Obj.obj arguments)))
 

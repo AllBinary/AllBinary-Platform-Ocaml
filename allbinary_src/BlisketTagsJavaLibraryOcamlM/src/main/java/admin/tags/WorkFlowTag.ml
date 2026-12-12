@@ -29,6 +29,7 @@ class workFlowTag () =
         ignore (self#setTagHelperFactory ((new WorkFlowHelperFactory.workFlowHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new WorkFlowHelperFactory.workFlowHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.WorkFlowTag"
   end
 let () = java_register_constructor "WorkFlowTag" (fun arguments -> Obj.repr (new workFlowTag (Obj.obj arguments)))
 

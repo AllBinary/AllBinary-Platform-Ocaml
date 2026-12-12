@@ -38,6 +38,7 @@ class specialAnalogRightTriggerGameInputProcessor ((collidableDestroyableDamagea
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialAnalogRightTriggerGameInputProcessor"
   end
 let () = java_register_constructor "SpecialAnalogRightTriggerGameInputProcessor" (fun arguments -> Obj.repr (new specialAnalogRightTriggerGameInputProcessor (Obj.obj arguments)))
 

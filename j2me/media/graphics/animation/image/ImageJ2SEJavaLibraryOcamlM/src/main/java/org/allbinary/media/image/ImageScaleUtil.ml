@@ -104,6 +104,7 @@ class imageScaleUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageScaleUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageScaleUtil" (fun arguments -> Obj.repr (new imageScaleUtil (Obj.obj arguments)))
 

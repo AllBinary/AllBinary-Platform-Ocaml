@@ -84,6 +84,7 @@ class animationFactoryImageScaleUtil () =
         imageScaleUtil <- (Obj.repr (Obj.magic (java_call_static "ImageJ2MEScaleUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.AnimationFactoryImageScaleUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AnimationFactoryImageScaleUtil" (fun arguments -> Obj.repr (new animationFactoryImageScaleUtil (Obj.obj arguments)))
 

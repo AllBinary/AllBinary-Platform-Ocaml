@@ -45,6 +45,7 @@ class storeTagWorkFlowHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "taghelpers.StoreTagWorkFlowHelperFactory"
   end
 let () = java_register_constructor "StoreTagWorkFlowHelperFactory" (fun arguments -> Obj.repr (new storeTagWorkFlowHelperFactory (Obj.obj arguments)))
 

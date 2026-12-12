@@ -17,6 +17,7 @@ class attr () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$attr"
   end
 let () = java_register_constructor "attr" (fun arguments -> Obj.repr (new attr (Obj.obj arguments)))
 

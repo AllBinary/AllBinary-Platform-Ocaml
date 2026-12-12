@@ -105,7 +105,6 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
 
     initializer
       begin
-        ();
         basicColorFactory <- ((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory);
         object3dProcessor <- (((Object3dProcessorUtil.getInstance ())#getInstanceObject3dProcessor ()) :> Object3dProcessor.object3dProcessor);
         ();
@@ -117,6 +116,7 @@ class healthBarThreedAnimation ((layerInterface : AllBinaryLayer.allBinaryLayer)
         ignore ((Obj.magic rectangle)#setNormalsEnabled (false));
         ignore ((Obj.magic rectangle)#setTexturesEnabled (false))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBarThreedAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "HealthBarThreedAnimation" (fun arguments -> Obj.repr (new healthBarThreedAnimation (Obj.obj arguments)))
 

@@ -306,7 +306,6 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
         thread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
         currentThread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
-        running <- false;
         loopTimeHelper <- ((new TimeDelayHelper.timeDelayHelper ((NullWaitGameRunnable.getInstance ())#wAIT)) :> TimeDelayHelper.timeDelayHelper);
         runnableCanvasRefreshHelper <- ((Processor.getInstance ()) :> Processor.processor);
         commonLabels <- ((CommonLabels.getInstance ()) :> CommonLabels.commonLabels);
@@ -331,6 +330,7 @@ class runnableCanvas (commandListener_arg, (childNameList_arg : BasicArrayList.b
             ignore ((self#logUtil)#putF ("commandListener was null", (Obj.magic self), "initCommands"))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.RunnableCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "RunnableCanvas" (fun arguments -> Obj.repr (new runnableCanvas (Obj.obj arguments)))
 

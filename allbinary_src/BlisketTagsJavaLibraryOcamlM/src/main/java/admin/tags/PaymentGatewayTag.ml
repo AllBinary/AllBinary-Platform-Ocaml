@@ -85,6 +85,7 @@ class paymentGatewayTag () =
         ignore (self#setTagHelperFactory ((new PaymentGatewayHelperFactory.paymentGatewayHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new PaymentGatewayHelperFactory.paymentGatewayHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.PaymentGatewayTag"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewayTag" (fun arguments -> Obj.repr (new paymentGatewayTag (Obj.obj arguments)))
 

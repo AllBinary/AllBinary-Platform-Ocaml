@@ -41,6 +41,7 @@ class earlySoundsFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.EarlySoundsFactory"
   end
 let () = java_register_constructor "EarlySoundsFactory" (fun arguments -> Obj.repr (new earlySoundsFactory (Obj.obj arguments)))
 

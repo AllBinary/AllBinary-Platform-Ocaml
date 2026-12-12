@@ -58,6 +58,7 @@ class downloadItemsTag () =
         ignore (self#setTagHelperFactory ((new DownloadItemsHelperFactory.downloadItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new DownloadItemsRequestHelperFactory.downloadItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.DownloadItemsTag"
   end
 let () = java_register_constructor "DownloadItemsTag" (fun arguments -> Obj.repr (new downloadItemsTag (Obj.obj arguments)))
 

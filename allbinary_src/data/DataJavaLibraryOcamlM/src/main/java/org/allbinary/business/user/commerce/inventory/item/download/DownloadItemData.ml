@@ -81,6 +81,7 @@ class downloadItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData"
   end
 let () = java_register_constructor "DownloadItemData" (fun arguments -> Obj.repr (new downloadItemData (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class advertisementTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.advertisement.AdvertisementTag"
   end
 let () = java_register_constructor "AdvertisementTag" (fun arguments -> Obj.repr (new advertisementTag (Obj.obj arguments)))
 

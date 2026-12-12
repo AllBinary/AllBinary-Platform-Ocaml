@@ -56,6 +56,7 @@ class validation () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.validate.Validation"
   end
 let () = java_register_constructor "Validation" (fun arguments -> Obj.repr (new validation (Obj.obj arguments)))
 

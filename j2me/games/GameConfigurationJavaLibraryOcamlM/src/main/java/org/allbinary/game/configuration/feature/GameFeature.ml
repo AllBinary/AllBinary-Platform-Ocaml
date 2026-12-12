@@ -27,6 +27,7 @@ class gameFeature ((name_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GameFeature"
   end
 let () = java_register_constructor "GameFeature" (fun arguments -> Obj.repr (new gameFeature (Obj.obj arguments)))
 

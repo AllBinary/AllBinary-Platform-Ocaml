@@ -45,6 +45,7 @@ class aBSystemWrapper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.ABSystemWrapper"
   end
 let () = java_register_constructor "ABSystemWrapper" (fun arguments -> Obj.repr (new aBSystemWrapper (Obj.obj arguments)))
 

@@ -130,15 +130,7 @@ class touchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput), (
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
-        ();
-        ();
-        ();
-        ();
         rectangle <- ((RectangleFactory.get_sINGLETON ()) :> Rectangle.rectangle);
-        ();
-        animationX <- 0;
-        animationY <- 0;
         ();
         touchButtonInput <- touchButtonInput_arg;
         animationInterface <- (Obj.magic animationInterface_arg);
@@ -149,6 +141,7 @@ class touchButton ((touchButtonInput_arg : TouchButtonInput.touchButtonInput), (
         (self#updateRectangle ());
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Created: "))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButton"
   end [@@warning "-20"]
 let () = java_register_constructor "TouchButton" (fun arguments -> Obj.repr (new touchButton (Obj.obj arguments)))
 

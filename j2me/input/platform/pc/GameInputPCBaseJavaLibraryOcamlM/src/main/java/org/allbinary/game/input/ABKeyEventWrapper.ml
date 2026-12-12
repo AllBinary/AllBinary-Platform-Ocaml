@@ -788,6 +788,7 @@ class aBKeyEventWrapper () =
         vK_UNDEFINED <- (KeyEvent.get_vK_UNDEFINED ());
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.ABKeyEventWrapper"
   end
 let () = java_register_constructor "ABKeyEventWrapper" (fun arguments -> Obj.repr (new aBKeyEventWrapper (Obj.obj arguments)))
 

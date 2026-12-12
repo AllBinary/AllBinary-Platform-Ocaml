@@ -155,6 +155,7 @@ class vectorExplosionGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorExplosionGenerator"
   end
 let () = java_register_constructor "VectorExplosionGenerator" (fun arguments -> Obj.repr (new vectorExplosionGenerator (Obj.obj arguments)))
 

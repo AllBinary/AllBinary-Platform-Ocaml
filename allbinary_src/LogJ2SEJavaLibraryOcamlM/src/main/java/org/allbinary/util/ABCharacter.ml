@@ -31,6 +31,7 @@ class aBCharacter () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABCharacter"
   end
 let () = java_register_constructor "ABCharacter" (fun arguments -> Obj.repr (new aBCharacter (Obj.obj arguments)))
 

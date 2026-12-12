@@ -32,6 +32,7 @@ class linesGraphicItemFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItemFactory"
   end
 let () = java_register_constructor "LinesGraphicItemFactory" (fun arguments -> Obj.repr (new linesGraphicItemFactory (Obj.obj arguments)))
 

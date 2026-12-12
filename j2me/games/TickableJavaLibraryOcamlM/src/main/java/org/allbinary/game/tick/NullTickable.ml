@@ -47,6 +47,7 @@ class nullTickable () =
         nAME <- "NulLTickable";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tick.NullTickable"
   end
 let () = java_register_constructor "NullTickable" (fun arguments -> Obj.repr (new nullTickable (Obj.obj arguments)))
 

@@ -128,6 +128,7 @@ class waypointCellPositionHistory () =
         layerList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WaypointCellPositionHistory"
   end
 let () = java_register_constructor "WaypointCellPositionHistory" (fun arguments -> Obj.repr (new waypointCellPositionHistory (Obj.obj arguments)))
 

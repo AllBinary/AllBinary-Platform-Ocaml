@@ -62,6 +62,7 @@ class transformInfoObjectConfigNoManipulationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoObjectConfigNoManipulationFactory" (fun arguments -> Obj.repr (new transformInfoObjectConfigNoManipulationFactory (Obj.obj arguments)))
 

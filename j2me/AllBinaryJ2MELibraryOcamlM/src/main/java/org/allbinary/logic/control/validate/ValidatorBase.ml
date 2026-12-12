@@ -62,6 +62,7 @@ class validatorBase () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.validate.ValidatorBase"
   end
 let () = java_register_constructor "ValidatorBase" (fun arguments -> Obj.repr (new validatorBase (Obj.obj arguments)))
 

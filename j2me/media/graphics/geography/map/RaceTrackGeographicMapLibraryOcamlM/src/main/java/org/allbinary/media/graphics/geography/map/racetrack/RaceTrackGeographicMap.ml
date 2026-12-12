@@ -75,10 +75,10 @@ class raceTrackGeographicMap ((raceTrackInfo_arg : RaceTrackInfo.raceTrackInfo),
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         customMapGenerator <- ((Obj.magic customMapGeneratorBaseFactory)#create ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap"
   end
 let () = java_register_constructor "RaceTrackGeographicMap" (fun arguments -> Obj.repr (new raceTrackGeographicMap (Obj.obj arguments)))
 

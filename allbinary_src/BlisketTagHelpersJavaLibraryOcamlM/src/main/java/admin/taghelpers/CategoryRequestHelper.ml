@@ -45,9 +45,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory *)
 (* import org.allbinary.logic.communication.log.config.type.LogConfigTypes *)
 
-let categoryRequest : string = (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("<"))#append ((CategoryData.getInstance ())#rEQUEST))#append (">"))))
-let get_categoryRequest () = categoryRequest
+let categoryRequest_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_categoryRequest : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !categoryRequest_cell with Lazy.Undefined -> java_null)
+let set_categoryRequest value' = categoryRequest_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "CategoryRequestHelper.get_categoryRequest" (fun _ -> Obj.repr (get_categoryRequest ()))
+let () = java_register_static "CategoryRequestHelper.set_categoryRequest" (fun value' -> set_categoryRequest value'; Obj.repr ())
 class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
   object (self)
     inherit ModifyTable.modifyTable ()
@@ -89,9 +91,9 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
             if (!size > 0) then begin
                 let xmlRequest : string ref = ref ((Obj.magic !keyArray.(0))) in ();
                 let index : int ref = ref (1) in ();
-                (try while ((!index < !size) && (not (String.starts_with ~prefix:(categoryRequest) (!xmlRequest)))) do
+                (try while ((!index < !size) && (not (String.starts_with ~prefix:((Obj.obj (get_categoryRequest ()) : string)) (!xmlRequest)))) do
                     xmlRequest := (Obj.magic !keyArray.(!index));
-                    if (String.starts_with ~prefix:(categoryRequest) (!xmlRequest)) then begin
+                    if (String.starts_with ~prefix:((Obj.obj (get_categoryRequest ()) : string)) (!xmlRequest)) then begin
                         raise Java_break
                     end
                 done with Java_break -> ());
@@ -264,13 +266,6 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        pageContext <- (Obj.repr (Obj.magic 0));
-        hashMap <- ((Obj.magic 0) :> java_hash_map);
-        request <- (Obj.repr (Obj.magic 0));
-        categoryLoaderInterface <- ((Obj.magic 0) :> CategoryLoaderInterface.categoryLoaderInterface);
-        categoryInterface <- ((Obj.magic 0) :> CategoryInterface.categoryInterface);
-        childCategoryInterface <- ((Obj.magic 0) :> CategoryInterface.categoryInterface);
-        transformInfoInterface <- ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface);
         ();
         (try
             request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
@@ -283,7 +278,10 @@ class categoryRequestHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
             end
         end)
       end
+    method jvmBinaryClassName () = "admin.taghelpers.CategoryRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryRequestHelper" (fun arguments -> Obj.repr (new categoryRequestHelper (Obj.obj arguments)))
+
+let () = categoryRequest_cell := lazy (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ("<"))#append ((CategoryData.getInstance ())#rEQUEST))#append (">"))))))
 
 

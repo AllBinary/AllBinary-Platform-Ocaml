@@ -429,6 +429,7 @@ class addFileValidationView ((transformInfoInterface_arg : TransformInfoInterfac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.inventory.download.AddFileValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "AddFileValidationView" (fun arguments -> Obj.repr (new addFileValidationView (Obj.obj arguments)))
 

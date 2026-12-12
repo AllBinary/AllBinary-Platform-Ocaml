@@ -36,9 +36,9 @@ class angle ((angle : int)) =
     initializer
       begin
         ();
-        ();
         value <- angle
       end
+    method jvmBinaryClassName () = "org.allbinary.math.Angle"
   end
 let () = java_register_constructor "Angle" (fun arguments -> Obj.repr (new angle (Obj.obj arguments)))
 

@@ -49,10 +49,10 @@ class pointsLayer ((points_arg : int)) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         points <- points_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.points.PointsLayer"
   end
 let () = java_register_constructor "PointsLayer" (fun arguments -> Obj.repr (new pointsLayer (Obj.obj arguments)))
 

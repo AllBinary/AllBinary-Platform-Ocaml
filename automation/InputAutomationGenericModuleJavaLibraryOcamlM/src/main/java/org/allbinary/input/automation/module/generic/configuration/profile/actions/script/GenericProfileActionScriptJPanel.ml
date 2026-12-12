@@ -148,13 +148,11 @@ class genericProfileActionScriptJPanel () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         defaultMutableTreeNode <- (Obj.repr (new DefaultMutableTreeNode.defaultMutableTreeNode ("Root")));
-        genericProfileActionScript <- (Obj.repr (Obj.magic 0));
-        actionScriptJTree <- (Obj.repr (Obj.magic 0));
-        jScrollPane1 <- (Obj.repr (Obj.magic 0));
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericProfileActionScriptJPanel" (fun arguments -> Obj.repr (new genericProfileActionScriptJPanel (Obj.obj arguments)))
 

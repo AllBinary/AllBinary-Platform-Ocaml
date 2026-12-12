@@ -134,6 +134,7 @@ class byteUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.byteutil.ByteUtil"
   end
 let () = java_register_constructor "ByteUtil" (fun arguments -> Obj.repr (new byteUtil (Obj.obj arguments)))
 

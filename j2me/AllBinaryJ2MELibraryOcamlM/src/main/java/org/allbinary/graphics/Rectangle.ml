@@ -104,13 +104,11 @@ class rectangle ((point_arg : GPoint.gPoint), (width_arg : int), (height_arg : i
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         point <- point_arg;
         width <- width_arg;
         height <- height_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.Rectangle"
   end
 let () = java_register_constructor "Rectangle" (fun arguments -> Obj.repr (new rectangle (Obj.obj arguments)))
 

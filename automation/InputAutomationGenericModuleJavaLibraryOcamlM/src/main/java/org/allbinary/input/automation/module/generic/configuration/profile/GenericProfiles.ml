@@ -69,7 +69,7 @@ class genericProfiles ((fileName_arg : string)) =
         for index = 0 to ((Obj.magic (!nodeList))#getLength ()) - 1 do
             let profileNameNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
             if ((((Obj.magic (!profileNameNode))#getNodeName ())#compareTo ((GenericProfileData.get_nAME ()))) == 0) then begin
-                let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "GenericProfile" (Obj.repr ((Obj.magic !profileNameNode))))))) in ();
+                let genericProfile : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "GenericProfile:1_Node" (Obj.repr ((Obj.magic !profileNameNode))))))) in ();
                 ignore (hashMap#put (((Obj.magic (!genericProfile))#getName ()), (Obj.magic !genericProfile)));
                 ignore ((self#getDefaultListModelHelper ())#add (((Obj.magic (!genericProfile))#getName ())))
             end
@@ -96,7 +96,7 @@ class genericProfiles ((fileName_arg : string)) =
 
     method add ((name : string)) : unit =
         begin
-        ignore (hashMap#put (name, (Obj.obj (java_new "GenericProfile" (Obj.repr (name))))));
+        ignore (hashMap#put (name, (Obj.obj (java_new "GenericProfile:1_String" (Obj.repr (name))))));
         ignore ((self#getDefaultListModelHelper ())#add (name));
         ignore ((self#getDefaultListModelHelper ())#initDefaultModelList ());
         (self#save ())
@@ -148,9 +148,6 @@ class genericProfiles ((fileName_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         fileName <- fileName_arg;
         profilesDefaultListModelHelper <- (new DefaultListModelHelper.defaultListModelHelper ());
         hashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
@@ -174,6 +171,7 @@ class genericProfiles ((fileName_arg : string)) =
         end;
         ignore ((self#getDefaultListModelHelper ())#initDefaultModelList ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericProfiles" (fun arguments -> Obj.repr (new genericProfiles (Obj.obj arguments)))
 

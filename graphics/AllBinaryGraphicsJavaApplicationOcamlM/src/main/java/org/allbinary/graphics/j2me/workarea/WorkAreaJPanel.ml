@@ -82,6 +82,7 @@ class workAreaJPanel (workAreaDom, dimension) =
     method workAreaJTreeJPanel : 'r. 'r = Obj.magic workAreaJTreeJPanel
     method set_workAreaJTreeJPanel : 'v. 'v -> unit = fun value' -> workAreaJTreeJPanel <- Obj.repr value'
     val mutable isPlaying : bool = false
+    method jfield_isPlaying = isPlaying
     method set_isPlaying value' = isPlaying <- value'
     val mutable innerJPanel : Obj.t = Obj.repr 0
     method innerJPanel : 'r. 'r = Obj.magic innerJPanel
@@ -140,7 +141,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
-            ignore ((!canvasJPanelHashMap)#put (((Obj.magic (!canvasJPanel))#getTreeNode ()), (Obj.obj (java_new "Integer" (Obj.repr (index))))))
+            ignore ((!canvasJPanelHashMap)#put (((Obj.magic (!canvasJPanel))#getTreeNode ()), index))
         done;
         (!canvasJPanelHashMap :> java_hash_map)
         end [@@warning "-7"]
@@ -359,7 +360,7 @@ class workAreaJPanel (workAreaDom, dimension) =
 
     method toDocument : 'return. unit -> 'return = fun () ->
         begin
-        document := Obj.repr (((DomHelper.getInstance ())#createDocument ()));
+        document := Obj.repr (((DomHelper.getInstance ())#createDocument_j0 ()));
         let workAreaNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_wORKAREA ()))))) in ();
         let nameNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createElement ((WorkAreaDom.get_nAME ()))))) in ();
         let nameTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic !document)#createTextNode (name)))) in ();
@@ -547,14 +548,7 @@ class workAreaJPanel (workAreaDom, dimension) =
       begin
         let jskip = !jskip_workAreaJPanel in jskip_workAreaJPanel := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        canvasJPanelList <- ((Obj.magic 0) :> java_vector);
-        canvasHolderJPanel <- (Obj.repr (Obj.magic 0));
-        name <- "";
-        selectedFrame <- 0;
-        propertiesJPanel <- ((Obj.magic 0) :> PropertiesJPanel.propertiesJPanel);
-        workAreaJTreeJPanel <- (Obj.repr (Obj.magic 0));
         isPlaying <- false;
-        innerJPanel <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ();
         (try
@@ -565,7 +559,7 @@ class workAreaJPanel (workAreaDom, dimension) =
             let numberOfFrames : int ref = ref (((!canvasNodeList)#size ())) in ();
             for index = 0 to !numberOfFrames - 1 do
                 let node : Obj.t ref = ref ((Obj.repr (Obj.magic ((!canvasNodeList)#get (index))))) in ();
-                let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel" (Obj.repr ((Obj.magic workAreaJTreeJPanel), (self#getSize ()), (Obj.obj (java_new "CanvasDom" (Obj.repr ((Obj.magic !node))))))))))) in ();
+                let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CanvasJPanel" (Obj.repr ((Obj.magic workAreaJTreeJPanel), (self#getSize ()), (Obj.obj (java_new "CanvasDom:1_Node" (Obj.repr ((Obj.magic !node))))))))))) in ();
                 ignore (canvasJPanelList#add ((Obj.magic !canvasJPanel)))
             done;
             selectedFrame <- 0;
@@ -579,6 +573,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.WorkAreaJPanel"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_workAreaJPanel_4 (jself : Obj.t) ((name_arg : string), dimension, (x : int), (y : int)) : unit =

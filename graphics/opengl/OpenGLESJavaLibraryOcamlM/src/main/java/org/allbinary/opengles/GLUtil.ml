@@ -114,6 +114,7 @@ class gLUtil () =
         nULL_FLOAT_BUFFER <- (Obj.repr ((ByteBuffer.allocateDirect (0))#asFloatBuffer ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.opengles.GLUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "GLUtil" (fun arguments -> Obj.repr (new gLUtil (Obj.obj arguments)))
 

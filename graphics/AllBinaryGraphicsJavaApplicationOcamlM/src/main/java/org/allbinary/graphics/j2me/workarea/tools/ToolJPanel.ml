@@ -417,27 +417,10 @@ class toolJPanel () =
 
     initializer
       begin
-        arcJButton <- (Obj.repr (Obj.magic 0));
-        charJButton <- (Obj.repr (Obj.magic 0));
-        colorJList <- (Obj.repr (Obj.magic 0));
-        colorJPanel <- (Obj.repr (Obj.magic 0));
-        dottedArcJButton <- (Obj.repr (Obj.magic 0));
-        dottedFillArcJButton <- (Obj.repr (Obj.magic 0));
-        dottedFillRectJButton <- (Obj.repr (Obj.magic 0));
-        dottedFillRountRectJButton <- (Obj.repr (Obj.magic 0));
-        dottedLineJButton <- (Obj.repr (Obj.magic 0));
-        dottedRectButton <- (Obj.repr (Obj.magic 0));
-        fillArcJButton <- (Obj.repr (Obj.magic 0));
-        fillRectJButton <- (Obj.repr (Obj.magic 0));
-        fillRoundRectJButton <- (Obj.repr (Obj.magic 0));
-        imageJButton <- (Obj.repr (Obj.magic 0));
-        lineJButton <- (Obj.repr (Obj.magic 0));
-        rectJButton <- (Obj.repr (Obj.magic 0));
-        roundRectJButton <- (Obj.repr (Obj.magic 0));
-        stringJButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.ToolJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ToolJPanel" (fun arguments -> Obj.repr (new toolJPanel (Obj.obj arguments)))
 

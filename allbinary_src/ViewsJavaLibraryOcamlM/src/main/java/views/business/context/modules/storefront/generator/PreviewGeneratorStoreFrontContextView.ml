@@ -69,6 +69,7 @@ class previewGeneratorStoreFrontContextView ((transformInfoInterface_arg : Trans
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.generator.PreviewGeneratorStoreFrontContextView"
   end [@@warning "-20"]
 let () = java_register_constructor "PreviewGeneratorStoreFrontContextView" (fun arguments -> Obj.repr (new previewGeneratorStoreFrontContextView (Obj.obj arguments)))
 

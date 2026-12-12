@@ -142,7 +142,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                 if ((Obj.repr ((!pageValidation)#isValid ())) == (Obj.repr false)) then begin
                     ignore ((!stringBuffer)#append (("TransformInfo Name for PageValidation:" ^ ((!specifiedTransformInfoInterface)#getName ()))));
                     ignore ((!stringBuffer)#append (("PageValidation:" ^ java_string_of (Obj.repr (!hashMap)))));
-                    ignore ((!stringBuffer)#append (("PageValidation Info:" ^ java_string_of (Obj.repr (((!pageValidation)#validationInfo ()))))))
+                    ignore ((!stringBuffer)#append (("PageValidation Info:" ^ ((!pageValidation)#validationInfo ()))))
                 end
             done;
             (java_string_of (Obj.repr (!stringBuffer)))
@@ -181,6 +181,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "PageViewValidation()"))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.generic.page.PageValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "PageValidationView" (fun arguments -> Obj.repr (new pageValidationView (Obj.obj arguments)))
 

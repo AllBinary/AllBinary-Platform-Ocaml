@@ -218,6 +218,7 @@ class rTSLayerSelectedLogHelper () =
         tRACKTO_TURNTO <- "trackTo:turnTo";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayerSelectedLogHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayerSelectedLogHelper" (fun arguments -> Obj.repr (new rTSLayerSelectedLogHelper (Obj.obj arguments)))
 

@@ -67,10 +67,10 @@ class allBinaryHTMLImageRotationAnimationFactory (image_arg, (width : int), (hei
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleIncrement <- angleIncrement_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimationFactory"
   end
 let () = java_register_constructor "AllBinaryHTMLImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryHTMLImageRotationAnimationFactory (Obj.obj arguments)))
 

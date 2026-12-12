@@ -73,12 +73,11 @@ class allBinaryAdjustedJ2SEImageRotationAnimation (originalImage, image_arg, (an
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#init (dx_arg, dy_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryAdjustedJ2SEImageRotationAnimation"
   end
 let () = java_register_constructor "AllBinaryAdjustedJ2SEImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryAdjustedJ2SEImageRotationAnimation (Obj.obj arguments)))
 

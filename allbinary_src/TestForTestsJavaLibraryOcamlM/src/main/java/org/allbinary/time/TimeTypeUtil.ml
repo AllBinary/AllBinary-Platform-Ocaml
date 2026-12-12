@@ -84,6 +84,7 @@ class timeTypeUtil () =
         dAY <- "Day";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.time.TimeTypeUtil"
   end
 let () = java_register_constructor "TimeTypeUtil" (fun arguments -> Obj.repr (new timeTypeUtil (Obj.obj arguments)))
 

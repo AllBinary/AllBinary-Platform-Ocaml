@@ -51,6 +51,7 @@ class shippingMethodsData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.ShippingMethodsData"
   end
 let () = java_register_constructor "ShippingMethodsData" (fun arguments -> Obj.repr (new shippingMethodsData (Obj.obj arguments)))
 

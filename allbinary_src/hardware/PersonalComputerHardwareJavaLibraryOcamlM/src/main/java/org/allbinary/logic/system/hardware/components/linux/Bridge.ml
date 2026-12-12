@@ -41,9 +41,9 @@ class bridge ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.Bridge"
   end
 let () = java_register_constructor "Bridge" (fun arguments -> Obj.repr (new bridge (Obj.obj arguments)))
 

@@ -52,12 +52,11 @@ class motionRectanglesResultsEvent ((anyType : Obj.t), (frame_arg : int), (motio
     initializer
       begin
         ();
-        motionRectangles <- ((Obj.magic 0) :> MotionRectangles.motionRectangles);
-        ();
         (* super(...) is the inherit clause *) ();
         frame <- frame_arg;
         (self#setMotionRectangles (motionRectangles_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectanglesResultsEvent"
   end
 let () = java_register_constructor "MotionRectanglesResultsEvent" (fun arguments -> Obj.repr (new motionRectanglesResultsEvent (Obj.obj arguments)))
 

@@ -39,6 +39,7 @@ class tableDataFactory () =
         zERO_STRING <- (CommonPhoneStrings.getInstance ())#zERO;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.TableDataFactory"
   end
 let () = java_register_constructor "TableDataFactory" (fun arguments -> Obj.repr (new tableDataFactory (Obj.obj arguments)))
 

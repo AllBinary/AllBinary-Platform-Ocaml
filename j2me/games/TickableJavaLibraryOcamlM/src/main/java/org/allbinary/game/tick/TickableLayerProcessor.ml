@@ -53,6 +53,7 @@ class tickableLayerProcessor () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.tick.TickableLayerProcessor"
   end
 let () = java_register_constructor "TickableLayerProcessor" (fun arguments -> Obj.repr (new tickableLayerProcessor (Obj.obj arguments)))
 

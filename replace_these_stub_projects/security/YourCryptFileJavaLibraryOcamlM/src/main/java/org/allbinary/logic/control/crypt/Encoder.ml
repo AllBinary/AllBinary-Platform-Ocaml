@@ -26,6 +26,7 @@ class encoder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.crypt.Encoder"
   end
 let () = java_register_constructor "Encoder" (fun arguments -> Obj.repr (new encoder (Obj.obj arguments)))
 

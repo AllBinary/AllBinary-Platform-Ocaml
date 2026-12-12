@@ -32,6 +32,7 @@ class id () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$id"
   end
 let () = java_register_constructor "id" (fun arguments -> Obj.repr (new id (Obj.obj arguments)))
 

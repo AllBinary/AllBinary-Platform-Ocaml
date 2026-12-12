@@ -20,9 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.logic.NullUtil *)
 (* import org.allbinary.logic.string.StringUtil *)
 
-let lOG : Log.log = ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)))) :> Log.log)
-let get_lOG () = lOG
+let lOG_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_lOG : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !lOG_cell with Lazy.Undefined -> java_null)
+let set_lOG value' = lOG_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LogFactory.get_lOG" (fun _ -> Obj.repr (get_lOG ()))
+let () = java_register_static "LogFactory.set_lOG" (fun value' -> set_lOG value'; Obj.repr ())
 
 let getInstanceD : 'return. unit -> 'return = fun () ->
         begin
@@ -38,14 +40,8 @@ and getInstance : 'any2 'any4 'return. string * 'any2 * string * 'any4 -> 'retur
         (Obj.magic ((new Log.log (specialMessage, (Obj.repr (anyType)), functionName, (Obj.repr (exception_))))))
         end
 
-and getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
-        begin
-        (Obj.magic (lOG))
-        end
-
 let () = java_register_static "LogFactory.getInstanceD" (fun arguments -> Obj.repr (getInstanceD (Obj.obj arguments)))
 let () = java_register_static "LogFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
-let () = java_register_static "LogFactory.getInstanceF" (fun arguments -> Obj.repr (getInstanceF (Obj.obj arguments)))
 class logFactory () =
   object
 
@@ -53,7 +49,16 @@ class logFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogFactory"
   end
 let () = java_register_constructor "LogFactory" (fun arguments -> Obj.repr (new logFactory (Obj.obj arguments)))
+
+let getInstanceF : 'any2 'return. string * 'any2 * string -> 'return = fun ((_specialMessage : string), _anyType, (_functionName : string)) ->
+        begin
+        (Obj.magic ((Obj.obj (get_lOG ()) : Log.log)))
+        end
+let () = java_register_static "LogFactory.getInstanceF" (fun arguments -> Obj.repr (getInstanceF (Obj.obj arguments)))
+
+let () = lOG_cell := lazy (Obj.repr ((new Log.log ((StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, (Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT))))))
 
 

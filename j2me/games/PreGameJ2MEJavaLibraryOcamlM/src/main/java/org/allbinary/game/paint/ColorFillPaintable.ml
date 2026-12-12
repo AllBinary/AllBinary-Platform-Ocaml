@@ -43,6 +43,7 @@ class colorFillPaintable ((basicColor_arg : BasicColor.basicColor)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.ColorFillPaintable"
   end
 let () = java_register_constructor "ColorFillPaintable" (fun arguments -> Obj.repr (new colorFillPaintable (Obj.obj arguments)))
 

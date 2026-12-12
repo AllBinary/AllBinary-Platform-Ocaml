@@ -168,7 +168,7 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
             let duration : int ref = ref ((currentSongSound#getDuration ())) in ();
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (pLAY))#append ((currentSongSound#getResource ())))#append (fOR))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
             timeDelayHelper#set_delay ((java_int32 (!duration)));
-            ignore ((Obj.magic currentIntent)#putExtra (musicStrings#sONG_EXTRA, (java_int_value (Obj.repr ((Obj.magic resourceUtil)#getResourceId ((currentSongSound#getResource ())))))));
+            ignore ((Obj.magic currentIntent)#putExtra (musicStrings#sONG_EXTRA, ((Obj.magic resourceUtil)#getResourceId ((currentSongSound#getResource ())))));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#lEFT_VOLUME, leftVolume));
             ignore ((Obj.magic currentIntent)#putExtra (musicStrings#rIGHT_VOLUME, rightVolume));
             ignore (((Obj.magic resourceUtil)#getContext ())#startService ((Obj.magic currentIntent)))
@@ -200,19 +200,17 @@ class musicManager ((musicServiceClass_arg : string), (songList_arg : BasicArray
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         timeDelayHelper2 <- ((new TimeDelayHelper.timeDelayHelper (1200)) :> TimeDelayHelper.timeDelayHelper);
-        ();
         currentSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
         nextSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
         leftVolume <- 100;
         rightVolume <- 100;
-        ();
-        ();
         ();
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((commonStateStrings#cONTEXT ^ java_string_of (Obj.repr (((Obj.magic resourceUtil)#getContext ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))));
         musicServiceClass <- musicServiceClass_arg;
         currentIntent <- Obj.repr ((new Intent.intent (((Obj.magic resourceUtil)#getContext ()), musicServiceClass_arg)));
         songList <- songList_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicManager"
   end [@@warning "-20"]
 let () = java_register_constructor "MusicManager" (fun arguments -> Obj.repr (new musicManager (Obj.obj arguments)))
 

@@ -40,7 +40,7 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
 
     method getNumber () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr (totalNumberOfItems))))
+        totalNumberOfItems
         end
     
 
@@ -72,8 +72,6 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
 
     initializer
       begin
-        totalNumberOfItems <- 0;
-        ();
         ();
         totalInventorySaleValueMoney <- (new Money.money ());
         let inventoryEntityInterface : InventoryEntityInterface.inventoryEntityInterface ref = ref ((((InventoryEntityFactory.getInstance ())#getInventoryEntityInstance ()) :> InventoryEntityInterface.inventoryEntityInterface)) in ();
@@ -81,13 +79,14 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
         let size : int ref = ref (((!itemVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let itemInterface : ItemInterface.itemInterface ref = ref (((Obj.magic ((!itemVector)#get (index))) :> ItemInterface.itemInterface)) in ();
-            let numberInStock : int ref = ref ((java_int_value (Obj.repr (((!itemInterface)#getNumber ()))))) in ();
+            let numberInStock : int ref = ref ((java_int_value (Obj.repr (int_of_string (Stdlib.String.trim (((!itemInterface)#getNumber ()))))))) in ();
             totalNumberOfItems <- (totalNumberOfItems + !numberInStock);
             let itemPriceMoney : Money.money ref = ref ((((!itemInterface)#getPrice ()) :> Money.money)) in ();
             ignore ((!itemPriceMoney)#multiply_j1_int (!numberInStock));
             ignore (totalInventorySaleValueMoney#add_j1_String ((java_string_of (Obj.repr (!itemPriceMoney)))))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics"
   end
 let () = java_register_constructor "StoreFrontInventoryStatistics" (fun arguments -> Obj.repr (new storeFrontInventoryStatistics (Obj.obj arguments)))
 

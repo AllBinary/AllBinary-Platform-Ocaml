@@ -45,15 +45,12 @@ class advancedRTSProperties ((shakeListener_arg : ShakeAnimationListener.shakeAn
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         shakeListener <- shakeListener_arg;
         vibration <- vibration_arg;
         duration <- duration_arg;
         waypointBehaviorBase <- waypointBehaviorBase_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AdvancedRTSProperties"
   end
 let () = java_register_constructor "AdvancedRTSProperties" (fun arguments -> Obj.repr (new advancedRTSProperties (Obj.obj arguments)))
 

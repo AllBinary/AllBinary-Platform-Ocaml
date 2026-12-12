@@ -168,14 +168,6 @@ class htmlTable ((before_arg : string), (cellpadding_arg : string), (cellspacing
         bORDERCOLLAPSE <- "border-collapse: collapse";
         numberOfColumns <- 0;
         ();
-        border <- "";
-        ();
-        ();
-        style <- "";
-        name <- "";
-        ();
-        ();
-        ();
         before <- before_arg;
         cellpadding <- cellpadding_arg;
         cellspacing <- cellspacing_arg;
@@ -186,6 +178,7 @@ class htmlTable ((before_arg : string), (cellpadding_arg : string), (cellspacing
         ignore (self#addAttribute (cELLSPACING, cellspacing));
         ignore (self#addAttribute (sTYLE, bORDERCOLLAPSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.table.HtmlTable"
   end
 let () = java_register_constructor "HtmlTable" (fun arguments -> Obj.repr (new htmlTable (Obj.obj arguments)))
 

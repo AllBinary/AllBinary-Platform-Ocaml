@@ -174,6 +174,7 @@ class imagesRatioUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImagesRatioUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImagesRatioUtil" (fun arguments -> Obj.repr (new imagesRatioUtil (Obj.obj arguments)))
 

@@ -105,7 +105,7 @@ class insertThemeValidationView ((transformInfoInterface_arg : TransformInfoInte
     method view () : string =
         begin
         (try
-            ((StoreCustomizerComponentUtil.getInstance ())#generate ((self#abeClientInformation), (self#getTransformInfoInterface ())))
+            ((StoreCustomizerComponentUtil.getInstance ())#generate_j2 ((self#abeClientInformation), (self#getTransformInfoInterface ())))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
@@ -124,16 +124,16 @@ class insertThemeValidationView ((transformInfoInterface_arg : TransformInfoInte
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), "started"))
         end;
-        requestHashMap <- ((NameSpaceRequestParams.new_nameSpaceRequestParams_1_HttpServletRequest ((self#getPageContext ())))#toHashMap ());
+        requestHashMap <- ((NameSpaceRequestParams.new_nameSpaceRequestParams_1_PageContext ((self#getPageContext ())))#toHashMap ());
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), "begin loading theme"))
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.theme.InsertThemeValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertThemeValidationView" (fun arguments -> Obj.repr (new insertThemeValidationView (Obj.obj arguments)))
 

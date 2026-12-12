@@ -42,6 +42,7 @@ class lockedUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LockedUtil"
   end
 let () = java_register_constructor "LockedUtil" (fun arguments -> Obj.repr (new lockedUtil (Obj.obj arguments)))
 

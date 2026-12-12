@@ -56,6 +56,7 @@ class gameOptionsFormFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameOptionsFormFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GameOptionsFormFactory" (fun arguments -> Obj.repr (new gameOptionsFormFactory (Obj.obj arguments)))
 

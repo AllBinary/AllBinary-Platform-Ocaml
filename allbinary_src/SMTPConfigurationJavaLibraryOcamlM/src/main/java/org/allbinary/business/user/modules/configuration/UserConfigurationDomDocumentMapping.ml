@@ -48,9 +48,9 @@ class userConfigurationDomDocumentMapping ((userConfigurationInterface_arg : Use
     initializer
       begin
         ();
-        ();
         userConfigurationInterface <- userConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping"
   end
 let () = java_register_constructor "UserConfigurationDomDocumentMapping" (fun arguments -> Obj.repr (new userConfigurationDomDocumentMapping (Obj.obj arguments)))
 

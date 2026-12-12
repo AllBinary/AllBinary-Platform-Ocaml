@@ -63,11 +63,11 @@ class endGameProcessor (gameCanvas_arg) =
     initializer
       begin
         gameStateFactory <- ((GameStateFactory.getInstance ()) :> GameStateFactory.gameStateFactory);
-        ();
         wAIT <- 5000;
         ();
         gameCanvas <- Obj.repr (gameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.EndGameProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "EndGameProcessor" (fun arguments -> Obj.repr (new endGameProcessor (Obj.obj arguments)))
 

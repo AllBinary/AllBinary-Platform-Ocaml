@@ -41,6 +41,7 @@ class colorLevel () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorLevel"
   end
 let () = java_register_constructor "ColorLevel" (fun arguments -> Obj.repr (new colorLevel (Obj.obj arguments)))
 

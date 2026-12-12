@@ -52,6 +52,7 @@ class staticPagesRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StaticPagesRequestHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesRequestHelperFactory" (fun arguments -> Obj.repr (new staticPagesRequestHelperFactory (Obj.obj arguments)))
 

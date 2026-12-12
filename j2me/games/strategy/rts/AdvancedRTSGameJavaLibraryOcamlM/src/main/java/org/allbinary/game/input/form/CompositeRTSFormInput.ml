@@ -147,9 +147,6 @@ class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWay
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         itemIndex <- itemIndex_arg;
         isPrimaryWaypointCreator <- isPrimaryWaypointCreator_arg;
@@ -157,6 +154,7 @@ class compositeRTSFormInput ((groupInterface : Group.group array), (isPrimaryWay
         rtsFormInputArray.(0) <- ((new WaypointRTSFormInput.waypointRTSFormInput ((self#groupInterfaceArray), isPrimaryWaypointCreator_arg)) :> RTSFormInput.rTSFormInput);
         rtsFormInputArray.(1) <- ((new UnitRTSFormInput.unitRTSFormInput ((self#groupInterfaceArray))) :> RTSFormInput.rTSFormInput)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.CompositeRTSFormInput"
   end
 let () = java_register_constructor "CompositeRTSFormInput" (fun arguments -> Obj.repr (new compositeRTSFormInput (Obj.obj arguments)))
 

@@ -67,13 +67,12 @@ class helperTag (tagHelperFactoryInterface_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        anyType <- (Obj.repr (Obj.magic 0));
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         tagHelperFactoryInterface <- Obj.repr (tagHelperFactoryInterface_arg)
       end
+    method jvmBinaryClassName () = "tags.HelperTag"
   end [@@warning "-20"]
 let () = java_register_constructor "HelperTag" (fun arguments -> Obj.repr (new helperTag (Obj.obj arguments)))
 

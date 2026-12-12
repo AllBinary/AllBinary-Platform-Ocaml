@@ -78,7 +78,6 @@ class pathFindingNodeCost ((parent_arg : Obj.t), (geographicMapCellPosition_arg 
       begin
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         pathFindingNodeCostInfoP <- pathFindingNodeCostInfo;
         if ((Obj.repr ((self#geographicMapCellPosition))) == (Obj.repr ((Obj.magic 0)))) then begin
@@ -88,6 +87,7 @@ class pathFindingNodeCost ((parent_arg : Obj.t), (geographicMapCellPosition_arg 
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No PathFindingNodeCostInfo")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost"
   end
 let () = java_register_constructor "PathFindingNodeCost" (fun arguments -> Obj.repr (new pathFindingNodeCost (Obj.obj arguments)))
 

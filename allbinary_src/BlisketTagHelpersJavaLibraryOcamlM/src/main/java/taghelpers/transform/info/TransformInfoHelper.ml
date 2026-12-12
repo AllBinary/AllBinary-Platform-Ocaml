@@ -108,9 +108,9 @@ class transformInfoHelper ((hashMap : java_hash_map), _pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         portion <- (new Portion.portion (hashMap))
       end
+    method jvmBinaryClassName () = "taghelpers.transform.info.TransformInfoHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoHelper" (fun arguments -> Obj.repr (new transformInfoHelper (Obj.obj arguments)))
 

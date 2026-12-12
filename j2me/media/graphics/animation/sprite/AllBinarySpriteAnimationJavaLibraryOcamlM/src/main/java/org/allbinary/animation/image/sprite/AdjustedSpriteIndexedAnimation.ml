@@ -63,12 +63,11 @@ class adjustedSpriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_ar
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.AdjustedSpriteIndexedAnimation"
   end
 let () = java_register_constructor "AdjustedSpriteIndexedAnimation" (fun arguments -> Obj.repr (new adjustedSpriteIndexedAnimation (Obj.obj arguments)))
 

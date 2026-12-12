@@ -79,6 +79,7 @@ class htmlTableData () =
         fRAMES <- [| nONE; tOP; bOTTOM; tOPBOT; sIDES; aLL; bORDERED |];
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.table.HtmlTableData"
   end
 let () = java_register_constructor "HtmlTableData" (fun arguments -> Obj.repr (new htmlTableData (Obj.obj arguments)))
 

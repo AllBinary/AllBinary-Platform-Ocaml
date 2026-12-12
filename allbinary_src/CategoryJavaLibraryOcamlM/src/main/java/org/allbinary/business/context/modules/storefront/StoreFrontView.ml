@@ -57,13 +57,13 @@ class storeFrontView ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF (("Constructing: StoreFrontView for: " ^ ((Obj.magic storeFrontInterface_arg)#getName ())), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;
         storeFrontInterface <- storeFrontInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.StoreFrontView"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontView" (fun arguments -> Obj.repr (new storeFrontView (Obj.obj arguments)))
 

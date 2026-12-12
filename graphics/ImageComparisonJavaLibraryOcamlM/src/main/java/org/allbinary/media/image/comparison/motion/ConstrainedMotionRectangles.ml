@@ -92,11 +92,11 @@ class constrainedMotionRectangles ((motionRectangleConstraintsInterface_arg : Mo
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        motionRectangleConstraintsInterface <- ((Obj.magic 0) :> MotionRectangleConstraintsInterface.motionRectangleConstraintsInterface);
         ();
         (* super(...) is the inherit clause *) ();
         (self#setMotionRectangleConstraintsInterface (motionRectangleConstraintsInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.ConstrainedMotionRectangles"
   end [@@warning "-20"]
 let () = java_register_constructor "ConstrainedMotionRectangles" (fun arguments -> Obj.repr (new constrainedMotionRectangles (Obj.obj arguments)))
 

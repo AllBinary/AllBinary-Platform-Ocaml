@@ -133,6 +133,7 @@ class windowsHardware () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.windows.WindowsHardware"
   end
 let () = java_register_constructor "WindowsHardware" (fun arguments -> Obj.repr (new windowsHardware (Obj.obj arguments)))
 

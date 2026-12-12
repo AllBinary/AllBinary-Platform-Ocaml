@@ -75,6 +75,7 @@ class makeCountedPartsSingletonArrayFactory () =
         list <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "MakeCountedPartsSingletonArrayFactory" (fun arguments -> Obj.repr (new makeCountedPartsSingletonArrayFactory (Obj.obj arguments)))
 

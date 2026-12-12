@@ -223,22 +223,10 @@ class advertisement () =
 
     initializer
       begin
-        artist <- "";
-        artistLink <- "";
-        title <- "";
-        dateAdded <- "";
-        directory <- "";
-        framedLink <- "";
-        rank <- 0;
-        listPrice <- ((Obj.magic 0) :> Money.money);
-        ourPrice <- ((Obj.magic 0) :> Money.money);
-        image <- ((Obj.magic 0) :> AdvertisementImageInterface.advertisementImageInterface);
-        product <- ((Obj.magic 0) :> AdvertisementProductInterface.advertisementProductInterface);
-        thumbnail <- ((Obj.magic 0) :> AdvertisementThumbnailInterface.advertisementThumbnailInterface);
-        ();
         ();
         displayInBrowserContraintsInterface <- (Obj.magic 0)
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.Advertisement"
   end
 let () = java_register_constructor "Advertisement" (fun arguments -> Obj.repr (new advertisement (Obj.obj arguments)))
 

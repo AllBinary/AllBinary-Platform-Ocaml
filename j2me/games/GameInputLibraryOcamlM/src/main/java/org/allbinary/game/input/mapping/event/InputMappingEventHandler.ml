@@ -45,6 +45,7 @@ class inputMappingEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.event.InputMappingEventHandler"
   end
 let () = java_register_constructor "InputMappingEventHandler" (fun arguments -> Obj.repr (new inputMappingEventHandler (Obj.obj arguments)))
 

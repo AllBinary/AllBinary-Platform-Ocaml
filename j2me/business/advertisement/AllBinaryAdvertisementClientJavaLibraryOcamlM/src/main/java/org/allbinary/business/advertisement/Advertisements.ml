@@ -127,6 +127,7 @@ class advertisements () =
         myRandomFactory <- ((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.Advertisements"
   end
 let () = java_register_constructor "Advertisements" (fun arguments -> Obj.repr (new advertisements (Obj.obj arguments)))
 

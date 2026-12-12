@@ -40,6 +40,7 @@ class fontFamilyData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData"
   end
 let () = java_register_constructor "FontFamilyData" (fun arguments -> Obj.repr (new fontFamilyData (Obj.obj arguments)))
 

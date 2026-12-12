@@ -42,6 +42,7 @@ class completeMotionGestureInputToGameMotionGestureInput () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput"
   end
 let () = java_register_constructor "CompleteMotionGestureInputToGameMotionGestureInput" (fun arguments -> Obj.repr (new completeMotionGestureInputToGameMotionGestureInput (Obj.obj arguments)))
 

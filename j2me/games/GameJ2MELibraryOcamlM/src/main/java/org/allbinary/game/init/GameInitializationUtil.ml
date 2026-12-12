@@ -81,6 +81,7 @@ class gameInitializationUtil () =
         eVENT <- ((new GameInitializedEvent.gameInitializedEvent ((Obj.magic self))) :> GameInitializedEvent.gameInitializedEvent);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.init.GameInitializationUtil"
   end
 let () = java_register_constructor "GameInitializationUtil" (fun arguments -> Obj.repr (new gameInitializationUtil (Obj.obj arguments)))
 

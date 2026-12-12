@@ -58,12 +58,12 @@ class countedPickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerTyp
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let list : BasicArrayList.basicArrayList ref = ref ((((CountedPickedUpLayerInterfaceFactoryPool.getInstance ())#getList ()) :> BasicArrayList.basicArrayList)) in ();
         id <- ((!list)#size ());
         ignore ((!list)#add ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "CountedPickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new countedPickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

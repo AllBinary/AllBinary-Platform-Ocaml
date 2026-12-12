@@ -278,15 +278,13 @@ class recordStoreHighScores ((abeClientInformation_arg : AbeClientInformationInt
         rECORD_ID <- "_HS";
         mAXHIGHSCORES <- 100;
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         abeClientInformation <- abeClientInformation_arg;
         gameInfo <- gameInfo_arg;
         recordComparatorInterface <- Obj.repr (recordComparatorInterface_arg);
         (self#load ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.RecordStoreHighScores"
   end [@@warning "-20"]
 let () = java_register_constructor "RecordStoreHighScores" (fun arguments -> Obj.repr (new recordStoreHighScores (Obj.obj arguments)))
 

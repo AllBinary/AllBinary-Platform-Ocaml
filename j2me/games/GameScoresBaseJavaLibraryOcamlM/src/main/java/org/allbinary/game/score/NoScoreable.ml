@@ -45,6 +45,7 @@ class noScoreable () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.NoScoreable"
   end
 let () = java_register_constructor "NoScoreable" (fun arguments -> Obj.repr (new noScoreable (Obj.obj arguments)))
 

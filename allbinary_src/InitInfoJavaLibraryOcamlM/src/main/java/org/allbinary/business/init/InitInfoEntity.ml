@@ -72,7 +72,7 @@ class initInfoEntity () =
             ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
-                ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set (!hashMap));
+                ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set_j1 (!hashMap));
                 raise (Java_return (Obj.repr (true)))
             end else begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
@@ -158,7 +158,6 @@ class initInfoEntity () =
         nAME <- "InitInfoEntity";
         nOTHING <- "NOTHING";
         tableName <- "initdata";
-        ();
         nOT_IN_DB <- "Not In DB";
         mETHOD_GET <- "get()";
         mETHOD_IS <- "is()";
@@ -185,6 +184,7 @@ class initInfoEntity () =
         tableData <- (java_string_of (Obj.repr (!stringBuffer)));
         ignore (self#setTable (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitInfoEntity"
   end
 let () = java_register_constructor "InitInfoEntity" (fun arguments -> Obj.repr (new initInfoEntity (Obj.obj arguments)))
 

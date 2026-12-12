@@ -50,6 +50,7 @@ class pickedUpLayerInterfaceFactoryBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase"
   end
 let () = java_register_constructor "PickedUpLayerInterfaceFactoryBase" (fun arguments -> Obj.repr (new pickedUpLayerInterfaceFactoryBase (Obj.obj arguments)))
 

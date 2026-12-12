@@ -161,7 +161,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         let size : int ref = ref (((!viewNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!viewNodeVector)#get (index))))) in ();
-            ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
+            ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))))
         done;
         (Obj.magic (!viewVector))
         end
@@ -173,7 +173,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         let size : int ref = ref (((!viewNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!viewNodeVector)#get (index))))) in ();
-            ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
+            ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))))
         done;
         (Obj.magic (!viewVector))
         end
@@ -186,7 +186,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         let size : int ref = ref (((!viewNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!viewNodeVector)#get (index))))) in ();
-            ignore ((!viewVector)#add (((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
+            ignore ((!viewVector)#add (((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
         done;
         (Obj.magic (!viewVector))
         end
@@ -198,7 +198,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         let size : int ref = ref (((!viewNodeVector)#size ())) in ();
         for index = 0 to !size - 1 do
             let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!viewNodeVector)#get (index))))) in ();
-            ignore ((!viewVector)#add (((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
+            ignore ((!viewVector)#add (((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))#getTransformInfoInterface ())))
         done;
         (Obj.magic (!viewVector))
         end
@@ -233,7 +233,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             let size : int ref = ref (((!viewNodeVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let viewNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((!viewNodeVector)#get (index))))) in ();
-                ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode" (Obj.repr ((Obj.magic !viewNode)))))))
+                ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))))
             done
         end else begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -335,9 +335,6 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        outputTypeName <- "";
-        ();
         if not jskip then begin ();
         ownerTransformInfoInterface <- transformInfoInterface;
         (self#createDocument ());
@@ -355,6 +352,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         end
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoObjectConfig_2 (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

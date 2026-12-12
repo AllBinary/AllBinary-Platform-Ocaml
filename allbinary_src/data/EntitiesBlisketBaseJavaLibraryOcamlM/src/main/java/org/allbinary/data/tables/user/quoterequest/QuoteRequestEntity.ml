@@ -166,6 +166,7 @@ class quoteRequestEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.quoterequest.QuoteRequestEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "QuoteRequestEntity" (fun arguments -> Obj.repr (new quoteRequestEntity (Obj.obj arguments)))
 

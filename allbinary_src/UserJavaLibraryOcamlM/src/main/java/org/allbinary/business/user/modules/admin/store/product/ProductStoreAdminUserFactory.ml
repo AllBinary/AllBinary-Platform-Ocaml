@@ -47,6 +47,7 @@ class productStoreAdminUserFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.admin.store.product.ProductStoreAdminUserFactory"
   end
 let () = java_register_constructor "ProductStoreAdminUserFactory" (fun arguments -> Obj.repr (new productStoreAdminUserFactory (Obj.obj arguments)))
 

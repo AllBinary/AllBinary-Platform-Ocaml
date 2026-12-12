@@ -97,6 +97,7 @@ class titleValidation () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_titleValidation_1_Node (jself : Obj.t) (node) : unit =

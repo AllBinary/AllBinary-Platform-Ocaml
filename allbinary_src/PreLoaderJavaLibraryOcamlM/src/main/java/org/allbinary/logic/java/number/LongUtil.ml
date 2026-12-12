@@ -44,6 +44,7 @@ class longUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.number.LongUtil"
   end
 let () = java_register_constructor "LongUtil" (fun arguments -> Obj.repr (new longUtil (Obj.obj arguments)))
 

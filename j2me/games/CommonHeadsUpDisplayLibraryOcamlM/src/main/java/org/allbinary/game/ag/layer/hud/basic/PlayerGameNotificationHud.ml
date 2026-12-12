@@ -215,7 +215,6 @@ class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (b
         eMPTY_STRING <- (StringUtil.getInstance ())#eMPTY_STRING;
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
-        ();
         gameNotification <- ((new GameNotification.gameNotification ()) :> GameNotification.gameNotification);
         permanentGameNotification <- ((new GameNotification.gameNotification ()) :> GameNotification.gameNotification);
         setAndRemoveProcessor <- ((Obj.obj (java_new "SetAndRemoveProcessor" (Obj.repr ((Obj.magic self))))) :> Processor.processor);
@@ -225,7 +224,6 @@ class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (b
         lastString <- (StringUtil.getInstance ())#eMPTY_STRING;
         string <- eMPTY_STRING;
         point <- ((CustomGPoint.get_nULL_CUSTOM_POINT ()) :> CustomGPoint.customGPoint);
-        width <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         circularIndexUtil <- (CircularIndexUtil.createInstance (0));
@@ -233,6 +231,7 @@ class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (b
         ignore ((!gameNotificationEventHandler)#removeAllListeners ());
         ignore ((!gameNotificationEventHandler)#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud"
   end
 let () = java_register_constructor "PlayerGameNotificationHud" (fun arguments -> Obj.repr (new playerGameNotificationHud (Obj.obj arguments)))
 

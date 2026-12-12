@@ -113,9 +113,9 @@ class workFlowRequestHelper ((hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
         workFlowInterface <- ((NewWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, hashMap, pageContext))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.WorkFlowRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowRequestHelper" (fun arguments -> Obj.repr (new workFlowRequestHelper (Obj.obj arguments)))
 

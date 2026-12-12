@@ -30,6 +30,7 @@ class inputAutomationModuleServiceConsumer (bundleContext_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer"
   end
 let () = java_register_constructor "InputAutomationModuleServiceConsumer" (fun arguments -> Obj.repr (new inputAutomationModuleServiceConsumer (Obj.obj arguments)))
 

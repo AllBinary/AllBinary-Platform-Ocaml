@@ -29,6 +29,7 @@ class updateOrderTag () =
         ignore (self#setTagHelperFactory ((new UpdateOrderHelperFactory.updateOrderHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new UpdateOrderHelperFactory.updateOrderHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.UpdateOrderTag"
   end
 let () = java_register_constructor "UpdateOrderTag" (fun arguments -> Obj.repr (new updateOrderTag (Obj.obj arguments)))
 

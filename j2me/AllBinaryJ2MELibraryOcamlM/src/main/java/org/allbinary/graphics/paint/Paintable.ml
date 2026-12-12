@@ -44,6 +44,7 @@ class paintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.Paintable"
   end
 let () = java_register_constructor "Paintable" (fun arguments -> Obj.repr (new paintable (Obj.obj arguments)))
 

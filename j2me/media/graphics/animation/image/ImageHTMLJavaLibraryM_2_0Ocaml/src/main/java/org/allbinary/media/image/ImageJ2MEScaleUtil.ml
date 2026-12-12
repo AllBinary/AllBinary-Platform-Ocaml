@@ -78,6 +78,7 @@ class imageJ2MEScaleUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageJ2MEScaleUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageJ2MEScaleUtil" (fun arguments -> Obj.repr (new imageJ2MEScaleUtil (Obj.obj arguments)))
 

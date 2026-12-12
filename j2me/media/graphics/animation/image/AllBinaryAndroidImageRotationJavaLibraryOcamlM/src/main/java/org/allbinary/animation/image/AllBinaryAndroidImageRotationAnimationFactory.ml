@@ -80,12 +80,11 @@ class allBinaryAndroidImageRotationAnimationFactory (image_arg, (width : int), (
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         angleIncrement <- angleIncrement_arg;
         resizeCanvasForRotation <- resizeCanvasForRotation_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryAndroidImageRotationAnimationFactory"
   end
 let () = java_register_constructor "AllBinaryAndroidImageRotationAnimationFactory" (fun arguments -> Obj.repr (new allBinaryAndroidImageRotationAnimationFactory (Obj.obj arguments)))
 
@@ -93,7 +92,7 @@ let createFactory : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = 
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
-        (Obj.magic ((new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false))))
+        (Obj.magic ((new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), width, height, (((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ()))), (Obj.magic animationBehaviorFactory), false))))
         end [@@warning "-20"]
 
 and createFactoryA : 'any1 'any5 'return. 'any1 * int * int * int * 'any5 -> 'return = fun (image, (width : int), (height : int), (angleIncrement_arg : int), animationBehaviorFactory) ->
@@ -107,7 +106,7 @@ and createFactoryU : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (image,
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
-        let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
+        let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ()))), (Obj.magic animationBehaviorFactory), false)))) in ();
         ignore ((Obj.magic (!androidImageRotationAnimationFactory))#init ((- ((((Obj.magic image)#getWidth ()) asr 2))), (- ((((Obj.magic image)#getHeight ()) asr 2)))));
         (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]
@@ -116,7 +115,7 @@ and createFactoryDXYU : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'retur
         let image = Obj.repr image in
         let animationBehaviorFactory = Obj.repr animationBehaviorFactory in
         begin
-        let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))))), (Obj.magic animationBehaviorFactory), false)))) in ();
+        let androidImageRotationAnimationFactory : Obj.t ref = ref ((Obj.repr (new allBinaryAndroidImageRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (((AngleFactory.getInstance ())#tOTAL_ANGLE / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ()))), (Obj.magic animationBehaviorFactory), false)))) in ();
         ignore ((Obj.magic (!androidImageRotationAnimationFactory))#init (dx, dy));
         (Obj.magic ((Obj.magic !androidImageRotationAnimationFactory)))
         end [@@warning "-20"]

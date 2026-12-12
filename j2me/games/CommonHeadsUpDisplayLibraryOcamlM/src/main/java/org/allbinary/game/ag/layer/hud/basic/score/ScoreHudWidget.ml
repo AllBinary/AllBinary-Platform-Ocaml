@@ -43,6 +43,7 @@ class scoreHudWidget ((maxscore : int), (location_arg : int), (direction_arg : i
         (* super(...) is the inherit clause *) ();
         (self#set_updateMaxHeight) (14)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget"
   end
 let () = java_register_constructor "ScoreHudWidget" (fun arguments -> Obj.repr (new scoreHudWidget (Obj.obj arguments)))
 

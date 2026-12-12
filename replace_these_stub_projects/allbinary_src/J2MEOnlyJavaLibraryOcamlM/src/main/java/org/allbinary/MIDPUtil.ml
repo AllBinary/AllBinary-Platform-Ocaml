@@ -72,6 +72,7 @@ class mIDPUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.MIDPUtil"
   end
 let () = java_register_constructor "MIDPUtil" (fun arguments -> Obj.repr (new mIDPUtil (Obj.obj arguments)))
 

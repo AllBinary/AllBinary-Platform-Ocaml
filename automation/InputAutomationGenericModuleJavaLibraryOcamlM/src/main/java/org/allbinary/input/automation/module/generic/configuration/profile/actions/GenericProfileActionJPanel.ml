@@ -192,17 +192,10 @@ class genericProfileActionJPanel () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        genericProfileAction <- (Obj.repr (Obj.magic 0));
-        genericProfileActionScriptJPanel <- (Obj.repr (Obj.magic 0));
-        blankProfileActionScriptJPanel <- (Obj.repr (Obj.magic 0));
-        genericProfileActionScriptJScrollPane <- (Obj.repr (Obj.magic 0));
-        ifJLabel <- (Obj.repr (Obj.magic 0));
-        newAlwaysJButton <- (Obj.repr (Obj.magic 0));
-        newColorAtJButton <- (Obj.repr (Obj.magic 0));
-        newTimeIntervalJButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericProfileActionJPanel" (fun arguments -> Obj.repr (new genericProfileActionJPanel (Obj.obj arguments)))
 

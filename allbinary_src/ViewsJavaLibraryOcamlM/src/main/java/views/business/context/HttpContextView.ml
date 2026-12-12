@@ -65,6 +65,7 @@ class httpContextView ((transformInfoInterface_arg : TransformInfoInterface.tran
         end;
         ignore (self#setTransformDocumentInterface ((TransformHttpRequestDocumentFactory.getInstance ((self#getPageContext ()), (self#getWeblisketSession ())))))
       end
+    method jvmBinaryClassName () = "views.business.context.HttpContextView"
   end [@@warning "-20"]
 let () = java_register_constructor "HttpContextView" (fun arguments -> Obj.repr (new httpContextView (Obj.obj arguments)))
 

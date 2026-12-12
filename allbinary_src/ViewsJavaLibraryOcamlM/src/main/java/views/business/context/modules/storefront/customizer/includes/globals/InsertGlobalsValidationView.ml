@@ -95,6 +95,7 @@ class insertGlobalsValidationView ((transformInfoInterface_arg : TransformInfoIn
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.globals.InsertGlobalsValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "InsertGlobalsValidationView" (fun arguments -> Obj.repr (new insertGlobalsValidationView (Obj.obj arguments)))
 

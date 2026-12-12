@@ -77,6 +77,7 @@ class androidImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.AndroidImageUtil"
   end
 let () = java_register_constructor "AndroidImageUtil" (fun arguments -> Obj.repr (new androidImageUtil (Obj.obj arguments)))
 

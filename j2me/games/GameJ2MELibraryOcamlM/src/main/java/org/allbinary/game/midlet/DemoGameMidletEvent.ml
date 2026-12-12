@@ -50,10 +50,10 @@ class demoGameMidletEvent ((anyType : Obj.t), (demoGameMidletState_arg : DemoGam
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         demoGameMidletState <- demoGameMidletState_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.DemoGameMidletEvent"
   end
 let () = java_register_constructor "DemoGameMidletEvent" (fun arguments -> Obj.repr (new demoGameMidletEvent (Obj.obj arguments)))
 

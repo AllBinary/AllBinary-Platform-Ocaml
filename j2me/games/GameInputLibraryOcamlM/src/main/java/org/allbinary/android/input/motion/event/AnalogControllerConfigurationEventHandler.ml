@@ -92,6 +92,7 @@ class analogControllerConfigurationEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler"
   end
 let () = java_register_constructor "AnalogControllerConfigurationEventHandler" (fun arguments -> Obj.repr (new analogControllerConfigurationEventHandler (Obj.obj arguments)))
 

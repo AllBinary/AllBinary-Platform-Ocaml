@@ -113,6 +113,7 @@ class waypointLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pa
         ignore ((self#getWaypointBehavior ())#setWaypoint ((Obj.obj (java_new "Waypoint" (Obj.repr ((Obj.magic self), (AttackSound.getInstance ())))))));
         ignore (self#setAnimationInterface ((self#indexedButShouldBeRotationAnimationInterface)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WaypointLayer"
   end
 let () = java_register_constructor "WaypointLayer" (fun arguments -> Obj.repr (new waypointLayer (Obj.obj arguments)))
 

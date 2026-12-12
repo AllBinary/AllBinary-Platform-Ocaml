@@ -84,6 +84,7 @@ class nullWriter () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.NullWriter"
   end
 let () = java_register_constructor "NullWriter" (fun arguments -> Obj.repr (new nullWriter (Obj.obj arguments)))
 

@@ -38,10 +38,10 @@ class licenseType ((name_arg : string)) =
 
     initializer
       begin
-        name <- "";
         ();
         (self#setName (name_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseType"
   end
 let () = java_register_constructor "LicenseType" (fun arguments -> Obj.repr (new licenseType (Obj.obj arguments)))
 

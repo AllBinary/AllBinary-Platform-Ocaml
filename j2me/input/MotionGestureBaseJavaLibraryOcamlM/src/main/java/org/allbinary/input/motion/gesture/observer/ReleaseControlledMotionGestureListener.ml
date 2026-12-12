@@ -175,10 +175,10 @@ class releaseControlledMotionGestureListener ((signed_arg : CompleteMotionGestur
         isMouseGestureOccurring <- false;
         motionGestureCollection <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         signed <- signed_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener"
   end [@@warning "-20"]
 let () = java_register_constructor "ReleaseControlledMotionGestureListener" (fun arguments -> Obj.repr (new releaseControlledMotionGestureListener (Obj.obj arguments)))
 

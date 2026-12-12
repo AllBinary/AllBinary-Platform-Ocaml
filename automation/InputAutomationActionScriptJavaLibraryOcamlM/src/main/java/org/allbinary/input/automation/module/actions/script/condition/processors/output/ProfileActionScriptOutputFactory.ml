@@ -43,6 +43,7 @@ class profileActionScriptOutputFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory"
   end
 let () = java_register_constructor "ProfileActionScriptOutputFactory" (fun arguments -> Obj.repr (new profileActionScriptOutputFactory (Obj.obj arguments)))
 

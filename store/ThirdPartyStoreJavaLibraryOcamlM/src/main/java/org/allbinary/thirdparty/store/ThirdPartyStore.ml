@@ -54,11 +54,10 @@ class thirdPartyStore ((name_arg : string)) =
 
     initializer
       begin
-        authorized <- false;
-        ();
         ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.thirdparty.store.ThirdPartyStore"
   end
 let () = java_register_constructor "ThirdPartyStore" (fun arguments -> Obj.repr (new thirdPartyStore (Obj.obj arguments)))
 

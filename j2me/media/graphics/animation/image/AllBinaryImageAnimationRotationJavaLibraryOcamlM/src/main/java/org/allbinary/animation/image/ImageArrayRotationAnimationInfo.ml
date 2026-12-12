@@ -97,17 +97,13 @@ class imageArrayRotationAnimationInfo (imageArray_arg, (angleIncrement_arg : int
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         imageArray <- Obj.repr (imageArray_arg);
         angleIncrement <- angleIncrement_arg;
         totalAngle <- totalAngle_arg;
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayRotationAnimationInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageArrayRotationAnimationInfo" (fun arguments -> Obj.repr (new imageArrayRotationAnimationInfo (Obj.obj arguments)))
 

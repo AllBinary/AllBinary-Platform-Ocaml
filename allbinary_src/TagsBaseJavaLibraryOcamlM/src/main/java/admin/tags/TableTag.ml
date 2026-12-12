@@ -344,17 +344,12 @@ class tableTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        enabled <- "";
-        tagHelperFactoryInterface <- (Obj.repr (Obj.magic 0));
-        tagRequestHelperFactoryInterface <- (Obj.repr (Obj.magic 0));
-        requestObject <- (Obj.repr (Obj.magic 0));
-        current <- (Obj.magic 0);
-        total <- (Obj.magic 0);
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "admin.tags.TableTag"
   end [@@warning "-20"]
 let () = java_register_constructor "TableTag" (fun arguments -> Obj.repr (new tableTag (Obj.obj arguments)))
 

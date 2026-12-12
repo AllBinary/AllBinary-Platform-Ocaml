@@ -51,10 +51,10 @@ class baseGameInputMotionEventProcessor () =
       begin
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         gameMotionGestureListener <- (new GameMotionGestureListener.gameMotionGestureListener ((MotionGestureReceiveInterfaceFactory.getInstance ())));
         (self#addListener ())
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor"
   end
 let () = java_register_constructor "BaseGameInputMotionEventProcessor" (fun arguments -> Obj.repr (new baseGameInputMotionEventProcessor (Obj.obj arguments)))
 

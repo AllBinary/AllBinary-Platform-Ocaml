@@ -34,6 +34,7 @@ class uniformTextureOpenGLProcessor (_shaderComposite, (_handleIndex : int)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.UniformTextureOpenGLProcessor"
   end
 let () = java_register_constructor "UniformTextureOpenGLProcessor" (fun arguments -> Obj.repr (new uniformTextureOpenGLProcessor (Obj.obj arguments)))
 

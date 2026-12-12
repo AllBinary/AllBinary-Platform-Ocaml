@@ -64,13 +64,12 @@ class imageArrayAnimationFactory (imageArray_arg, (dx_arg : int), (dy_arg : int)
         dx <- 0;
         dy <- 0;
         ();
-        ();
-        ();
         imageArray <- Obj.repr (imageArray_arg);
         animationBehaviorFactory <- animationBehaviorFactory_arg;
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageArrayAnimationFactory" (fun arguments -> Obj.repr (new imageArrayAnimationFactory (Obj.obj arguments)))
 

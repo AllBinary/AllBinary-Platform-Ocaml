@@ -113,8 +113,6 @@ class uploadMediaSingleton () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         readerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         writerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         let hashMap : java_hash_map ref = ref (((MediaData.toHashMap ()) :> java_hash_map)) in ();
@@ -145,6 +143,7 @@ class uploadMediaSingleton () =
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "UploadMediaSingleton" (fun arguments -> Obj.repr (new uploadMediaSingleton (Obj.obj arguments)))
 

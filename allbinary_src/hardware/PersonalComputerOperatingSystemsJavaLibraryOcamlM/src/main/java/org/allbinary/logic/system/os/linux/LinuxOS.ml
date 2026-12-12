@@ -34,6 +34,7 @@ class linuxOS () =
         ();
         (self#set_scalable) (true)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.linux.LinuxOS"
   end
 let () = java_register_constructor "LinuxOS" (fun arguments -> Obj.repr (new linuxOS (Obj.obj arguments)))
 

@@ -70,6 +70,7 @@ class gameNotificationEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.event.GameNotificationEventHandler"
   end
 let () = java_register_constructor "GameNotificationEventHandler" (fun arguments -> Obj.repr (new gameNotificationEventHandler (Obj.obj arguments)))
 

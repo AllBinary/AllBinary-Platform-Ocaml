@@ -57,6 +57,7 @@ class logFormatUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogFormatUtil"
   end
 let () = java_register_constructor "LogFormatUtil" (fun arguments -> Obj.repr (new logFormatUtil (Obj.obj arguments)))
 

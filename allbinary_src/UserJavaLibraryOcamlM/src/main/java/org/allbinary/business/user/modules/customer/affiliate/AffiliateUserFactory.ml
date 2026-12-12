@@ -47,6 +47,7 @@ class affiliateUserFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.customer.affiliate.AffiliateUserFactory"
   end
 let () = java_register_constructor "AffiliateUserFactory" (fun arguments -> Obj.repr (new affiliateUserFactory (Obj.obj arguments)))
 

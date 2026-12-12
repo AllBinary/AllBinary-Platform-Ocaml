@@ -55,13 +55,11 @@ class pickedUpLayerInterfaceFactory ((pickeUpLayerType : PickedUpLayerType.picke
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         pickedUpLayerType <- pickeUpLayerType;
         animationInterface <- animationInterface_arg;
         iconLayer <- iconLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "PickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new pickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

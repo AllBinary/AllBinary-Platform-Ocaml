@@ -59,7 +59,7 @@ class pageValidation () =
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("PageValidation", (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
-            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
+            if (not (title#isValid ())) then begin
                 valid := false
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -79,7 +79,7 @@ class pageValidation () =
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if (not (java_boolean_value (Obj.repr (title#isValid ())))) then begin
+            if (not (title#isValid ())) then begin
                 ignore ((!stringBuffer)#append ((title#validationInfo ())))
             end;
             (java_string_of (Obj.repr (!stringBuffer)))
@@ -117,11 +117,11 @@ class pageValidation () =
         let jskip = !jskip_pageValidation in jskip_pageValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         title <- (new TitleValidation.titleValidation ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.page.PageValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_pageValidation_1_Document (jself : Obj.t) (document) : unit =

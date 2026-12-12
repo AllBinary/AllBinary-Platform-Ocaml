@@ -123,8 +123,6 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
-        transformDocumentInterface <- ((Obj.magic 0) :> TransformDocumentInterface.transformDocumentInterface);
-        transformInfoInterface <- ((Obj.magic 0) :> TransformInfoInterface.transformInfoInterface);
         nO_TYPE <- 0;
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
@@ -133,6 +131,7 @@ class basicComponentView ((transformInfoInterface_arg : TransformInfoInterface.t
         (self#setTransformInfoInterface (transformInfoInterface_arg));
         (self#setTransformDocumentInterface ((TransformDocumentFactory.getInstance ())))
       end
+    method jvmBinaryClassName () = "views.BasicComponentView"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicComponentView" (fun arguments -> Obj.repr (new basicComponentView (Obj.obj arguments)))
 

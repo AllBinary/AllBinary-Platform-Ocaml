@@ -49,7 +49,7 @@ class partnerIdentifierFileUtil () =
             let size : int ref = ref (((!inputStreamReader)#read (!chars))) in ();
             let partnerString : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (!size > 0) then begin
-                partnerString := (Obj.obj (java_new "String" (Obj.repr (!chars, 0, !size))))
+                partnerString := (String.init (!size) (fun index -> (!chars).((0) + index)))
             end;
             ignore ((!inputStreamReader)#close ());
             !partnerString
@@ -66,6 +66,7 @@ class partnerIdentifierFileUtil () =
         fILE_NAME <- "partner.txt";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "PartnerIdentifierFileUtil" (fun arguments -> Obj.repr (new partnerIdentifierFileUtil (Obj.obj arguments)))
 

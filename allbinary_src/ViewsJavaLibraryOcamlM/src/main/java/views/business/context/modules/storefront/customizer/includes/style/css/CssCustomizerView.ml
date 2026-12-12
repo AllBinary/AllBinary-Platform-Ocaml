@@ -59,10 +59,10 @@ class cssCustomizerView ((transformInfoInterface_arg : TransformInfoInterface.tr
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        styleValidationInterface <- ((Obj.magic 0) :> ValidationInterface.validationInterface);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView"
   end [@@warning "-20"]
 let () = java_register_constructor "CssCustomizerView" (fun arguments -> Obj.repr (new cssCustomizerView (Obj.obj arguments)))
 

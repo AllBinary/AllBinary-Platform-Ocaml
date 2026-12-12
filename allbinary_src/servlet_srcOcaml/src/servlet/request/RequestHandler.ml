@@ -97,6 +97,7 @@ class requestHandler () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "servlet.request.RequestHandler"
   end [@@warning "-20"]
 let () = java_register_constructor "RequestHandler" (fun arguments -> Obj.repr (new requestHandler (Obj.obj arguments)))
 

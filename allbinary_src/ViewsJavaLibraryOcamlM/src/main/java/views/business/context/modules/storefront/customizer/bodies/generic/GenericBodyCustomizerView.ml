@@ -85,10 +85,10 @@ class genericBodyCustomizerView ((transformInfoInterface_arg : TransformInfoInte
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        body <- ((Obj.magic 0) :> GenericBodyValidation.genericBodyValidation);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.GenericBodyCustomizerView"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericBodyCustomizerView" (fun arguments -> Obj.repr (new genericBodyCustomizerView (Obj.obj arguments)))
 

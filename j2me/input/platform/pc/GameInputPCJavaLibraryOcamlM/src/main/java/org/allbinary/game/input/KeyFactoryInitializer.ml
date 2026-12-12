@@ -40,6 +40,7 @@ class keyFactoryInitializer () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.KeyFactoryInitializer"
   end [@@warning "-20"]
 let () = java_register_constructor "KeyFactoryInitializer" (fun arguments -> Obj.repr (new keyFactoryInitializer (Obj.obj arguments)))
 

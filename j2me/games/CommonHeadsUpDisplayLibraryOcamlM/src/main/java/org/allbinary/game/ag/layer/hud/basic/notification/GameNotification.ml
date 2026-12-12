@@ -75,9 +75,10 @@ class gameNotification () =
         colorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.notification.GameNotification"
   end
 let () = java_register_constructor "GameNotification" (fun arguments -> Obj.repr (new gameNotification (Obj.obj arguments)))
 
-let () = nULL_GAME_NOTIFICATION_EVENT_cell := lazy (Obj.repr ((new GameNotificationEvent.gameNotificationEvent ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, (Obj.obj (java_new "Integer" (Obj.repr (0)))), (BasicColorFactory.getInstance ())#rED, (BooleanFactory.getInstance ())#fALSE))))
+let () = nULL_GAME_NOTIFICATION_EVENT_cell := lazy (Obj.repr ((new GameNotificationEvent.gameNotificationEvent ((Obj.repr ((NullUtil.getInstance ())#nULL_OBJECT)), (StringUtil.getInstance ())#eMPTY_STRING, 0, (BasicColorFactory.getInstance ())#rED, (BooleanFactory.getInstance ())#fALSE))))
 
 

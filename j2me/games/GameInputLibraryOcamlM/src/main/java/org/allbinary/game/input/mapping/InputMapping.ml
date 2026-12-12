@@ -156,6 +156,7 @@ class inputMapping () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.InputMapping"
   end [@@warning "-20"]
 let () = java_register_constructor "InputMapping" (fun arguments -> Obj.repr (new inputMapping (Obj.obj arguments)))
 

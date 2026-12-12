@@ -42,6 +42,7 @@ class inputProcessor () =
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.InputProcessor"
   end
 let () = java_register_constructor "InputProcessor" (fun arguments -> Obj.repr (new inputProcessor (Obj.obj arguments)))
 

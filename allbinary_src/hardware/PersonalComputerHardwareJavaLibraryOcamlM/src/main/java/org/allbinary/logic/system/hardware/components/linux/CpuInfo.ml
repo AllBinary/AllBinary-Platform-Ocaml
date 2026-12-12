@@ -124,9 +124,9 @@ class cpuInfo ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.CpuInfo"
   end
 let () = java_register_constructor "CpuInfo" (fun arguments -> Obj.repr (new cpuInfo (Obj.obj arguments)))
 

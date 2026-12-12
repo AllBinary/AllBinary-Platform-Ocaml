@@ -89,14 +89,12 @@ class fillAnimation ((pixelBuffer_arg : int array), (_width_arg : int), (_height
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         width <- 100;
         height <- 100;
         pixelBuffer <- pixelBuffer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.FillAnimation"
   end
 let () = java_register_constructor "FillAnimation" (fun arguments -> Obj.repr (new fillAnimation (Obj.obj arguments)))
 

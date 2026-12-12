@@ -85,6 +85,7 @@ class pathGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathGenerator"
   end
 let () = java_register_constructor "PathGenerator" (fun arguments -> Obj.repr (new pathGenerator (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class mouseActionScriptInputData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData"
   end
 let () = java_register_constructor "MouseActionScriptInputData" (fun arguments -> Obj.repr (new mouseActionScriptInputData (Obj.obj arguments)))
 

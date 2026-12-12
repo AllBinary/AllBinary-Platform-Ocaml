@@ -81,9 +81,9 @@ class allBinaryVisualDebugVibration () =
         vIBRATING <- "Vibrating";
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         anchor <- (Anchor.get_tOP_LEFT ());
-        width <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.AllBinaryVisualDebugVibration"
   end
 let () = java_register_constructor "AllBinaryVisualDebugVibration" (fun arguments -> Obj.repr (new allBinaryVisualDebugVibration (Obj.obj arguments)))
 

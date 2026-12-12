@@ -53,9 +53,9 @@ class userEmailConfigurationMapping ((userEmailConfigurationInterface_arg : User
     initializer
       begin
         ();
-        ();
         userEmailConfigurationInterface <- userEmailConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationMapping"
   end
 let () = java_register_constructor "UserEmailConfigurationMapping" (fun arguments -> Obj.repr (new userEmailConfigurationMapping (Obj.obj arguments)))
 

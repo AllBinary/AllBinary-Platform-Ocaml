@@ -11,6 +11,7 @@ class bundleException () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.osgi.framework.BundleException"
   end
 let () = java_register_constructor "BundleException" (fun arguments -> Obj.repr (new bundleException (Obj.obj arguments)))
 

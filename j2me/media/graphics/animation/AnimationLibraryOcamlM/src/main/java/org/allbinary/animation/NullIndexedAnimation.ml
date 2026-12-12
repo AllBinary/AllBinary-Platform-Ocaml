@@ -19,6 +19,7 @@ class nullIndexedAnimation ((animationBehavior : AnimationBehavior.animationBeha
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullIndexedAnimation"
   end
 let () = java_register_constructor "NullIndexedAnimation" (fun arguments -> Obj.repr (new nullIndexedAnimation (Obj.obj arguments)))
 

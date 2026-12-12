@@ -142,6 +142,7 @@ class allBinaryLayerManager () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.AllBinaryLayerManager"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryLayerManager" (fun arguments -> Obj.repr (new allBinaryLayerManager (Obj.obj arguments)))
 

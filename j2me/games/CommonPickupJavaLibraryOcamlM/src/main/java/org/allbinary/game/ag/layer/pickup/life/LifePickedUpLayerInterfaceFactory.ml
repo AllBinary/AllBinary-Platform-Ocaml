@@ -65,6 +65,7 @@ class lifePickedUpLayerInterfaceFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory"
   end
 let () = java_register_constructor "LifePickedUpLayerInterfaceFactory" (fun arguments -> Obj.repr (new lifePickedUpLayerInterfaceFactory (Obj.obj arguments)))
 

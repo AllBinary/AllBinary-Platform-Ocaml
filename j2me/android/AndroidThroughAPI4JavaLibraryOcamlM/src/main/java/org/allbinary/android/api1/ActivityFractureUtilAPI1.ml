@@ -47,6 +47,7 @@ class activityFractureUtilAPI1 () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.api1.ActivityFractureUtilAPI1"
   end
 let () = java_register_constructor "ActivityFractureUtilAPI1" (fun arguments -> Obj.repr (new activityFractureUtilAPI1 (Obj.obj arguments)))
 

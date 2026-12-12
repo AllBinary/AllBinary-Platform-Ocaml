@@ -47,6 +47,7 @@ class imageToRotationImageArrayUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageToRotationImageArrayUtil"
   end
 let () = java_register_constructor "ImageToRotationImageArrayUtil" (fun arguments -> Obj.repr (new imageToRotationImageArrayUtil (Obj.obj arguments)))
 

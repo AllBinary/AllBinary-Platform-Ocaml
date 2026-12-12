@@ -44,6 +44,7 @@ class autoCompoundRotationAnimationInterfaceFactory ((basicAnimationInterfaceFac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.AutoCompoundRotationAnimationInterfaceFactory"
   end
 let () = java_register_constructor "AutoCompoundRotationAnimationInterfaceFactory" (fun arguments -> Obj.repr (new autoCompoundRotationAnimationInterfaceFactory (Obj.obj arguments)))
 

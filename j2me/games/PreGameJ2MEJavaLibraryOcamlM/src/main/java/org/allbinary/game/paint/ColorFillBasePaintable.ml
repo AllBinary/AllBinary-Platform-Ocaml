@@ -69,10 +69,10 @@ class colorFillBasePaintable ((basicColor_arg : BasicColor.basicColor)) =
     initializer
       begin
         basicColor <- ((BasicColorFactory.getInstance ())#wHITE :> BasicColor.basicColor);
-        colorP <- 0;
         ();
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.ColorFillBasePaintable"
   end
 let () = java_register_constructor "ColorFillBasePaintable" (fun arguments -> Obj.repr (new colorFillBasePaintable (Obj.obj arguments)))
 

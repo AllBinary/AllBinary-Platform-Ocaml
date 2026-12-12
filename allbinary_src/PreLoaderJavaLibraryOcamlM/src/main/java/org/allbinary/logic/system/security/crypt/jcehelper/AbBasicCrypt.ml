@@ -106,10 +106,6 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
 
     initializer
       begin
-        cipher <- ((Obj.magic 0) :> java_cipher);
-        secretKey <- ((Obj.magic 0) :> java_secret_key);
-        algorithm <- "";
-        key <- (Obj.magic 0);
         ();
         (try
             algorithm <- algorithm_arg;
@@ -120,6 +116,7 @@ class abBasicCrypt ((algorithm_arg : string), (key_arg : string)) =
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt"
   end
 let () = java_register_constructor "AbBasicCrypt" (fun arguments -> Obj.repr (new abBasicCrypt (Obj.obj arguments)))
 

@@ -101,7 +101,7 @@ class orderHistoryEntity () =
             ignore ((!vector)#add (userName));
             ignore ((!vector)#add (((Obj.magic order)#getStoreName ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((!vector)#add (!zERO));
             ignore ((!vector)#add (!time));
             ignore ((!vector)#add (!zERO));
@@ -114,7 +114,7 @@ class orderHistoryEntity () =
                 ignore ((!vector)#add (((!paymentInterface)#getExpiration ())));
                 let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
                 ignore ((!vector)#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (((!paymentInterface)#getNumber ())))));
-                ignore ((!vector)#add ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))))
+                ignore ((!vector)#add ((string_of_int !random)))
             end else begin
                 ignore ((!vector)#add (!empty));
                 ignore ((!vector)#add (!empty));
@@ -209,7 +209,7 @@ class orderHistoryEntity () =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             let updateHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!updateHashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
             if ((String.compare status ((OrderHistoryData.get_cANCELLED ()))) == 0) then begin
@@ -230,7 +230,7 @@ class orderHistoryEntity () =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             let updateHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!updateHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
             ignore ((!updateHashMap)#put ((OrderHistoryData.get_tRANSDATE ()), !time));
@@ -454,6 +454,7 @@ class orderHistoryEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryEntity" (fun arguments -> Obj.repr (new orderHistoryEntity (Obj.obj arguments)))
 

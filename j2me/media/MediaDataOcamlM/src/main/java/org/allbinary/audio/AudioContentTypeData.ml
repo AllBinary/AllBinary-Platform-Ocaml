@@ -33,9 +33,9 @@ class audioContentTypeData ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.audio.AudioContentTypeData"
   end
 let () = java_register_constructor "AudioContentTypeData" (fun arguments -> Obj.repr (new audioContentTypeData (Obj.obj arguments)))
 

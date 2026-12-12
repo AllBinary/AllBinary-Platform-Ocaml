@@ -53,6 +53,7 @@ class healLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.health.HealLayer"
   end
 let () = java_register_constructor "HealLayer" (fun arguments -> Obj.repr (new healLayer (Obj.obj arguments)))
 

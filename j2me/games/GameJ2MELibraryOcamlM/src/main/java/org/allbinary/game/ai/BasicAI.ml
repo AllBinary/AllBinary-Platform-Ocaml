@@ -125,13 +125,12 @@ class basicAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer), (gameI
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         gameKeyEventFactory <- ((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory);
-        ();
-        ();
         lastKey <- (- 1);
         ();
         ownerLayerInterface <- ownerLayerInterface_arg;
         gameInput <- gameInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ai.BasicAI"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicAI" (fun arguments -> Obj.repr (new basicAI (Obj.obj arguments)))
 

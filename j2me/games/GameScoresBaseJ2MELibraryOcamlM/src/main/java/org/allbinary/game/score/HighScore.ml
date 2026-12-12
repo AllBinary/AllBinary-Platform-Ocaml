@@ -98,17 +98,13 @@ class highScore ((id_arg : int), (name_arg : string), (gameInfo_arg : GameInfo.g
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         id <- id_arg;
         name <- name_arg;
         gameInfo <- gameInfo_arg;
         score <- score_arg;
         scoreString <- (string_of_int (score))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScore"
   end
 let () = java_register_constructor "HighScore" (fun arguments -> Obj.repr (new highScore (Obj.obj arguments)))
 

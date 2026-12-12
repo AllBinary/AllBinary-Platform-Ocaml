@@ -33,6 +33,7 @@ class highScoresCanvasNoInputProcessorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresCanvasNoInputProcessorFactory"
   end
 let () = java_register_constructor "HighScoresCanvasNoInputProcessorFactory" (fun arguments -> Obj.repr (new highScoresCanvasNoInputProcessorFactory (Obj.obj arguments)))
 

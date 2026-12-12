@@ -81,6 +81,7 @@ class payment () =
     method magneticInkCheckReader = magneticInkCheckReader
     method set_magneticInkCheckReader value' = magneticInkCheckReader <- value'
     val mutable isDefault : bool = false
+    method jfield_isDefault = isDefault
     method set_isDefault value' = isDefault <- value'
     
     
@@ -370,28 +371,13 @@ class payment () =
     initializer
       begin
         let jskip = !jskip_payment in jskip_payment := false;
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         isDefault <- false;
         ();
         if not jskip then begin ();
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.Payment"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_payment_1_HashMap (jself : Obj.t) ((payment : java_hash_map)) : unit =
@@ -400,7 +386,7 @@ let jinit_payment_1_HashMap (jself : Obj.t) ((payment : java_hash_map)) : unit =
         self#set_type_ ((Obj.magic (payment#get ((PaymentData.get_tYPE ())))));
         self#set_expiration ((Obj.magic (payment#get ((PaymentData.get_eXPIRATION ())))));
         self#set_encryption ((Obj.magic (payment#get ((EntryData.getInstance ())#eNCRYPTION))));
-        self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (self#encryption))))))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
+        self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr (self#encryption))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
         self#set_id ((Obj.magic (payment#get ((PaymentData.get_iD ())))));
         let def : string ref = ref ((Obj.magic (payment#get ((EntryData.getInstance ())#dEFAULT)))) in ();
         if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin
@@ -443,7 +429,7 @@ let new_payment_1_HashMap ((payment : java_hash_map)) =
         self#set_type_ ((Obj.magic (payment#get ((PaymentData.get_tYPE ())))));
         self#set_expiration ((Obj.magic (payment#get ((PaymentData.get_eXPIRATION ())))));
         self#set_encryption ((Obj.magic (payment#get ((EntryData.getInstance ())#eNCRYPTION))));
-        self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (self#encryption))))))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
+        self#set_number ((Obj.magic ((Obj.obj (java_new "SuperCrypt" (Obj.repr (self#encryption))))#decrypt ((Obj.magic (payment#get ((PaymentData.get_nUMBER ()))))))));
         self#set_id ((Obj.magic (payment#get ((PaymentData.get_iD ())))));
         let def : string ref = ref ((Obj.magic (payment#get ((EntryData.getInstance ())#dEFAULT)))) in ();
         if (((Obj.repr (!def)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare (!def) ((EntryData.getInstance ())#dEFAULT)) == 0)) then begin

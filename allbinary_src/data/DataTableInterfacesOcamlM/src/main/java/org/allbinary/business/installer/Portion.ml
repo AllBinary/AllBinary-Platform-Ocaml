@@ -44,11 +44,10 @@ class portion ((hashMap : java_hash_map)) =
     initializer
       begin
         ();
-        ();
-        ();
         current <- (Obj.magic (hashMap#get ("current")));
         total <- (Obj.magic (hashMap#get ("total")))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.Portion"
   end
 let () = java_register_constructor "Portion" (fun arguments -> Obj.repr (new portion (Obj.obj arguments)))
 

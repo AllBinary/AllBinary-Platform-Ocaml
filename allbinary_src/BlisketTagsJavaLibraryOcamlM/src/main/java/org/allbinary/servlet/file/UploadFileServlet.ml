@@ -172,10 +172,9 @@ class uploadFileServlet () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        requestHashMap <- ((Obj.magic 0) :> java_hash_map);
-        fileName <- "";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.file.UploadFileServlet"
   end [@@warning "-20"]
 let () = java_register_constructor "UploadFileServlet" (fun arguments -> Obj.repr (new uploadFileServlet (Obj.obj arguments)))
 

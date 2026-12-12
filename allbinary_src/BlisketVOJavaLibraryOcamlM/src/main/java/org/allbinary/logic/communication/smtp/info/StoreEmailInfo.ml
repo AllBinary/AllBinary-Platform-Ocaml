@@ -48,7 +48,6 @@ class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
@@ -57,6 +56,7 @@ class storeEmailInfo ((storeFrontInterface_arg : StoreFrontInterface.storeFrontI
         storeFrontInterface <- storeFrontInterface_arg;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.info.StoreEmailInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreEmailInfo" (fun arguments -> Obj.repr (new storeEmailInfo (Obj.obj arguments)))
 

@@ -138,16 +138,15 @@ class stringMaker () =
 
     method toString () : string =
         begin
-        (Obj.obj (java_new "String" (Obj.repr (charArray, 0, currentLength))))
+        (String.init (currentLength) (fun index -> (charArray).((0) + index)))
         end
 
     initializer
       begin
         ();
-        currentLength <- 0;
-        ();
         charArray <- (Array.make (20) '\000')
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.StringMaker"
   end
 let () = java_register_constructor "StringMaker" (fun arguments -> Obj.repr (new stringMaker (Obj.obj arguments)))
 

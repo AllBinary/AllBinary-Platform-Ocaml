@@ -38,6 +38,7 @@ class inputAutomationRobotUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil"
   end
 let () = java_register_constructor "InputAutomationRobotUtil" (fun arguments -> Obj.repr (new inputAutomationRobotUtil (Obj.obj arguments)))
 

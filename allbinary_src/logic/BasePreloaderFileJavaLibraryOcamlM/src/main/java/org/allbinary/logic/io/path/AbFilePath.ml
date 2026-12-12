@@ -34,6 +34,7 @@ class abFilePath ((aPath : string)) =
         ignore (self#setName (((Obj.magic (!pathData))#getNameFromPath (aPath))));
         ignore (self#setPath (((Obj.magic (!abPathUtil))#adjust ((self#getPathFromPath ((java_string_of (Obj.repr ((Obj.magic (!abPathUtil))#removeNameFromPath (aPath))))))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.path.AbFilePath"
   end
 let () = java_register_constructor "AbFilePath" (fun arguments -> Obj.repr (new abFilePath (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class noMagneticFieldSensor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.magnetic.field.NoMagneticFieldSensor"
   end
 let () = java_register_constructor "NoMagneticFieldSensor" (fun arguments -> Obj.repr (new noMagneticFieldSensor (Obj.obj arguments)))
 

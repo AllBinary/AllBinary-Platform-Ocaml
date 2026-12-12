@@ -26,6 +26,7 @@ class musicService () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicService"
   end
 let () = java_register_constructor "MusicService" (fun arguments -> Obj.repr (new musicService (Obj.obj arguments)))
 

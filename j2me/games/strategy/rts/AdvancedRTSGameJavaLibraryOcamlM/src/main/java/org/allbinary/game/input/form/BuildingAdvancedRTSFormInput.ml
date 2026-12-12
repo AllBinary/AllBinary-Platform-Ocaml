@@ -107,13 +107,13 @@ class buildingAdvancedRTSFormInput ((groupInterface : Group.group array), (isUni
 
     initializer
       begin
-        ();
         bUILD_BUILDING_RTS_LAYER_EVENT <- ((new RTSLayerEvent.rTSLayerEvent (((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) : NullPathFindingLayer.nullPathFindingLayer :> PathFindingLayerInterface.pathFindingLayerInterface))) :> RTSLayerEvent.rTSLayerEvent);
         ();
         (* super(...) is the inherit clause *) ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
         atLeastOneHouseGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), "Build At Least One House First", ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.BuildingAdvancedRTSFormInput"
   end
 let () = java_register_constructor "BuildingAdvancedRTSFormInput" (fun arguments -> Obj.repr (new buildingAdvancedRTSFormInput (Obj.obj arguments)))
 

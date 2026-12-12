@@ -29,6 +29,7 @@ class paymentTransactionResultTag () =
         ignore (self#setTagHelperFactory ((new PaymentTransactionResultHelperFactory.paymentTransactionResultHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new PaymentTransactionResultHelperFactory.paymentTransactionResultHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.PaymentTransactionResultTag"
   end
 let () = java_register_constructor "PaymentTransactionResultTag" (fun arguments -> Obj.repr (new paymentTransactionResultTag (Obj.obj arguments)))
 

@@ -44,6 +44,7 @@ class weaponLayerCircularPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.WeaponLayerCircularPool"
   end
 let () = java_register_constructor "WeaponLayerCircularPool" (fun arguments -> Obj.repr (new weaponLayerCircularPool (Obj.obj arguments)))
 

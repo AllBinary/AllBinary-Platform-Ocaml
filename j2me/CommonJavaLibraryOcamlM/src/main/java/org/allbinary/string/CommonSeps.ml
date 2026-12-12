@@ -138,6 +138,7 @@ class commonSeps () =
         iNDENT <- "    ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.string.CommonSeps"
   end
 let () = java_register_constructor "CommonSeps" (fun arguments -> Obj.repr (new commonSeps (Obj.obj arguments)))
 

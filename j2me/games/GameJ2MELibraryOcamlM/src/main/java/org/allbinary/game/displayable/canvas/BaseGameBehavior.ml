@@ -123,6 +123,7 @@ class baseGameBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BaseGameBehavior"
   end
 let () = java_register_constructor "BaseGameBehavior" (fun arguments -> Obj.repr (new baseGameBehavior (Obj.obj arguments)))
 

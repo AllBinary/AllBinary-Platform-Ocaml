@@ -77,6 +77,7 @@ class workFlowsTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.WorkFlowsTag"
   end
 let () = java_register_constructor "WorkFlowsTag" (fun arguments -> Obj.repr (new workFlowsTag (Obj.obj arguments)))
 

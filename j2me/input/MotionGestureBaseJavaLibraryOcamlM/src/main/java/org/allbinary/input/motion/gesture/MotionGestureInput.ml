@@ -32,6 +32,7 @@ class motionGestureInput ((id_arg : int), (name_arg : string)) =
         let inputFactory : InputFactory.inputFactory ref = ref (((InputFactory.getInstance ()) :> InputFactory.inputFactory)) in ();
         ignore ((!inputFactory)#add ((self#getId ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.MotionGestureInput"
   end
 let () = java_register_constructor "MotionGestureInput" (fun arguments -> Obj.repr (new motionGestureInput (Obj.obj arguments)))
 

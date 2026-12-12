@@ -142,6 +142,7 @@ class sqlTypeStrings () =
         bLOB_NOT_NULL <- " BLOB NOT NULL, ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.SqlTypeStrings"
   end
 let () = java_register_constructor "SqlTypeStrings" (fun arguments -> Obj.repr (new sqlTypeStrings (Obj.obj arguments)))
 

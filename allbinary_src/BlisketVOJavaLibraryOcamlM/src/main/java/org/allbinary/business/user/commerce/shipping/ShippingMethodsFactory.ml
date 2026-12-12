@@ -76,9 +76,6 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
 
     initializer
       begin
-        defaultShippingMethodInterface <- ((Obj.magic 0) :> ShippingInterface.shippingInterface);
-        ();
-        ();
         ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let sep : string ref = ref ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) in ();
@@ -112,6 +109,7 @@ class shippingMethodsFactory ((abeClientInformation : AbeClientInformationInterf
             ignore (shippingVector#add ((new NoShippingModuleView.noShippingModuleView ())))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingMethodsFactory" (fun arguments -> Obj.repr (new shippingMethodsFactory (Obj.obj arguments)))
 

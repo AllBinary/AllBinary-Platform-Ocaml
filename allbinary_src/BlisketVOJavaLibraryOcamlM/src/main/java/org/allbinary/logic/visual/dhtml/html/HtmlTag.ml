@@ -36,9 +36,9 @@ class htmlTag () =
     initializer
       begin
         ();
-        ();
         otherAttributes <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.HtmlTag"
   end
 let () = java_register_constructor "HtmlTag" (fun arguments -> Obj.repr (new htmlTag (Obj.obj arguments)))
 

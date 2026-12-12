@@ -48,6 +48,7 @@ class damageableBaseBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.DamageableBaseBehavior"
   end
 let () = java_register_constructor "DamageableBaseBehavior" (fun arguments -> Obj.repr (new damageableBaseBehavior (Obj.obj arguments)))
 

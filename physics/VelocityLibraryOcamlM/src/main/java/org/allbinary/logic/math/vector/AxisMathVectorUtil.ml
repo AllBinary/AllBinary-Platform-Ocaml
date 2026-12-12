@@ -53,6 +53,7 @@ class axisMathVectorUtil () =
         noDecimalTrigTable <- ((NoDecimalTrigTable.getInstance ()) :> NoDecimalTrigTable.noDecimalTrigTable);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.vector.AxisMathVectorUtil"
   end
 let () = java_register_constructor "AxisMathVectorUtil" (fun arguments -> Obj.repr (new axisMathVectorUtil (Obj.obj arguments)))
 

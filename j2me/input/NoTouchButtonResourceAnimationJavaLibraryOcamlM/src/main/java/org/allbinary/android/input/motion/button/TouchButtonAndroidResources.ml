@@ -32,6 +32,7 @@ class touchButtonAndroidResources () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.button.TouchButtonAndroidResources"
   end
 let () = java_register_constructor "TouchButtonAndroidResources" (fun arguments -> Obj.repr (new touchButtonAndroidResources (Obj.obj arguments)))
 

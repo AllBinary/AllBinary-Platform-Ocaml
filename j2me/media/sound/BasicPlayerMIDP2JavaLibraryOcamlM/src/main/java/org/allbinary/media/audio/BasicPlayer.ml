@@ -181,13 +181,11 @@ class basicPlayer () =
     initializer
       begin
         listenersList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        timeBase <- (Obj.repr (Obj.magic 0));
-        stateP <- 0;
-        loopCountP <- 0;
         ();
         (self#setLoopCount (0));
         (self#setState ((Obj.magic (java_call_static "Player.get_uNREALIZED" (Obj.repr ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.BasicPlayer"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicPlayer" (fun arguments -> Obj.repr (new basicPlayer (Obj.obj arguments)))
 

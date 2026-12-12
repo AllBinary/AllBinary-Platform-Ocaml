@@ -42,6 +42,7 @@ class aboutCommandProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.AboutCommandProcessor"
   end
 let () = java_register_constructor "AboutCommandProcessor" (fun arguments -> Obj.repr (new aboutCommandProcessor (Obj.obj arguments)))
 

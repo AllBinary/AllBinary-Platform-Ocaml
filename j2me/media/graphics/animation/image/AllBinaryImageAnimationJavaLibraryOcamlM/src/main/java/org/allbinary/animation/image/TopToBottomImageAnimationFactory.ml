@@ -38,6 +38,7 @@ class topToBottomImageAnimationFactory (image_arg, (sequenceArray_arg : int arra
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.TopToBottomImageAnimationFactory"
   end
 let () = java_register_constructor "TopToBottomImageAnimationFactory" (fun arguments -> Obj.repr (new topToBottomImageAnimationFactory (Obj.obj arguments)))
 

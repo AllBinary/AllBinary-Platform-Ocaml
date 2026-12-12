@@ -48,6 +48,7 @@ class shaderUpdater () =
         rendererStrings <- ((RendererStrings.getInstance ()) :> RendererStrings.rendererStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderUpdater"
   end
 let () = java_register_constructor "ShaderUpdater" (fun arguments -> Obj.repr (new shaderUpdater (Obj.obj arguments)))
 

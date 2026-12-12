@@ -38,9 +38,9 @@ class preciseConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal
         begin
         let mathUtil : MathUtil.mathUtil ref = ref (((MathUtil.getInstance ()) :> MathUtil.mathUtil)) in ();
         let velocityProperties : BasicVelocityProperties.basicVelocityProperties ref = ref (((self#getVelocityProperties ()) :> BasicVelocityProperties.basicVelocityProperties)) in ();
-        accumulatedX <- ((accumulatedX + (((!velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ())));
-        accumulatedY <- ((accumulatedY + (((!velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ())));
-        accumulatedZ <- ((accumulatedZ + (((!velocityProperties)#getVelocityZBasicDecimalP ())#getUnscaled ())));
+        accumulatedX <- (java_int32 (((accumulatedX + (((!velocityProperties)#getVelocityXBasicDecimalP ())#getUnscaled ())))));
+        accumulatedY <- (java_int32 (((accumulatedY + (((!velocityProperties)#getVelocityYBasicDecimalP ())#getUnscaled ())))));
+        accumulatedZ <- (java_int32 (((accumulatedZ + (((!velocityProperties)#getVelocityZBasicDecimalP ())#getUnscaled ())))));
         ignore ((Obj.magic layer)#moveDXYZ ((accumulatedX / factorValue), (accumulatedY / factorValue), (accumulatedZ / factorValue)));
         if (((!mathUtil)#abs (accumulatedX)) > factorValue) then begin
             accumulatedX <- 0
@@ -55,13 +55,11 @@ class preciseConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal
 
     initializer
       begin
-        accumulatedX <- 0;
-        accumulatedY <- 0;
-        accumulatedZ <- 0;
         factorValue <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_VALUE;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.PreciseConstantVelocityMovement"
   end
 let () = java_register_constructor "PreciseConstantVelocityMovement" (fun arguments -> Obj.repr (new preciseConstantVelocityMovement (Obj.obj arguments)))
 

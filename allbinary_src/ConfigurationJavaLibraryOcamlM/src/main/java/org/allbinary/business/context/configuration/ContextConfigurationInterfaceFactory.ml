@@ -65,6 +65,7 @@ class contextConfigurationInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory"
   end
 let () = java_register_constructor "ContextConfigurationInterfaceFactory" (fun arguments -> Obj.repr (new contextConfigurationInterfaceFactory (Obj.obj arguments)))
 

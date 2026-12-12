@@ -69,11 +69,6 @@ class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : B
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         baseTextX <- baseTextX_arg;
         baseY <- baseY_arg;
@@ -81,6 +76,7 @@ class buildingNumberHud ((label : string), (maximum : int), (basicHudFactory : B
         prefixLength <- prefixLength_arg;
         positionBeforeMeasurement <- positionBeforeMeasurement_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.BuildingInfoHudPaintable$BuildingNumberHud"
   end
 let () = java_register_constructor "BuildingNumberHud" (fun arguments -> Obj.repr (new buildingNumberHud (Obj.obj arguments)))
 

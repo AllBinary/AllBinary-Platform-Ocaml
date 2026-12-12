@@ -76,13 +76,13 @@ class categoryPrivateTree ((categoryFactoryInterface_arg : CategoryFactoryInterf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)"))
         end;
         categoryFactoryInterface <- categoryFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.category.CategoryPrivateTree"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryPrivateTree" (fun arguments -> Obj.repr (new categoryPrivateTree (Obj.obj arguments)))
 

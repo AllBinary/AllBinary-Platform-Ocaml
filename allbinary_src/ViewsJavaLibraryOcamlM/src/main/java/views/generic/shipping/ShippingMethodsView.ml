@@ -125,12 +125,11 @@ class shippingMethodsView ((transformInfoInterface_arg : TransformInfoInterface.
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         storeFrontInterface <- (StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ())));
         shippingMethods <- (new ShippingMethods.shippingMethods ((self#abeClientInformation), storeFrontInterface))
       end
+    method jvmBinaryClassName () = "views.generic.shipping.ShippingMethodsView"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingMethodsView" (fun arguments -> Obj.repr (new shippingMethodsView (Obj.obj arguments)))
 

@@ -53,6 +53,7 @@ class validatedViewHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "taghelpers.ValidatedViewHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ValidatedViewHelperFactory" (fun arguments -> Obj.repr (new validatedViewHelperFactory (Obj.obj arguments)))
 

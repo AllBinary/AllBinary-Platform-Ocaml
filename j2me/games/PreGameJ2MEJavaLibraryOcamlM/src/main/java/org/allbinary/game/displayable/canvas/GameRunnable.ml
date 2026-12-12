@@ -51,6 +51,7 @@ class gameRunnable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameRunnable"
   end
 let () = java_register_constructor "GameRunnable" (fun arguments -> Obj.repr (new gameRunnable (Obj.obj arguments)))
 

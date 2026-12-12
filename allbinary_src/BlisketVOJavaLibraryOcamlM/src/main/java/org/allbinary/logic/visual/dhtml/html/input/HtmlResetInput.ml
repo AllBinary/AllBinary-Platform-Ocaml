@@ -26,6 +26,7 @@ class htmlResetInput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlResetInput"
   end
 let () = java_register_constructor "HtmlResetInput" (fun arguments -> Obj.repr (new htmlResetInput (Obj.obj arguments)))
 

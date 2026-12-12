@@ -61,6 +61,7 @@ class waypointPathRunnable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.WaypointPathRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "WaypointPathRunnable" (fun arguments -> Obj.repr (new waypointPathRunnable (Obj.obj arguments)))
 

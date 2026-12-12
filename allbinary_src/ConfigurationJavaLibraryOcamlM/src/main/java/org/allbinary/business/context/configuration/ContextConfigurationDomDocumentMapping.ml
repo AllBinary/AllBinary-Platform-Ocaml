@@ -48,9 +48,9 @@ class contextConfigurationDomDocumentMapping ((contextConfigurationInterface_arg
     initializer
       begin
         ();
-        ();
         contextConfigurationInterface <- contextConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping"
   end
 let () = java_register_constructor "ContextConfigurationDomDocumentMapping" (fun arguments -> Obj.repr (new contextConfigurationDomDocumentMapping (Obj.obj arguments)))
 

@@ -75,6 +75,7 @@ class smallBasicColorCacheFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.SmallBasicColorCacheFactory"
   end
 let () = java_register_constructor "SmallBasicColorCacheFactory" (fun arguments -> Obj.repr (new smallBasicColorCacheFactory (Obj.obj arguments)))
 

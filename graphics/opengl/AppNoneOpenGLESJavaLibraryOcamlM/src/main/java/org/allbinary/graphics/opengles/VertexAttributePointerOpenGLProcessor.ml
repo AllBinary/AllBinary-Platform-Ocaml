@@ -41,6 +41,7 @@ class vertexAttributePointerOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.VertexAttributePointerOpenGLProcessor"
   end
 let () = java_register_constructor "VertexAttributePointerOpenGLProcessor" (fun arguments -> Obj.repr (new vertexAttributePointerOpenGLProcessor (Obj.obj arguments)))
 

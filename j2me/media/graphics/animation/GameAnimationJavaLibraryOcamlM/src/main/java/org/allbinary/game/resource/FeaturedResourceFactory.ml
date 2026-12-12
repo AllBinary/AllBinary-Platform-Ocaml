@@ -141,6 +141,7 @@ class featuredResourceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.FeaturedResourceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "FeaturedResourceFactory" (fun arguments -> Obj.repr (new featuredResourceFactory (Obj.obj arguments)))
 

@@ -77,11 +77,9 @@ class simpleWeaponProperties () =
 
     initializer
       begin
-        damage <- 0;
-        dissipation <- 0;
-        range <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.weapon.SimpleWeaponProperties"
   end
 let () = java_register_constructor "SimpleWeaponProperties" (fun arguments -> Obj.repr (new simpleWeaponProperties (Obj.obj arguments)))
 

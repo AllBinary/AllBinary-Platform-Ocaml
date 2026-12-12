@@ -91,6 +91,7 @@ class completeMotionGestureInputToGameMotionGestureInput () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput"
   end [@@warning "-20"]
 let () = java_register_constructor "CompleteMotionGestureInputToGameMotionGestureInput" (fun arguments -> Obj.repr (new completeMotionGestureInputToGameMotionGestureInput (Obj.obj arguments)))
 

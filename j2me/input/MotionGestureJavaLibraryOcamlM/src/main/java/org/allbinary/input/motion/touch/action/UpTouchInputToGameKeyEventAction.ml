@@ -37,6 +37,7 @@ class upTouchInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction"
   end
 let () = java_register_constructor "UpTouchInputToGameKeyEventAction" (fun arguments -> Obj.repr (new upTouchInputToGameKeyEventAction (Obj.obj arguments)))
 

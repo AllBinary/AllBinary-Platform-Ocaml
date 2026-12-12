@@ -117,10 +117,10 @@ class updateValidationUserView ((transformInfoInterface_arg : TransformInfoInter
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         user <- (NewUserFactory.getInstance_j1 (transformInfoInterface_arg))
       end
+    method jvmBinaryClassName () = "views.admin.user.UpdateValidationUserView"
   end [@@warning "-20"]
 let () = java_register_constructor "UpdateValidationUserView" (fun arguments -> Obj.repr (new updateValidationUserView (Obj.obj arguments)))
 

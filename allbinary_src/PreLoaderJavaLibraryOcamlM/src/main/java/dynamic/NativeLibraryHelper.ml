@@ -34,9 +34,9 @@ class nativeLibraryHelper ((library_arg : string)) =
     initializer
       begin
         ();
-        ();
         library <- library_arg
       end
+    method jvmBinaryClassName () = "dynamic.NativeLibraryHelper"
   end
 let () = java_register_constructor "NativeLibraryHelper" (fun arguments -> Obj.repr (new nativeLibraryHelper (Obj.obj arguments)))
 

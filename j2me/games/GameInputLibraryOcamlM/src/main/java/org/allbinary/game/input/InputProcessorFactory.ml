@@ -40,6 +40,7 @@ class inputProcessorFactory () =
         inputProcessor <- ((new InputProcessor.inputProcessor ()) :> InputProcessor.inputProcessor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.InputProcessorFactory"
   end
 let () = java_register_constructor "InputProcessorFactory" (fun arguments -> Obj.repr (new inputProcessorFactory (Obj.obj arguments)))
 

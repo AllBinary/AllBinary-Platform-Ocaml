@@ -80,11 +80,11 @@ class compositeGroup ((groupInterface_arg : Group.group)) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         groupInterface <- groupInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.identification.CompositeGroup"
   end [@@warning "-20"]
 let () = java_register_constructor "CompositeGroup" (fun arguments -> Obj.repr (new compositeGroup (Obj.obj arguments)))
 

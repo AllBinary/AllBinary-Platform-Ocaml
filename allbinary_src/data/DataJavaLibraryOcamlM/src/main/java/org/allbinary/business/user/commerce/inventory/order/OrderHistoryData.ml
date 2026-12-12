@@ -149,6 +149,7 @@ class orderHistoryData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.OrderHistoryData"
   end
 let () = java_register_constructor "OrderHistoryData" (fun arguments -> Obj.repr (new orderHistoryData (Obj.obj arguments)))
 

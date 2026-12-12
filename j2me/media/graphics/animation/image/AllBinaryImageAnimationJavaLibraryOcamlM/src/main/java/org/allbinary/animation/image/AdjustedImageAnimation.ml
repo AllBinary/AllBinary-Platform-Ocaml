@@ -72,12 +72,11 @@ class adjustedImageAnimation (image_arg, (dx_arg : int), (dy_arg : int), (animat
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#init (dx_arg, dy_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AdjustedImageAnimation"
   end
 let () = java_register_constructor "AdjustedImageAnimation" (fun arguments -> Obj.repr (new adjustedImageAnimation (Obj.obj arguments)))
 

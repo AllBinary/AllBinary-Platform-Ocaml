@@ -52,6 +52,7 @@ class initHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.InitHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InitHelperFactory" (fun arguments -> Obj.repr (new initHelperFactory (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class storeThemeCategoryPathView ((categoryInterface_arg : StoreThemeCategoryInt
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.StoreThemeCategoryPathView"
   end
 let () = java_register_constructor "StoreThemeCategoryPathView" (fun arguments -> Obj.repr (new storeThemeCategoryPathView (Obj.obj arguments)))
 

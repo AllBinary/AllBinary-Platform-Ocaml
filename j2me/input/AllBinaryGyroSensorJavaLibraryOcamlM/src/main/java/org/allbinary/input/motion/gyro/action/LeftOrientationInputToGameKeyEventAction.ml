@@ -37,6 +37,7 @@ class leftOrientationInputToGameKeyEventAction () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gyro.action.LeftOrientationInputToGameKeyEventAction"
   end
 let () = java_register_constructor "LeftOrientationInputToGameKeyEventAction" (fun arguments -> Obj.repr (new leftOrientationInputToGameKeyEventAction (Obj.obj arguments)))
 

@@ -57,11 +57,11 @@ class demoGameRunnable (demoCanvas_arg) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         ();
         demoCanvas <- Obj.repr (demoCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoGameRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "DemoGameRunnable" (fun arguments -> Obj.repr (new demoGameRunnable (Obj.obj arguments)))
 

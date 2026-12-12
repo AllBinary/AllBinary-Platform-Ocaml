@@ -30,6 +30,7 @@ class remoteHighScoresSubmissionProcessorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorFactory"
   end
 let () = java_register_constructor "RemoteHighScoresSubmissionProcessorFactory" (fun arguments -> Obj.repr (new remoteHighScoresSubmissionProcessorFactory (Obj.obj arguments)))
 

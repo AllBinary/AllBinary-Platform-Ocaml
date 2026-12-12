@@ -43,6 +43,7 @@ class basicGroupItemsHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicGroupItemsHelperFactory"
   end
 let () = java_register_constructor "BasicGroupItemsHelperFactory" (fun arguments -> Obj.repr (new basicGroupItemsHelperFactory (Obj.obj arguments)))
 

@@ -73,6 +73,7 @@ class textItemUserIdentifierVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.TextItemUserIdentifierVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "TextItemUserIdentifierVisitor" (fun arguments -> Obj.repr (new textItemUserIdentifierVisitor (Obj.obj arguments)))
 

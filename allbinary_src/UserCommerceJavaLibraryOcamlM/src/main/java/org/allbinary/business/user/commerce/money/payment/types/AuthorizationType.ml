@@ -33,9 +33,9 @@ class authorizationType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.AuthorizationType"
   end
 let () = java_register_constructor "AuthorizationType" (fun arguments -> Obj.repr (new authorizationType (Obj.obj arguments)))
 

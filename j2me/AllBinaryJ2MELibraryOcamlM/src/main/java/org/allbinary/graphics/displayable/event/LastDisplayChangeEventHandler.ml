@@ -45,6 +45,7 @@ class lastDisplayChangeEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler"
   end
 let () = java_register_constructor "LastDisplayChangeEventHandler" (fun arguments -> Obj.repr (new lastDisplayChangeEventHandler (Obj.obj arguments)))
 

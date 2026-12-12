@@ -116,10 +116,7 @@ class pressStartMenuPaintable () =
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         startString <- (StringUtil.getInstance ())#eMPTY_STRING;
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (1100)) :> TimeDelayHelper.timeDelayHelper);
-        flash <- false;
         anchor <- (Anchor.get_tOP_LEFT ());
-        beginWidth <- 0;
-        line <- 0;
         ();
         if ((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isTouch ()) then begin
             startString <- pRESS_START
@@ -129,6 +126,7 @@ class pressStartMenuPaintable () =
             startString <- mENU_START
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.PressStartMenuPaintable"
   end
 let () = java_register_constructor "PressStartMenuPaintable" (fun arguments -> Obj.repr (new pressStartMenuPaintable (Obj.obj arguments)))
 

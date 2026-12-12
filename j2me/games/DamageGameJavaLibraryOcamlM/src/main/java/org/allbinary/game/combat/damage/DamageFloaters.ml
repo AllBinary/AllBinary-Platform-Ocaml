@@ -38,6 +38,7 @@ class damageFloaters () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.DamageFloaters"
   end
 let () = java_register_constructor "DamageFloaters" (fun arguments -> Obj.repr (new damageFloaters (Obj.obj arguments)))
 

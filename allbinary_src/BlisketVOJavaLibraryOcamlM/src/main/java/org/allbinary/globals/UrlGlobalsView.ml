@@ -43,6 +43,7 @@ class urlGlobalsView () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.UrlGlobalsView"
   end
 let () = java_register_constructor "UrlGlobalsView" (fun arguments -> Obj.repr (new urlGlobalsView (Obj.obj arguments)))
 

@@ -288,9 +288,6 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
     initializer
       begin
         viewPositionEvent <- ((new ViewPositionEvent.viewPositionEvent ((Obj.magic self))) :> ViewPositionEvent.viewPositionEvent);
-        halfWidth <- 0;
-        halfHeight <- 0;
-        ();
         viewPosition <- ((ViewPositionBase.get_nULL_VIEW_POSITION ()) :> ViewPositionBase.viewPositionBase);
         ();
         (* super(...) is the inherit clause *) ();
@@ -304,6 +301,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         viewPosition <- viewPosition_arg;
         ignore (viewPosition#setAllbinaryLayer ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.AllBinaryLayer"
   end
 let () = java_register_constructor "AllBinaryLayer" (fun arguments -> Obj.repr (new allBinaryLayer (Obj.obj arguments)))
 

@@ -46,9 +46,9 @@ class concurrentImageLoadingProcessor (imageCache_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         runnable <- ((new ImageCacheRunnable.imageCacheRunnable (Obj.repr self) (imageCache_arg)) :> ABRunnable.aBRunnable)
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ConcurrentImageLoadingProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ConcurrentImageLoadingProcessor" (fun arguments -> Obj.repr (new concurrentImageLoadingProcessor (Obj.obj arguments)))
 

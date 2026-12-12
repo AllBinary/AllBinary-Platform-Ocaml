@@ -24,6 +24,7 @@ class vectorExplosionType () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorExplosionType"
   end
 let () = java_register_constructor "VectorExplosionType" (fun arguments -> Obj.repr (new vectorExplosionType (Obj.obj arguments)))
 

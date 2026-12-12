@@ -38,6 +38,7 @@ class customMapGeneratorBaseFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory"
   end
 let () = java_register_constructor "CustomMapGeneratorBaseFactory" (fun arguments -> Obj.repr (new customMapGeneratorBaseFactory (Obj.obj arguments)))
 

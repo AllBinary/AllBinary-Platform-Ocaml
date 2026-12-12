@@ -50,6 +50,7 @@ class logData () =
         dESCRIPTION <- "LOG_DESCRIPTION";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogData"
   end
 let () = java_register_constructor "LogData" (fun arguments -> Obj.repr (new logData (Obj.obj arguments)))
 

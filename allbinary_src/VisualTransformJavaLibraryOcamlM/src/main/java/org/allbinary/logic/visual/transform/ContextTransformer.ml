@@ -34,6 +34,7 @@ class contextTransformer ((abeClientInformation_arg : AbeClientInformationInterf
         (* super(...) is the inherit clause *) ();
         ignore (self#setURIResolver ((Obj.magic (new ContextUriResolver.contextUriResolver ((Obj.magic (self#getURIResolver ())))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.ContextTransformer"
   end
 let () = java_register_constructor "ContextTransformer" (fun arguments -> Obj.repr (new contextTransformer (Obj.obj arguments)))
 

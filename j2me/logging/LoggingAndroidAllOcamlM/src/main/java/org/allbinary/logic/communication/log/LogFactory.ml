@@ -59,6 +59,7 @@ class logFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogFactory"
   end
 let () = java_register_constructor "LogFactory" (fun arguments -> Obj.repr (new logFactory (Obj.obj arguments)))
 

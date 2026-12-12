@@ -71,6 +71,7 @@ class androidOperatingSystemFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidOperatingSystemFactory" (fun arguments -> Obj.repr (new androidOperatingSystemFactory (Obj.obj arguments)))
 

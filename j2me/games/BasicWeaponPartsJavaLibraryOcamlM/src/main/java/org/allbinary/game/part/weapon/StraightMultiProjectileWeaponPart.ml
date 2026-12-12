@@ -73,14 +73,13 @@ class straightMultiProjectileWeaponPart ((animationInterface_arg : Animation.ani
 
     initializer
       begin
-        ();
-        ();
         noDecimalTrigTable <- ((NoDecimalTrigTable.getInstance ()) :> NoDecimalTrigTable.noDecimalTrigTable);
         ();
         (* super(...) is the inherit clause *) ();
         total <- total_arg;
         weaponLayerCircularStaticPool <- weaponLayerCircularStaticPool_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.weapon.StraightMultiProjectileWeaponPart"
   end
 let () = java_register_constructor "StraightMultiProjectileWeaponPart" (fun arguments -> Obj.repr (new straightMultiProjectileWeaponPart (Obj.obj arguments)))
 

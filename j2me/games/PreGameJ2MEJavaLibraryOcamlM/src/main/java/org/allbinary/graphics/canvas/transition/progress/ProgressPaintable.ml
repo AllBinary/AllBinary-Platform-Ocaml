@@ -38,9 +38,9 @@ class progressPaintable (progressCanvas_arg) =
     initializer
       begin
         ();
-        ();
         progressCanvas <- Obj.repr (progressCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.ProgressPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "ProgressPaintable" (fun arguments -> Obj.repr (new progressPaintable (Obj.obj arguments)))
 

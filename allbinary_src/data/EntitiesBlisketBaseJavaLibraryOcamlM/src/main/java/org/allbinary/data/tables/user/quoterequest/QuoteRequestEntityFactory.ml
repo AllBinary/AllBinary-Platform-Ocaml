@@ -54,6 +54,7 @@ class quoteRequestEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "QuoteRequestEntityFactory" (fun arguments -> Obj.repr (new quoteRequestEntityFactory (Obj.obj arguments)))
 

@@ -77,10 +77,10 @@ class basicEmail ((emailInfo : EmailInfo.emailInfo), (to_ : string)) =
     initializer
       begin
         ();
-        ();
         let basicEmailInfo : BasicEmailInfo.basicEmailInfo ref = ref ((((Obj.magic emailInfo)#getBasicEmailInfo ()) :> BasicEmailInfo.basicEmailInfo)) in ();
         email <- (new AbEmail.abEmail ((((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getSmtpServer ()), (((!basicEmailInfo)#getEmailServerConfigurationInterface ())#getAccountName ()), to_, ((!basicEmailInfo)#getSubject ()), ((!basicEmailInfo)#getTextBody ()), ((Obj.magic emailInfo)#getHtmlAttachment ()), ((Obj.magic emailInfo)#getContentBase ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.BasicEmail"
   end
 let () = java_register_constructor "BasicEmail" (fun arguments -> Obj.repr (new basicEmail (Obj.obj arguments)))
 

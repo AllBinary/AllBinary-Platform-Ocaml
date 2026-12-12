@@ -46,6 +46,7 @@ class colorChangeEvent ((anyType : Obj.t)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorChangeEvent"
   end
 let () = java_register_constructor "ColorChangeEvent" (fun arguments -> Obj.repr (new colorChangeEvent (Obj.obj arguments)))
 

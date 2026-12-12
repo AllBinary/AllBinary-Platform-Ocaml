@@ -123,12 +123,6 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
-        weblisketSession <- ((Obj.magic 0) :> WeblisketSession.weblisketSession);
-        ();
-        ();
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        id <- "";
-        searchRequest <- ((Obj.magic 0) :> SearchRequest.searchRequest);
         ();
         response <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getResponse ())));
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
@@ -142,6 +136,7 @@ class inventoryHelper ((propertiesHashMap : java_hash_map), pageContext) =
         end;
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "taghelpers.InventoryHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryHelper" (fun arguments -> Obj.repr (new inventoryHelper (Obj.obj arguments)))
 

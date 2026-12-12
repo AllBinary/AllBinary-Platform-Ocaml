@@ -33,7 +33,7 @@ class transformInfoHttpStoreFactory () =
     method getInstance : 'any3 'return. java_hash_map * java_hash_map * 'any3 -> 'return = fun ((databaseHashMap : java_hash_map), (propertiesHashMap : java_hash_map), pageContext) ->
         let pageContext = Obj.repr pageContext in
         begin
-        (Obj.magic ((Obj.obj (java_new "TransformInfoHttpStore" (Obj.repr (databaseHashMap, propertiesHashMap, (Obj.magic pageContext)))))))
+        (Obj.magic ((Obj.obj (java_new "TransformInfoHttpStore:3_HashMap_HashMap_PageContext" (Obj.repr (databaseHashMap, propertiesHashMap, (Obj.magic pageContext)))))))
         end [@@warning "-20"]
 
     initializer
@@ -41,6 +41,7 @@ class transformInfoHttpStoreFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory"
   end
 let () = java_register_constructor "TransformInfoHttpStoreFactory" (fun arguments -> Obj.repr (new transformInfoHttpStoreFactory (Obj.obj arguments)))
 

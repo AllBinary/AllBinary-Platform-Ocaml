@@ -60,11 +60,11 @@ class ftpConfigurationView () =
     initializer
       begin
         let jskip = !jskip_ftpConfigurationView in jskip_ftpConfigurationView := false;
-        ftpConfigurationInterface <- ((Obj.magic 0) :> FtpConfigurationInterface.ftpConfigurationInterface);
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_ftpConfigurationView_1_Node (jself : Obj.t) (node) : unit =

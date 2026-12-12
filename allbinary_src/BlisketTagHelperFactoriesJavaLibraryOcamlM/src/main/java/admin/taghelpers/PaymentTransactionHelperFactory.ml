@@ -52,6 +52,7 @@ class paymentTransactionHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.PaymentTransactionHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentTransactionHelperFactory" (fun arguments -> Obj.repr (new paymentTransactionHelperFactory (Obj.obj arguments)))
 

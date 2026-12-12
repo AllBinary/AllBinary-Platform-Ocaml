@@ -41,9 +41,9 @@ class monitor ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.Monitor"
   end
 let () = java_register_constructor "Monitor" (fun arguments -> Obj.repr (new monitor (Obj.obj arguments)))
 

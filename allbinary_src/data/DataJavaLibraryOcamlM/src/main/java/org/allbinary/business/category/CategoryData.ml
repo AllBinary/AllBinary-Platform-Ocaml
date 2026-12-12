@@ -73,6 +73,7 @@ class categoryData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.CategoryData"
   end
 let () = java_register_constructor "CategoryData" (fun arguments -> Obj.repr (new categoryData (Obj.obj arguments)))
 

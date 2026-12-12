@@ -27,9 +27,11 @@ open Allbinary_java [@@warning "-33"]
 let rOOT_NAME : string = "-PooledThread-"
 let get_rOOT_NAME () = rOOT_NAME
 let () = java_register_static "ThreadPool.get_rOOT_NAME" (fun _ -> Obj.repr (get_rOOT_NAME ()))
-let nORMAL_PRIORITY : int = 5
-let get_nORMAL_PRIORITY () = nORMAL_PRIORITY
+let nORMAL_PRIORITY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nORMAL_PRIORITY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nORMAL_PRIORITY_cell with Lazy.Undefined -> java_null)
+let set_nORMAL_PRIORITY value' = nORMAL_PRIORITY_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "ThreadPool.get_nORMAL_PRIORITY" (fun _ -> Obj.repr (get_nORMAL_PRIORITY ()))
+let () = java_register_static "ThreadPool.set_nORMAL_PRIORITY" (fun value' -> set_nORMAL_PRIORITY value'; Obj.repr ())
 class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg : int)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -240,19 +242,17 @@ class threadPool ((poolName_arg : string), (numThreads_arg : int), (priority_arg
         nULL_RUNNABLE <- ((NullRunnable.getInstance ()) :> NullRunnable.nullRunnable);
         threadPoolStrings <- ((ThreadPoolStrings.getInstance ()) :> ThreadPoolStrings.threadPoolStrings);
         threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
         isAlive <- false;
         taskQueue <- (((BasicArrayListUtil.getInstance ())#getImmutableInstance ()) :> BasicArrayList.basicArrayList);
-        threadID <- 0;
-        ();
-        runningTask <- false;
         ();
         poolName <- poolName_arg;
         priority <- priority_arg;
         numThreads <- numThreads_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadPool"
   end [@@warning "-20"]
 let () = java_register_constructor "ThreadPool" (fun arguments -> Obj.repr (new threadPool (Obj.obj arguments)))
+
+let () = nORMAL_PRIORITY_cell := lazy (Obj.repr (5))
 
 

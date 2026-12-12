@@ -65,6 +65,7 @@ class inputFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.InputFeatureFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputFeatureFactory" (fun arguments -> Obj.repr (new inputFeatureFactory (Obj.obj arguments)))
 

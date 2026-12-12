@@ -55,6 +55,7 @@ class secondaryThreadPool ((poolName : string), (numThreads_arg : int), (priorit
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.SecondaryThreadPool"
   end
 let () = java_register_constructor "SecondaryThreadPool" (fun arguments -> Obj.repr (new secondaryThreadPool (Obj.obj arguments)))
 

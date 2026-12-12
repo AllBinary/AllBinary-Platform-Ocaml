@@ -78,15 +78,12 @@ class inputProbability ((likelyhoodIntegerArray_arg : int array array), (repeatL
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         likelyhoodIntegerArray <- likelyhoodIntegerArray_arg;
         repeatLikelyhoodIntegerArray <- repeatLikelyhoodIntegerArray_arg;
         max <- max_arg;
         timeDelayHelper <- timeDelayHelper_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.InputProbability"
   end
 let () = java_register_constructor "InputProbability" (fun arguments -> Obj.repr (new inputProbability (Obj.obj arguments)))
 

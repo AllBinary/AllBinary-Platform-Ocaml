@@ -27,6 +27,7 @@ class testClientInformation () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.TestClientInformation"
   end
 let () = java_register_constructor "TestClientInformation" (fun arguments -> Obj.repr (new testClientInformation (Obj.obj arguments)))
 

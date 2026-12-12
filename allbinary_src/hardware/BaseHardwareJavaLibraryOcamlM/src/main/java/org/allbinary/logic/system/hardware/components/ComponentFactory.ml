@@ -83,6 +83,7 @@ class componentFactory () =
         uNKNOWN <- ((new Component.component ((CommonStrings.getInstance ())#uNKNOWN)) :> Component.component);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.ComponentFactory"
   end
 let () = java_register_constructor "ComponentFactory" (fun arguments -> Obj.repr (new componentFactory (Obj.obj arguments)))
 

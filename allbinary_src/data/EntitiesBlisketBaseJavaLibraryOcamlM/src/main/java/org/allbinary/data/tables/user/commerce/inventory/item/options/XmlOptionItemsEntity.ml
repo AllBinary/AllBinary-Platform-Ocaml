@@ -111,6 +111,7 @@ class xmlOptionItemsEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlOptionItemsEntity" (fun arguments -> Obj.repr (new xmlOptionItemsEntity (Obj.obj arguments)))
 

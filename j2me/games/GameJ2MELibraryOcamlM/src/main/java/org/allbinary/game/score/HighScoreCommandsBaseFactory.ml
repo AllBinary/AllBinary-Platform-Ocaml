@@ -63,9 +63,9 @@ class highScoreCommandsBaseFactory (hIGH_SCORE_COMMANDS_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         hIGH_SCORE_COMMANDS <- Obj.repr (hIGH_SCORE_COMMANDS_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoreCommandsBaseFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoreCommandsBaseFactory" (fun arguments -> Obj.repr (new highScoreCommandsBaseFactory (Obj.obj arguments)))
 

@@ -110,11 +110,10 @@ class reloadTechnology ((maxLevel_arg : int)) =
 
     initializer
       begin
-        level <- 0;
-        ();
         ();
         maxLevel <- maxLevel_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.ReloadTechnology"
   end
 let () = java_register_constructor "ReloadTechnology" (fun arguments -> Obj.repr (new reloadTechnology (Obj.obj arguments)))
 

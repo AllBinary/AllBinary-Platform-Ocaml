@@ -75,10 +75,10 @@ class topBarView ((transformInfoInterface_arg : TransformInfoInterface.transform
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        heading <- ((Obj.magic 0) :> HeadingValidation.headingValidation);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.hedges.header.TopBarView"
   end [@@warning "-20"]
 let () = java_register_constructor "TopBarView" (fun arguments -> Obj.repr (new topBarView (Obj.obj arguments)))
 

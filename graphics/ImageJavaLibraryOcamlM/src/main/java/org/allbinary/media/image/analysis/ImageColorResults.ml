@@ -56,8 +56,6 @@ class imageColorResults () =
 
     initializer
       begin
-        colorRange <- ((Obj.magic 0) :> ColorRange.colorRange);
-        colorAverage <- ((Obj.magic 0) :> ColorAverage.colorAverage);
         ();
         (self#setColorRange ((new ColorRange.colorRange ())));
         ignore ((self#getColorRange ())#setMaxRed ((- 1)));
@@ -68,6 +66,7 @@ class imageColorResults () =
         ignore ((self#getColorRange ())#setMinBlue (256));
         (self#setColorAverage ((new ColorAverage.colorAverage ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.analysis.ImageColorResults"
   end
 let () = java_register_constructor "ImageColorResults" (fun arguments -> Obj.repr (new imageColorResults (Obj.obj arguments)))
 

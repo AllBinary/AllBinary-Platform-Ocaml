@@ -47,6 +47,7 @@ class orderHistoryEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory"
   end
 let () = java_register_constructor "OrderHistoryEntityFactory" (fun arguments -> Obj.repr (new orderHistoryEntityFactory (Obj.obj arguments)))
 

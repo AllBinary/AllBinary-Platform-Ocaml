@@ -112,6 +112,7 @@ class hitPointGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_
             closeDeath <- true
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.HitPointGameObject"
   end
 let () = java_register_constructor "HitPointGameObject" (fun arguments -> Obj.repr (new hitPointGameObject (Obj.obj arguments)))
 

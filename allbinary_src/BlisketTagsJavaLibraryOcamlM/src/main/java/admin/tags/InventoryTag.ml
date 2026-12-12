@@ -65,12 +65,12 @@ class inventoryTag () =
 
     initializer
       begin
-        storeName <- "";
         ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setTagHelperFactory ((new InventoryHelperFactory.inventoryHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new InventoryRequestHelperFactory.inventoryRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.InventoryTag"
   end
 let () = java_register_constructor "InventoryTag" (fun arguments -> Obj.repr (new inventoryTag (Obj.obj arguments)))
 

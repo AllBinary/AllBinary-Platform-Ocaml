@@ -56,11 +56,11 @@ class timeCreatedView () =
     initializer
       begin
         let jskip = !jskip_timeCreatedView in jskip_timeCreatedView := false;
-        timeCreated <- ((Obj.magic 0) :> TimeCreated.timeCreated);
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.time.created.TimeCreatedView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_timeCreatedView_1_TimeCreated (jself : Obj.t) ((timeCreated_arg : TimeCreated.timeCreated)) : unit =

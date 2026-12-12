@@ -22,6 +22,7 @@ class mediaPlayerOnBufferingUpdateListener (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$MediaPlayerOnBufferingUpdateListener"
   end
 let () = java_register_constructor "MediaPlayerOnBufferingUpdateListener" (fun arguments -> Obj.repr (new mediaPlayerOnBufferingUpdateListener (Obj.repr 0) (Obj.obj arguments)))
 

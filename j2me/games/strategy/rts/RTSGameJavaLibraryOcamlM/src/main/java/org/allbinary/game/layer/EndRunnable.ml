@@ -44,9 +44,9 @@ class endRunnable (jouter : Obj.t) (multipassWaypointPathRunnable_arg) =
     initializer
       begin
         ();
-        ();
         multipassWaypointPathRunnable <- Obj.repr (multipassWaypointPathRunnable_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.MultipassWaypointPathRunnable$EndRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "EndRunnable" (fun arguments -> Obj.repr (new endRunnable (Obj.repr 0) (Obj.obj arguments)))
 

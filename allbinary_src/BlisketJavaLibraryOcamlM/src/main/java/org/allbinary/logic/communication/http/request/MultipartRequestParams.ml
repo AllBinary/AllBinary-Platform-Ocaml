@@ -106,6 +106,7 @@ class multipartRequestParams () =
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.MultipartRequestParams"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_multipartRequestParams_1_HttpServletRequest (jself : Obj.t) (request) : unit =

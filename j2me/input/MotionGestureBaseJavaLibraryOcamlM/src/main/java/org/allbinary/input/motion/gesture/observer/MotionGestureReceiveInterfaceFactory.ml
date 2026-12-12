@@ -40,6 +40,7 @@ class motionGestureReceiveInterfaceFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory"
   end
 let () = java_register_constructor "MotionGestureReceiveInterfaceFactory" (fun arguments -> Obj.repr (new motionGestureReceiveInterfaceFactory (Obj.obj arguments)))
 

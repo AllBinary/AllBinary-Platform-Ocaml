@@ -72,6 +72,7 @@ class requestWorkFlowFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.RequestWorkFlowFactory"
   end
 let () = java_register_constructor "RequestWorkFlowFactory" (fun arguments -> Obj.repr (new requestWorkFlowFactory (Obj.obj arguments)))
 

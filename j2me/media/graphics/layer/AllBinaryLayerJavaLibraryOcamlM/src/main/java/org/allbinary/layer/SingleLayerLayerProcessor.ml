@@ -36,6 +36,7 @@ class singleLayerLayerProcessor () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.SingleLayerLayerProcessor"
   end
 let () = java_register_constructor "SingleLayerLayerProcessor" (fun arguments -> Obj.repr (new singleLayerLayerProcessor (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class imageCompleteUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageCompleteUtil"
   end
 let () = java_register_constructor "ImageCompleteUtil" (fun arguments -> Obj.repr (new imageCompleteUtil (Obj.obj arguments)))
 

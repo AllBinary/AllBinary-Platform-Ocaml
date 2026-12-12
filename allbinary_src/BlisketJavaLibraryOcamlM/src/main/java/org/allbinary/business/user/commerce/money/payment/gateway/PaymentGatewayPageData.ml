@@ -68,15 +68,6 @@ class paymentGatewayPageData ((location : string), (paymentMethod : string)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let paymentMethodString : string ref = ref ((java_string_of (Obj.repr (nAME)) ^ paymentMethod)) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((!stringBuffer)#append (location));
@@ -124,6 +115,7 @@ class paymentGatewayPageData ((location : string), (paymentMethod : string)) =
         ignore ((!stringBuffer)#append (eXTENSION));
         fINISH <- (java_string_of (Obj.repr (!stringBuffer)))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPageData"
   end
 let () = java_register_constructor "PaymentGatewayPageData" (fun arguments -> Obj.repr (new paymentGatewayPageData (Obj.obj arguments)))
 

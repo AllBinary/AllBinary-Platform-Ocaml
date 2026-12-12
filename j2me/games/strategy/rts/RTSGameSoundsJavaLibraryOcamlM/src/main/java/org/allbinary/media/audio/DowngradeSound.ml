@@ -34,6 +34,7 @@ class downgradeSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.DowngradeSound"
   end
 let () = java_register_constructor "DowngradeSound" (fun arguments -> Obj.repr (new downgradeSound (Obj.obj arguments)))
 

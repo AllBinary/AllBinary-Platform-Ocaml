@@ -48,7 +48,7 @@ class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface
         try
         begin
         (try
-            (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_Node ((self#getRequest ())))));
+            (self#set_streetAddress) (Obj.magic ((StreetAddress.new_streetAddress_1_HttpServletRequest ((self#getRequest ())))));
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getTransformInfoInterface ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
             let taxInterface : TaxModuleInterface.taxModuleInterface ref = ref ((((TaxFactory.getInstance ())#getInstance ((self#abeClientInformation), !storeFrontInterface)) :> TaxModuleInterface.taxModuleInterface)) in ();
             if ((Obj.repr (!taxInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
@@ -135,6 +135,7 @@ class addTaxValidationView ((transformInfoInterface_arg : TransformInfoInterface
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.AddTaxValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "AddTaxValidationView" (fun arguments -> Obj.repr (new addTaxValidationView (Obj.obj arguments)))
 

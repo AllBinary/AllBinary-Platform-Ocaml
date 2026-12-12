@@ -77,9 +77,9 @@ class emailsNotUsed () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         emailInfoVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.EmailsNotUsed"
   end [@@warning "-20"]
 let () = java_register_constructor "EmailsNotUsed" (fun arguments -> Obj.repr (new emailsNotUsed (Obj.obj arguments)))
 

@@ -91,6 +91,7 @@ class editCssValidationView ((transformInfoInterface_arg : TransformInfoInterfac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.css.EditCssValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditCssValidationView" (fun arguments -> Obj.repr (new editCssValidationView (Obj.obj arguments)))
 

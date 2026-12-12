@@ -22,11 +22,10 @@ class touchButtonResource ((resource : string), (hint : string)) =
     initializer
       begin
         ();
-        ();
-        ();
         rESOURCE <- resource;
         hINT <- hint
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonResource"
   end
 let () = java_register_constructor "TouchButtonResource" (fun arguments -> Obj.repr (new touchButtonResource (Obj.obj arguments)))
 

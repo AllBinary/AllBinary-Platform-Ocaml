@@ -61,7 +61,7 @@ class imageUnifierUtil () =
             let y : int ref = ref (((java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))) * !rowIndex)) in ();
             ignore ((Obj.magic logUtil)#putF (((((("Adding Image: " ^ java_string_of (Obj.repr (index))) ^ " x: ") ^ java_string_of (Obj.repr (!x))) ^ " y: ") ^ java_string_of (Obj.repr (!y))), (Obj.magic self), "getImage"));
             ignore ((Obj.magic (!g))#drawImage ((Obj.magic bufferedImageArray).(index), !x, !y, (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getWidth ()))), (java_int_value (Obj.repr (((Obj.magic imageUnifierProperties)#getImageUnifierCell ())#getHeight ()))), (Obj.magic 0)));
-            let totalColumnsMinusOne : int ref = ref ((((java_int_value (Obj.repr ((Obj.magic imageUnifierProperties)#getColumns ()))) - 1))) in ();
+            let totalColumnsMinusOne : int ref = ref (((((Obj.magic imageUnifierProperties)#getColumns ()) - 1))) in ();
             if (!columnIndex > !totalColumnsMinusOne) then begin
                 rowIndex := !rowIndex + 1;
                 columnIndex := 0
@@ -78,6 +78,7 @@ class imageUnifierUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageUnifierUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageUnifierUtil" (fun arguments -> Obj.repr (new imageUnifierUtil (Obj.obj arguments)))
 

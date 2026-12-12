@@ -51,6 +51,7 @@ class progressCanvasFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory"
   end
 let () = java_register_constructor "ProgressCanvasFactory" (fun arguments -> Obj.repr (new progressCanvasFactory (Obj.obj arguments)))
 

@@ -255,21 +255,12 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        capturedImageActionJButton <- (Obj.repr (Obj.magic 0));
-        capturedImageActionJDialog <- (Obj.repr (Obj.magic 0));
-        displayJCheckBox <- (Obj.repr (Obj.magic 0));
-        itemTypesJList <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jScrollPane1 <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        saveJCheckBox <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         capturedImageActionScriptOutputInterface <- Obj.repr (capturedImageActionScriptOutputInterface_arg);
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageActionScriptOutputJPanel" (fun arguments -> Obj.repr (new imageActionScriptOutputJPanel (Obj.obj arguments)))
 

@@ -451,45 +451,11 @@ class initializer () =
       begin
         let jskip = !jskip_initializer in jskip_initializer := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        userJdbcDriver <- "";
-        userName <- "";
-        userUserName <- "";
-        userPassword <- "";
-        userSchema <- "";
-        userServer <- "";
-        userPort <- "";
-        historyJdbcDriver <- "";
-        historyName <- "";
-        historyUserName <- "";
-        historyPassword <- "";
-        historySchema <- "";
-        historyServer <- "";
-        historyPort <- "";
-        logJdbcDriver <- "";
-        logName <- "";
-        logUserName <- "";
-        logPassword <- "";
-        logSchema <- "";
-        logServer <- "";
-        logPort <- "";
-        inventoryJdbcDriver <- "";
-        inventoryName <- "";
-        inventoryUserName <- "";
-        inventoryPassword <- "";
-        inventorySchema <- "";
-        inventoryServer <- "";
-        inventoryPort <- "";
-        staticPagesJdbcDriver <- "";
-        staticPagesName <- "";
-        staticPagesUserName <- "";
-        staticPagesPassword <- "";
-        staticPagesSchema <- "";
-        staticPagesServer <- "";
-        staticPagesPort <- "";
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.installer.Initializer"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_initializer_1_Map (jself : Obj.t) (map) : unit =
@@ -502,7 +468,7 @@ let jinit_initializer_1_Map (jself : Obj.t) (map) : unit =
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));
             ignore ((!stringBuffer)#append (!key));
@@ -527,7 +493,7 @@ let new_initializer_1_Map (map) =
         for index = 0 to !size - 1 do
             let key : string ref = ref ((Obj.magic !keyArray.(index))) in ();
             let values : string array ref = ref ((Obj.magic ((Obj.magic map)#get (!key)))) in ();
-            ignore ((!hashMap)#put ((Obj.obj (java_new "String" (Obj.repr (!key)))), (Obj.obj (java_new "String" (Obj.repr (!values.(0)))))));
+            ignore ((!hashMap)#put ((java_string_of (Obj.repr (!key))), (java_string_of (Obj.repr (!values.(0))))));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((!stringBuffer)#append ("key: "));
             ignore ((!stringBuffer)#append (!key));

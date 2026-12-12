@@ -54,6 +54,7 @@ class inventoryEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryEntityFactory" (fun arguments -> Obj.repr (new inventoryEntityFactory (Obj.obj arguments)))
 

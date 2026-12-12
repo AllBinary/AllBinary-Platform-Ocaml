@@ -145,11 +145,6 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
-        ();
-        ();
         propertiesHashMap <- propertiesHashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
@@ -159,6 +154,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         end;
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap, (Obj.magic pageContext)))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHelper" (fun arguments -> Obj.repr (new orderHelper (Obj.obj arguments)))
 

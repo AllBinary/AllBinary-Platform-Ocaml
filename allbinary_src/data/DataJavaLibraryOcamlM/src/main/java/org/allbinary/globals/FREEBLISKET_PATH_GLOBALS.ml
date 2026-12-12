@@ -67,16 +67,11 @@ class fREEBLISKET_PATH_GLOBALS () =
 
     initializer
       begin
-        ();
-        ();
         tEMPLATEPATH <- ("template" ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
         sTYLEPATH <- ((tEMPLATEPATH ^ "style") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
         tHEMEPATH <- ((sTYLEPATH ^ "theme") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
         dBINITPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "db") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
         lINEDATAPATH <- ((java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)) ^ "lineData") ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR);
-        ();
-        ();
-        ();
         lICENSEERRORPAGE <- "LicensingError.jsp";
         eRRORPAGE <- "Error.jsp";
         ();
@@ -106,6 +101,7 @@ class fREEBLISKET_PATH_GLOBALS () =
         cONTEXTCONFIGURATIONPATH <- (java_string_of (Obj.repr (!stringBuffer)));
         ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.FREEBLISKET_PATH_GLOBALS"
   end
 let () = java_register_constructor "FREEBLISKET_PATH_GLOBALS" (fun arguments -> Obj.repr (new fREEBLISKET_PATH_GLOBALS (Obj.obj arguments)))
 

@@ -26,6 +26,7 @@ class resourceInitialization () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.ResourceInitialization"
   end
 let () = java_register_constructor "ResourceInitialization" (fun arguments -> Obj.repr (new resourceInitialization (Obj.obj arguments)))
 

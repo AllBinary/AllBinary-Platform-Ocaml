@@ -44,6 +44,7 @@ class simpleWeaponLayer ((name_arg : string), remoteInfo, (multiPlayerType_arg :
         (* super(...) is the inherit clause *) ();
         ignore (self#setCollidableInferface ((new CollidableWeaponBehavior.collidableWeaponBehavior (true))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.SimpleWeaponLayer"
   end
 let () = java_register_constructor "SimpleWeaponLayer" (fun arguments -> Obj.repr (new simpleWeaponLayer (Obj.obj arguments)))
 

@@ -57,6 +57,7 @@ class animationFrameToImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.AnimationFrameToImageUtil"
   end
 let () = java_register_constructor "AnimationFrameToImageUtil" (fun arguments -> Obj.repr (new animationFrameToImageUtil (Obj.obj arguments)))
 

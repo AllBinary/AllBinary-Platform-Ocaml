@@ -36,9 +36,9 @@ class runnableCanvasRefreshHelper ((runnableCanvas_arg : MyCanvas.myCanvas)) =
     initializer
       begin
         ();
-        ();
         runnableCanvas <- runnableCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.RunnableCanvasRefreshHelper"
   end
 let () = java_register_constructor "RunnableCanvasRefreshHelper" (fun arguments -> Obj.repr (new runnableCanvasRefreshHelper (Obj.obj arguments)))
 

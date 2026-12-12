@@ -35,6 +35,7 @@ class allCommandsVisitor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.AllCommandsVisitor"
   end
 let () = java_register_constructor "AllCommandsVisitor" (fun arguments -> Obj.repr (new allCommandsVisitor (Obj.obj arguments)))
 

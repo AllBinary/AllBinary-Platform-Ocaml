@@ -60,6 +60,7 @@ class httpFileUploadUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "HttpFileUploadUtil" (fun arguments -> Obj.repr (new httpFileUploadUtil (Obj.obj arguments)))
 

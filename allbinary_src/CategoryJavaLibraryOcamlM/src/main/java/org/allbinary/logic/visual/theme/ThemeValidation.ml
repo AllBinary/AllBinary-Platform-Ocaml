@@ -146,7 +146,7 @@ class themeValidation () =
         if ((Obj.repr (styleValidationInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
             let cssStyleFileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr fileAbPath)), ((themeName ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP) ^ (CategoryData.getInstance ())#uNCRYPTED_EXTENSION))) :> AbPath.abPath)) in ();
             let cryptFileReader : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileReader" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
-            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((Obj.magic (!cryptFileReader))#get (!cssStyleFileAbPath)))))) in ();
+            let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((Obj.magic (!cryptFileReader))#get (!cssStyleFileAbPath)))))) in ();
             styleValidationInterface <- ((CssStyleValidation.new_cssStyleValidation_1_Document ((Obj.magic !document))) :> ValidationInterface.validationInterface)
         end;
         (Obj.magic ((Obj.magic styleValidationInterface)))
@@ -253,16 +253,10 @@ class themeValidation () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        fileAbPath <- ((Obj.magic 0) :> AbPath.abPath);
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.theme.ThemeValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_themeValidation_3 (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (cssStyleValidation : CssStyleValidation.cssStyleValidation), (categoryThemePath : string)) : unit =

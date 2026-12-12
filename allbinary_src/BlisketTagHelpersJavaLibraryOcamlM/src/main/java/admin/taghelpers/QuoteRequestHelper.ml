@@ -111,9 +111,6 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
         let request : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic pageContext)#getRequest ())))) in ();
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext));
         quoteRequest <- (QuoteRequest.new_quoteRequest_2 ((weblisketSession#getUserName ()), (Obj.magic !request)));
@@ -122,6 +119,7 @@ class quoteRequestHelper ((hashMap : java_hash_map), pageContext) =
             storeFrontInterface <- (StoreFrontFactory.getInstance (!storeName))
         end
       end
+    method jvmBinaryClassName () = "admin.taghelpers.QuoteRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "QuoteRequestHelper" (fun arguments -> Obj.repr (new quoteRequestHelper (Obj.obj arguments)))
 

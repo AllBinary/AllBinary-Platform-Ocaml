@@ -40,7 +40,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
             raise (Java_return (Obj.repr (false)))
         end;
         let billingAddressesEntity : BillingAddressesEntity.billingAddressesEntity ref = ref (((new BillingAddressesEntity.billingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> BillingAddressesEntity.billingAddressesEntity)) in ();
-        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value))))))));
+        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 (value))));
         if ((Obj.repr ((self#streetAddress))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;
@@ -75,10 +75,10 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         value <- (((self#getPageContext ())#getRequest ())#getParameter ((StreetAddressData.get_iD ())))
       end
+    method jvmBinaryClassName () = "views.generic.address.billing.EditValidationView"
   end
 let () = java_register_constructor "EditValidationView" (fun arguments -> Obj.repr (new editValidationView (Obj.obj arguments)))
 

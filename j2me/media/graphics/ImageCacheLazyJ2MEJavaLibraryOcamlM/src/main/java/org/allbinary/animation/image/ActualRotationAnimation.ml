@@ -85,11 +85,10 @@ class actualRotationAnimation (jcaptured : (string * Obj.t) list) (lazyImageRota
     initializer
       begin
         ();
-        index <- 0;
-        ();
         (* super(...) is the inherit clause *) ();
         lazyImageRotationAnimation <- Obj.repr (lazyImageRotationAnimation_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ActualRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "ActualRotationAnimation" (fun arguments -> Obj.repr (new actualRotationAnimation [] (Obj.obj arguments)))
 

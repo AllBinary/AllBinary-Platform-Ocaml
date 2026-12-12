@@ -167,6 +167,7 @@ class spriteSplitterUtil () =
         _ROW <- "_row";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.SpriteSplitterUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "SpriteSplitterUtil" (fun arguments -> Obj.repr (new spriteSplitterUtil (Obj.obj arguments)))
 

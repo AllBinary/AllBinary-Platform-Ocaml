@@ -51,6 +51,7 @@ class createUserFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.CreateUserFactory"
   end
 let () = java_register_constructor "CreateUserFactory" (fun arguments -> Obj.repr (new createUserFactory (Obj.obj arguments)))
 

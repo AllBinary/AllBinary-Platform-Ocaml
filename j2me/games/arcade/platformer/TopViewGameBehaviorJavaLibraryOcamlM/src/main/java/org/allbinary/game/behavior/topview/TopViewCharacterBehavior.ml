@@ -59,6 +59,7 @@ class topViewCharacterBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.TopViewCharacterBehavior"
   end
 let () = java_register_constructor "TopViewCharacterBehavior" (fun arguments -> Obj.repr (new topViewCharacterBehavior (Obj.obj arguments)))
 

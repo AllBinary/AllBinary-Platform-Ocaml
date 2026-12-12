@@ -108,7 +108,6 @@ class commandForm (_commandListener, (formTitle : string), (_backgrounBasicColor
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         repaintProcessor <- (((ScreenRepaintProcessorFactory.getInstance ())#create ((Obj.magic self))) :> Processor.processor);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         commandStack <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createStack ()));
         (try
@@ -117,6 +116,7 @@ class commandForm (_commandListener, (formTitle : string), (_backgrounBasicColor
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.CommandForm"
   end [@@warning "-20"]
 let () = java_register_constructor "CommandForm" (fun arguments -> Obj.repr (new commandForm (Obj.obj arguments)))
 

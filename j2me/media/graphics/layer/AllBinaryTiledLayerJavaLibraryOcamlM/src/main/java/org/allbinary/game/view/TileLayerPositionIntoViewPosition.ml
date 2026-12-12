@@ -61,6 +61,7 @@ class tileLayerPositionIntoViewPosition () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.view.TileLayerPositionIntoViewPosition"
   end
 let () = java_register_constructor "TileLayerPositionIntoViewPosition" (fun arguments -> Obj.repr (new tileLayerPositionIntoViewPosition (Obj.obj arguments)))
 

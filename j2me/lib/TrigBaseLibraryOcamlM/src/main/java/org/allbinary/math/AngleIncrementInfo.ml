@@ -88,11 +88,6 @@ class angleIncrementInfo ((angleIncrement_arg : int)) =
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
-        ();
         frameUtil <- ((FrameUtil.getInstance ()) :> FrameUtil.frameUtil);
         ();
         angleIncrement <- angleIncrement_arg;
@@ -103,6 +98,7 @@ class angleIncrementInfo ((angleIncrement_arg : int)) =
         lEFT_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((((!angleFactory)#lEFT#getValue ()) / angleIncrement)));
         rIGHT_FRAME <- ((!smallIntegerSingletonFactory)#getAt ((((!angleFactory)#rIGHT#getValue ()) / angleIncrement)))
       end
+    method jvmBinaryClassName () = "org.allbinary.math.AngleIncrementInfo"
   end
 let () = java_register_constructor "AngleIncrementInfo" (fun arguments -> Obj.repr (new angleIncrementInfo (Obj.obj arguments)))
 

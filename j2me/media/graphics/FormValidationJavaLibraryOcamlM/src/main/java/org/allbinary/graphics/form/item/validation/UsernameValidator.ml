@@ -28,6 +28,7 @@ class usernameValidator (textFieldItem_arg, (min_arg : int), (max_arg : int), (a
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.UsernameValidator"
   end
 let () = java_register_constructor "UsernameValidator" (fun arguments -> Obj.repr (new usernameValidator (Obj.obj arguments)))
 

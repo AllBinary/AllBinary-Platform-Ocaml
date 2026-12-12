@@ -51,6 +51,7 @@ class highScoresBase () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresBase"
   end
 let () = java_register_constructor "HighScoresBase" (fun arguments -> Obj.repr (new highScoresBase (Obj.obj arguments)))
 

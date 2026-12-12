@@ -198,9 +198,6 @@ class basicVelocityProperties () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
         axisMathVectorUtil <- ((AxisMathVectorUtil.getInstance ()) :> AxisMathVectorUtil.axisMathVectorUtil);
         directionUtil <- ((DirectionUtil.getInstance ()) :> DirectionUtil.directionUtil);
         ();
@@ -208,6 +205,7 @@ class basicVelocityProperties () =
         velocityYBasicDecimal <- (new BasicDecimal.basicDecimal (0));
         velocityZBasicDecimal <- (new BasicDecimal.basicDecimal (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.velocity.BasicVelocityProperties"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicVelocityProperties" (fun arguments -> Obj.repr (new basicVelocityProperties (Obj.obj arguments)))
 

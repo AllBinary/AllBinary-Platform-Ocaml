@@ -26,6 +26,7 @@ class aBVector () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABVector"
   end
 let () = java_register_constructor "ABVector" (fun arguments -> Obj.repr (new aBVector (Obj.obj arguments)))
 

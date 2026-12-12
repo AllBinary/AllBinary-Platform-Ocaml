@@ -88,8 +88,6 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
         let jskip = !jskip_transformHttpRequestDocument in jskip_transformHttpRequestDocument := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        baseNode <- (Obj.repr (Obj.magic 0));
-        document <- (Obj.repr (Obj.magic 0));
         ();
         if not jskip then begin ();
         (try
@@ -110,6 +108,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
         end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformHttpRequestDocument_2 (jself : Obj.t) (pageContext, (_weblisketSession : WeblisketSession.weblisketSession)) : unit =

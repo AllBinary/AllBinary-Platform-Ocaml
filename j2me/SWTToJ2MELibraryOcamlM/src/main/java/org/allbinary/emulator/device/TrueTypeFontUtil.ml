@@ -211,9 +211,7 @@ class trueTypeFontUtil () =
     initializer
       begin
         preResourceImageUtil <- (Obj.repr (Obj.magic (java_call_static "PreResourceImageUtil.getInstance" (Obj.repr ()))));
-        widthFloatArray <- (Obj.magic 0);
         fontImage <- (Obj.repr (Obj.magic (java_call_static "OpenGLESImage.get_nULL_OPENGL_IMAGE" (Obj.repr ()))));
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         if (Obj.magic (java_call_static "AvianUtil.isAvian" (Obj.repr ()))) then begin
@@ -223,6 +221,7 @@ class trueTypeFontUtil () =
         end;
         widthScale <- (if (((self#scale) = 2)) then 1.2 else 1.)
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.device.TrueTypeFontUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "TrueTypeFontUtil" (fun arguments -> Obj.repr (new trueTypeFontUtil (Obj.obj arguments)))
 

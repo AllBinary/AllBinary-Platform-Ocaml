@@ -146,6 +146,7 @@ class featuredAnimationInterfaceFactoryInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory"
   end
 let () = java_register_constructor "FeaturedAnimationInterfaceFactoryInterfaceFactory" (fun arguments -> Obj.repr (new featuredAnimationInterfaceFactoryInterfaceFactory (Obj.obj arguments)))
 

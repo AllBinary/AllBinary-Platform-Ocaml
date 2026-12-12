@@ -130,7 +130,7 @@ class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInter
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ("Started", (Obj.magic self), (self#commonStrings)#iS_VALID))
         end;
-        if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
+        if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr true)) then begin
             raise (Java_return (Obj.repr (true)))
         end;
         false
@@ -156,7 +156,7 @@ class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInter
         if ((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ("No User Name Specified<br />")))
         end;
-        if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr false)) then begin
+        if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr false)) then begin
             raise (Java_return (Obj.repr ("Invalid User Name<br />")))
         end;
         "Unknown Error<br />"
@@ -172,13 +172,6 @@ class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInter
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         oN <- "on";
         ();
         (* super(...) is the inherit clause *) ();
@@ -190,6 +183,7 @@ class userNameOrderHistoryView ((transformInfoInterface_arg : TransformInfoInter
         processing <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_pROCESSINGNAME ())));
         cancelled <- ((Obj.magic request)#getParameter ((OrderHistoryData.get_cANCELLEDNAME ())))
       end
+    method jvmBinaryClassName () = "views.admin.orderhistory.UserNameOrderHistoryView"
   end [@@warning "-20"]
 let () = java_register_constructor "UserNameOrderHistoryView" (fun arguments -> Obj.repr (new userNameOrderHistoryView (Obj.obj arguments)))
 

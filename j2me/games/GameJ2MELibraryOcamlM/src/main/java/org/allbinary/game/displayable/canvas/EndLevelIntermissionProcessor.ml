@@ -36,9 +36,9 @@ class endLevelIntermissionProcessor ((gameCanvas_arg : AllBinaryGameCanvas.allBi
     initializer
       begin
         ();
-        ();
         gameCanvas <- gameCanvas_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.EndLevelIntermissionProcessor"
   end
 let () = java_register_constructor "EndLevelIntermissionProcessor" (fun arguments -> Obj.repr (new endLevelIntermissionProcessor (Obj.obj arguments)))
 

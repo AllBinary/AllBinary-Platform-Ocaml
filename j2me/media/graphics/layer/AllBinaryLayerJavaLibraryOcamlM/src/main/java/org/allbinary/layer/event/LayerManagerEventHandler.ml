@@ -129,6 +129,7 @@ class layerManagerEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.event.LayerManagerEventHandler"
   end
 let () = java_register_constructor "LayerManagerEventHandler" (fun arguments -> Obj.repr (new layerManagerEventHandler (Obj.obj arguments)))
 

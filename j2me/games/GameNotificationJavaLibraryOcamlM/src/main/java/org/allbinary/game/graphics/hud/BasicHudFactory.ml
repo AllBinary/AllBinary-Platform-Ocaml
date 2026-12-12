@@ -72,6 +72,7 @@ class basicHudFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.graphics.hud.BasicHudFactory"
   end
 let () = java_register_constructor "BasicHudFactory" (fun arguments -> Obj.repr (new basicHudFactory (Obj.obj arguments)))
 

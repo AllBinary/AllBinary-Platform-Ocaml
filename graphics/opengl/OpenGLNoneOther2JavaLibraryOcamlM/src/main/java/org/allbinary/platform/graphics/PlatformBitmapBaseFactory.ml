@@ -37,6 +37,7 @@ class platformBitmapBaseFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.platform.graphics.PlatformBitmapBaseFactory"
   end
 let () = java_register_constructor "PlatformBitmapBaseFactory" (fun arguments -> Obj.repr (new platformBitmapBaseFactory (Obj.obj arguments)))
 

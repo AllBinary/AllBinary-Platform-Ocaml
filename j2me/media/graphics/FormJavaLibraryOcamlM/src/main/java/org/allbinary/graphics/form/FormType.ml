@@ -33,9 +33,9 @@ class formType ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.FormType"
   end
 let () = java_register_constructor "FormType" (fun arguments -> Obj.repr (new formType (Obj.obj arguments)))
 

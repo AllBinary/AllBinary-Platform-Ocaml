@@ -53,12 +53,11 @@ class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         paintableForm <- paintableForm_arg;
         halfWidth <- ((((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#getWithKey ((LockedResources.getInstance ())#lOCKED_DEMO_GAME_FEATURE_RESOURCE))#getWidth ()) / 2)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PreGameLockablePaintable"
   end
 let () = java_register_constructor "PreGameLockablePaintable" (fun arguments -> Obj.repr (new preGameLockablePaintable (Obj.obj arguments)))
 

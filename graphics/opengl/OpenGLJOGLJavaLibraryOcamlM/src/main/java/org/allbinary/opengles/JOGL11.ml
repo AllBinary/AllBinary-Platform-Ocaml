@@ -404,10 +404,10 @@ class jOGL11 (gl, gl2) =
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         gl11 <- Obj.repr ((self#getJOGLGL ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.opengles.JOGL11"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jsuper_1 (gl) = (gl, (Obj.magic gl)) [@@warning "-27-32"]

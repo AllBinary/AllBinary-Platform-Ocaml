@@ -86,6 +86,7 @@ class workflowsValidationView ((transformInfoInterface_arg : TransformInfoInterf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.workflow.WorkflowsValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkflowsValidationView" (fun arguments -> Obj.repr (new workflowsValidationView (Obj.obj arguments)))
 

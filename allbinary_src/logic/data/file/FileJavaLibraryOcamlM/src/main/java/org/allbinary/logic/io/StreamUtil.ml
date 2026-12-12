@@ -91,6 +91,7 @@ class streamUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.StreamUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "StreamUtil" (fun arguments -> Obj.repr (new streamUtil (Obj.obj arguments)))
 

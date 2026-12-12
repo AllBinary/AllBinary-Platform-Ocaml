@@ -53,9 +53,9 @@ class contextConfigurationTableMapping ((contextConfigurationInterface_arg : Con
     initializer
       begin
         ();
-        ();
         contextConfigurationInterface <- contextConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationTableMapping"
   end
 let () = java_register_constructor "ContextConfigurationTableMapping" (fun arguments -> Obj.repr (new contextConfigurationTableMapping (Obj.obj arguments)))
 

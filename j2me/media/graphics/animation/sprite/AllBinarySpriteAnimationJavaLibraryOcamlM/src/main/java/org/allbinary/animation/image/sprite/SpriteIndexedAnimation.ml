@@ -172,9 +172,6 @@ class spriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_arg : Basi
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         sprite <- Obj.repr (sprite_arg);
         image <- Obj.repr (image_arg);
@@ -183,6 +180,7 @@ class spriteIndexedAnimation (sprite_arg, image_arg, (basicColorArray_arg : Basi
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#tOTAL_LABEL))#appendint ((self#getSize ())))#append ("!="))#appendint ((Array.length basicColorArray))))))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.SpriteIndexedAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "SpriteIndexedAnimation" (fun arguments -> Obj.repr (new spriteIndexedAnimation (Obj.obj arguments)))
 

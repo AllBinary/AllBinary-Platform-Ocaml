@@ -211,13 +211,6 @@ class allBinaryTiledLayer ((dataId_arg : int), (width_arg : int), (height_arg : 
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         dataId <- dataId_arg;
         ignore (self#setLayerWidth (width_arg));
@@ -230,6 +223,7 @@ class allBinaryTiledLayer ((dataId_arg : int), (width_arg : int), (height_arg : 
         halfCellWidth <- ((cellWidth_arg asr 1));
         halfCellHeight <- ((cellHeight_arg asr 1))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AllBinaryTiledLayer"
   end
 let () = java_register_constructor "AllBinaryTiledLayer" (fun arguments -> Obj.repr (new allBinaryTiledLayer (Obj.obj arguments)))
 

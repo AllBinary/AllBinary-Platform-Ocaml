@@ -20,6 +20,7 @@ class poolTypeFactory () =
         vECTOR_POOL <- (Obj.repr (Obj.obj (java_new "PoolType" (Obj.repr ((Obj.magic (java_call_static "CacheTypeFactory.getInstance" (Obj.repr ())))#nO_CACHE)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.PoolTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PoolTypeFactory" (fun arguments -> Obj.repr (new poolTypeFactory (Obj.obj arguments)))
 

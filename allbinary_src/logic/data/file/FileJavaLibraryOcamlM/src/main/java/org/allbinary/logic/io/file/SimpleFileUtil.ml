@@ -151,6 +151,7 @@ class simpleFileUtil () =
         streamUtil <- ((StreamUtil.getInstance ()) :> StreamUtil.streamUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.SimpleFileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "SimpleFileUtil" (fun arguments -> Obj.repr (new simpleFileUtil (Obj.obj arguments)))
 

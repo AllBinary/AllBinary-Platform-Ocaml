@@ -74,6 +74,7 @@ class billingAddressTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.address.billing.BillingAddressTag"
   end
 let () = java_register_constructor "BillingAddressTag" (fun arguments -> Obj.repr (new billingAddressTag (Obj.obj arguments)))
 

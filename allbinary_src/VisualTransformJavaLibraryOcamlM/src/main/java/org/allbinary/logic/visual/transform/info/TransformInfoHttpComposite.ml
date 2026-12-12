@@ -67,12 +67,12 @@ class transformInfoHttpComposite ((transformInfoInterface_arg : TransformInfoInt
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         transformInfoInterface <- (Obj.magic transformInfoInterface_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoHttpComposite" (fun arguments -> Obj.repr (new transformInfoHttpComposite (Obj.obj arguments)))
 

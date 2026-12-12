@@ -26,6 +26,7 @@ class statisticalMatchConstraints () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.search.StatisticalMatchConstraints"
   end
 let () = java_register_constructor "StatisticalMatchConstraints" (fun arguments -> Obj.repr (new statisticalMatchConstraints (Obj.obj arguments)))
 

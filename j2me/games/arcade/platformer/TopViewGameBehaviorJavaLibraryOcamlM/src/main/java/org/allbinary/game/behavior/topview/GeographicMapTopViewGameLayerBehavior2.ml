@@ -261,14 +261,13 @@ class geographicMapTopViewGameLayerBehavior2 ((maxGravityActionIndex_arg : int),
       begin
         gravityUtil <- ((GravityUtil.getInstance ()) :> GravityUtil.gravityUtil);
         geographicMapBehavior <- ((new MultiGeographicMapBehavior.multiGeographicMapBehavior ()) :> MultiGeographicMapBehavior.multiGeographicMapBehavior);
-        ();
-        ();
         previousGeographicMapCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         ();
         (* super(...) is the inherit clause *) ();
         autoStepBlocks <- autoStepBlocks_arg;
         offsetY <- offsetY_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.GeographicMapTopViewGameLayerBehavior2"
   end
 let () = java_register_constructor "GeographicMapTopViewGameLayerBehavior2" (fun arguments -> Obj.repr (new geographicMapTopViewGameLayerBehavior2 (Obj.obj arguments)))
 

@@ -51,6 +51,7 @@ class multiplayerBehavior ((_username : string)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.multiplayer.layer.MultiplayerBehavior"
   end
 let () = java_register_constructor "MultiplayerBehavior" (fun arguments -> Obj.repr (new multiplayerBehavior (Obj.obj arguments)))
 

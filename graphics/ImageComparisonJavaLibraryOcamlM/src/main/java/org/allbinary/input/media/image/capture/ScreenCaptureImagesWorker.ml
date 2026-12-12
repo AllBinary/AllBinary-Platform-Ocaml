@@ -75,7 +75,7 @@ class screenCaptureImagesWorker () =
             while (self#isRunning ()) do
                 ignore ((!timeHelper)#setStartTimeTNT ());
                 let bufferedImage : Obj.t ref = ref ((Obj.repr (screenScavangerRobot#getScreenAsBufferedImages ()).(0))) in ();
-                let frame : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!index))))) in ();
+                let frame : int ref = ref (!index) in ();
                 index := !index + 1;
                 ignore ((CapturedBufferedImagesCacheSingleton.getInstance ())#add ((new BufferedImageFrameCacheable.bufferedImageFrameCacheable ((Obj.magic !bufferedImage), !frame))));
                 let capturedImageEvent : CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ref = ref (((new CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent ((Obj.magic self), !frame, (Obj.magic !bufferedImage))) :> CapturedImageWorkerResultsEvent.capturedImageWorkerResultsEvent)) in ();
@@ -93,12 +93,11 @@ class screenCaptureImagesWorker () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        running <- false;
-        ();
         ();
         screenScavangerRobot <- (new ScreenScavangerRobot.screenScavangerRobot ());
         index := (ProcessingFrameIndexFactory.next ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "ScreenCaptureImagesWorker" (fun arguments -> Obj.repr (new screenCaptureImagesWorker (Obj.obj arguments)))
 

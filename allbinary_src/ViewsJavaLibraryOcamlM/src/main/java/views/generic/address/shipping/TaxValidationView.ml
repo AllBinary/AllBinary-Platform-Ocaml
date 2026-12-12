@@ -83,6 +83,7 @@ class taxValidationView ((transformInfoInterface_arg : TransformInfoInterface.tr
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.TaxValidationView"
   end
 let () = java_register_constructor "TaxValidationView" (fun arguments -> Obj.repr (new taxValidationView (Obj.obj arguments)))
 

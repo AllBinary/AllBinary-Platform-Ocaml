@@ -104,7 +104,7 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
     method getString_j0 () : string =
         begin
         (try
-            ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getString (byteArray))
+            ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getString_j1_byteArr (byteArray))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getString", e))
@@ -189,13 +189,11 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
         name <- name_arg;
         fieldName <- fieldName_arg;
         byteArray <- byteArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.AbFileItem"
   end [@@warning "-20"]
 let () = java_register_constructor "AbFileItem" (fun arguments -> Obj.repr (new abFileItem (Obj.obj arguments)))
 

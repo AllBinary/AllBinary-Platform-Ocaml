@@ -36,6 +36,7 @@ class userConfigurationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.configuration.UserConfigurationData"
   end
 let () = java_register_constructor "UserConfigurationData" (fun arguments -> Obj.repr (new userConfigurationData (Obj.obj arguments)))
 

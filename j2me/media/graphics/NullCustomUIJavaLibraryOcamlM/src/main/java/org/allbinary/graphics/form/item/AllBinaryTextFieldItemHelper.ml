@@ -10,6 +10,7 @@ class allBinaryTextFieldItemHelper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.TextFieldItemHelper"
   end
 let () = java_register_constructor "AllBinaryTextFieldItemHelper" (fun arguments -> Obj.repr (new allBinaryTextFieldItemHelper (Obj.obj arguments)))
 

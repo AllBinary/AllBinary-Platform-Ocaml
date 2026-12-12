@@ -33,6 +33,7 @@ class basicArrayListCacheable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BasicArrayListCacheable"
   end
 let () = java_register_constructor "BasicArrayListCacheable" (fun arguments -> Obj.repr (new basicArrayListCacheable (Obj.obj arguments)))
 

@@ -74,7 +74,7 @@ class transactionResultEntity () =
             ignore ((!values)#add (userName));
             ignore ((!values)#addAllList (((Obj.magic transactionResultInterface)#getValues ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))) in ();
+            let time : string ref = ref ((string_of_int ((!calendar)#getTimeInMillis ()))) in ();
             ignore ((!values)#add (!time));
             ignore ((!values)#add (!time));
             ignore (super#insert (!values));
@@ -153,6 +153,7 @@ class transactionResultEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "TransactionResultEntity" (fun arguments -> Obj.repr (new transactionResultEntity (Obj.obj arguments)))
 

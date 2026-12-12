@@ -60,13 +60,12 @@ class paintableForm ((title : string), items, (backgroundBasicColor : BasicColor
       begin
         canvasStrings <- ((CanvasStrings.getInstance ()) :> CanvasStrings.canvasStrings);
         rectangle <- ((RectangleFactory.get_sINGLETON ()) :> Rectangle.rectangle);
-        x <- 0;
-        y <- 0;
         formType <- ((FormTypeFactory.getInstance ())#nULL_FORM_TYPE :> FormType.formType);
         ();
         (* super(...) is the inherit clause *) ();
         ignore (self#setSelectedIndex (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.PaintableForm"
   end
 let () = java_register_constructor "PaintableForm" (fun arguments -> Obj.repr (new paintableForm (Obj.obj arguments)))
 

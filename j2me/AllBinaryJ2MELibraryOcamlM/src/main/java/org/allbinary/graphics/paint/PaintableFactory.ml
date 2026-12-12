@@ -31,6 +31,7 @@ class paintableFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.PaintableFactory"
   end
 let () = java_register_constructor "PaintableFactory" (fun arguments -> Obj.repr (new paintableFactory (Obj.obj arguments)))
 

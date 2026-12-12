@@ -47,7 +47,7 @@ class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterfa
         try
         begin
         (try
-            if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
@@ -71,7 +71,7 @@ class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterfa
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr true)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("User Name is valid", (Obj.magic self), "validationInfo()"))
                 end;
@@ -123,12 +123,12 @@ class editValidationUserView ((transformInfoInterface_arg : TransformInfoInterfa
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getPageContext ())#getRequest ())))) in ();
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic !httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
         userName <- ((UserName.new_userName_1 (!hashMap))#get ())
       end
+    method jvmBinaryClassName () = "views.admin.user.EditValidationUserView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditValidationUserView" (fun arguments -> Obj.repr (new editValidationUserView (Obj.obj arguments)))
 

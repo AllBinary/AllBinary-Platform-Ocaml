@@ -36,6 +36,7 @@ class shaderManagerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderManagerFactory"
   end
 let () = java_register_constructor "ShaderManagerFactory" (fun arguments -> Obj.repr (new shaderManagerFactory (Obj.obj arguments)))
 

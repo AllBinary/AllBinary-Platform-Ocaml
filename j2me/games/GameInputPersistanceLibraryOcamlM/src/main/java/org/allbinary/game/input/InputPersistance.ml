@@ -157,11 +157,11 @@ class inputPersistance ((name : string)) =
                 gameActionInput := (Obj.magic !inputObjectArray.(index));
                 list := (Obj.magic ((Obj.magic hashtable)#get ((Obj.magic !inputObjectArray.(index)))));
                 for index2 = 0 to ((!list)#size ()) - 1 do
-                    let gameActionInputIdAsString : string ref = ref ((java_string_of (Obj.repr ((!smallIntegerSingletonFactory)#getAt (((!gameActionInput)#getId ())))))) in ();
+                    let gameActionInputIdAsString : string ref = ref ((string_of_int ((!smallIntegerSingletonFactory)#getAt (((!gameActionInput)#getId ()))))) in ();
                     ignore ((!outputStream)#writeUTF (!gameActionInputIdAsString));
                     ignore ((!outputStream)#writeUTF ((!commonSeps)#eQUALS));
                     input := (Obj.magic (!list)#objectArray.(index2));
-                    let inputIdAsString : string ref = ref ((java_string_of (Obj.repr ((!smallIntegerSingletonFactory)#getAt (((!input)#getId ())))))) in ();
+                    let inputIdAsString : string ref = ref ((string_of_int ((!smallIntegerSingletonFactory)#getAt (((!input)#getId ()))))) in ();
                     ignore ((!outputStream)#writeUTF (!inputIdAsString))
                 done
             done;
@@ -179,6 +179,7 @@ class inputPersistance ((name : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.InputPersistance"
   end [@@warning "-20"]
 let () = java_register_constructor "InputPersistance" (fun arguments -> Obj.repr (new inputPersistance (Obj.obj arguments)))
 

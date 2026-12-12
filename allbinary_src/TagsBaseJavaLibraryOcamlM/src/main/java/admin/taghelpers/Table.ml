@@ -72,6 +72,7 @@ class table () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.Table"
   end
 let () = java_register_constructor "Table" (fun arguments -> Obj.repr (new table (Obj.obj arguments)))
 

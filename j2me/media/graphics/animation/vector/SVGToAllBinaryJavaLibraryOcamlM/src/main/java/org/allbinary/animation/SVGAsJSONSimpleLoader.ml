@@ -321,6 +321,7 @@ class sVGAsJSONSimpleLoader () =
         cIRCLE_SEGMENTS <- 16;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.SVGAsJSONSimpleLoader"
   end
 let () = java_register_constructor "SVGAsJSONSimpleLoader" (fun arguments -> Obj.repr (new sVGAsJSONSimpleLoader (Obj.obj arguments)))
 

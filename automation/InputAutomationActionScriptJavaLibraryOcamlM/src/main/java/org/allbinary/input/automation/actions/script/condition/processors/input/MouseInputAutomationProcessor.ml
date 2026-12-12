@@ -52,6 +52,7 @@ class mouseInputAutomationProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor"
   end
 let () = java_register_constructor "MouseInputAutomationProcessor" (fun arguments -> Obj.repr (new mouseInputAutomationProcessor (Obj.obj arguments)))
 

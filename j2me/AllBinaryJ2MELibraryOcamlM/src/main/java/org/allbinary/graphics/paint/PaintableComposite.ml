@@ -48,9 +48,9 @@ class paintableComposite ((paintableArray_arg : PaintableInterface.paintableInte
     initializer
       begin
         ();
-        ();
         paintableArray <- paintableArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.PaintableComposite"
   end
 let () = java_register_constructor "PaintableComposite" (fun arguments -> Obj.repr (new paintableComposite (Obj.obj arguments)))
 

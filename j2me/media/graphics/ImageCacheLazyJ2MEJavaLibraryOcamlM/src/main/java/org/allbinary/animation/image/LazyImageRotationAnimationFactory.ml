@@ -59,8 +59,6 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
 
     initializer
       begin
-        ();
-        ();
         scaleProperties <- (Obj.repr (Obj.magic (java_call_static "ScaleProperties.get_instance" (Obj.repr ()))));
         ();
         layoutIndex <- layoutIndex_arg;
@@ -70,6 +68,7 @@ class lazyImageRotationAnimationFactory ((layoutIndex_arg : int), (_associatedLa
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.LazyImageRotationAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LazyImageRotationAnimationFactory" (fun arguments -> Obj.repr (new lazyImageRotationAnimationFactory (Obj.obj arguments)))
 

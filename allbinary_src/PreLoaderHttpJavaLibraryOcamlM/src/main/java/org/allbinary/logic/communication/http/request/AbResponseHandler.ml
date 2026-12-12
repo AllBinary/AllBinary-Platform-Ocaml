@@ -60,6 +60,7 @@ class abResponseHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.AbResponseHandler"
   end [@@warning "-20"]
 let () = java_register_constructor "AbResponseHandler" (fun arguments -> Obj.repr (new abResponseHandler (Obj.obj arguments)))
 

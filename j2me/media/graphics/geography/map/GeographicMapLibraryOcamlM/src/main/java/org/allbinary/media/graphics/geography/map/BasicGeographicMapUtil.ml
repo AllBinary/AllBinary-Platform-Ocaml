@@ -151,6 +151,7 @@ class basicGeographicMapUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGeographicMapUtil" (fun arguments -> Obj.repr (new basicGeographicMapUtil (Obj.obj arguments)))
 

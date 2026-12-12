@@ -69,13 +69,11 @@ class emailEvent ((emailEventHandler : Obj.t), (userEmailEventNameData_arg : Use
     initializer
       begin
         ();
-        ();
-        attempts <- 0;
-        ();
         (* super(...) is the inherit clause *) ();
         userEmailEventNameData <- userEmailEventNameData_arg;
         emailInfo <- emailInfo_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.event.EmailEvent"
   end
 let () = java_register_constructor "EmailEvent" (fun arguments -> Obj.repr (new emailEvent (Obj.obj arguments)))
 

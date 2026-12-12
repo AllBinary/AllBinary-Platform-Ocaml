@@ -39,6 +39,7 @@ class multiGeographicMapBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior"
   end
 let () = java_register_constructor "MultiGeographicMapBehavior" (fun arguments -> Obj.repr (new multiGeographicMapBehavior (Obj.obj arguments)))
 

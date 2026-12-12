@@ -152,11 +152,8 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image_arg, (angleI
       begin
         imageRotationUtil <- (Obj.repr (Obj.magic (java_call_static "ImageRotationUtil.getInstance" (Obj.repr ()))));
         imageModifierUtil <- (Obj.repr (Obj.magic (java_call_static "ImageModifierUtil.getInstanceOrCreate" (Obj.repr ()))));
-        ();
         twoImages <- (Obj.repr (Array.make (2) (Obj.magic 0)));
         canvasSurfaceArray <- (Obj.repr (Array.make (2) (Obj.magic 0)));
-        ();
-        bufferedImageIndex <- 0;
         alphaProcessor <- ((AlphaBaseProcessor.getInstance ()) :> AlphaBaseProcessor.alphaBaseProcessor);
         ();
         (* super(...) is the inherit clause *) ();
@@ -167,6 +164,7 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image_arg, (angleI
         (Obj.magic canvasSurfaceArray).(0) <- (self#getCanvasSurface ((Obj.magic twoImages).(0)));
         (Obj.magic canvasSurfaceArray).(1) <- (self#getCanvasSurface ((Obj.magic twoImages).(1)))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryHTMLImageRotationAnimation" (fun arguments -> Obj.repr (new allBinaryHTMLImageRotationAnimation (Obj.obj arguments)))
 

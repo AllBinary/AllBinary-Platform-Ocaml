@@ -54,6 +54,7 @@ class downloadItemsEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadItemsEntityFactory" (fun arguments -> Obj.repr (new downloadItemsEntityFactory (Obj.obj arguments)))
 

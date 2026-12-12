@@ -30,9 +30,9 @@ class unitGameInputProcessor ((unitLayer_arg : UnitLayer.unitLayer)) =
     initializer
       begin
         ();
-        ();
         unitLayer <- unitLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitGameInputProcessor"
   end
 let () = java_register_constructor "UnitGameInputProcessor" (fun arguments -> Obj.repr (new unitGameInputProcessor (Obj.obj arguments)))
 

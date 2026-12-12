@@ -55,6 +55,7 @@ class musicThreadPool ((poolName : string), (numThreads_arg : int), (priority : 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.MusicThreadPool"
   end
 let () = java_register_constructor "MusicThreadPool" (fun arguments -> Obj.repr (new musicThreadPool (Obj.obj arguments)))
 

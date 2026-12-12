@@ -209,7 +209,6 @@ class commandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArr
         dOUBLE_CLICK_DELAY <- 1200;
         doubleClickTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (dOUBLE_CLICK_DELAY)) :> TimeDelayHelper.timeDelayHelper);
         isSingleKeyProcessing <- ((InputFeatureFactory.getInstance ())#isSingleKeyProcessing ());
-        ();
         hasPressed <- false;
         pROCESS_COMMAND <- "processCommand";
         nAME_LABEL <- " ScrollSelectionForm: ";
@@ -217,6 +216,7 @@ class commandFormInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArr
         (* super(...) is the inherit clause *) ();
         form <- form_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.CommandFormInputProcessor"
   end
 let () = java_register_constructor "CommandFormInputProcessor" (fun arguments -> Obj.repr (new commandFormInputProcessor (Obj.obj arguments)))
 

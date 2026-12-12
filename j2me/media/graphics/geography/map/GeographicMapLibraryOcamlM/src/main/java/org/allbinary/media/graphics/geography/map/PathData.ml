@@ -34,6 +34,7 @@ class pathData () =
         oFFSET <- 400;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.PathData"
   end
 let () = java_register_constructor "PathData" (fun arguments -> Obj.repr (new pathData (Obj.obj arguments)))
 

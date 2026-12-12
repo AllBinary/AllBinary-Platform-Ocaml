@@ -54,6 +54,7 @@ class primaryThreadPool ((poolName : string), (numThreads_arg : int), (priority 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.PrimaryThreadPool"
   end
 let () = java_register_constructor "PrimaryThreadPool" (fun arguments -> Obj.repr (new primaryThreadPool (Obj.obj arguments)))
 

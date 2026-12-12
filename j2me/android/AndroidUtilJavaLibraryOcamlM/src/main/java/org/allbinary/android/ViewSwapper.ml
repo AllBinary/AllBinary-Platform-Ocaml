@@ -70,8 +70,6 @@ class viewSwapper (activity_arg, (rootViewId_arg : int)) =
 
     initializer
       begin
-        ();
-        ();
         currentMainViewId <- (- 1);
         mainViewArray <- (Obj.repr (Obj.magic nULL_VIEW_ARRAY));
         topViewArray <- (Obj.repr (Obj.magic nULL_VIEW_ARRAY));
@@ -79,6 +77,7 @@ class viewSwapper (activity_arg, (rootViewId_arg : int)) =
         activity <- Obj.repr (activity_arg);
         rootViewId <- rootViewId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.android.ViewSwapper"
   end [@@warning "-20"]
 let () = java_register_constructor "ViewSwapper" (fun arguments -> Obj.repr (new viewSwapper (Obj.obj arguments)))
 

@@ -130,7 +130,6 @@ class idGeneratorEntity () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         tableName <- "idgenerator";
-        ();
         nAME <- "NAME";
         vALUE <- "VALUE";
         ();
@@ -138,6 +137,7 @@ class idGeneratorEntity () =
         tableData <- (java_string_of (Obj.repr (((((((((((new StringMaker.stringMaker ())#append ((self#sqlStrings)#cREATE_TABLE))#append (tableName))#append ((self#sqlStrings)#sTART))#append (nAME))#append ((self#sqlTypeStrings)#mAX_CHAR_COLUMN_NOT_NULL))#append (vALUE))#append ((self#sqlTypeStrings)#mAX_BIG_INT_UNSIGNED_NOT_NULL))#append ((self#sqlStrings)#pRIMARY_KEY))#append (nAME))#append ((self#sqlStrings)#eND))));
         ignore (super#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.generator.IdGeneratorEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "IdGeneratorEntity" (fun arguments -> Obj.repr (new idGeneratorEntity (Obj.obj arguments)))
 

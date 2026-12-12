@@ -36,6 +36,7 @@ class transformInfoObjectConfigGenerator () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator"
   end
 let () = java_register_constructor "TransformInfoObjectConfigGenerator" (fun arguments -> Obj.repr (new transformInfoObjectConfigGenerator (Obj.obj arguments)))
 

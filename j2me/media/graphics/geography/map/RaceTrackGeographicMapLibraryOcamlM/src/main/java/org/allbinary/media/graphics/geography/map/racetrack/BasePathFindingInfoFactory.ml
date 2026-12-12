@@ -71,6 +71,7 @@ class basePathFindingInfoFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasePathFindingInfoFactory" (fun arguments -> Obj.repr (new basePathFindingInfoFactory (Obj.obj arguments)))
 

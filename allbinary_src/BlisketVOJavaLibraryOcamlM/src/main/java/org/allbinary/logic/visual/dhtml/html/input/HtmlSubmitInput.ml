@@ -27,6 +27,7 @@ class htmlSubmitInput ((before_arg : string), (name_arg : string), (value_arg : 
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlSubmitInput"
   end
 let () = java_register_constructor "HtmlSubmitInput" (fun arguments -> Obj.repr (new htmlSubmitInput (Obj.obj arguments)))
 

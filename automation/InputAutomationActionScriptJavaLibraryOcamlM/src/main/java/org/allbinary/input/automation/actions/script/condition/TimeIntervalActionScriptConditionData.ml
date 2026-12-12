@@ -36,6 +36,7 @@ class timeIntervalActionScriptConditionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionData"
   end
 let () = java_register_constructor "TimeIntervalActionScriptConditionData" (fun arguments -> Obj.repr (new timeIntervalActionScriptConditionData (Obj.obj arguments)))
 

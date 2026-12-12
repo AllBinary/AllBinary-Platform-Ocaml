@@ -60,6 +60,7 @@ class noDebug () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.debug.NoDebug"
   end
 let () = java_register_constructor "NoDebug" (fun arguments -> Obj.repr (new noDebug (Obj.obj arguments)))
 

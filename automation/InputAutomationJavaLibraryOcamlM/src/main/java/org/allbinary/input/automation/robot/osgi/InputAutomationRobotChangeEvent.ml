@@ -40,10 +40,10 @@ class inputAutomationRobotChangeEvent ((inputAutomationRobotInterfaceWrapper_arg
 
     initializer
       begin
-        inputAutomationRobotInterfaceWrapper <- ((Obj.magic 0) :> InputAutomationRobotInterfaceWrapper.inputAutomationRobotInterfaceWrapper);
         ();
         (self#setInputAutomationRobotInterfaceWrapper (inputAutomationRobotInterfaceWrapper_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent"
   end
 let () = java_register_constructor "InputAutomationRobotChangeEvent" (fun arguments -> Obj.repr (new inputAutomationRobotChangeEvent (Obj.obj arguments)))
 

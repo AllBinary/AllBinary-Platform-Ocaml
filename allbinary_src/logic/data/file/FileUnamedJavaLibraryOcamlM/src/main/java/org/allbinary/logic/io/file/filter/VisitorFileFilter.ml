@@ -56,9 +56,9 @@ class visitorFileFilter ((booleanVisitorInterface_arg : VisitorInterface.visitor
     initializer
       begin
         ();
-        ();
         booleanVisitorInterface <- booleanVisitorInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.filter.VisitorFileFilter"
   end
 let () = java_register_constructor "VisitorFileFilter" (fun arguments -> Obj.repr (new visitorFileFilter (Obj.obj arguments)))
 

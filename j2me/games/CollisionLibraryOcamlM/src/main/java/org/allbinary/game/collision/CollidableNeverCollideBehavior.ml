@@ -52,6 +52,7 @@ class collidableNeverCollideBehavior ((isCollidable : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableNeverCollideBehavior"
   end
 let () = java_register_constructor "CollidableNeverCollideBehavior" (fun arguments -> Obj.repr (new collidableNeverCollideBehavior (Obj.obj arguments)))
 

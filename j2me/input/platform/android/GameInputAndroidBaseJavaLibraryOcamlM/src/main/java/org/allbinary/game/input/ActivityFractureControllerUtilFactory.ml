@@ -28,6 +28,7 @@ class activityFractureControllerUtilFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.ActivityFractureControllerUtilFactory"
   end
 let () = java_register_constructor "ActivityFractureControllerUtilFactory" (fun arguments -> Obj.repr (new activityFractureControllerUtilFactory (Obj.obj arguments)))
 

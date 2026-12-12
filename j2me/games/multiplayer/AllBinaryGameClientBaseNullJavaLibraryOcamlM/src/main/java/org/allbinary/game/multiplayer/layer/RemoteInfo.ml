@@ -28,6 +28,7 @@ class remoteInfo ((_username : string), (_actorSessionId : int), (_playerInputId
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.multiplayer.layer.RemoteInfo"
   end
 let () = java_register_constructor "RemoteInfo" (fun arguments -> Obj.repr (new remoteInfo (Obj.obj arguments)))
 

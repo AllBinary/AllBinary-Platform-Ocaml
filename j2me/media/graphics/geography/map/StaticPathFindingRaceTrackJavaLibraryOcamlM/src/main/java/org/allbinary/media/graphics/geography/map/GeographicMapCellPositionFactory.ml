@@ -45,12 +45,12 @@ class geographicMapCellPositionFactory () =
         let allBinaryTiledLayer : AllBinaryTiledLayer.allBinaryTiledLayer ref = ref ((((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ()) :> AllBinaryTiledLayer.allBinaryTiledLayer)) in ();
         let geographicMapCellPositionFactoryCanBeNull : Obj.t ref = ref ((Obj.repr ((Obj.magic (get_hashtable ()))#get (((!allBinaryTiledLayer)#getDataId ()))))) in ();
         if ((Obj.repr (!geographicMapCellPositionFactoryCanBeNull)) == (Obj.repr ((Obj.magic 0)))) then begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Creating GeographicMapCellPositionFactory for TileLayer: "))#appendint ((java_int_value (Obj.repr ((!allBinaryTiledLayer)#getDataId ()))))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Creating GeographicMapCellPositionFactory for TileLayer: "))#appendint (((!allBinaryTiledLayer)#getDataId ()))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
             geographicMapCellPositionFactoryCanBeNull := (Obj.repr ((new BasicGeographicMapCellPositionFactory.basicGeographicMapCellPositionFactory ((Obj.magic geographicMapInterface)))));
             ignore ((Obj.magic (get_hashtable ()))#put (((!allBinaryTiledLayer)#getDataId ()), !geographicMapCellPositionFactoryCanBeNull));
             raise (Java_return (Obj.repr ((Obj.magic !geographicMapCellPositionFactoryCanBeNull))))
         end else begin
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Reusing GeographicMapCellPositionFactory for TileLayer: "))#appendint ((java_int_value (Obj.repr ((!allBinaryTiledLayer)#getDataId ()))))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Reusing GeographicMapCellPositionFactory for TileLayer: "))#appendint (((!allBinaryTiledLayer)#getDataId ()))))), (Obj.magic self), (!commonStrings)#gET_INSTANCE));
             raise (Java_return (Obj.repr ((Obj.magic !geographicMapCellPositionFactoryCanBeNull))))
         end
         end
@@ -61,6 +61,7 @@ class geographicMapCellPositionFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellPositionFactory" (fun arguments -> Obj.repr (new geographicMapCellPositionFactory (Obj.obj arguments)))
 

@@ -46,6 +46,7 @@ class sWTBlackPaintable () =
         bLACK <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SWTBlackPaintable"
   end
 let () = java_register_constructor "SWTBlackPaintable" (fun arguments -> Obj.repr (new sWTBlackPaintable (Obj.obj arguments)))
 

@@ -62,10 +62,10 @@ class iconLayer ((animationInterface_arg : Animation.animation), (width_arg : in
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationInterface <- animationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.pickup.IconLayer"
   end
 let () = java_register_constructor "IconLayer" (fun arguments -> Obj.repr (new iconLayer (Obj.obj arguments)))
 

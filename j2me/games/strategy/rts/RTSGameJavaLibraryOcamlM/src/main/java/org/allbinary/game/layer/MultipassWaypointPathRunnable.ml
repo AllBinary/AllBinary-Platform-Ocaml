@@ -202,6 +202,7 @@ class multipassWaypointPathRunnable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.MultipassWaypointPathRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "MultipassWaypointPathRunnable" (fun arguments -> Obj.repr (new multipassWaypointPathRunnable (Obj.obj arguments)))
 

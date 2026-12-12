@@ -96,18 +96,14 @@ class htmlCell ((before_arg : string), (width_arg : string), (height_arg : strin
         hEIGHT <- "height";
         wIDTH <- "width";
         ();
-        ();
-        ();
-        body <- "";
-        ();
-        ();
-        before <- (Obj.obj (java_new "String" (Obj.repr (before_arg))));
-        after <- (Obj.obj (java_new "String" (Obj.repr (after_arg))));
-        height <- (Obj.obj (java_new "String" (Obj.repr (height_arg))));
-        width <- (Obj.obj (java_new "String" (Obj.repr (width_arg))));
+        before <- (java_string_of (Obj.repr (before_arg)));
+        after <- (java_string_of (Obj.repr (after_arg)));
+        height <- (java_string_of (Obj.repr (height_arg)));
+        width <- (java_string_of (Obj.repr (width_arg)));
         ignore (self#addAttribute (hEIGHT, height));
         ignore (self#addAttribute (wIDTH, width))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.table.HtmlCell"
   end
 let () = java_register_constructor "HtmlCell" (fun arguments -> Obj.repr (new htmlCell (Obj.obj arguments)))
 

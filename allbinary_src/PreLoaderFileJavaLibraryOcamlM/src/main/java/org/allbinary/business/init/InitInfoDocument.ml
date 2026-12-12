@@ -28,10 +28,10 @@ class initInfoDocument () =
 
     initializer
       begin
-        initInfoDocument <- (Obj.repr (Obj.magic 0));
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitInfoDocument"
   end [@@warning "-20"]
 let () = java_register_constructor "InitInfoDocument" (fun arguments -> Obj.repr (new initInfoDocument (Obj.obj arguments)))
 

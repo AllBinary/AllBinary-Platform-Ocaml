@@ -46,6 +46,7 @@ class shaderStrings () =
         uNIFORM_ATTRIBUTE_HANDLE <- "Uniform Attribute Handle: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderStrings"
   end
 let () = java_register_constructor "ShaderStrings" (fun arguments -> Obj.repr (new shaderStrings (Obj.obj arguments)))
 

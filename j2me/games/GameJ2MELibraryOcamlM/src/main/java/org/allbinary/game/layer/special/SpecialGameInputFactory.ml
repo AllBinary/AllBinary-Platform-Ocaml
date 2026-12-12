@@ -16,10 +16,13 @@
 (* package org.allbinary.game.layer.special *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 
-let nO_SPECIAL_GAME_INPUT : SpecialGameInput.specialGameInput = ((new SpecialGameInput.specialGameInput ()) :> SpecialGameInput.specialGameInput)
-let get_nO_SPECIAL_GAME_INPUT () = nO_SPECIAL_GAME_INPUT
+let nO_SPECIAL_GAME_INPUT_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nO_SPECIAL_GAME_INPUT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nO_SPECIAL_GAME_INPUT_cell with Lazy.Undefined -> java_null)
+let set_nO_SPECIAL_GAME_INPUT value' = nO_SPECIAL_GAME_INPUT_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "SpecialGameInputFactory.get_nO_SPECIAL_GAME_INPUT" (fun _ -> Obj.repr (get_nO_SPECIAL_GAME_INPUT ()))
+let () = java_register_static "SpecialGameInputFactory.set_nO_SPECIAL_GAME_INPUT" (fun value' -> set_nO_SPECIAL_GAME_INPUT value'; Obj.repr ())
 class specialGameInputFactory () =
   object
 
@@ -27,7 +30,10 @@ class specialGameInputFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialGameInputFactory"
   end
 let () = java_register_constructor "SpecialGameInputFactory" (fun arguments -> Obj.repr (new specialGameInputFactory (Obj.obj arguments)))
+
+let () = nO_SPECIAL_GAME_INPUT_cell := lazy (Obj.repr ((new SpecialGameInput.specialGameInput ())))
 
 

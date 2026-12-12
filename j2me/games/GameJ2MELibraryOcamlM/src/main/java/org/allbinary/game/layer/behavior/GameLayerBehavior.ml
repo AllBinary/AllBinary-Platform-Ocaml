@@ -24,6 +24,7 @@ class gameLayerBehavior () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.behavior.GameLayerBehavior"
   end
 let () = java_register_constructor "GameLayerBehavior" (fun arguments -> Obj.repr (new gameLayerBehavior (Obj.obj arguments)))
 

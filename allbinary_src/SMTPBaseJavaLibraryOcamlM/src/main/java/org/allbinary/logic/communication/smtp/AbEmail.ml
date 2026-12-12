@@ -76,7 +76,6 @@ class abEmail ((server : string), (from : string), (to_ : string), (subject : st
 
     initializer
       begin
-        email <- ((Obj.magic 0) :> Email.email);
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
             email <- (Email.new_email_8 (from, to_, subject, server, textBody, htmlAttachment, contentBase, true))
@@ -84,6 +83,7 @@ class abEmail ((server : string), (from : string), (to_ : string), (subject : st
             email <- (new Email.email (from, to_, subject, server, textBody, htmlAttachment, contentBase))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.AbEmail"
   end
 let () = java_register_constructor "AbEmail" (fun arguments -> Obj.repr (new abEmail (Obj.obj arguments)))
 

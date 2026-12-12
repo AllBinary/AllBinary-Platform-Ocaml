@@ -89,7 +89,7 @@ class streetAddressesEntity () =
             ignore ((!values)#add (((Obj.magic address)#getCode ())));
             ignore ((!values)#add (((Obj.magic address)#getCountry ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((!values)#add (!time));
             ignore (super#insert (!values));
             (self#setDefault ((self#getLastId ())));
@@ -118,7 +118,7 @@ class streetAddressesEntity () =
             ignore ((!values)#add (((Obj.magic address)#getCode ())));
             ignore ((!values)#add (((Obj.magic address)#getCountry ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((!values)#add (!time));
             ignore (super#insert (!values));
             (self#setDefault ((self#getLastId ())));
@@ -325,11 +325,11 @@ class streetAddressesEntity () =
         let jskip = !jskip_streetAddressesEntity in jskip_streetAddressesEntity := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.address.StreetAddressesEntity"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_streetAddressesEntity_1 (jself : Obj.t) ((userName_arg : string)) : unit =

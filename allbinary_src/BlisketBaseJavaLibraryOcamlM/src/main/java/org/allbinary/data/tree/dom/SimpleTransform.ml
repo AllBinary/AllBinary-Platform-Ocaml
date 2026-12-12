@@ -41,18 +41,17 @@ class simpleTransform ((xsltFilePath_arg : AbPath.abPath), (dataFilePath_arg : A
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (xsltFilePath)))))))))) in ();
         let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_InputStream ((Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (dataFilePath)))))))))))) in ();
-        let result : string ref = ref (((XslHelper.getInstance ())#translate ((new StreamSource.streamSource ((Obj.magic !inputStream))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic !document)))))))))) in ();
+        let result : string ref = ref (((XslHelper.getInstance ())#translate_j2_StreamSource_StreamSource ((new StreamSource.streamSource ((Obj.magic !inputStream))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream ((XmlDocumentHelper.toString ((Obj.magic !document)))))))))) in ();
         !result
         end
 
     initializer
       begin
         ();
-        ();
-        ();
         xsltFilePath <- xsltFilePath_arg;
         dataFilePath <- dataFilePath_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.SimpleTransform"
   end
 let () = java_register_constructor "SimpleTransform" (fun arguments -> Obj.repr (new simpleTransform (Obj.obj arguments)))
 

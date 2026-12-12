@@ -65,7 +65,7 @@ class shippingAddressesView ((transformInfoInterface_arg : TransformInfoInterfac
                 let streetAddress : StreetAddress.streetAddress ref = ref (((Obj.magic (streetAddressList#get (index))) :> StreetAddress.streetAddress)) in ();
                 ignore ((Obj.magic (!billingAddressesNode))#appendChild (((!streetAddress)#toXmlNode ((Obj.magic document)))))
             done;
-            ignore ((Obj.magic (!billingAddressesNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_nUMBEROFADDRESSES ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr ((streetAddressList#size ()))))))))));
+            ignore ((Obj.magic (!billingAddressesNode))#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (StreetAddressData.get_nUMBEROFADDRESSES ()), (string_of_int (streetAddressList#size ()))))));
             (Obj.magic ((Obj.magic !billingAddressesNode)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGINGERROR)) then begin
@@ -99,12 +99,11 @@ class shippingAddressesView ((transformInfoInterface_arg : TransformInfoInterfac
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        streetAddressList <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        ();
         (* super(...) is the inherit clause *) ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (self#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         request <- Obj.repr ((Obj.magic (((!httpTransformInfoInterface)#getPageContext ())#getRequest ())))
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.ShippingAddressesView"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingAddressesView" (fun arguments -> Obj.repr (new shippingAddressesView (Obj.obj arguments)))
 

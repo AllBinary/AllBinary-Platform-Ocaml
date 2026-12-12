@@ -36,6 +36,7 @@ class numberLayersSequenceAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAIFactory"
   end
 let () = java_register_constructor "NumberLayersSequenceAIFactory" (fun arguments -> Obj.repr (new numberLayersSequenceAIFactory (Obj.obj arguments)))
 

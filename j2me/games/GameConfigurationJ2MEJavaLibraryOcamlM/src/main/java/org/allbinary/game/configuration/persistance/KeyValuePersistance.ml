@@ -142,6 +142,7 @@ class keyValuePersistance ((recordId_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.KeyValuePersistance"
   end [@@warning "-20"]
 let () = java_register_constructor "KeyValuePersistance" (fun arguments -> Obj.repr (new keyValuePersistance (Obj.obj arguments)))
 

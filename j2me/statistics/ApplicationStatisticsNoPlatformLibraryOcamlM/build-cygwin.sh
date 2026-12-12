@@ -65,6 +65,12 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     used_file="$merged_dir/.used"
     : > "$imports_file"
     : > "$used_file"
+    # 12-10 OCaml check strength s8 (speed only, the same choice as before): the checksum of each dependency interface itself
+    # (the first "<checksum> <module>" line of its own ocamlobjinfo part, what a run on that one .cmi gave) is kept from the
+    # per folder run below, and the expected checksum of every duplicate module is counted in one awk. Before, each duplicate
+    # module took 3-4 awk/sort/uniq forks and one ocamlobjinfo per folder copy (~60% of a module's build time).
+    declare -A self_checksums=()
+    declare -A expected_checksums=()
     if [ "$has_duplicates" = true ]; then
         # One ocamlobjinfo per dependency folder (a run per interface was slow on Windows): each interface's part of the
         # output starts with its File line, which gives the module name the awk used. A folder whose run fails is read one
@@ -76,10 +82,14 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
             done
             [ "${#cmis[@]}" -gt 0 ] || continue
             if ocamlobjinfo "${cmis[@]}" > "$imports_file.part" 2> /dev/null; then
-                awk '/^File / { self = substr($0, 6); sub(/.*\//, "", self); sub(/\.cmi$/, "", self) } NF == 2 && $2 != self { print self " " $1 " " $2 }' "$imports_file.part" >> "$imports_file"
+                while IFS=$'\t' read -r self_name self_checksum; do
+                    self_checksums["$dir/$self_name"]="$self_checksum"
+                done < <(awk -v imports="$imports_file" '/^File / { self = substr($0, 6); sub(/.*\//, "", self); sub(/\.cmi$/, "", self); seen = 0 } NF == 2 && $2 == self && !seen { seen = 1; print self "\t" $1 } NF == 2 && $2 != self { print self " " $1 " " $2 >> imports }' "$imports_file.part")
             else
                 for cmi in "${cmis[@]}"; do
-                    ocamlobjinfo "$cmi" | awk -v self="$(basename "$cmi" .cmi)" 'NF == 2 && $2 != self { print self " " $1 " " $2 }' >> "$imports_file"
+                    while IFS=$'\t' read -r self_name self_checksum; do
+                        self_checksums["$dir/$self_name"]="$self_checksum"
+                    done < <(ocamlobjinfo "$cmi" | awk -v self="$(basename "$cmi" .cmi)" -v imports="$imports_file" 'NF == 2 && $2 == self && !seen { seen = 1; print self "\t" $1 } NF == 2 && $2 != self { print self " " $1 " " $2 >> imports }')
                 done
             fi
             rm -f "$imports_file.part"
@@ -98,6 +108,26 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
                 }' "$used_file.direct" "$imports_file" > "$used_file"
             rm -f "$used_file.direct"
         fi
+        # The checksum most of the used modules expect, otherwise the one most of the dependency modules expect, for every
+        # module at once. A tie goes to the greater checksum, as the old `sort | uniq -c | sort -rn | awk 'NR == 1'` did
+        # (GNU sort -r also reverses its last resort whole line comparison). The used names are read in BEGIN: an empty used
+        # file gives no used module (the old FNR == NR form then printed nothing too).
+        while read -r expected_name expected_checksum; do
+            expected_checksums["$expected_name"]="$expected_checksum"
+        done < <(awk -v used_path="$used_file" '
+            BEGIN { while ((getline line < used_path) > 0) { split(line, parts, " "); used[parts[1]] = 1 } }
+            { all[$3 SUBSEP $2]++; if ($1 in used) fromUsed[$3 SUBSEP $2]++ }
+            END {
+                for (key in fromUsed) {
+                    split(key, parts, SUBSEP); name = parts[1]; checksum = parts[2]; count = fromUsed[key]
+                    if (!(name in usedBest) || count > usedCount[name] || (count == usedCount[name] && (checksum "") > (usedBest[name] ""))) { usedBest[name] = checksum; usedCount[name] = count }
+                }
+                for (key in all) {
+                    split(key, parts, SUBSEP); name = parts[1]; checksum = parts[2]; count = all[key]
+                    if (!(name in allBest) || count > allCount[name] || (count == allCount[name] && (checksum "") > (allBest[name] ""))) { allBest[name] = checksum; allCount[name] = count }
+                }
+                for (name in allBest) print name " " ((name in usedBest) ? usedBest[name] : allBest[name])
+            }' "$imports_file")
     fi
     # The folders of a module are read with a here-string, not a process substitution (a fork per module was slow)
     merged_files=()
@@ -105,13 +135,10 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
         mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
         chosen="${dirs[0]}"
         if [ "${#dirs[@]}" -gt 1 ]; then
-            # The checksum most of the used modules expect, otherwise the one most of the dependency modules expect
-            expected="$(awk -v name="$module" 'FNR == NR { used[$1] = 1; next } $3 == name && ($1 in used) { print $2 }' "$used_file" "$imports_file" | sort | uniq -c | sort -rn | awk 'NR == 1 { print $2 }')"
-            if [ -z "$expected" ]; then
-                expected="$(awk -v name="$module" '$3 == name { print $2 }' "$imports_file" | sort | uniq -c | sort -rn | awk 'NR == 1 { print $2 }')"
-            fi
+            # The checksum most of the used modules expect, otherwise the one most of the dependency modules expect (counted above)
+            expected="${expected_checksums[$module]:-}"
             for dir in "${dirs[@]}"; do
-                checksum="$(ocamlobjinfo "$dir/$module.cmi" | awk -v name="$module" 'NF == 2 && $2 == name { print $1; exit }')"
+                checksum="${self_checksums[$dir/$module]:-}"
                 if [ -n "$expected" ] && [ "$checksum" = "$expected" ]; then
                     chosen="$dir"
                     break
@@ -261,7 +288,8 @@ rm -f "$known_file"
 # run goes on; any other OCaml exception, like Failure, Not_found or an unresolved late bound name, makes the program exit 3
 # after the count line) and prints "OCaml static initializers run: N (K left an exception)". The library fails on a link error, a crash (an
 # exception the eager static code of a module leaves stops the program), a non zero exit, a timeout (OCAML_RUN_TIMEOUT,
-# default 120 s) or a missing count line or one whose N is not the number of library sources.
+# default 120 s) or a missing count line or one whose N is not the number of library sources. 12-12 (s9): the last two non
+# empty run lines must be this build's run key line and the count line, and K must be the number of classes reported.
 if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
     run_dir="$target_dir/ocaml-run"
     rm -rf "$run_dir"
@@ -291,11 +319,24 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
             module_file="$(basename "$source" .ml)"
             printf '%s\n' "${module_file^}" >> "$run_dir/runtime.txt"
         done
+        # 12-12 check strength s9 (XD Pascal / Mach precedent): a run key new for every build. The generator prints "OCaml static
+        # initializers to run: N key K" and the main unit prints "OCaml run key: K" on the line before its count line; the run
+        # passes only when its LAST TWO non empty lines are exactly those two lines with the generator's N and K (CR removed),
+        # so a line printed by library code (a fake count line before a System.exit(0)) can not pass.
+        run_key="k$(date +%s%N)r${RANDOM}${RANDOM}p$$"
+        expected_count=""
         if [ -z "$run_failure" ]; then
-            if ! generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" 2>&1)"; then
+            if ! generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" "$run_key" 2>&1 | tr -d '\r')"; then
                 run_failure="check program generator failed: $generated"
             else
                 echo "$generated"
+                to_run_line="$(printf '%s\n' "$generated" | grep -E '^OCaml static initializers to run: [0-9]+ key [A-Za-z0-9]+$')"
+                if [[ "$to_run_line" =~ ^OCaml\ static\ initializers\ to\ run:\ ([0-9]+)\ key\ ([A-Za-z0-9]+)$ ]] && [ "${BASH_REMATCH[2]}" = "$run_key" ]; then
+                    expected_count="${BASH_REMATCH[1]}"
+                    [ "$expected_count" = "${#sources[@]}" ] || run_failure="the check program has $expected_count classes, the library ${#sources[@]} sources"
+                else
+                    run_failure="the check program generator printed no 'static initializers to run' line with this build's key"
+                fi
             fi
         fi
         stub_objects=()
@@ -343,16 +384,31 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
                 run_status=$?
                 printf '%s\n' "$run_output" > "$run_dir/run.log"
                 printf '%s\n' "$run_output" | grep -E '^OCaml static initializer exception: ' | head -50
-                count_line="$(printf '%s\n' "$run_output" | grep -E '^OCaml static initializers run: [0-9]+ \([0-9]+ left an exception\)$' | tail -1)"
+                # The last two non empty lines must be the key line and the count line (s9); the classes the main unit reported
+                # as leaving a Java throwable ("OCaml static initializer exception: <class>.") must be as many as the count says
+                last_lines="$(printf '%s\n' "$run_output" | grep -v -E '^[[:space:]]*$' | tail -2)"
+                key_line=""
+                count_line=""
+                if [ "$(printf '%s\n' "$last_lines" | wc -l)" = "2" ]; then
+                    key_line="${last_lines%%$'\n'*}"
+                    count_line="${last_lines#*$'\n'}"
+                fi
+                reported_classes="$(printf '%s\n' "$run_output" | grep -oE "^OCaml static initializer exception: [A-Za-z0-9_']+\." | sort -u | wc -l)"
                 if [ "$run_status" != "0" ]; then
                     run_failure="run exit $run_status (124 = timeout): $(printf '%s\n' "$run_output" | tail -5)"
-                elif [ -z "$count_line" ]; then
-                    run_failure="run printed no static initializer count line: $(printf '%s\n' "$run_output" | tail -5)"
+                elif [ "$key_line" != "OCaml run key: $run_key" ]; then
+                    run_failure="the run did not end with this build's key line and the count line: $(printf '%s\n' "$run_output" | tail -5)"
+                elif ! [[ "$count_line" =~ ^OCaml\ static\ initializers\ run:\ ([0-9]+)\ \(([0-9]+)\ left\ an\ exception\)$ ]]; then
+                    run_failure="the last run line is not the static initializer count line: $(printf '%s\n' "$run_output" | tail -5)"
                 else
                     echo "$count_line"
-                    run_count="${count_line#OCaml static initializers run: }"
-                    run_count="${run_count%% *}"
-                    [ "$run_count" = "${#sources[@]}" ] || run_failure="static initializers run $run_count of ${#sources[@]} classes"
+                    run_count="${BASH_REMATCH[1]}"
+                    run_left="${BASH_REMATCH[2]}"
+                    if [ "$run_count" != "$expected_count" ] || [ "$run_count" != "${#sources[@]}" ]; then
+                        run_failure="static initializers run $run_count of ${#sources[@]} classes (generator $expected_count)"
+                    elif [ "$run_left" != "$reported_classes" ]; then
+                        run_failure="count line says $run_left classes left an exception, the run reported $reported_classes"
+                    fi
                 fi
             fi
         fi

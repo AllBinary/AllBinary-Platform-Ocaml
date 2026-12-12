@@ -50,11 +50,10 @@ class htmlMetaAttributeData ((id_arg : int), (value : string)) =
     initializer
       begin
         ();
-        ();
-        ();
         name <- value;
         id <- id_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData"
   end
 let () = java_register_constructor "HtmlMetaAttributeData" (fun arguments -> Obj.repr (new htmlMetaAttributeData (Obj.obj arguments)))
 

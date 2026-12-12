@@ -29,6 +29,7 @@ class basicArrayListD () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.BasicArrayListD"
   end
 let () = java_register_constructor "BasicArrayListD" (fun arguments -> Obj.repr (new basicArrayListD (Obj.obj arguments)))
 

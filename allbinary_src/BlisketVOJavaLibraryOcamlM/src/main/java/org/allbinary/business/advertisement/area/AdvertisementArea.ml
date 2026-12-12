@@ -105,11 +105,6 @@ class advertisementArea ((hashMap : java_hash_map)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         name <- (Obj.magic (hashMap#get ((AdvertisementAreaData.getInstance ())#nAME)));
         storeName <- (Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)));
         description <- (Obj.magic (hashMap#get ((AdvertisementAreaData.getInstance ())#dESCRIPTION)));
@@ -118,6 +113,7 @@ class advertisementArea ((hashMap : java_hash_map)) =
         advertisementAreaConstraintsInterface <- ((new AdvertisementAreaConstraints.advertisementAreaConstraints ((Obj.magic !document))) :> AdvertisementAreaConstraintsInterface.advertisementAreaConstraintsInterface);
         campaign <- (Obj.magic (hashMap#get ((AdvertisementCampaignData.getInstance ())#nAME)))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.area.AdvertisementArea"
   end
 let () = java_register_constructor "AdvertisementArea" (fun arguments -> Obj.repr (new advertisementArea (Obj.obj arguments)))
 

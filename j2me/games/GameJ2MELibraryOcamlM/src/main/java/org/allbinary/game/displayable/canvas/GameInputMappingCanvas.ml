@@ -274,12 +274,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
-        ();
         selectedGameKey <- (nONE :> GameKey.gameKey);
         selectedInput <- (nONE :> AllBinaryInput.allBinaryInput);
         inputFactory <- ((InputFactory.getInstance ()) :> InputFactory.inputFactory);
@@ -295,6 +290,7 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         paintable <- (new ProcessPaintable.processPaintable ());
         colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameInputMappingCanvas"
   end
 let () = java_register_constructor "GameInputMappingCanvas" (fun arguments -> Obj.repr (new gameInputMappingCanvas (Obj.obj arguments)))
 

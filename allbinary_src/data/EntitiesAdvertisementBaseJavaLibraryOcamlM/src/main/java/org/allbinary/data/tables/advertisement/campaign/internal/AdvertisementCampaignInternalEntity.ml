@@ -142,6 +142,7 @@ class advertisementCampaignInternalEntity () =
         (* super(...) is the inherit clause *) ();
         ignore (self#setTableName (tableName))
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.advertisement.campaign.internal.AdvertisementCampaignInternalEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "AdvertisementCampaignInternalEntity" (fun arguments -> Obj.repr (new advertisementCampaignInternalEntity (Obj.obj arguments)))
 

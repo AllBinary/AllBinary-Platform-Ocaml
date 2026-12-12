@@ -37,9 +37,9 @@ class midletExitProcessor (midlet_arg) =
     initializer
       begin
         ();
-        ();
         midlet <- Obj.repr (midlet_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.MidletExitProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "MidletExitProcessor" (fun arguments -> Obj.repr (new midletExitProcessor (Obj.obj arguments)))
 

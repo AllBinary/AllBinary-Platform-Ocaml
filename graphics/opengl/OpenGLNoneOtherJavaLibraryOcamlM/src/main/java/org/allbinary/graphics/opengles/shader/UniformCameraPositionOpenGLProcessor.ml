@@ -39,6 +39,7 @@ class uniformCameraPositionOpenGLProcessor (_shaderComposite, (_handleIndex : in
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.UniformCameraPositionOpenGLProcessor"
   end
 let () = java_register_constructor "UniformCameraPositionOpenGLProcessor" (fun arguments -> Obj.repr (new uniformCameraPositionOpenGLProcessor (Obj.obj arguments)))
 

@@ -10,6 +10,7 @@ class aBImageStringItem () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABImageStringItem"
   end
 let () = java_register_constructor "ABImageStringItem" (fun arguments -> Obj.repr (new aBImageStringItem (Obj.obj arguments)))
 

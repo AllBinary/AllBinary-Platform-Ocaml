@@ -42,11 +42,11 @@ class imageComparisonResultsEvent ((anyType : Obj.t), (imageComparisonInfo : Ima
 
     initializer
       begin
-        imageComparisonResult <- ((Obj.magic 0) :> ImageComparisonResult.imageComparisonResult);
         ();
         (* super(...) is the inherit clause *) ();
         (self#setImageComparisonResult (imageComparisonInfo))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparisonResultsEvent"
   end
 let () = java_register_constructor "ImageComparisonResultsEvent" (fun arguments -> Obj.repr (new imageComparisonResultsEvent (Obj.obj arguments)))
 

@@ -130,6 +130,7 @@ class propsTileMapPlacementVisitor () =
         randomFactory <- ((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.placement.PropsTileMapPlacementVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "PropsTileMapPlacementVisitor" (fun arguments -> Obj.repr (new propsTileMapPlacementVisitor (Obj.obj arguments)))
 

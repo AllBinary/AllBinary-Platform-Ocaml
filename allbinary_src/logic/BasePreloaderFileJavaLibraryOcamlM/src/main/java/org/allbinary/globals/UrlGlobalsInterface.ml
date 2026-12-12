@@ -49,6 +49,7 @@ class urlGlobalsInterface () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.UrlGlobalsInterface"
   end
 let () = java_register_constructor "UrlGlobalsInterface" (fun arguments -> Obj.repr (new urlGlobalsInterface (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class audioContentTypeDataFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.audio.AudioContentTypeDataFactory"
   end
 let () = java_register_constructor "AudioContentTypeDataFactory" (fun arguments -> Obj.repr (new audioContentTypeDataFactory (Obj.obj arguments)))
 

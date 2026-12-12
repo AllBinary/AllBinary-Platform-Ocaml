@@ -56,6 +56,7 @@ class j2SEUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.J2SEUtil"
   end
 let () = java_register_constructor "J2SEUtil" (fun arguments -> Obj.repr (new j2SEUtil (Obj.obj arguments)))
 

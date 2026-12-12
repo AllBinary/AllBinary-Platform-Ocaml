@@ -189,6 +189,7 @@ class sqlConnectionPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.connection.pool.SqlConnectionPool"
   end [@@warning "-20"]
 let () = java_register_constructor "SqlConnectionPool" (fun arguments -> Obj.repr (new sqlConnectionPool (Obj.obj arguments)))
 

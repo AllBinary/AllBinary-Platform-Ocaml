@@ -232,6 +232,7 @@ class imageUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageUtil"
   end
 let () = java_register_constructor "ImageUtil" (fun arguments -> Obj.repr (new imageUtil (Obj.obj arguments)))
 

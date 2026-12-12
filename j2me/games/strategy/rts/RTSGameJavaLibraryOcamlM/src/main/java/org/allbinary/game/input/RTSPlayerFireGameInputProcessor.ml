@@ -37,6 +37,7 @@ class rTSPlayerFireGameInputProcessor (rtsPlayerGameInput_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSPlayerFireGameInputProcessor"
   end
 let () = java_register_constructor "RTSPlayerFireGameInputProcessor" (fun arguments -> Obj.repr (new rTSPlayerFireGameInputProcessor (Obj.obj arguments)))
 

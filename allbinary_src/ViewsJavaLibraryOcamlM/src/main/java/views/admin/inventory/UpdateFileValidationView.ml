@@ -131,7 +131,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         end;
         ignore ((!stringBuffer)#append (((new BasicItemValidation.basicItemValidation ((self#itemInterface)))#validationInfo ())));
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((self#getWeblisketSession ())#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let fullCategory : string ref = ref ((((Obj.magic (URLGLOBALS.getWebappPath ())) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getCurrentHostNamePath ())))) ^ java_string_of (Obj.repr (((self#itemInterface)#getCategory ()))))) in ();
+        let fullCategory : string ref = ref ((((Obj.magic (URLGLOBALS.getWebappPath ())) ^ ((!storeFrontInterface)#getCurrentHostNamePath ())) ^ java_string_of (Obj.repr (((self#itemInterface)#getCategory ()))))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Category: " ^ !fullCategory), (Obj.magic self), "validationInfo()"))
         end;
@@ -272,6 +272,7 @@ class updateFileValidationView ((transformInfoInterface_arg : TransformInfoInter
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.inventory.UpdateFileValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "UpdateFileValidationView" (fun arguments -> Obj.repr (new updateFileValidationView (Obj.obj arguments)))
 

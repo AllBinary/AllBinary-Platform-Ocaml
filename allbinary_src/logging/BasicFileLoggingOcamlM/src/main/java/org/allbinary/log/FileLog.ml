@@ -89,6 +89,7 @@ class fileLog () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.log.FileLog"
   end
 let () = java_register_constructor "FileLog" (fun arguments -> Obj.repr (new fileLog (Obj.obj arguments)))
 
@@ -167,32 +168,32 @@ and put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessa
             if (!firstTime = true) then begin
                 ignore (createLogFileBackup ());
                 if ((createLogFile ()) = false) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Log File Creation Error"))))))
                 end
             end;
             let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Couldn't Create a Backup file"))))))
                 end
             end;
-            let className : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))) in ();
+            let className : string ref = ref ((java_string_of (Obj.repr (stringUtil#nULL_STRING)))) in ();
             if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
-                functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                functionName := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
-                specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                specialMessage := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-                className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
+                className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
-            (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
+            (java_string_of (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
+            (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e))))))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -206,32 +207,32 @@ and put_j4_String_Object_String_Throwable : 'any2. string * 'any2 * string * exn
             if (!firstTime = true) then begin
                 ignore (createLogFileBackup ());
                 if ((createLogFile ()) = false) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Log File Creation Error"))))))
                 end
             end;
             let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Couldn't Create a Backup file"))))))
                 end
             end;
-            let className : string ref = ref ((Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))) in ();
+            let className : string ref = ref ((java_string_of (Obj.repr (stringUtil#nULL_STRING)))) in ();
             if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
-                functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                functionName := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
-                specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                specialMessage := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-                className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
+                className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
-            (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
+            (java_string_of (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
+            (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e))))))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -250,28 +251,28 @@ and put_j4_String_String_String_Exception ((specialMessage : string), (className
             if (!firstTime = true) then begin
                 ignore (createLogFileBackup ());
                 if ((createLogFile ()) = false) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Log File Creation Error")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Log File Creation Error"))))))
                 end
             end;
             let length : int ref = ref (((Obj.obj (get_logFile ()) : java_file)#length ())) in ();
             if (!length > logLength) then begin
                 if ((not ((createLogFileBackup ()))) || ((createLogFile ()) = false)) then begin
-                    raise (Java_return (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("Couldn't Create a Backup file")))))))
+                    raise (Java_return (Obj.repr ((java_string_of (Obj.repr ("Couldn't Create a Backup file"))))))
                 end
             end;
             if ((Obj.repr (!functionName)) == (Obj.repr ((Obj.magic 0)))) then begin
-                functionName := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                functionName := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
-                specialMessage := (Obj.obj (java_new "String" (Obj.repr (stringUtil#nULL_STRING))))
+                specialMessage := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
             let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
-            (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message)))))
+            (java_string_of (Obj.repr ((java_string_of (Obj.repr (oRG_ALLBINARY)) ^ !message))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            (Obj.obj (java_new "String" (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))))
+            (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e))))))
         end)
         end
         with Java_return value -> Obj.obj value
@@ -291,9 +292,9 @@ let () = java_register_static "FileLog.put_j3_String_String_String" (fun argumen
 let () = java_register_static "FileLog.put_j4_String_String_String_Exception" (fun arguments -> Obj.repr (put_j4_String_String_String_Exception (Obj.obj arguments)))
 let () = java_register_static "FileLog.getFilePath" (fun arguments -> Obj.repr (getFilePath (Obj.obj arguments)))
 
-let () = extension_cell := lazy (Obj.repr ((Obj.obj (java_new "String" (Obj.repr ("dat"))))))
+let () = extension_cell := lazy (Obj.repr ((java_string_of (Obj.repr ("dat")))))
 
-let () = fileName_cell := lazy (Obj.repr ((Obj.obj (java_new "String" (Obj.repr (("log." ^ java_string_of (Obj.repr ((Obj.obj (get_extension ()) : string))))))))))
+let () = fileName_cell := lazy (Obj.repr ((java_string_of (Obj.repr (("log." ^ java_string_of (Obj.repr ((Obj.obj (get_extension ()) : string)))))))))
 
 let () = backupFileName_cell := lazy (Obj.repr (((Obj.obj (get_fileName ()) : string) ^ (".bak"))))
 

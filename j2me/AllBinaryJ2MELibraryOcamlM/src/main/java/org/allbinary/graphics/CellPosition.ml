@@ -76,13 +76,11 @@ class cellPosition ((column_arg : int), (row_arg : int), (columns : int), (_rows
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         column <- column_arg;
         row <- row_arg;
         id <- (((row_arg * columns)) + column_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.CellPosition"
   end
 let () = java_register_constructor "CellPosition" (fun arguments -> Obj.repr (new cellPosition (Obj.obj arguments)))
 

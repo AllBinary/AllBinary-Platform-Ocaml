@@ -27,6 +27,7 @@ class captionResources () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.caption.CaptionResources"
   end
 let () = java_register_constructor "CaptionResources" (fun arguments -> Obj.repr (new captionResources (Obj.obj arguments)))
 

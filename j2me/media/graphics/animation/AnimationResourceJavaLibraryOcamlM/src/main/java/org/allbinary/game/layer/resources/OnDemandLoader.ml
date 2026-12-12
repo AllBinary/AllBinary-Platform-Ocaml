@@ -98,13 +98,11 @@ class onDemandLoader ((onDemandResourcesFactory_arg : OnDemandResourcesFactory.o
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         onDemandResourcesFactory <- onDemandResourcesFactory_arg;
         gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory <- gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_arg;
         resourceAnimationInterfaceFactoryInterfaceFactory <- resourceAnimationInterfaceFactoryInterfaceFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.resources.OnDemandLoader"
   end
 let () = java_register_constructor "OnDemandLoader" (fun arguments -> Obj.repr (new onDemandLoader (Obj.obj arguments)))
 

@@ -52,6 +52,7 @@ class resourceWaypointLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInte
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.ResourceWaypointLayer"
   end
 let () = java_register_constructor "ResourceWaypointLayer" (fun arguments -> Obj.repr (new resourceWaypointLayer (Obj.obj arguments)))
 

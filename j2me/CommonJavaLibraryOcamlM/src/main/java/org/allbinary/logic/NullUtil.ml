@@ -71,6 +71,7 @@ class nullUtil () =
         nULL_FLOAT_ARRAY <- (Array.make (0) 0.0);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.NullUtil"
   end
 let () = java_register_constructor "NullUtil" (fun arguments -> Obj.repr (new nullUtil (Obj.obj arguments)))
 

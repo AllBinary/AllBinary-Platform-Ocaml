@@ -44,6 +44,7 @@ class timeData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.time.TimeData"
   end
 let () = java_register_constructor "TimeData" (fun arguments -> Obj.repr (new timeData (Obj.obj arguments)))
 

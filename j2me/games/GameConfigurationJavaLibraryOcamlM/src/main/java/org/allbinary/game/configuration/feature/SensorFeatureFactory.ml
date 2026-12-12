@@ -64,6 +64,7 @@ class sensorFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.SensorFeatureFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "SensorFeatureFactory" (fun arguments -> Obj.repr (new sensorFeatureFactory (Obj.obj arguments)))
 

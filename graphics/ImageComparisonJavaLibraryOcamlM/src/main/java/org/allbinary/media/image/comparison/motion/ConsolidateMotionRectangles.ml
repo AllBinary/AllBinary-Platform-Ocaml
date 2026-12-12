@@ -83,6 +83,7 @@ class consolidateMotionRectangles (motionRectangles) =
         done;
         (self#consolidateMotionRectangles ())
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.ConsolidateMotionRectangles"
   end [@@warning "-20"]
 let () = java_register_constructor "ConsolidateMotionRectangles" (fun arguments -> Obj.repr (new consolidateMotionRectangles (Obj.obj arguments)))
 

@@ -90,6 +90,7 @@ class xmlRpcRemoteLicenseRegistrationClient ((clientInfo_arg : AbeClientInformat
         (* super(...) is the inherit clause *) ();
         ignore (self#setServer (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlRpcRemoteLicenseRegistrationClient" (fun arguments -> Obj.repr (new xmlRpcRemoteLicenseRegistrationClient (Obj.obj arguments)))
 

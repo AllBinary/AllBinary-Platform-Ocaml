@@ -37,9 +37,9 @@ class horizontalFormProcessor (scrollCurrentSelectionForm_arg) =
     initializer
       begin
         ();
-        ();
         scrollCurrentSelectionForm <- Obj.repr (scrollCurrentSelectionForm_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.HorizontalFormProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "HorizontalFormProcessor" (fun arguments -> Obj.repr (new horizontalFormProcessor (Obj.obj arguments)))
 

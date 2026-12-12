@@ -43,6 +43,7 @@ class openGLVUtilBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLVUtilBase"
   end
 let () = java_register_constructor "OpenGLVUtilBase" (fun arguments -> Obj.repr (new openGLVUtilBase (Obj.obj arguments)))
 

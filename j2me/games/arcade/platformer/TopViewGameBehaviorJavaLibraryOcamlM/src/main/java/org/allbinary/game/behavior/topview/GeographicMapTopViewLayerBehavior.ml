@@ -116,6 +116,7 @@ class geographicMapTopViewLayerBehavior ((maxGravityActionIndex_arg : int)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior"
   end
 let () = java_register_constructor "GeographicMapTopViewLayerBehavior" (fun arguments -> Obj.repr (new geographicMapTopViewLayerBehavior (Obj.obj arguments)))
 

@@ -139,6 +139,7 @@ class basicTouchInputFactory () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BasicTouchInputFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTouchInputFactory" (fun arguments -> Obj.repr (new basicTouchInputFactory (Obj.obj arguments)))
 

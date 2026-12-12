@@ -38,6 +38,7 @@ class requestData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.RequestData"
   end
 let () = java_register_constructor "RequestData" (fun arguments -> Obj.repr (new requestData (Obj.obj arguments)))
 

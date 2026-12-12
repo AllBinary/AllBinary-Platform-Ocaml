@@ -82,7 +82,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
         begin
         (try
             ignore (weblisketSession#clear ());
-            (Obj.obj (java_new "Integer" (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ())))))
+            (TagSupport.get_eVAL_BODY_INCLUDE ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidateSession()", e))
@@ -213,7 +213,7 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
                                 if ((!basicUserRole)#equals ((UserRoleFactory.getInstance ())#cUSTOMER)) then begin
                                     let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
                                     let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (sessionUserName)) :> UserInterface.userInterface)) in ();
-                                    if (not (java_boolean_value (Obj.repr ((!userInterface)#isSessionValid ())))) then begin
+                                    if (not ((!userInterface)#isSessionValid ())) then begin
                                         raise (Java_return (Obj.repr (false)))
                                     end
                                 end;
@@ -242,9 +242,9 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
     method nextAttempt () : unit =
         begin
         if (((Obj.repr (attemptsInteger)) != (Obj.repr ((Obj.magic 0)))) && (attemptsInteger > 0)) then begin
-            ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr ((attemptsInteger + 1)))))))
+            ignore (weblisketSession#setAttempts ((attemptsInteger + 1)))
         end else begin
-            ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (1))))))
+            ignore (weblisketSession#setAttempts (1))
         end
         end [@@warning "-7"]
     
@@ -262,8 +262,8 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
                 login := ((!userEntityInterface)#login (userName, password));
                 if ((String.compare (!login) ((GLOBALS2.get_lOGINSUCCESS ()))) == 0) then begin
                     let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (userName)) :> UserInterface.userInterface)) in ();
-                    if (java_boolean_value (Obj.repr ((!userInterface)#isSessionValid ()))) then begin
-                        ignore (weblisketSession#setAttempts ((Obj.obj (java_new "Integer" (Obj.repr (0))))));
+                    if ((!userInterface)#isSessionValid ()) then begin
+                        ignore (weblisketSession#setAttempts (0));
                         raise (Java_return (Obj.repr (true)))
                     end
                 end;
@@ -348,18 +348,13 @@ class authenticationHelper ((hashMap : java_hash_map), httpServletRequest) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        authenticated <- "";
-        sessionUserName <- "";
-        role <- ((Obj.magic 0) :> UserRole.userRole);
-        timeout <- "";
-        attemptsInteger <- (Obj.magic 0);
-        ();
         weblisketSession <- (new WeblisketSession.weblisketSession (hashMap, httpServletRequest));
         (self#getFormData ());
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#outputSessionInfo ()), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AuthenticationHelper"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let () = java_register_constructor "AuthenticationHelper" (fun arguments -> Obj.repr (new authenticationHelper (Obj.obj arguments)))

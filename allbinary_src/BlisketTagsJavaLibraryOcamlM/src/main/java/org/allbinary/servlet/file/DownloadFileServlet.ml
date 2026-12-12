@@ -152,6 +152,7 @@ class downloadFileServlet () =
         dEFAULT_BUFFER_SIZE <- 16384;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.file.DownloadFileServlet"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadFileServlet" (fun arguments -> Obj.repr (new downloadFileServlet (Obj.obj arguments)))
 

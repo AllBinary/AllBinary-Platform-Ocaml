@@ -91,9 +91,6 @@ class livesHudWidget ((animationInterface_arg : Animation.animation), (lifeInter
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         lifeInterface <- lifeInterface_arg;
         let size : int ref = ref ((java_to_int (Obj.repr (((self#getLifeInterface ())#getMaxlives ()))))) in ();
@@ -102,6 +99,7 @@ class livesHudWidget ((animationInterface_arg : Animation.animation), (lifeInter
         (self#set_updateMaxWidth) (((lifeInterface#getMaxlives ()) * 16));
         (self#set_updateMaxHeight) (16)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.life.LivesHudWidget"
   end
 let () = java_register_constructor "LivesHudWidget" (fun arguments -> Obj.repr (new livesHudWidget (Obj.obj arguments)))
 

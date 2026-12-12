@@ -54,6 +54,7 @@ class compositeShaderUpdater ((_uniformBlockArray : string array), (_uniformArra
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater"
   end
 let () = java_register_constructor "CompositeShaderUpdater" (fun arguments -> Obj.repr (new compositeShaderUpdater (Obj.obj arguments)))
 

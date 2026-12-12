@@ -53,6 +53,7 @@ class pCGameKey ((keyCode : int), (name_arg : string)) =
             ignore ((InputFactory.getInstance ())#add (!id, (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PCGameKey"
   end
 let () = java_register_constructor "PCGameKey" (fun arguments -> Obj.repr (new pCGameKey (Obj.obj arguments)))
 

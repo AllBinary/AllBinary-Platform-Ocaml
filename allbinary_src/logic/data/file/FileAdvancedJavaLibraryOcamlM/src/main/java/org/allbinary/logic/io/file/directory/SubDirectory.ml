@@ -100,6 +100,7 @@ class subDirectory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.SubDirectory"
   end
 let () = java_register_constructor "SubDirectory" (fun arguments -> Obj.repr (new subDirectory (Obj.obj arguments)))
 

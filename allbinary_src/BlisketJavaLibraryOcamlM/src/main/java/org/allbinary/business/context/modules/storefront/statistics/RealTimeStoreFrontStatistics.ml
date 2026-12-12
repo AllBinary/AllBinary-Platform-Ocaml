@@ -70,15 +70,12 @@ class realTimeStoreFrontStatistics ((storeFrontInterface : StoreFrontInterface.s
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         storeFrontAdvertisementsStatisticsInterface <- (Obj.magic (new StoreFrontAdvertisementsStatistics.storeFrontAdvertisementsStatistics (storeFrontInterface)));
         storeFrontUsersStatisticsInterface <- (Obj.magic (new StoreFrontUsersStatistics.storeFrontUsersStatistics (storeFrontInterface)));
         storeFrontInventoryStatisticsInterface <- (Obj.magic (new StoreFrontInventoryStatistics.storeFrontInventoryStatistics (storeFrontInterface)));
         storeFrontOrderHistoryStatisticsInterface <- (Obj.magic (new StoreFrontOrdersHistoryStatistics.storeFrontOrdersHistoryStatistics (storeFrontInterface)))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatistics"
   end
 let () = java_register_constructor "RealTimeStoreFrontStatistics" (fun arguments -> Obj.repr (new realTimeStoreFrontStatistics (Obj.obj arguments)))
 

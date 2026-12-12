@@ -115,9 +115,9 @@ class serviceReferenceMap (serviceReference_arg) =
     initializer
       begin
         ();
-        ();
         serviceReference <- Obj.repr (serviceReference_arg)
       end
+    method jvmBinaryClassName () = "bundle.input.automation.ServiceReferenceMap"
   end [@@warning "-20"]
 let () = java_register_constructor "ServiceReferenceMap" (fun arguments -> Obj.repr (new serviceReferenceMap (Obj.obj arguments)))
 

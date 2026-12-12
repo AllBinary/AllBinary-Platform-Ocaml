@@ -42,6 +42,7 @@ class threadPoolStrings () =
         cOMPLETE_TASK <- "Completed Task: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadPoolStrings"
   end
 let () = java_register_constructor "ThreadPoolStrings" (fun arguments -> Obj.repr (new threadPoolStrings (Obj.obj arguments)))
 

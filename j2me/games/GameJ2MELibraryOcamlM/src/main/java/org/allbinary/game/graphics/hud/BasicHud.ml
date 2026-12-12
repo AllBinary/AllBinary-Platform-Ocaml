@@ -330,18 +330,8 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
-        location <- 0;
-        direction <- 0;
-        bufferZone <- 0;
-        bufferZoneY <- 0;
         hudGraphicsPosition <- ((HudGraphicsPosition.get_nULL_HUD_GRAPHICS_POSITION ()) :> HudGraphicsPosition.hudGraphicsPosition);
-        x <- 0;
-        y <- 0;
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
-        ();
-        updateMaxWidth <- 0;
-        updateMaxHeight <- 0;
-        offsetY <- 0;
         ();
         (self#setLocation (location_arg));
         (self#setDirection (direction_arg));
@@ -350,6 +340,7 @@ class basicHud ((location_arg : int), (direction_arg : int), (bufferZone_arg : i
         (self#setBasicColorP (basicColor_arg));
         color <- ((Obj.magic basicColor_arg)#intValue ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.graphics.hud.BasicHud"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicHud" (fun arguments -> Obj.repr (new basicHud (Obj.obj arguments)))
 

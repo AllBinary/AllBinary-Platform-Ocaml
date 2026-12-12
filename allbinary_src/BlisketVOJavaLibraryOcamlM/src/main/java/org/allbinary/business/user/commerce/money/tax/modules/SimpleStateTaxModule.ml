@@ -164,15 +164,13 @@ class simpleStateTaxModule () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
         aLL <- (CommonPhoneStrings.getInstance ())#sTAR;
         sTATETAXPATH <- "/generic/taxes/";
         sTATETAXFILE <- "stateTaxation.xml";
-        document <- (Obj.repr (Obj.magic 0));
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule"
   end [@@warning "-20"]
 let () = java_register_constructor "SimpleStateTaxModule" (fun arguments -> Obj.repr (new simpleStateTaxModule (Obj.obj arguments)))
 

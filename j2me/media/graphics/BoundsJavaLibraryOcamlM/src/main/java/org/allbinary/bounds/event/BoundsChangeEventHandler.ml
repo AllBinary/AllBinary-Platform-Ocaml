@@ -45,6 +45,7 @@ class boundsChangeEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bounds.event.BoundsChangeEventHandler"
   end
 let () = java_register_constructor "BoundsChangeEventHandler" (fun arguments -> Obj.repr (new boundsChangeEventHandler (Obj.obj arguments)))
 

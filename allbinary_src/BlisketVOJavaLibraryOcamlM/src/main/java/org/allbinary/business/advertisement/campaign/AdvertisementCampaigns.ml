@@ -64,9 +64,9 @@ class advertisementCampaigns ((_vector : BasicArrayList.basicArrayList)) =
     initializer
       begin
         ();
-        ();
         advertisementsVector <- advertisementsVector
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.campaign.AdvertisementCampaigns"
   end
 let () = java_register_constructor "AdvertisementCampaigns" (fun arguments -> Obj.repr (new advertisementCampaigns (Obj.obj arguments)))
 

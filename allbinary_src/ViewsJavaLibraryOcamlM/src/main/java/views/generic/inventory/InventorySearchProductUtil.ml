@@ -86,6 +86,7 @@ class inventorySearchProductUtil () =
         iTEM_NOT_FOUND <- "Item Not Found.";
         ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventorySearchProductUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "InventorySearchProductUtil" (fun arguments -> Obj.repr (new inventorySearchProductUtil (Obj.obj arguments)))
 

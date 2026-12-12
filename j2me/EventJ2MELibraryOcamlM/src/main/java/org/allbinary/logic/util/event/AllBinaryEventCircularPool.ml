@@ -42,6 +42,7 @@ class allBinaryEventCircularPool ((max : int)) =
         (self#set_oBJECT_ARRAY) ((Array.make (max) (Obj.magic 0)));
         (self#set_circularIndexUtil) (Obj.magic ((CircularIndexUtil.createInstance (max))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.event.AllBinaryEventCircularPool"
   end
 let () = java_register_constructor "AllBinaryEventCircularPool" (fun arguments -> Obj.repr (new allBinaryEventCircularPool (Obj.obj arguments)))
 

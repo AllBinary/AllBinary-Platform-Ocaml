@@ -36,6 +36,7 @@ class customTagSupport () =
         tagStrings <- ((TagStrings.getInstance ()) :> TagStrings.tagStrings);
         ()
       end
+    method jvmBinaryClassName () = "tags.CustomTagSupport"
   end
 let () = java_register_constructor "CustomTagSupport" (fun arguments -> Obj.repr (new customTagSupport (Obj.obj arguments)))
 

@@ -41,6 +41,7 @@ class collidableNeverCollideBehaviorFactory () =
         instance <- (Obj.repr (Obj.obj (java_new "CollidableNeverCollideBehavior" (Obj.repr (false)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CollidableNeverCollideBehaviorFactory" (fun arguments -> Obj.repr (new collidableNeverCollideBehaviorFactory (Obj.obj arguments)))
 

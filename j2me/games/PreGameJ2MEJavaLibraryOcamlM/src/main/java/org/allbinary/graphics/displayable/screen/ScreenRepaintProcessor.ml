@@ -37,9 +37,9 @@ class screenRepaintProcessor (displayable_arg) =
     initializer
       begin
         ();
-        ();
         displayable <- Obj.repr (displayable_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ScreenRepaintProcessor" (fun arguments -> Obj.repr (new screenRepaintProcessor (Obj.obj arguments)))
 

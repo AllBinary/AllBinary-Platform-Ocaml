@@ -75,6 +75,7 @@ class openGLESGraphics () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.device.OpenGLESGraphics"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGraphics" (fun arguments -> Obj.repr (new openGLESGraphics (Obj.obj arguments)))
 

@@ -48,12 +48,12 @@ class playerType ((name_arg : string), (value : int)) =
 
     initializer
       begin
-        ();
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         name <- name_arg;
         id <- value
       end
+    method jvmBinaryClassName () = "org.allbinary.game.PlayerType"
   end
 let () = java_register_constructor "PlayerType" (fun arguments -> Obj.repr (new playerType (Obj.obj arguments)))
 

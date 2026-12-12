@@ -44,6 +44,7 @@ class bodyData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData"
   end
 let () = java_register_constructor "BodyData" (fun arguments -> Obj.repr (new bodyData (Obj.obj arguments)))
 

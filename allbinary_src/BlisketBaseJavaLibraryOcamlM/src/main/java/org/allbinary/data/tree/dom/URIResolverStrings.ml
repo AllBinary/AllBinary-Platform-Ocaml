@@ -62,6 +62,7 @@ class uRIResolverStrings () =
         rESOLVE <- "resolve";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.URIResolverStrings"
   end
 let () = java_register_constructor "URIResolverStrings" (fun arguments -> Obj.repr (new uRIResolverStrings (Obj.obj arguments)))
 

@@ -90,6 +90,7 @@ class editHeaderValidationView ((transformInfoInterface_arg : TransformInfoInter
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.hedges.header.EditHeaderValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditHeaderValidationView" (fun arguments -> Obj.repr (new editHeaderValidationView (Obj.obj arguments)))
 

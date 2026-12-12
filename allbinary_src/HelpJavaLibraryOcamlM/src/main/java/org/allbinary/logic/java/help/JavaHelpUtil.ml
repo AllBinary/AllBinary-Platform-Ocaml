@@ -112,6 +112,7 @@ class javaHelpUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.help.JavaHelpUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "JavaHelpUtil" (fun arguments -> Obj.repr (new javaHelpUtil (Obj.obj arguments)))
 

@@ -54,6 +54,7 @@ class transactionTypeFactory () =
         iNQUIRY <- ((new TransactionType.transactionType ("Inquiry")) :> TransactionType.transactionType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory"
   end
 let () = java_register_constructor "TransactionTypeFactory" (fun arguments -> Obj.repr (new transactionTypeFactory (Obj.obj arguments)))
 

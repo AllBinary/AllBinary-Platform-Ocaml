@@ -44,9 +44,9 @@ class lineAnimationFactory ((basicColor_arg : BasicColor.basicColor)) =
     initializer
       begin
         ();
-        ();
         basicColor <- basicColor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.LineAnimationFactory"
   end
 let () = java_register_constructor "LineAnimationFactory" (fun arguments -> Obj.repr (new lineAnimationFactory (Obj.obj arguments)))
 

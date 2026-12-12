@@ -86,12 +86,6 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
-        ();
-        ();
-        shippingType <- "";
-        ();
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         let storeName : string ref = ref ((Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)))) in ();
@@ -101,6 +95,7 @@ class shippingHelper ((hashMap : java_hash_map), pageContext_arg) =
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.ShippingHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingHelper" (fun arguments -> Obj.repr (new shippingHelper (Obj.obj arguments)))
 

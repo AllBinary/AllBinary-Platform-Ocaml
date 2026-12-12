@@ -98,6 +98,7 @@ class magicalImageServlet () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.MagicalImageServlet"
   end [@@warning "-20"]
 let () = java_register_constructor "MagicalImageServlet" (fun arguments -> Obj.repr (new magicalImageServlet (Obj.obj arguments)))
 

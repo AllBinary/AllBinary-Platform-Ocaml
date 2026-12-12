@@ -63,6 +63,7 @@ class gameInputMapping ((name_arg : string), (gameKey_arg : GameKey.gameKey)) =
         (self#setName (name_arg));
         (self#setGameKey (gameKey_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.GameInputMapping"
   end
 let () = java_register_constructor "GameInputMapping" (fun arguments -> Obj.repr (new gameInputMapping (Obj.obj arguments)))
 

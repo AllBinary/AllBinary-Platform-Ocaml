@@ -41,6 +41,7 @@ class gameKey ((key : int), (name_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameKey"
   end
 let () = java_register_constructor "GameKey" (fun arguments -> Obj.repr (new gameKey (Obj.obj arguments)))
 

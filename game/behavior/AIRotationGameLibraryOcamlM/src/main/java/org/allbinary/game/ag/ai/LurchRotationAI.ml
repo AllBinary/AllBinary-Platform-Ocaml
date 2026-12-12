@@ -59,12 +59,12 @@ class lurchRotationAI ((ownerLayerInterface_arg : AllBinaryLayer.allBinaryLayer)
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface ref = ref (((Obj.magic (self#getOwnerLayerInterface ())) :> RotationAnimationInterfaceCompositeInterface.rotationAnimationInterfaceCompositeInterface)) in ();
         rotationAnimationInterface <- ((!rotationAnimationInterfaceCompositeInterface)#getRotationAnimationInterface ());
         (self#update ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.LurchRotationAI"
   end
 let () = java_register_constructor "LurchRotationAI" (fun arguments -> Obj.repr (new lurchRotationAI (Obj.obj arguments)))
 

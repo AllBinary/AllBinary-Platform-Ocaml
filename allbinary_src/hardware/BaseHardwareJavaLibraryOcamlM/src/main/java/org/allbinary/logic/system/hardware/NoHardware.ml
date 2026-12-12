@@ -58,6 +58,7 @@ class noHardware () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.NoHardware"
   end
 let () = java_register_constructor "NoHardware" (fun arguments -> Obj.repr (new noHardware (Obj.obj arguments)))
 

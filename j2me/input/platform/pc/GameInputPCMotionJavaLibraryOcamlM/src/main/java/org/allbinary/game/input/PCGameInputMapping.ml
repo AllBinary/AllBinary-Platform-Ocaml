@@ -69,6 +69,7 @@ class pCGameInputMapping () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PCGameInputMapping"
   end
 let () = java_register_constructor "PCGameInputMapping" (fun arguments -> Obj.repr (new pCGameInputMapping (Obj.obj arguments)))
 

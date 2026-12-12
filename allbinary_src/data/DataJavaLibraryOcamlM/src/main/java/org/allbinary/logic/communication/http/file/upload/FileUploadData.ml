@@ -42,6 +42,7 @@ class fileUploadData () =
         fILE_DATA <- "FILE_UPLOAD_FILE_DATA";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.FileUploadData"
   end
 let () = java_register_constructor "FileUploadData" (fun arguments -> Obj.repr (new fileUploadData (Obj.obj arguments)))
 

@@ -206,6 +206,7 @@ class gameFeatureUtil () =
         gAME_FEATURE_CHANGED <- "Game Feature Changed: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GameFeatureUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "GameFeatureUtil" (fun arguments -> Obj.repr (new gameFeatureUtil (Obj.obj arguments)))
 

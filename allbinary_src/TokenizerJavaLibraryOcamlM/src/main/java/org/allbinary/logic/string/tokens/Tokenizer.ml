@@ -108,14 +108,14 @@ class tokenizer ((sep_arg : string)) =
 
     initializer
       begin
-        ();
         endSep <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
-        if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (sep_arg, (StringUtil.getInstance ())#eMPTY_STRING)) == 0) then begin
+        if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (sep_arg, (StringUtil.getInstance ())#eMPTY_STRING)) = 0) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Sep provided is not valid")))
         end;
         sep <- sep_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.tokens.Tokenizer"
   end
 let () = java_register_constructor "Tokenizer" (fun arguments -> Obj.repr (new tokenizer (Obj.obj arguments)))
 

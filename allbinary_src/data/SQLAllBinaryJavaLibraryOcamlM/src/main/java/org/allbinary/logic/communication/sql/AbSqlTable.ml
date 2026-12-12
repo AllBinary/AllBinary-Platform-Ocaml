@@ -95,7 +95,6 @@ class abSqlTable ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        tableName <- "";
         mETHOD_CREATED_TABLE <- "createTable()";
         mETHOD_DROP_TABLE <- "dropTable()";
         tABLE_CREATION_SUCCESS <- "Table Creation Successful: ";
@@ -103,6 +102,7 @@ class abSqlTable ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConn
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlTable"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlTable" (fun arguments -> Obj.repr (new abSqlTable (Obj.obj arguments)))
 

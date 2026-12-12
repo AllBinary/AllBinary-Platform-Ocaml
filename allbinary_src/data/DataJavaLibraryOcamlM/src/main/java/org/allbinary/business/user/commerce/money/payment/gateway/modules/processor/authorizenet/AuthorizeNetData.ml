@@ -185,6 +185,7 @@ class authorizeNetData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.AuthorizeNetData"
   end
 let () = java_register_constructor "AuthorizeNetData" (fun arguments -> Obj.repr (new authorizeNetData (Obj.obj arguments)))
 

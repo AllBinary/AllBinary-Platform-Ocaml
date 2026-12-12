@@ -58,6 +58,7 @@ class graphicsAnalysisUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.GraphicsAnalysisUtil"
   end
 let () = java_register_constructor "GraphicsAnalysisUtil" (fun arguments -> Obj.repr (new graphicsAnalysisUtil (Obj.obj arguments)))
 

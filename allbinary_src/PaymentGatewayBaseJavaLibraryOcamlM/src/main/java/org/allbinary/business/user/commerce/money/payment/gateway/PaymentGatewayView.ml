@@ -79,9 +79,9 @@ class paymentGatewayView ((paymentGatewayInterface_arg : PaymentGatewayInterface
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         paymentGatewayInterface <- paymentGatewayInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayView"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewayView" (fun arguments -> Obj.repr (new paymentGatewayView (Obj.obj arguments)))
 

@@ -62,9 +62,9 @@ class advertisementCampaign ((hashMap_arg : java_hash_map)) =
     initializer
       begin
         ();
-        ();
         hashMap <- hashMap_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.campaign.AdvertisementCampaign"
   end
 let () = java_register_constructor "AdvertisementCampaign" (fun arguments -> Obj.repr (new advertisementCampaign (Obj.obj arguments)))
 

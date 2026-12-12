@@ -186,7 +186,7 @@ class fileUtil () =
         begin
         let beginIndex : int ref = ref (((java_string_index_of ((Obj.magic file)#getPath ()) (Obj.repr (cloud))) + (String.length cloud))) in ();
         let endIndex : int ref = ref ((java_string_index_of ((Obj.magic file)#getPath ()) (Obj.repr (((Obj.magic file)#getName ()))))) in ();
-        let fixedPathString : string ref = ref ((java_string_of (Obj.repr (((Obj.magic realPath)#toFileSystemString ()))) ^ (String.sub ((Obj.magic file)#getPath ()) (!beginIndex) ((!endIndex) - (!beginIndex))))) in ();
+        let fixedPathString : string ref = ref ((((Obj.magic realPath)#toFileSystemString ()) ^ (String.sub ((Obj.magic file)#getPath ()) (!beginIndex) ((!endIndex) - (!beginIndex))))) in ();
         let fixedPath : AbPath.abPath ref = ref (((new AbPath.abPath (!fixedPathString, (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         ignore (directory#create_j1_AbPath (!fixedPath));
         let string : string ref = ref (((!fixedPath)#toFileSystemString ())) in ();
@@ -475,7 +475,7 @@ class fileUtil () =
         begin
         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((Obj.magic fromDirectoryAbPath))))))) in ();
         if (not ((Obj.magic (!file))#isDirectory ())) then begin
-            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Not a directory: " ^ java_string_of (Obj.repr (((Obj.magic (!file))#getPath ())))))))
+            raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Not a directory: " ^ ((Obj.magic (!file))#getPath ())))))
         end;
         let fileList : BasicArrayList.basicArrayList ref = ref (((directory#search_j2_AbFile_boolean ((Obj.magic !file), true)) :> BasicArrayList.basicArrayList)) in ();
         let size : int ref = ref (((!fileList)#size ())) in ();
@@ -508,7 +508,7 @@ class fileUtil () =
                 if ((java_string_index_of (!path) (Obj.repr ((URLGLOBALS.getWebappPath ())))) < 0) then begin
                     beginIndex := (!beginIndex - (String.length ((new AbPath.abPath ((URLGLOBALS.getWebappPath ()), (StringUtil.getInstance ())#eMPTY_STRING))#getPath ())))
                 end;
-                let newPath : string ref = ref ((java_string_of (Obj.repr (((Obj.magic toDirectoryAbPath)#toFileSystemString ()))) ^ (String.sub (!path) (!beginIndex) (String.length (!path) - (!beginIndex))))) in ();
+                let newPath : string ref = ref ((((Obj.magic toDirectoryAbPath)#toFileSystemString ()) ^ (String.sub (!path) (!beginIndex) (String.length (!path) - (!beginIndex))))) in ();
                 let toFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath (!newPath, (StringUtil.getInstance ())#eMPTY_STRING)))))))) in ();
                 (self#copyFile_j4 ((Obj.magic !nextFile), (Obj.magic !toFile), overwriteNewer, overwriteAll))
             end
@@ -530,7 +530,7 @@ class fileUtil () =
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), "copyDirectory"))
             end;
             let newDirectory : string ref = ref ((getNewDirectory ((Obj.magic fromFile)))) in ();
-            let newDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((java_string_of (Obj.repr (((Obj.magic to_)#getPath ()))) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ !newDirectory), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            let newDirectoryAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((((Obj.magic to_)#getPath ()) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ !newDirectory), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
             if (not (directory#create_j1_AbPath (!newDirectoryAbPath))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Failed to create directory: " ^ java_string_of (Obj.repr (!newDirectoryAbPath))))))
             end;
@@ -716,6 +716,7 @@ class fileUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "FileUtil" (fun arguments -> Obj.repr (new fileUtil (Obj.obj arguments)))
 

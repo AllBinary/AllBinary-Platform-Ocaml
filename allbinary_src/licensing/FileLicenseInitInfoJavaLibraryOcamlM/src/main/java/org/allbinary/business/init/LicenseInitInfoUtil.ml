@@ -121,7 +121,7 @@ class licenseInitInfoUtil () =
                     decodedByteArray := (DatabaseEncoder.decode (((!iData)#readUTF ())));
                     licenseServerDecoded := (Obj.obj (java_new "String" (Obj.repr (!decodedByteArray))));
                     ignore ((Obj.magic (!initInfo))#setServer (((new WeakCrypt.weakCrypt (3))#decrypt (!licenseServerDecoded)), index));
-                    ignore ((Obj.magic logUtil)#putF ((!nEXT_FILE ^ java_string_of (Obj.repr (((Obj.magic (!initInfo))#getServer (index))))), (Obj.magic self), !mETHOD_NAME))
+                    ignore ((Obj.magic logUtil)#putF ((!nEXT_FILE ^ ((Obj.magic (!initInfo))#getServer (index))), (Obj.magic self), !mETHOD_NAME))
                 done;
                 raise (Java_return (Obj.repr ((Obj.magic !initInfo))))
             end else begin
@@ -154,6 +154,7 @@ class licenseInitInfoUtil () =
         filePath <- stringUtil#eMPTY_STRING;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.LicenseInitInfoUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "LicenseInitInfoUtil" (fun arguments -> Obj.repr (new licenseInitInfoUtil (Obj.obj arguments)))
 

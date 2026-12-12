@@ -91,6 +91,7 @@ class usersValidationView ((transformInfoInterface_arg : TransformInfoInterface.
         (* super(...) is the inherit clause *) ();
         (self#set_userVector) (Obj.magic (((UserEntityFactory.getInstance ())#getCustomers ())))
       end
+    method jvmBinaryClassName () = "views.generic.user.UsersValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "UsersValidationView" (fun arguments -> Obj.repr (new usersValidationView (Obj.obj arguments)))
 

@@ -110,6 +110,7 @@ class combatGameCanvas (cmdListener, (gameLayerManager_arg : AllBinaryGameLayerM
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.canvas.CombatGameCanvas"
   end
 let () = java_register_constructor "CombatGameCanvas" (fun arguments -> Obj.repr (new combatGameCanvas (Obj.obj arguments)))
 

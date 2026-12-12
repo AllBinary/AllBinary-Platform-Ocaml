@@ -49,6 +49,7 @@ class genericModuleFactory () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.GenericModuleFactory"
   end
 let () = java_register_constructor "GenericModuleFactory" (fun arguments -> Obj.repr (new genericModuleFactory (Obj.obj arguments)))
 

@@ -149,14 +149,6 @@ class raceTrackInfo ((id_arg : int), (name_arg : string), (raceTrackFrictionProp
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         id <- id_arg;
         name <- name_arg;
         raceTrackFrictionProperties <- raceTrackFrictionProperties_arg;
@@ -166,6 +158,7 @@ class raceTrackInfo ((id_arg : int), (name_arg : string), (raceTrackFrictionProp
         worstContinuePosition <- worstContinuePosition_arg;
         totalLaps <- totalLaps_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo"
   end
 let () = java_register_constructor "RaceTrackInfo" (fun arguments -> Obj.repr (new raceTrackInfo (Obj.obj arguments)))
 

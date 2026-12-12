@@ -127,7 +127,7 @@ class authenticationRequestHelper () =
                 ignore ((Obj.magic logUtil)#putF (("Changing Password For User: " ^ !userName), (Obj.magic self), "changePassword()"))
             end;
             let password : Password.password ref = ref (((new Password.password (!newPassword)) :> Password.password)) in ();
-            if (not (java_boolean_value (Obj.repr ((!password)#isValid ())))) then begin
+            if (not ((!password)#isValid ())) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("New Password Is Not Valid", (Obj.magic self), "changePassword()"))
                 end;
@@ -214,11 +214,10 @@ class authenticationRequestHelper () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AuthenticationRequestHelper"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_authenticationRequestHelper_2_HashMap_PageContext (jself : Obj.t) ((hashMap : java_hash_map), pageContext) : unit =

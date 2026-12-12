@@ -33,6 +33,7 @@ class gamePersistanceSingleton () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.GamePersistanceSingleton"
   end
 let () = java_register_constructor "GamePersistanceSingleton" (fun arguments -> Obj.repr (new gamePersistanceSingleton (Obj.obj arguments)))
 

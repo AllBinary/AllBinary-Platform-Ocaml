@@ -67,12 +67,11 @@ class customTextBoxIndexedAnimationFactory ((fontSize : int), (maxLength_arg : i
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         scaleProperties <- Obj.repr ((Obj.obj (java_new "ScaleProperties" (Obj.repr ()))));
         ignore ((Obj.magic scaleProperties)#set_scaleHeight (fontSize));
         maxLength <- maxLength_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CustomTextBoxIndexedAnimationFactory" (fun arguments -> Obj.repr (new customTextBoxIndexedAnimationFactory (Obj.obj arguments)))
 

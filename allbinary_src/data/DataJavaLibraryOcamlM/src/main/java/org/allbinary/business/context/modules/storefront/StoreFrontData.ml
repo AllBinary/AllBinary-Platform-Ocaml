@@ -166,6 +166,7 @@ class storeFrontData () =
         sELECTSTORENAME <- "STOREFRONT_SELECTSTORENAME";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.StoreFrontData"
   end
 let () = java_register_constructor "StoreFrontData" (fun arguments -> Obj.repr (new storeFrontData (Obj.obj arguments)))
 

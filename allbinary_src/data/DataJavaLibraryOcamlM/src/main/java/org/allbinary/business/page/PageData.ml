@@ -36,6 +36,7 @@ class pageData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.page.PageData"
   end
 let () = java_register_constructor "PageData" (fun arguments -> Obj.repr (new pageData (Obj.obj arguments)))
 

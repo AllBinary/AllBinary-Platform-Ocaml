@@ -102,6 +102,7 @@ class inventoryTag () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "tags.generic.inventory.InventoryTag"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryTag" (fun arguments -> Obj.repr (new inventoryTag (Obj.obj arguments)))
 

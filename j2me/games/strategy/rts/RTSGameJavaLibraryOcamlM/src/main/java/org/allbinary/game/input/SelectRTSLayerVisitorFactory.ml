@@ -39,6 +39,7 @@ class selectRTSLayerVisitorFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.SelectRTSLayerVisitorFactory"
   end
 let () = java_register_constructor "SelectRTSLayerVisitorFactory" (fun arguments -> Obj.repr (new selectRTSLayerVisitorFactory (Obj.obj arguments)))
 

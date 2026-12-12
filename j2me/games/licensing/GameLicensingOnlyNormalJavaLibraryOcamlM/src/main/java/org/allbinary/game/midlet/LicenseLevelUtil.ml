@@ -36,6 +36,7 @@ class licenseLevelUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.LicenseLevelUtil"
   end
 let () = java_register_constructor "LicenseLevelUtil" (fun arguments -> Obj.repr (new licenseLevelUtil (Obj.obj arguments)))
 

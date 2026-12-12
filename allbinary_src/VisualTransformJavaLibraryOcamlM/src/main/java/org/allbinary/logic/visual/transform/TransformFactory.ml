@@ -196,6 +196,7 @@ class transformFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.TransformFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformFactory" (fun arguments -> Obj.repr (new transformFactory (Obj.obj arguments)))
 

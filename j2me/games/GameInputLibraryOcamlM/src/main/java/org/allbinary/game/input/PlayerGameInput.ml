@@ -96,10 +96,10 @@ class playerGameInput ((gameKeyEventList_arg : BasicArrayList.basicArrayList), (
       begin
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         playerInputId <- playerInputId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PlayerGameInput"
   end
 let () = java_register_constructor "PlayerGameInput" (fun arguments -> Obj.repr (new playerGameInput (Obj.obj arguments)))
 

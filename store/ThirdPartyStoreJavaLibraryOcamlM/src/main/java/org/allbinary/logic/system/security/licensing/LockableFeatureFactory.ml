@@ -42,6 +42,7 @@ class lockableFeatureFactory () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LockableFeatureFactory"
   end
 let () = java_register_constructor "LockableFeatureFactory" (fun arguments -> Obj.repr (new lockableFeatureFactory (Obj.obj arguments)))
 

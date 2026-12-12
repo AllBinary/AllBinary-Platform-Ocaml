@@ -61,12 +61,11 @@ class motionRectanglesResultsFrameCacheable ((motionRectangles_arg : MotionRecta
 
     initializer
       begin
-        motionRectangles <- ((Obj.magic 0) :> MotionRectangles.motionRectangles);
-        ();
         ();
         frame <- frame_arg;
         (self#setMotionRectangles (motionRectangles_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable"
   end
 let () = java_register_constructor "MotionRectanglesResultsFrameCacheable" (fun arguments -> Obj.repr (new motionRectanglesResultsFrameCacheable (Obj.obj arguments)))
 

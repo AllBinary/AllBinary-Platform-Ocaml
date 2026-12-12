@@ -91,6 +91,7 @@ class inGameFeatures () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.InGameFeatures"
   end
 let () = java_register_constructor "InGameFeatures" (fun arguments -> Obj.repr (new inGameFeatures (Obj.obj arguments)))
 

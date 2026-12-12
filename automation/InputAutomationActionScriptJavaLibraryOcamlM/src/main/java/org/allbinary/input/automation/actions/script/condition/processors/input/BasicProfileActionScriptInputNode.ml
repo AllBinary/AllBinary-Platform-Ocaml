@@ -39,6 +39,7 @@ class basicProfileActionScriptInputNode () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInputNode"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicProfileActionScriptInputNode_1 (jself : Obj.t) (node) : unit =

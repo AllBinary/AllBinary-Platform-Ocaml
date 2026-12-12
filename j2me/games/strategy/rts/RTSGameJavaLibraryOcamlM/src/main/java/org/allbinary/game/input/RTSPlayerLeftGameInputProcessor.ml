@@ -35,6 +35,7 @@ class rTSPlayerLeftGameInputProcessor (rtsPlayerGameInput_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSPlayerLeftGameInputProcessor"
   end
 let () = java_register_constructor "RTSPlayerLeftGameInputProcessor" (fun arguments -> Obj.repr (new rTSPlayerLeftGameInputProcessor (Obj.obj arguments)))
 

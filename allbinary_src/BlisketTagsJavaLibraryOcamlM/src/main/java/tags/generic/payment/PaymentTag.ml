@@ -62,6 +62,7 @@ class paymentTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.payment.PaymentTag"
   end
 let () = java_register_constructor "PaymentTag" (fun arguments -> Obj.repr (new paymentTag (Obj.obj arguments)))
 

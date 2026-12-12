@@ -48,11 +48,11 @@ class feature ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg;
         ignore (Obj.magic (java_call_static "Feature.add" (Obj.repr (name_arg, (Obj.magic self)))));
         ignore ((Obj.magic (java_call_static "ChangedGameFeatureListener.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.Feature"
   end
 let () = java_register_constructor "Feature" (fun arguments -> Obj.repr (new feature (Obj.obj arguments)))
 

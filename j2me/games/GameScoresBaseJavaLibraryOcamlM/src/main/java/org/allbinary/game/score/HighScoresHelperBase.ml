@@ -86,6 +86,7 @@ class highScoresHelperBase () =
         highScoresArrayP <- (Obj.repr (Obj.magic (java_call_static "LastFetchHighScoresFactory.getInstance" (Obj.repr ())))#highScoresArray);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.HighScoresHelperBase"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoresHelperBase" (fun arguments -> Obj.repr (new highScoresHelperBase (Obj.obj arguments)))
 

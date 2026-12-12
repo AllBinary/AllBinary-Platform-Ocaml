@@ -33,6 +33,7 @@ class lifeLayerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory"
   end
 let () = java_register_constructor "LifeLayerFactory" (fun arguments -> Obj.repr (new lifeLayerFactory (Obj.obj arguments)))
 

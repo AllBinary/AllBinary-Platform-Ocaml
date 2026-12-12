@@ -75,6 +75,7 @@ class authenticationHelperUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.AuthenticationHelperUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AuthenticationHelperUtil" (fun arguments -> Obj.repr (new authenticationHelperUtil (Obj.obj arguments)))
 

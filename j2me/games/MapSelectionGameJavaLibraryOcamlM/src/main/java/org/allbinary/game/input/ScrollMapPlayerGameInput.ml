@@ -269,11 +269,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
       begin
         inputProcessorArray <- (Array.make ((InputFactory.getInstance ())#mAX) (Obj.magic 0));
         border <- 150;
-        ();
         isSingleKeyProcessing <- (((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS)) || ((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_PRESS)));
-        ();
-        maxBottom <- 0;
-        maxRight <- 0;
         scrollMapEvent <- ((new ScrollMapEvent.scrollMapEvent ((Obj.magic self))) :> ScrollMapEvent.scrollMapEvent);
         ();
         (* super(...) is the inherit clause *) ();
@@ -282,6 +278,7 @@ class scrollMapPlayerGameInput ((geographicMapInterface_arg : BasicGeographicMap
         inputList <- list;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.ScrollMapPlayerGameInput"
   end
 let () = java_register_constructor "ScrollMapPlayerGameInput" (fun arguments -> Obj.repr (new scrollMapPlayerGameInput (Obj.obj arguments)))
 

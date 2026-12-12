@@ -30,9 +30,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.view.ViewPosition *)
 (* import org.allbinary.view.ViewPositionBase *)
 
-let basicColorArrayIndexer : BasicColorArrayIndexer.basicColorArrayIndexer = ((new BasicColorArrayIndexer.basicColorArrayIndexer ([| (BasicColorFactory.getInstance ())#wHITE; (BasicColorFactory.getInstance ())#rED; (BasicColorFactory.getInstance ())#yELLOW; (BasicColorFactory.getInstance ())#bLUE |])) :> BasicColorArrayIndexer.basicColorArrayIndexer)
-let get_basicColorArrayIndexer () = basicColorArrayIndexer
+let basicColorArrayIndexer_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_basicColorArrayIndexer : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !basicColorArrayIndexer_cell with Lazy.Undefined -> java_null)
+let set_basicColorArrayIndexer value' = basicColorArrayIndexer_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "PtsDamageFloaters.get_basicColorArrayIndexer" (fun _ -> Obj.repr (get_basicColorArrayIndexer ()))
+let () = java_register_static "PtsDamageFloaters.set_basicColorArrayIndexer" (fun value' -> set_basicColorArrayIndexer value'; Obj.repr ())
 class ptsDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLayer)) =
   object
     inherit DamageFloaters.damageFloaters ()
@@ -82,9 +84,9 @@ class ptsDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLayer)) =
         for index = ((Array.length lastDamage) - 1) downto 0 do
             if (lastDamage.(index) <> 0) then begin
                 let delta : int ref = ref ((10 * ((index + 2)))) in ();
-                ignore (basicSetColorUtil#setBasicColorP ((Obj.magic graphics), (basicColorArrayIndexer#get ())));
+                ignore (basicSetColorUtil#setBasicColorP ((Obj.magic graphics), ((Obj.obj (get_basicColorArrayIndexer ()) : BasicColorArrayIndexer.basicColorArrayIndexer)#get ())));
                 ignore ((Obj.magic graphics)#drawChars (lastDamageString.(index), 0, lastDamageStringSizeArray.(index), (!x - (myRandomFactory#getNextInt (!delta))), (!y - !delta), 0));
-                ignore (basicColorArrayIndexer#next ())
+                ignore ((Obj.obj (get_basicColorArrayIndexer ()) : BasicColorArrayIndexer.basicColorArrayIndexer)#next ())
             end;
             lastDamage.(index) <- 0
         done
@@ -93,12 +95,10 @@ class ptsDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLayer)) =
     initializer
       begin
         basicSetColorUtil <- ((BasicColorSetUtil.getInstance ()) :> BasicColorSetUtil.basicColorSetUtil);
-        ();
         lastDamage <- (Array.make (5) 0);
         lastDamageString <- (Array.make_matrix (5) (0) '\000');
         lastDamageStringSizeArray <- (Array.make (5) 0);
         circularIndexUtil <- ((CircularIndexUtil.createInstance (5)) :> CircularIndexUtil.circularIndexUtil);
-        ();
         myRandomFactory <- ((MyRandomFactory.getInstance ()) :> MyRandomFactory.myRandomFactory);
         ();
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (100000));
@@ -108,7 +108,10 @@ class ptsDamageFloaters ((layerInterface_arg : AllBinaryLayer.allBinaryLayer)) =
             lastDamageString.(index) <- !cHAR_ARRAY
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.PtsDamageFloaters"
   end
 let () = java_register_constructor "PtsDamageFloaters" (fun arguments -> Obj.repr (new ptsDamageFloaters (Obj.obj arguments)))
+
+let () = basicColorArrayIndexer_cell := lazy (Obj.repr ((new BasicColorArrayIndexer.basicColorArrayIndexer ([| (BasicColorFactory.getInstance ())#wHITE; (BasicColorFactory.getInstance ())#rED; (BasicColorFactory.getInstance ())#yELLOW; (BasicColorFactory.getInstance ())#bLUE |]))))
 
 

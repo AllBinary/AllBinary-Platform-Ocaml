@@ -125,11 +125,11 @@ class deleteFileValidationView ((transformInfoInterface_arg : TransformInfoInter
     initializer
       begin
         ignore (DownloadableInventoryItemView.jinit_downloadableInventoryItemView_2 (Obj.repr self) (Obj.magic (transformInfoInterface_arg, (StringUtil.getInstance ())#eMPTY_STRING)));
-        downloadItemId <- "";
         ();
         (* super(...) is the inherit clause *) ();
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "views.admin.inventory.download.DeleteFileValidationView"
   end
 let () = java_register_constructor "DeleteFileValidationView" (fun arguments -> Obj.repr (new deleteFileValidationView (Obj.obj arguments)))
 

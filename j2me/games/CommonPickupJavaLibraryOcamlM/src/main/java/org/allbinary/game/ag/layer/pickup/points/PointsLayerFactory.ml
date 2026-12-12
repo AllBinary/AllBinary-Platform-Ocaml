@@ -36,9 +36,9 @@ class pointsLayerFactory ((points_arg : int)) =
     initializer
       begin
         ();
-        ();
         points <- points_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.points.PointsLayerFactory"
   end
 let () = java_register_constructor "PointsLayerFactory" (fun arguments -> Obj.repr (new pointsLayerFactory (Obj.obj arguments)))
 

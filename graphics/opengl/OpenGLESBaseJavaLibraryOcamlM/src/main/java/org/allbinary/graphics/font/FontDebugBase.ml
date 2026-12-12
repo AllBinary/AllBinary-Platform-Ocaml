@@ -40,6 +40,7 @@ class fontDebugBase () =
         sET_FONT <- "setFont";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.font.FontDebugBase"
   end
 let () = java_register_constructor "FontDebugBase" (fun arguments -> Obj.repr (new fontDebugBase (Obj.obj arguments)))
 

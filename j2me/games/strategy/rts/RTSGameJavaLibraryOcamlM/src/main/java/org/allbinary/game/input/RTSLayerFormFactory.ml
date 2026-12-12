@@ -32,6 +32,7 @@ class rTSLayerFormFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.RTSLayerFormFactory"
   end
 let () = java_register_constructor "RTSLayerFormFactory" (fun arguments -> Obj.repr (new rTSLayerFormFactory (Obj.obj arguments)))
 

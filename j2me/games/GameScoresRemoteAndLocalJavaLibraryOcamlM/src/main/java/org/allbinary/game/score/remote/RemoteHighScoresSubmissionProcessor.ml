@@ -57,7 +57,7 @@ class remoteHighScoresSubmissionProcessor () =
             ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#cUSTOMER_USER_NAME, "None"));
             ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#dISPLAY_NAME, ((Obj.magic highScore)#getName ())));
             ignore ((Obj.magic (!hashtable))#put ((!gameInfoData)#sOFTWARE_INFORMATION, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getSoftwareInformation ())))));
-            ignore ((Obj.magic (!hashtable))#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (java_string_of (Obj.repr ((Obj.magic remoteHighScores)#getAscending ())))));
+            ignore ((Obj.magic (!hashtable))#put ((Obj.magic (Obj.magic remoteHighScores))#aSCENDING, (string_of_bool ((Obj.magic remoteHighScores)#getAscending ()))));
             let displayInfoSingleton : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
             ignore ((Obj.magic (!hashtable))#put ((!displayInfoSingleton)#oRIENTATION, ((BooleanFactory.getInstance ())#toStringb (((!displayInfoSingleton)#isPortrait ())))));
             ignore ((Obj.magic (!hashtable))#put ((RemoteHighScoresData.getInstance ())#gAME_CONFIGURATION, (java_string_of (Obj.repr (GameConfigurationCentral.getInstance ())))));
@@ -79,6 +79,7 @@ class remoteHighScoresSubmissionProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "RemoteHighScoresSubmissionProcessor" (fun arguments -> Obj.repr (new remoteHighScoresSubmissionProcessor (Obj.obj arguments)))
 

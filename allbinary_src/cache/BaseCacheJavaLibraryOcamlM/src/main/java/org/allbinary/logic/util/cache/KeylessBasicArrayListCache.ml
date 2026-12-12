@@ -82,6 +82,7 @@ class keylessBasicArrayListCache () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.KeylessBasicArrayListCache"
   end [@@warning "-20"]
 let () = java_register_constructor "KeylessBasicArrayListCache" (fun arguments -> Obj.repr (new keylessBasicArrayListCache (Obj.obj arguments)))
 

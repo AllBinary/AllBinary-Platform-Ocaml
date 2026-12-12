@@ -70,12 +70,11 @@ class jListSwingWorker (jList_arg, listModel_arg) =
 
     initializer
       begin
-        jList <- (Obj.repr (Obj.magic 0));
-        listModel <- (Obj.repr (Obj.magic 0));
         ();
         (self#setJList (jList_arg));
         (self#setListModel (listModel_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.gui.swing.workers.JListSwingWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "JListSwingWorker" (fun arguments -> Obj.repr (new jListSwingWorker (Obj.obj arguments)))
 

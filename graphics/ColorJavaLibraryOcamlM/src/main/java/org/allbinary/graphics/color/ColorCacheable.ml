@@ -52,11 +52,10 @@ class colorCacheable ((key_arg : Obj.t)) =
     initializer
       begin
         ();
-        ();
-        ();
         key <- (Obj.repr (key_arg));
         color <- Obj.repr ((Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr ((Obj.magic key_arg)))))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.ColorCacheable"
   end [@@warning "-20"]
 let () = java_register_constructor "ColorCacheable" (fun arguments -> Obj.repr (new colorCacheable (Obj.obj arguments)))
 

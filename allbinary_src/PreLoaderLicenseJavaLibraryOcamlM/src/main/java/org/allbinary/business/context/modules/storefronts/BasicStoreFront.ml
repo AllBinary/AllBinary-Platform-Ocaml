@@ -341,36 +341,9 @@ class basicStoreFront () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefronts.BasicStoreFront"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicStoreFront_1 (jself : Obj.t) ((storeHashMap : java_hash_map)) : unit =

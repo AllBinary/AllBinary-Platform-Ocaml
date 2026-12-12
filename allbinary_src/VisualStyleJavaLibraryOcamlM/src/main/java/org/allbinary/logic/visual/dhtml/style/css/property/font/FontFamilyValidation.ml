@@ -91,6 +91,7 @@ class fontFamilyValidation () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_fontFamilyValidation_1 (jself : Obj.t) (node) : unit =

@@ -33,6 +33,7 @@ class nullInitUpdatePaintable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.NullInitUpdatePaintable"
   end
 let () = java_register_constructor "NullInitUpdatePaintable" (fun arguments -> Obj.repr (new nullInitUpdatePaintable (Obj.obj arguments)))
 

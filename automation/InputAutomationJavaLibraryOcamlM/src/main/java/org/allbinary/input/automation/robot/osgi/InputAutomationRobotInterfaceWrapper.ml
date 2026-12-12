@@ -41,10 +41,10 @@ class inputAutomationRobotInterfaceWrapper ((inputRobotInterface_arg : InputRobo
 
     initializer
       begin
-        inputRobotInterface <- ((Obj.magic 0) :> InputRobotInterface.inputRobotInterface);
         ();
         (self#setInputRobotInterface (inputRobotInterface_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.osgi.InputAutomationRobotInterfaceWrapper"
   end
 let () = java_register_constructor "InputAutomationRobotInterfaceWrapper" (fun arguments -> Obj.repr (new inputAutomationRobotInterfaceWrapper (Obj.obj arguments)))
 

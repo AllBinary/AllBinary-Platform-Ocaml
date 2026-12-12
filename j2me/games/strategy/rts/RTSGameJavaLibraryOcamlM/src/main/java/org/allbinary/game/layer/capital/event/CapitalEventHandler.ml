@@ -39,6 +39,7 @@ class capitalEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.capital.event.CapitalEventHandler"
   end
 let () = java_register_constructor "CapitalEventHandler" (fun arguments -> Obj.repr (new capitalEventHandler (Obj.obj arguments)))
 

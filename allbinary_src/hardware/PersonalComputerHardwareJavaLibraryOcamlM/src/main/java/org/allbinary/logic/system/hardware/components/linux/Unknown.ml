@@ -40,9 +40,9 @@ class unknown ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.Unknown"
   end
 let () = java_register_constructor "Unknown" (fun arguments -> Obj.repr (new unknown (Obj.obj arguments)))
 

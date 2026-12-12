@@ -44,6 +44,7 @@ class nullRTSGameLayerPositionFinder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.NullRTSGameLayerPositionFinder"
   end
 let () = java_register_constructor "NullRTSGameLayerPositionFinder" (fun arguments -> Obj.repr (new nullRTSGameLayerPositionFinder (Obj.obj arguments)))
 

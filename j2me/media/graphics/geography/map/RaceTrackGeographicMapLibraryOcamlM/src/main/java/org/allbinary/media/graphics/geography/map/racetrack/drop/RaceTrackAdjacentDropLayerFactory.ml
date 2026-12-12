@@ -69,6 +69,7 @@ class raceTrackAdjacentDropLayerFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory"
   end
 let () = java_register_constructor "RaceTrackAdjacentDropLayerFactory" (fun arguments -> Obj.repr (new raceTrackAdjacentDropLayerFactory (Obj.obj arguments)))
 

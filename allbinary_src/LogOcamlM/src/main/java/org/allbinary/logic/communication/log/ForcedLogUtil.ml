@@ -39,6 +39,7 @@ class forcedLogUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.ForcedLogUtil"
   end
 let () = java_register_constructor "ForcedLogUtil" (fun arguments -> Obj.repr (new forcedLogUtil (Obj.obj arguments)))
 

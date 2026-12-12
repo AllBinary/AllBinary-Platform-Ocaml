@@ -53,6 +53,7 @@ class overlayPaintable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.OverlayPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "OverlayPaintable" (fun arguments -> Obj.repr (new overlayPaintable (Obj.obj arguments)))
 

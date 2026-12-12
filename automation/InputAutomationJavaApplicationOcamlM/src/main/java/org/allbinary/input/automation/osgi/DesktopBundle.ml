@@ -41,7 +41,6 @@ class desktopBundle () =
 
     initializer
       begin
-        bundle <- (Obj.repr (Obj.magic 0));
         ();
         let bundleContext : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "InputAutomationBundleActivator.getBundleContext" (Obj.repr ()))))) in ();
         if ((Obj.repr ((Obj.magic !bundleContext))) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -58,6 +57,7 @@ class desktopBundle () =
             ignore ((Obj.magic (!textJDialog))#setVisible (true))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.osgi.DesktopBundle"
   end [@@warning "-20"]
 let () = java_register_constructor "DesktopBundle" (fun arguments -> Obj.repr (new desktopBundle (Obj.obj arguments)))
 

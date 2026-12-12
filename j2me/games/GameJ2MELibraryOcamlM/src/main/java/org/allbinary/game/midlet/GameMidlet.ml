@@ -767,12 +767,8 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         gameMidletStateFactory <- ((GameMidletStateFactory.getInstance ()) :> GameMidletStateFactory.gameMidletStateFactory);
         gameStartTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (240)) :> TimeDelayHelper.timeDelayHelper);
         fullScreenUtil <- (Obj.repr (Obj.magic (java_call_static "FullScreenUtil.getInstance" (Obj.repr ()))));
-        ();
         allbinaryGameCanvasRunnableInterface <- ((NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()) :> GameCanvasRunnableInterface.gameCanvasRunnableInterface);
         thread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
-        ();
-        isFullScreen <- false;
-        resized <- false;
         startedBefore <- false;
         ();
         (* super(...) is the inherit clause *) ();
@@ -785,6 +781,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         debugInterface <- (DebugFactory.getInstance ());
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.GameMidlet"
   end [@@warning "-20"]
 let () = java_register_constructor "GameMidlet" (fun arguments -> Obj.repr (new gameMidlet (Obj.obj arguments)))
 

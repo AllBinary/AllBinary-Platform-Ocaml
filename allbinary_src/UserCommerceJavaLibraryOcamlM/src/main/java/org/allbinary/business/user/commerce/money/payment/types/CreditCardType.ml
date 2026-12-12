@@ -36,9 +36,9 @@ class creditCardType ((cardType : string)) =
     initializer
       begin
         ();
-        ();
         name <- cardType
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.CreditCardType"
   end
 let () = java_register_constructor "CreditCardType" (fun arguments -> Obj.repr (new creditCardType (Obj.obj arguments)))
 

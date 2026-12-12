@@ -53,6 +53,7 @@ class compoundComponentView ((transformInfoInterface_arg : TransformInfoInterfac
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.compound.CompoundComponentView"
   end [@@warning "-20"]
 let () = java_register_constructor "CompoundComponentView" (fun arguments -> Obj.repr (new compoundComponentView (Obj.obj arguments)))
 

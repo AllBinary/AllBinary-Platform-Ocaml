@@ -56,6 +56,7 @@ class licenseTypeFactory () =
         nORMAL <- ((new LicenseType.licenseType ("Normal")) :> LicenseType.licenseType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseTypeFactory"
   end
 let () = java_register_constructor "LicenseTypeFactory" (fun arguments -> Obj.repr (new licenseTypeFactory (Obj.obj arguments)))
 

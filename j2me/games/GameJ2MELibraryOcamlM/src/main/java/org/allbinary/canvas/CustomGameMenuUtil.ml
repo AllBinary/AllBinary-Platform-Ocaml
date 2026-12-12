@@ -44,6 +44,7 @@ class customGameMenuUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.CustomGameMenuUtil"
   end
 let () = java_register_constructor "CustomGameMenuUtil" (fun arguments -> Obj.repr (new customGameMenuUtil (Obj.obj arguments)))
 

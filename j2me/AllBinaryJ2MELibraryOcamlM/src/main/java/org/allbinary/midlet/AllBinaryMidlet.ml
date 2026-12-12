@@ -176,10 +176,10 @@ class allBinaryMidlet () =
         _DISPLAY_ <- " Display: ";
         sETTING_NO_TITLE <- "Setting: No Title, Display: ";
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
-        midletDestroyed <- false;
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), "AllBinaryMidlet::AllBinaryMidlet"))
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.AllBinaryMidlet"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryMidlet" (fun arguments -> Obj.repr (new allBinaryMidlet (Obj.obj arguments)))
 

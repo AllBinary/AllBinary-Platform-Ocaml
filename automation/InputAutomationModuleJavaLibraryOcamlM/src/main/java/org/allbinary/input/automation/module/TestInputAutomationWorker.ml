@@ -49,12 +49,6 @@ class testInputAutomationWorker () =
     initializer
       begin
         ();
-        imageComparisonWorker <- ((Obj.magic 0) :> ImageComparisonWorker.imageComparisonWorker);
-        motionRectanglesWorker <- ((Obj.magic 0) :> MotionRectanglesWorker.motionRectanglesWorker);
-        ();
-        ();
-        ();
-        ();
         captureWorker <- (new ScreenCaptureImagesWorker.screenCaptureImagesWorker ());
         changedPixelsImageComparisonResultsWorker <- (new SaveImageComparisonWorker.saveImageComparisonWorker ());
         saveMotionRectanglesAsImagesWorker <- (new SaveMotionRectanglesResultsWorker.saveMotionRectanglesResultsWorker ());
@@ -65,6 +59,7 @@ class testInputAutomationWorker () =
         ignore (imageComparisonWorker#addListenerInterface (motionRectanglesWorker));
         ignore (captureWorker#addListenerInterface (imageComparisonWorker))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.TestInputAutomationWorker"
   end
 let () = java_register_constructor "TestInputAutomationWorker" (fun arguments -> Obj.repr (new testInputAutomationWorker (Obj.obj arguments)))
 

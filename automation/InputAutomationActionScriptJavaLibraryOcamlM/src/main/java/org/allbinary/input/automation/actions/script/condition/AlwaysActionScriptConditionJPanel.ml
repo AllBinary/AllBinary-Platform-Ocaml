@@ -167,19 +167,12 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        alwaysActionJButton <- (Obj.repr (Obj.magic 0));
-        alwaysActionJDialog <- (Obj.repr (Obj.magic 0));
-        alwaysJComboBox <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         alwaysActionScriptConditionInterface <- alwaysActionScriptConditionInterface_arg;
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "AlwaysActionScriptConditionJPanel" (fun arguments -> Obj.repr (new alwaysActionScriptConditionJPanel (Obj.obj arguments)))
 

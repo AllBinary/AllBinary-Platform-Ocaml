@@ -25,6 +25,7 @@ class centerViewPositionFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.CenterViewPositionFactory"
   end
 let () = java_register_constructor "CenterViewPositionFactory" (fun arguments -> Obj.repr (new centerViewPositionFactory (Obj.obj arguments)))
 

@@ -55,6 +55,7 @@ class destroyEventCircularStaticPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool"
   end
 let () = java_register_constructor "DestroyEventCircularStaticPool" (fun arguments -> Obj.repr (new destroyEventCircularStaticPool (Obj.obj arguments)))
 

@@ -45,7 +45,6 @@ class advancedRTSLayerFormFactory ((label : string), (itemArrayFactoryInterface 
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         let scrollSelectionForm_arg : ScrollSelectionForm.scrollSelectionForm ref = ref (((ScrollSelectionForm.getNullScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm)) in ();
         (try
             let items : Obj.t ref = ref ((Obj.repr ((Obj.magic itemArrayFactoryInterface)#getItems ()))) in ();
@@ -56,6 +55,7 @@ class advancedRTSLayerFormFactory ((label : string), (itemArrayFactoryInterface 
         end);
         scrollSelectionForm <- !scrollSelectionForm_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AdvancedRTSLayerFormFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AdvancedRTSLayerFormFactory" (fun arguments -> Obj.repr (new advancedRTSLayerFormFactory (Obj.obj arguments)))
 

@@ -33,9 +33,9 @@ class basicAdvertisementCategory ((categoryId_arg : string)) =
     initializer
       begin
         ();
-        ();
         categoryId <- categoryId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.search.category.BasicAdvertisementCategory"
   end
 let () = java_register_constructor "BasicAdvertisementCategory" (fun arguments -> Obj.repr (new basicAdvertisementCategory (Obj.obj arguments)))
 

@@ -52,6 +52,7 @@ class storeFrontHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StoreFrontHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontHelperFactory" (fun arguments -> Obj.repr (new storeFrontHelperFactory (Obj.obj arguments)))
 

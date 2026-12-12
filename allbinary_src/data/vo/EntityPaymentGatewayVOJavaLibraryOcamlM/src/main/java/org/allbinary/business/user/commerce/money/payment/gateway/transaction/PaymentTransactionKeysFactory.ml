@@ -354,6 +354,7 @@ class paymentTransactionKeysFactory () =
         eXCEPTION7 <- ((new PaymentTransactionKeys.paymentTransactionKeys ("EXCEPTION7")) :> PaymentTransactionKeys.paymentTransactionKeys);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory"
   end
 let () = java_register_constructor "PaymentTransactionKeysFactory" (fun arguments -> Obj.repr (new paymentTransactionKeysFactory (Obj.obj arguments)))
 

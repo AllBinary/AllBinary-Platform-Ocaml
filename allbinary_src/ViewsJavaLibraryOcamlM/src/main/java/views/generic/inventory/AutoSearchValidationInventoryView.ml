@@ -55,6 +55,7 @@ class autoSearchValidationInventoryView ((searchRequest_arg : SearchRequest.sear
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.AutoSearchValidationInventoryView"
   end
 let () = java_register_constructor "AutoSearchValidationInventoryView" (fun arguments -> Obj.repr (new autoSearchValidationInventoryView (Obj.obj arguments)))
 

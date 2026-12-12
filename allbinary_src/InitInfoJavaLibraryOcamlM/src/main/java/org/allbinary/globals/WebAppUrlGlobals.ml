@@ -72,10 +72,10 @@ class webAppUrlGlobals () =
 
     initializer
       begin
-        path <- "";
         isWebappPathSet <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.globals.WebAppUrlGlobals"
   end
 let () = java_register_constructor "WebAppUrlGlobals" (fun arguments -> Obj.repr (new webAppUrlGlobals (Obj.obj arguments)))
 

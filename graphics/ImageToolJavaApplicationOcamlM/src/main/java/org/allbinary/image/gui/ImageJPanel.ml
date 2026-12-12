@@ -72,11 +72,11 @@ class imageJPanel (bufferedImage_arg) =
         canvasStrings <- ((CanvasStrings.getInstance ()) :> CanvasStrings.canvasStrings);
         isDrawn <- false;
         ();
-        ();
         (self#initComponents ());
         bufferedImage <- Obj.repr (bufferedImage_arg);
         ignore (self#setSize (((Obj.magic bufferedImage)#getWidth ((Obj.magic 0))), ((Obj.magic bufferedImage)#getHeight ((Obj.magic 0)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageJPanel" (fun arguments -> Obj.repr (new imageJPanel (Obj.obj arguments)))
 

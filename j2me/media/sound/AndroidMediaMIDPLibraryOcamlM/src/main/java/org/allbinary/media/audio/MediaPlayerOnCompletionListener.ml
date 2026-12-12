@@ -22,6 +22,7 @@ class mediaPlayerOnCompletionListener (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$MediaPlayerOnCompletionListener"
   end
 let () = java_register_constructor "MediaPlayerOnCompletionListener" (fun arguments -> Obj.repr (new mediaPlayerOnCompletionListener (Obj.repr 0) (Obj.obj arguments)))
 

@@ -31,7 +31,6 @@ class htmlValueInput ((before_arg : string), (type__arg : string), (name_arg : s
 
     initializer
       begin
-        ();
         vALUE <- "VALUE";
         ();
         (* super(...) is the inherit clause *) ();
@@ -39,6 +38,7 @@ class htmlValueInput ((before_arg : string), (type__arg : string), (name_arg : s
         value <- (!stringUtil)#eMPTY_STRING;
         ignore (self#addAttribute (vALUE, value_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput"
   end
 let () = java_register_constructor "HtmlValueInput" (fun arguments -> Obj.repr (new htmlValueInput (Obj.obj arguments)))
 

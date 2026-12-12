@@ -69,14 +69,12 @@ class keyValueDrawString ((label : string), (x : int)) =
     initializer
       begin
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        ();
-        ();
-        valueX <- 0;
         value <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         lABEL <- label;
         labelX <- x
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.draw.KeyValueDrawString"
   end
 let () = java_register_constructor "KeyValueDrawString" (fun arguments -> Obj.repr (new keyValueDrawString (Obj.obj arguments)))
 

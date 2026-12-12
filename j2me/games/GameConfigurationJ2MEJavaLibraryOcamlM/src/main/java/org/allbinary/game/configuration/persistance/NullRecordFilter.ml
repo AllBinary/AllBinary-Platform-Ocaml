@@ -37,6 +37,7 @@ class nullRecordFilter () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.NullRecordFilter"
   end
 let () = java_register_constructor "NullRecordFilter" (fun arguments -> Obj.repr (new nullRecordFilter (Obj.obj arguments)))
 

@@ -39,6 +39,7 @@ class horizontalScreenPatrolFiringAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolFiringAIFactory"
   end
 let () = java_register_constructor "HorizontalScreenPatrolFiringAIFactory" (fun arguments -> Obj.repr (new horizontalScreenPatrolFiringAIFactory (Obj.obj arguments)))
 

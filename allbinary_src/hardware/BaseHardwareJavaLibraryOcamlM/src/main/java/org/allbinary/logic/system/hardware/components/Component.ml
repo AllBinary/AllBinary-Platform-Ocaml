@@ -33,9 +33,9 @@ class component ((componentName : string)) =
     initializer
       begin
         ();
-        ();
         name <- componentName
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.Component"
   end
 let () = java_register_constructor "Component" (fun arguments -> Obj.repr (new component (Obj.obj arguments)))
 

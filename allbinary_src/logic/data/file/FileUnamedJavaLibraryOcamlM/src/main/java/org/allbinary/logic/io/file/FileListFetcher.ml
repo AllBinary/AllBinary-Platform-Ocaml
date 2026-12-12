@@ -222,6 +222,7 @@ class fileListFetcher () =
         subDirectory <- ((SubDirectory.getInstance ()) :> SubDirectory.subDirectory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.FileListFetcher"
   end
 let () = java_register_constructor "FileListFetcher" (fun arguments -> Obj.repr (new fileListFetcher (Obj.obj arguments)))
 

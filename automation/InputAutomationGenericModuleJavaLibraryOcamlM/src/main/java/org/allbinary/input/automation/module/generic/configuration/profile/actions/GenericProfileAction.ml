@@ -94,14 +94,12 @@ class genericProfileAction ((name_arg : string)) =
         let jskip = !jskip_genericProfileAction in jskip_genericProfileAction := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        genericProfileActionScript <- (Obj.repr (Obj.magic 0));
-        genericProfileActionJPanel <- (Obj.repr (Obj.magic 0));
-        ();
         if not jskip then begin ();
         name <- name_arg;
         (self#setGenericProfileActionScript ((Obj.obj (java_new "GenericProfileActionScript" (Obj.repr ((Obj.magic genericProfileActionJPanel)))))))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericProfileAction_2 (jself : Obj.t) (_genericProfileActionJPanel_arg, node) : unit =

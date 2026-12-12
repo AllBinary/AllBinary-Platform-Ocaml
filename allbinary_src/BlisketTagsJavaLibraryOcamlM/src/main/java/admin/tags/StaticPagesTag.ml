@@ -108,11 +108,11 @@ class staticPagesTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        xslFile <- "";
         ();
         ignore (self#setTagHelperFactory ((new StaticPagesHelperFactory.staticPagesHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new StaticPagesRequestHelperFactory.staticPagesRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.StaticPagesTag"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesTag" (fun arguments -> Obj.repr (new staticPagesTag (Obj.obj arguments)))
 

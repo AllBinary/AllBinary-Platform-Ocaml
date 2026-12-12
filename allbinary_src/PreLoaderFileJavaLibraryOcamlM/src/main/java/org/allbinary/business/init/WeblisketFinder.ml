@@ -92,6 +92,7 @@ class weblisketFinder () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.WeblisketFinder"
   end [@@warning "-20"]
 let () = java_register_constructor "WeblisketFinder" (fun arguments -> Obj.repr (new weblisketFinder (Obj.obj arguments)))
 

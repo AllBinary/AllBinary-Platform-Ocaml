@@ -145,6 +145,7 @@ class gameCommandsFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.commands.GameCommandsFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GameCommandsFactory" (fun arguments -> Obj.repr (new gameCommandsFactory (Obj.obj arguments)))
 

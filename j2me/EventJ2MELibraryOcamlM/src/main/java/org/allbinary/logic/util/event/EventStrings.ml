@@ -46,6 +46,7 @@ class eventStrings () =
         fIRE_EVENT <- "fireEvent";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.event.EventStrings"
   end
 let () = java_register_constructor "EventStrings" (fun arguments -> Obj.repr (new eventStrings (Obj.obj arguments)))
 

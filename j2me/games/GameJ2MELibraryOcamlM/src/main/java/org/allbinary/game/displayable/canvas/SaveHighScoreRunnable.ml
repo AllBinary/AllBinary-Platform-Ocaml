@@ -57,11 +57,10 @@ class saveHighScoreRunnable ((isLast_arg : bool), (textBox_arg : HighScoreTextBo
       begin
         progressCanvas <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))) :> ProgressCanvas.progressCanvas);
         ();
-        ();
-        ();
         isLast <- isLast_arg;
         textBox <- textBox_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.SaveHighScoreRunnable"
   end
 let () = java_register_constructor "SaveHighScoreRunnable" (fun arguments -> Obj.repr (new saveHighScoreRunnable (Obj.obj arguments)))
 

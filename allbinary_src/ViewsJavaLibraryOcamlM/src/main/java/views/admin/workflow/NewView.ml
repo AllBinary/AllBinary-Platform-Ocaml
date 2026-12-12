@@ -97,6 +97,7 @@ class newView ((transformInfoInterface_arg : TransformInfoInterface.transformInf
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (self#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         (self#set_workFlowInterface) (Obj.magic (((NewWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, (Obj.magic (((!httpTransformInfoInterface)#getPropertiesHashMap ())#get ((DynamicObjectData.get_nAME ()))))))))
       end
+    method jvmBinaryClassName () = "views.admin.workflow.NewView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewView" (fun arguments -> Obj.repr (new newView (Obj.obj arguments)))
 

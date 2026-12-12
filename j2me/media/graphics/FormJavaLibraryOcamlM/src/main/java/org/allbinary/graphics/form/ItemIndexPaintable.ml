@@ -38,6 +38,7 @@ class itemIndexPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ItemIndexPaintable"
   end
 let () = java_register_constructor "ItemIndexPaintable" (fun arguments -> Obj.repr (new itemIndexPaintable (Obj.obj arguments)))
 

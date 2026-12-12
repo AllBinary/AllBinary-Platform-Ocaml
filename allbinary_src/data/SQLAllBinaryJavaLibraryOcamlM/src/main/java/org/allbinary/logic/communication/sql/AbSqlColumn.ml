@@ -72,7 +72,7 @@ class abSqlColumn ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbCon
                     largest := !intValue
                 end
             done;
-            let largestAsString : string ref = ref ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!largest)))))) in ();
+            let largestAsString : string ref = ref ((string_of_int !largest)) in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append ((self#sqlStrings)#sQL_STATEMENT_LABEL));
@@ -174,6 +174,7 @@ class abSqlColumn ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbCon
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlColumn"
   end [@@warning "-20"]
 let () = java_register_constructor "AbSqlColumn" (fun arguments -> Obj.repr (new abSqlColumn (Obj.obj arguments)))
 

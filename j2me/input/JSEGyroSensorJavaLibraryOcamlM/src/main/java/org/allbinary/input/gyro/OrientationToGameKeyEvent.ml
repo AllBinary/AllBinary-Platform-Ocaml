@@ -58,7 +58,6 @@ class orientationToGameKeyEvent () =
 
     initializer
       begin
-        allBinaryGyroSensor <- (Obj.repr (Obj.magic 0));
         mIN <- 15;
         ();
         if ((Features.getInstance ())#isFeature ((SensorFeatureFactory.getInstance ())#nO_ORIENTATION)) then begin
@@ -67,6 +66,7 @@ class orientationToGameKeyEvent () =
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Such Feature")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.OrientationToGameKeyEvent"
   end [@@warning "-20"]
 let () = java_register_constructor "OrientationToGameKeyEvent" (fun arguments -> Obj.repr (new orientationToGameKeyEvent (Obj.obj arguments)))
 

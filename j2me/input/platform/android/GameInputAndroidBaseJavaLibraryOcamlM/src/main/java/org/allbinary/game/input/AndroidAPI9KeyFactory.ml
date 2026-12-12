@@ -35,6 +35,7 @@ class androidAPI9KeyFactory () =
         (self#set_kEYCODE_BUTTON_C) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_C ()), "BUTTON C"))));
         (self#set_kEYCODE_BUTTON_Z) (Obj.magic ((new AndroidGameKey.androidGameKey ((KeyEvent.get_kEYCODE_BUTTON_Z ()), "BUTTON Z"))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.AndroidAPI9KeyFactory"
   end
 let () = java_register_constructor "AndroidAPI9KeyFactory" (fun arguments -> Obj.repr (new androidAPI9KeyFactory (Obj.obj arguments)))
 

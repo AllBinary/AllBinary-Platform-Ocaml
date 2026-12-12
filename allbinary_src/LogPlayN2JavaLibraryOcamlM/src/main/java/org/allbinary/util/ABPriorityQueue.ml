@@ -27,6 +27,7 @@ class aBPriorityQueue () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABPriorityQueue"
   end
 let () = java_register_constructor "ABPriorityQueue" (fun arguments -> Obj.repr (new aBPriorityQueue (Obj.obj arguments)))
 

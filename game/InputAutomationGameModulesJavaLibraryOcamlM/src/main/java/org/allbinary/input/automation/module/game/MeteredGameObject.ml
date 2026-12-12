@@ -163,13 +163,8 @@ class meteredGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_a
 
     initializer
       begin
-        ratios <- (Obj.magic 0);
         good <- false;
         dropping <- false;
-        minX <- (Obj.magic 0);
-        maxX <- (Obj.magic 0);
-        y <- (Obj.magic 0);
-        size <- (Obj.magic 0);
         rATIOS_LABEL <- "Ratios: ";
         iS_GOOD_LABEL <- "isGood: ";
         iS_DROPPPING_LABEL <- "isDropping: ";
@@ -194,6 +189,7 @@ class meteredGameObject (bufferedImage, (minX_arg : int), (maxX_arg : int), (y_a
             (self#setDropping (false))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.game.MeteredGameObject"
   end
 let () = java_register_constructor "MeteredGameObject" (fun arguments -> Obj.repr (new meteredGameObject (Obj.obj arguments)))
 

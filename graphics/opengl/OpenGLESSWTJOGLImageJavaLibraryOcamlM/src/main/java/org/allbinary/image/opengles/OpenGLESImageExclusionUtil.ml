@@ -70,6 +70,7 @@ class openGLESImageExclusionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImageExclusionUtil"
   end
 let () = java_register_constructor "OpenGLESImageExclusionUtil" (fun arguments -> Obj.repr (new openGLESImageExclusionUtil (Obj.obj arguments)))
 

@@ -36,9 +36,9 @@ class nextUnremoveableProcessor (updateMeasurementProcessor_arg) =
     initializer
       begin
         ();
-        ();
         updateMeasurementProcessor <- Obj.repr (updateMeasurementProcessor_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "NextUnremoveableProcessor" (fun arguments -> Obj.repr (new nextUnremoveableProcessor (Obj.obj arguments)))
 

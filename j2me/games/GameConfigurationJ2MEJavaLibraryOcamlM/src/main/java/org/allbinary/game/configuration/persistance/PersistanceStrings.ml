@@ -74,6 +74,7 @@ class persistanceStrings () =
         gAME_ACTION_INPUT <- " GameActionInput: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.PersistanceStrings"
   end
 let () = java_register_constructor "PersistanceStrings" (fun arguments -> Obj.repr (new persistanceStrings (Obj.obj arguments)))
 

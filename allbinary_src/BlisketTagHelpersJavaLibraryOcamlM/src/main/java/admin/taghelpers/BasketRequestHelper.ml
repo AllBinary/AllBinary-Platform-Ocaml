@@ -144,13 +144,6 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
-        ();
-        storeFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
-        ();
-        id <- "";
-        num <- "";
         mAX <- 200;
         ();
         propertiesHashMap <- propertiesHashMap_arg;
@@ -165,6 +158,7 @@ class basketRequestHelper ((propertiesHashMap_arg : java_hash_map), pageContext_
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (propertiesHashMap_arg, pageContext_arg));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasketRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BasketRequestHelper" (fun arguments -> Obj.repr (new basketRequestHelper (Obj.obj arguments)))
 

@@ -106,11 +106,10 @@ class layerPlacer ((layerInterfaceVisitor_arg : LayerInterfaceVisitor.layerInter
       begin
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
         ();
-        ();
-        ();
         layerInterfaceVisitor <- layerInterfaceVisitor_arg;
         dimension <- dimension_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.LayerPlacer"
   end
 let () = java_register_constructor "LayerPlacer" (fun arguments -> Obj.repr (new layerPlacer (Obj.obj arguments)))
 

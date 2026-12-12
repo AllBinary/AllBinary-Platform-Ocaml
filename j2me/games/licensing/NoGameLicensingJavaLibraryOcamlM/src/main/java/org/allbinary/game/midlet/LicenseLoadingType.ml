@@ -26,6 +26,7 @@ class licenseLoadingType ((_name : string)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.LicenseLoadingType"
   end
 let () = java_register_constructor "LicenseLoadingType" (fun arguments -> Obj.repr (new licenseLoadingType (Obj.obj arguments)))
 

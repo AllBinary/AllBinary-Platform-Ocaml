@@ -114,7 +114,6 @@ class gameCanvasInputProcessor (allBinaryGameCanvas_arg) =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        ();
         downGameKeyEventHandler <- ((DownGameKeyEventHandler.getInstance ()) :> DownGameKeyEventHandler.downGameKeyEventHandler);
         upGameKeyEventHandler <- ((UpGameKeyEventHandler.getInstance ()) :> UpGameKeyEventHandler.upGameKeyEventHandler);
         downKeyEventHandler <- ((DownKeyEventHandler.getInstance ()) :> DownKeyEventHandler.downKeyEventHandler);
@@ -126,6 +125,7 @@ class gameCanvasInputProcessor (allBinaryGameCanvas_arg) =
         allBinaryGameCanvas <- Obj.repr (allBinaryGameCanvas_arg);
         ignore (inputToGameKeyMapping#init ((Obj.magic allBinaryGameCanvas)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameCanvasInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "GameCanvasInputProcessor" (fun arguments -> Obj.repr (new gameCanvasInputProcessor (Obj.obj arguments)))
 

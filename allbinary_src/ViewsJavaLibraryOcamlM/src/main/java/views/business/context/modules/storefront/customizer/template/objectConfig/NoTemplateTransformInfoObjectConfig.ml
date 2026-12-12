@@ -61,7 +61,7 @@ class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformIn
         let pageName : string ref = ref (((TransformTemplateCustomizerUtil.getInstance ())#getPageNameHack (((self#getTransformInfoInterface ())#getName ()), ((self#getTransformInfoInterface ())#getStoreName ())))) in ();
         ignore ((!hashMap)#put ((!vARKEY ^ (TransformInfoData.getInstance ())#pARTIAL), !pageName));
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
-        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1 (((!replace)#all (!docString)))))) in ();
+        let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (!docString)))))) in ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
@@ -77,6 +77,7 @@ class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformIn
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_noTemplateTransformInfoObjectConfig_2 (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), document_arg) : unit =

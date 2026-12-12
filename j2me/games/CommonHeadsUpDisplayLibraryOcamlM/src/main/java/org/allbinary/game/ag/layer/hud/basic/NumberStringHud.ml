@@ -124,14 +124,6 @@ class numberStringHud ((prependString_arg : string), (max_arg : int), (location_
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        offset <- 0;
-        ();
-        valueTotalDigits <- 0;
-        ();
         (* super(...) is the inherit clause *) ();
         prependString <- prependString_arg;
         pREPEND_STRING <- (Array.init (String.length prependString_arg) (String.get prependString_arg));
@@ -143,6 +135,7 @@ class numberStringHud ((prependString_arg : string), (max_arg : int), (location_
             raise (Allbinary_java_exception.java_exception "RuntimeException" (Obj.repr ((BasicHudFactory.getInstance ())#dIRECTION_EXCEPTION)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.NumberStringHud"
   end
 let () = java_register_constructor "NumberStringHud" (fun arguments -> Obj.repr (new numberStringHud (Obj.obj arguments)))
 

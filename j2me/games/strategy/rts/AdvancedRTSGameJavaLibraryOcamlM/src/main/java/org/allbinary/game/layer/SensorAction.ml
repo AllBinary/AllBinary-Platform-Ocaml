@@ -27,9 +27,9 @@ class sensorAction ((name_arg : string)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SensorAction"
   end
 let () = java_register_constructor "SensorAction" (fun arguments -> Obj.repr (new sensorAction (Obj.obj arguments)))
 

@@ -42,6 +42,7 @@ class sourceCollisionHelper ((layerInterface : AllBinaryLayer.allBinaryLayer)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.SourceCollisionHelper"
   end
 let () = java_register_constructor "SourceCollisionHelper" (fun arguments -> Obj.repr (new sourceCollisionHelper (Obj.obj arguments)))
 

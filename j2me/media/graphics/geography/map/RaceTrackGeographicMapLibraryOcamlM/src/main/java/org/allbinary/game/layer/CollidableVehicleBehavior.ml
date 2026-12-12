@@ -102,11 +102,10 @@ class collidableVehicleBehavior ((collidable_arg : bool)) =
     initializer
       begin
         totalImpactVelocity <- 0;
-        halfImpactVelocityX <- 0;
-        halfImpactVelocityY <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.CollidableVehicleBehavior"
   end
 let () = java_register_constructor "CollidableVehicleBehavior" (fun arguments -> Obj.repr (new collidableVehicleBehavior (Obj.obj arguments)))
 

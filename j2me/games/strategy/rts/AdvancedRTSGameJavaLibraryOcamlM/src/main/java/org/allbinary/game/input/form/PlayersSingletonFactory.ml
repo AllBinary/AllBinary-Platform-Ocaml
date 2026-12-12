@@ -29,6 +29,7 @@ class playersSingletonFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.PlayersSingletonFactory"
   end
 let () = java_register_constructor "PlayersSingletonFactory" (fun arguments -> Obj.repr (new playersSingletonFactory (Obj.obj arguments)))
 

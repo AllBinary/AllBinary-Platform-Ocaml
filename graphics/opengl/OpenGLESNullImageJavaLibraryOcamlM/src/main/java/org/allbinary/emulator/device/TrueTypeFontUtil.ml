@@ -77,6 +77,7 @@ class trueTypeFontUtil () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.emulator.device.TrueTypeFontUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "TrueTypeFontUtil" (fun arguments -> Obj.repr (new trueTypeFontUtil (Obj.obj arguments)))
 

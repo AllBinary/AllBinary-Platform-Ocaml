@@ -47,6 +47,7 @@ class basicRandomAIFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory"
   end
 let () = java_register_constructor "BasicRandomAIFactory" (fun arguments -> Obj.repr (new basicRandomAIFactory (Obj.obj arguments)))
 

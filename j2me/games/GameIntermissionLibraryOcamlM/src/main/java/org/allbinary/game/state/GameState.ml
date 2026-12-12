@@ -33,9 +33,9 @@ class gameState ((name_arg : string), (_state : int)) =
     initializer
       begin
         ();
-        ();
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.state.GameState"
   end
 let () = java_register_constructor "GameState" (fun arguments -> Obj.repr (new gameState (Obj.obj arguments)))
 

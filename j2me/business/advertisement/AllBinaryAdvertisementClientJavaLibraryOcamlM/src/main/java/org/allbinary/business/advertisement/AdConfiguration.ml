@@ -72,13 +72,11 @@ class adConfiguration ((advertIdArray : Obj.t array)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         iNNERACTIVE <- (Obj.magic advertIdArray.(0));
         aDMOB <- (Obj.magic advertIdArray.(1));
         lEADBOLT <- (Obj.magic advertIdArray.(2))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.AdConfiguration"
   end
 let () = java_register_constructor "AdConfiguration" (fun arguments -> Obj.repr (new adConfiguration (Obj.obj arguments)))
 

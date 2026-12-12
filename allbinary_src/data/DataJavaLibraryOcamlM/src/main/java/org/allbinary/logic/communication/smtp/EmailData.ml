@@ -50,6 +50,7 @@ class emailData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.EmailData"
   end
 let () = java_register_constructor "EmailData" (fun arguments -> Obj.repr (new emailData (Obj.obj arguments)))
 

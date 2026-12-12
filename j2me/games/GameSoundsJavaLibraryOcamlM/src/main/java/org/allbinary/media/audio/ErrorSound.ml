@@ -33,6 +33,7 @@ class errorSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.ErrorSound"
   end
 let () = java_register_constructor "ErrorSound" (fun arguments -> Obj.repr (new errorSound (Obj.obj arguments)))
 

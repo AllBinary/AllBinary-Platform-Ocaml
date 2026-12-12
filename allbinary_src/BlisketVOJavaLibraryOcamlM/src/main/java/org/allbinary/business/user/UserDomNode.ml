@@ -60,9 +60,9 @@ class userDomNode ((dataMappingInterface_arg : TableMappingInterface.tableMappin
     initializer
       begin
         ();
-        ();
         dataMappingInterface <- dataMappingInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.UserDomNode"
   end
 let () = java_register_constructor "UserDomNode" (fun arguments -> Obj.repr (new userDomNode (Obj.obj arguments)))
 

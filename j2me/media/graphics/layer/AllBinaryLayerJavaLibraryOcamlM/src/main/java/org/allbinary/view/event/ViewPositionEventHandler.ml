@@ -93,6 +93,7 @@ class viewPositionEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.event.ViewPositionEventHandler"
   end
 let () = java_register_constructor "ViewPositionEventHandler" (fun arguments -> Obj.repr (new viewPositionEventHandler (Obj.obj arguments)))
 

@@ -42,6 +42,7 @@ class acceptableResponseFactory () =
         vXML <- (Obj.repr (Obj.obj (java_new "AcceptableResponse" (Obj.repr ("text/vxml", "vxml", 2)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.AcceptableResponseFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "AcceptableResponseFactory" (fun arguments -> Obj.repr (new acceptableResponseFactory (Obj.obj arguments)))
 

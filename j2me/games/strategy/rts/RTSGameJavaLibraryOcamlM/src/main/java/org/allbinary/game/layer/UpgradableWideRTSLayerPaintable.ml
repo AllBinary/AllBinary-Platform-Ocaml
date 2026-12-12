@@ -63,6 +63,7 @@ class upgradableWideRTSLayerPaintable (upgradableRTSLayerHudPaintable_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.UpgradableWideRTSLayerPaintable"
   end
 let () = java_register_constructor "UpgradableWideRTSLayerPaintable" (fun arguments -> Obj.repr (new upgradableWideRTSLayerPaintable (Obj.obj arguments)))
 

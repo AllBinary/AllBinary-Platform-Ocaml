@@ -76,6 +76,7 @@ class mineLayer ((viewPosition_arg : ViewPositionBase.viewPositionBase)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.weapon.mine.MineLayer"
   end
 let () = java_register_constructor "MineLayer" (fun arguments -> Obj.repr (new mineLayer (Obj.obj arguments)))
 

@@ -96,6 +96,7 @@ class mediaUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.MediaUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "MediaUtil" (fun arguments -> Obj.repr (new mediaUtil (Obj.obj arguments)))
 

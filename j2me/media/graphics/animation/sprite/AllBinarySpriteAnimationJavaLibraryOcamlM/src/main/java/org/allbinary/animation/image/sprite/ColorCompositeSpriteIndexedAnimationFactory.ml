@@ -55,10 +55,10 @@ class colorCompositeSpriteIndexedAnimationFactory (image_arg, (basicColorArray_a
       begin
         animationFactorySpriteScaleUtil <- ((AnimationFactorySpriteScaleUtil.getInstance ()) :> AnimationFactorySpriteScaleUtil.animationFactorySpriteScaleUtil);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         basicColorArray <- basicColorArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.ColorCompositeSpriteIndexedAnimationFactory"
   end
 let () = java_register_constructor "ColorCompositeSpriteIndexedAnimationFactory" (fun arguments -> Obj.repr (new colorCompositeSpriteIndexedAnimationFactory (Obj.obj arguments)))
 

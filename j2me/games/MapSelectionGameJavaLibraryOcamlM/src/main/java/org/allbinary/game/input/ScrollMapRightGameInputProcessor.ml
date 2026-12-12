@@ -35,6 +35,7 @@ class scrollMapRightGameInputProcessor (scrollMapPlayerGameInput_arg) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.ScrollMapRightGameInputProcessor"
   end
 let () = java_register_constructor "ScrollMapRightGameInputProcessor" (fun arguments -> Obj.repr (new scrollMapRightGameInputProcessor (Obj.obj arguments)))
 

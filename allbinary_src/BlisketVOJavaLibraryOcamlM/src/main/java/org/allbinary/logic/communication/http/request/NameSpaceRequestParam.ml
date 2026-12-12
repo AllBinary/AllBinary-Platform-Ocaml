@@ -110,9 +110,6 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         nameSpaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         nameSpacePropertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
         value <- value_arg;
@@ -156,6 +153,7 @@ class nameSpaceRequestParam ((nameSpace : string), (value_arg : string)) =
             ignore ((Obj.magic logUtil)#putF (("NameSpace: " ^ (java_string_of (Obj.repr nameSpaceVector))), (Obj.magic self), "NameSpaceRequestParam()"))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.NameSpaceRequestParam"
   end [@@warning "-20"]
 let () = java_register_constructor "NameSpaceRequestParam" (fun arguments -> Obj.repr (new nameSpaceRequestParam (Obj.obj arguments)))
 

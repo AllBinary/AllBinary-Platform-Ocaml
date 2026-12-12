@@ -74,7 +74,7 @@ class openGLESGL11VBOImage (image, bitmapFactory, (textureFactory_arg : Platform
         if (super#initTexture ((Obj.magic !gl10))) then begin
             ignore ((self#textureFactory)#load ((Obj.magic !gl10), (Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ()))), 0, (Obj.magic self), 0, true));
             ignore ((Obj.magic (!gl10))#glDisable ((Obj.magic (java_call_static "GL10.get_gL_TEXTURE_2D" (Obj.repr ())))));
-            ignore ((OpenGLLogUtil.getInstance ())#logError ((Obj.magic !gl10), (Obj.magic self)))
+            ignore ((OpenGLLogUtil.getInstance ())#logError_j2 ((Obj.magic !gl10), (Obj.magic self)))
         end
         end [@@warning "-7-20"]
     
@@ -117,7 +117,7 @@ class openGLESGL11VBOImage (image, bitmapFactory, (textureFactory_arg : Platform
         let gl = Obj.repr gl in
         begin
         regionRectangleFloatArray.(0) <- (float_of_int (x));
-        regionRectangleFloatArray.(7) <- (java_to_float (Obj.repr (((((DisplayInfoSingleton.getInstance ())#getLastHeight ()) - y)))));
+        regionRectangleFloatArray.(7) <- (float_of_int (((((DisplayInfoSingleton.getInstance ())#getLastHeight ()) - y))));
         regionRectangleFloatArray.(1) <- (regionRectangleFloatArray.(7) -. (float_of_int ((self#getHeight ()))));
         regionRectangleFloatArray.(3) <- (float_of_int (((x + (self#getWidth ())))));
         regionRectangleFloatArray.(4) <- regionRectangleFloatArray.(1);
@@ -152,6 +152,7 @@ class openGLESGL11VBOImage (image, bitmapFactory, (textureFactory_arg : Platform
         ignore ((Obj.magic regionRectangleVertexFloatBuffer)#put ((FloatBuffer.wrap (regionRectangleFloatArray))));
         ignore ((Obj.magic regionTextureVertexFloatBuffer)#put ((FloatBuffer.wrap (regionTextureRectangleFloatArray))))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESGL11VBOImage"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLESGL11VBOImage" (fun arguments -> Obj.repr (new openGLESGL11VBOImage (Obj.obj arguments)))
 

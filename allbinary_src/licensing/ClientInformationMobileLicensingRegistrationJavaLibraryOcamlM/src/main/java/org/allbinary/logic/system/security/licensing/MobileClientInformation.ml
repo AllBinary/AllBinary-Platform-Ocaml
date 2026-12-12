@@ -59,6 +59,7 @@ class mobileClientInformation ((name_arg : string), (version_arg : string), (spe
             ignore ((self#logUtil)#putF ("Don't Use Hard Coded Selling", (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.MobileClientInformation"
   end
 let () = java_register_constructor "MobileClientInformation" (fun arguments -> Obj.repr (new mobileClientInformation (Obj.obj arguments)))
 

@@ -150,6 +150,7 @@ class stringValidationUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.StringValidationUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "StringValidationUtil" (fun arguments -> Obj.repr (new stringValidationUtil (Obj.obj arguments)))
 

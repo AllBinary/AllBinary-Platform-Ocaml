@@ -42,6 +42,7 @@ class tenderTypeFactory () =
         aCH <- ((new TenderType.tenderType ("Ach")) :> TenderType.tenderType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory"
   end
 let () = java_register_constructor "TenderTypeFactory" (fun arguments -> Obj.repr (new tenderTypeFactory (Obj.obj arguments)))
 

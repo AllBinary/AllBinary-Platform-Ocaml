@@ -54,6 +54,7 @@ class genericProfileCaptureWorkerFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory"
   end
 let () = java_register_constructor "GenericProfileCaptureWorkerFactory" (fun arguments -> Obj.repr (new genericProfileCaptureWorkerFactory (Obj.obj arguments)))
 

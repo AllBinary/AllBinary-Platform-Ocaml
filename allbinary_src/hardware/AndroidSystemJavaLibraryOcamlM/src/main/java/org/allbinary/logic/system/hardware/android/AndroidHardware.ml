@@ -132,6 +132,7 @@ class androidHardware () =
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Not Enough Data For A Valid License On Linux")))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.android.AndroidHardware"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidHardware" (fun arguments -> Obj.repr (new androidHardware (Obj.obj arguments)))
 

@@ -44,6 +44,7 @@ class transformInfoHttpStoreNoManipulation ((propertiesHashMap : java_hash_map),
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation"
   end
 let () = java_register_constructor "TransformInfoHttpStoreNoManipulation" (fun arguments -> Obj.repr (new transformInfoHttpStoreNoManipulation (Obj.obj arguments)))
 

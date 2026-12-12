@@ -31,6 +31,7 @@ class layerManagerNoDebug () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.LayerManagerNoDebug"
   end
 let () = java_register_constructor "LayerManagerNoDebug" (fun arguments -> Obj.repr (new layerManagerNoDebug (Obj.obj arguments)))
 

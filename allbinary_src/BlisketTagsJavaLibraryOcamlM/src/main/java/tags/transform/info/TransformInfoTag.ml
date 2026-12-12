@@ -179,22 +179,12 @@ class transformInfoTag () =
       begin
         let jskip = !jskip_transformInfoTag in jskip_transformInfoTag := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        name <- "";
-        storeName <- "";
-        objectFile <- "";
-        anyType <- "";
-        objectConfigFile <- "";
-        objectConfig <- "";
-        templateFile <- "";
-        template <- "";
-        dataFile <- "";
-        data <- "";
-        type_ <- "";
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "tags.transform.info.TransformInfoTag"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoTag_1 (jself : Obj.t) (tagHelperFactoryInterface_arg) : unit =

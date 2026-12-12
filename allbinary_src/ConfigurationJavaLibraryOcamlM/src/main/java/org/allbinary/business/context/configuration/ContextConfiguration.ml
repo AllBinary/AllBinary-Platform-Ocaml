@@ -54,11 +54,11 @@ class contextConfiguration () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        emailServerConfigurationInterface <- ((Obj.magic 0) :> EmailServerConfigurationInterface.emailServerConfigurationInterface);
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "ContextConfiguration"));
         (self#setEmailServerConfigurationInterface ((Obj.magic (new EmailServerConfiguration.emailServerConfiguration ()))))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfiguration"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_contextConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

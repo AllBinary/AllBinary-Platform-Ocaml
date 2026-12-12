@@ -203,11 +203,11 @@ class visibleCellPositionsSingleton () =
         aLL_VISIBLE_TILEDLAYER <- (Obj.repr (new SimpleTiledLayer.simpleTiledLayer (0, 0, 0, 0)));
         simpleTiledLayer <- (Obj.repr (Obj.magic aLL_VISIBLE_TILEDLAYER));
         paintSimpleTiledLayer <- (Obj.repr (Obj.magic aLL_VISIBLE_TILEDLAYER));
-        currentIndex <- 0;
         ();
         ignore ((LocalPlayerBuildingEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)));
         ignore ((ScrollMapEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.VisibleCellPositionsSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "VisibleCellPositionsSingleton" (fun arguments -> Obj.repr (new visibleCellPositionsSingleton (Obj.obj arguments)))
 

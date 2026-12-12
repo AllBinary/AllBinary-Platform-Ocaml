@@ -84,11 +84,11 @@ class xmlRpcRemoteHighScoresClient ((clientInfo_arg : AbeClientInformationInterf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         page <- page_arg;
         ignore (self#setServer (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlRpcRemoteHighScoresClient" (fun arguments -> Obj.repr (new xmlRpcRemoteHighScoresClient (Obj.obj arguments)))
 

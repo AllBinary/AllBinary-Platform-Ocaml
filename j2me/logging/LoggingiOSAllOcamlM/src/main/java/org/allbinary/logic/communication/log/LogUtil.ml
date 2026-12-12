@@ -54,7 +54,7 @@ class logUtil () =
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-            className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))))
+            className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))))
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
@@ -65,7 +65,7 @@ class logUtil () =
     method putFS ((specialMessage : string), (className : string), (functionName : string)) : unit =
         let className = ref className in
         begin
-        className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))));
+        className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))));
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
         (print_endline (java_string_of (Obj.repr (!message))))
@@ -78,7 +78,7 @@ class logUtil () =
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-            className := (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType)))))))))))))
+            className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))))
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#get (!className, functionName, specialMessage, exception_))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
@@ -91,6 +91,7 @@ class logUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "LogUtil" (fun arguments -> Obj.repr (new logUtil (Obj.obj arguments)))
 

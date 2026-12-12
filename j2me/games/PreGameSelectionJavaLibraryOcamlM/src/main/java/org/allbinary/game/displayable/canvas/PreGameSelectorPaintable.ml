@@ -62,14 +62,12 @@ class preGameSelectorPaintable ((title_arg : string), (preGameScrollSelectionFor
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         title <- title_arg;
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         canvasDrawLineString <- (new CanvasDrawLineString.canvasDrawLineString (((!displayInfo)#getLastHalfWidth ()), 0));
         preGameScrollSelectionForm <- preGameScrollSelectionForm_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PreGameSelectorPaintable"
   end
 let () = java_register_constructor "PreGameSelectorPaintable" (fun arguments -> Obj.repr (new preGameSelectorPaintable (Obj.obj arguments)))
 

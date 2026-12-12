@@ -47,6 +47,7 @@ class spriteFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.SpriteFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "SpriteFactory" (fun arguments -> Obj.repr (new spriteFactory (Obj.obj arguments)))
 

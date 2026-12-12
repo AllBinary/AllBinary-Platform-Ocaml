@@ -172,6 +172,7 @@ class currentlyPressedTouchButtonSingletonDebug () =
         rELEASED_AND_NOT_FIRED <- "rel & not fired";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingletonDebug"
   end
 let () = java_register_constructor "CurrentlyPressedTouchButtonSingletonDebug" (fun arguments -> Obj.repr (new currentlyPressedTouchButtonSingletonDebug (Obj.obj arguments)))
 

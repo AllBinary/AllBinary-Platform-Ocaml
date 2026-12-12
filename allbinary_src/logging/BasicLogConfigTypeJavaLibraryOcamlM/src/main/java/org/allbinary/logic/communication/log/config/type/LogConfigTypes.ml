@@ -16,14 +16,15 @@
 (* package org.allbinary.logic.communication.log.config.type *)
 
 open Allbinary_java [@@warning "-33"]
+[@@@warning "-20"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-let lOGGING : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList))
-let get_lOGGING () = !lOGGING
-let set_lOGGING value' = lOGGING := value'
+let lOGGING_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_lOGGING : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !lOGGING_cell with Lazy.Undefined -> java_null)
+let set_lOGGING value' = lOGGING_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LogConfigTypes.get_lOGGING" (fun _ -> Obj.repr (get_lOGGING ()))
-let () = java_register_static "LogConfigTypes.set_lOGGING" (fun value' -> set_lOGGING (Obj.obj value'); Obj.repr ())
+let () = java_register_static "LogConfigTypes.set_lOGGING" (fun value' -> set_lOGGING value'; Obj.repr ())
 class logConfigTypes () =
   object
     
@@ -33,7 +34,10 @@ class logConfigTypes () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypes"
   end
 let () = java_register_constructor "LogConfigTypes" (fun arguments -> Obj.repr (new logConfigTypes (Obj.obj arguments)))
+
+let () = lOGGING_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 

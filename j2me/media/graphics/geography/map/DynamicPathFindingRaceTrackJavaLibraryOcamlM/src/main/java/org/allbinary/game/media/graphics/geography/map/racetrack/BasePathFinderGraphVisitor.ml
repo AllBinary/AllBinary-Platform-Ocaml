@@ -93,15 +93,12 @@ class basePathFinderGraphVisitor ((geographicMapInterface_arg : BasicGeographicM
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         geographicMapInterface <- geographicMapInterface_arg;
         edgeMinimum <- edgeMinimum_arg;
         minPathWeight <- minPathWeight_arg;
         maxPathWeight <- maxPathWeight_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor"
   end
 let () = java_register_constructor "BasePathFinderGraphVisitor" (fun arguments -> Obj.repr (new basePathFinderGraphVisitor (Obj.obj arguments)))
 

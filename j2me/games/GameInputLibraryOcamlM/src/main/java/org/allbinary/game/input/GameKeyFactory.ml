@@ -129,6 +129,7 @@ class gameKeyFactory () =
         lEVEL_UP <- ((new GameKey.gameKey (((Obj.magic (java_call_static "Canvas.get_kEY_NUM9" (Obj.repr ()))) + 2), "Cheat Level Down")) :> GameKey.gameKey);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameKeyFactory"
   end
 let () = java_register_constructor "GameKeyFactory" (fun arguments -> Obj.repr (new gameKeyFactory (Obj.obj arguments)))
 

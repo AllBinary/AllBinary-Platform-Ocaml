@@ -37,6 +37,7 @@ class onDemandResourcesFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.resources.OnDemandResourcesFactory"
   end
 let () = java_register_constructor "OnDemandResourcesFactory" (fun arguments -> Obj.repr (new onDemandResourcesFactory (Obj.obj arguments)))
 

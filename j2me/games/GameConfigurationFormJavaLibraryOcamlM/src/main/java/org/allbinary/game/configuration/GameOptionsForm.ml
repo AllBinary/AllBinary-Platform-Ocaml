@@ -139,7 +139,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#updateCompetitionValue ());
         let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
         let sCALE : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sCALE :> GameConfiguration.gameConfiguration)) in ();
-        ignore ((Obj.magic (!hashtable))#put (((!sCALE)#getName ()), (string_of_int ((java_int_value (Obj.repr ((!sCALE)#getValue ())))))));
+        ignore ((Obj.magic (!hashtable))#put (((!sCALE)#getName ()), (string_of_int (((!sCALE)#getValue ())))));
         let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GameConfigurationPersistanceSingleton.getInstance ()))) in ();
         ignore ((Obj.magic (!keyValuePersistance))#clear ());
         ignore ((Obj.magic (!keyValuePersistance))#loadAll ((Obj.magic abeClientInformation)));
@@ -167,6 +167,7 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         ignore (self#setItemStateListener ((Obj.obj (java_new "GameFeatureItemStateListener" (Obj.repr ((Obj.magic self)))))));
         (self#addTextFieldsIfSimulated ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameOptionsForm"
   end [@@warning "-20"]
 let () = java_register_constructor "GameOptionsForm" (fun arguments -> Obj.repr (new gameOptionsForm (Obj.obj arguments)))
 

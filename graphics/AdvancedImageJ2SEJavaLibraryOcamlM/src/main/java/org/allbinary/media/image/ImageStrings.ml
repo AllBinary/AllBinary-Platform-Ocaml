@@ -38,6 +38,7 @@ class imageStrings () =
         pNG_EXTENSION <- ".png";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageStrings"
   end
 let () = java_register_constructor "ImageStrings" (fun arguments -> Obj.repr (new imageStrings (Obj.obj arguments)))
 

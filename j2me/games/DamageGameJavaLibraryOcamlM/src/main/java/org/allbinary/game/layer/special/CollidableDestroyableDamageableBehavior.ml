@@ -73,6 +73,7 @@ class collidableDestroyableDamageableBehavior ((collidable_arg : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior"
   end
 let () = java_register_constructor "CollidableDestroyableDamageableBehavior" (fun arguments -> Obj.repr (new collidableDestroyableDamageableBehavior (Obj.obj arguments)))
 

@@ -86,6 +86,7 @@ class editMetaValidationView ((transformInfoInterface_arg : TransformInfoInterfa
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.meta.EditMetaValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditMetaValidationView" (fun arguments -> Obj.repr (new editMetaValidationView (Obj.obj arguments)))
 

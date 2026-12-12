@@ -73,7 +73,7 @@ class blisketBackupFactory () =
             let backupPath : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             let path : AbPath.abPath ref = ref (((new AbPath.abPath (!backupPath, stringUtil#eMPTY_STRING)) :> AbPath.abPath)) in ();
             let fileBasicArrayList : BasicArrayList.basicArrayList ref = ref (((self#getFileBasicArrayList (!backupPath)) :> BasicArrayList.basicArrayList)) in ();
-            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr (((!path)#toFileSystemString ()))) ^ "backup.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (((!path)#toFileSystemString ()) ^ "backup.zip")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backup()", e))
         end)
@@ -110,7 +110,7 @@ class blisketBackupFactory () =
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "backupViews()"))));
                 ignore ((!fileBasicArrayList)#addAllList ((self#getFileBasicArrayList (!viewsPath))))
             done;
-            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr (((!path)#toFileSystemString ()))) ^ "backupViews.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (((!path)#toFileSystemString ()) ^ "backupViews.zip")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupViews()", e))
         end)
@@ -149,7 +149,7 @@ class blisketBackupFactory () =
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "backupResources()"))));
                 ignore ((!fileBasicArrayList)#addAllList ((self#getFileBasicArrayList (!resourcesPath))))
             done;
-            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr (((!path)#toFileSystemString ()))) ^ "backupResources.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (((!path)#toFileSystemString ()) ^ "backupResources.zip")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupResources()", e))
         end)
@@ -178,7 +178,7 @@ class blisketBackupFactory () =
                 ignore ((!stringBuffer)#append (!nextStore));
                 ignore ((!fileBasicArrayList)#addAllList ((self#getFileBasicArrayList ((java_string_of (Obj.repr (!stringBuffer)))))))
             done;
-            (self#backup_j2 (!fileBasicArrayList, (java_string_of (Obj.repr (((!path)#toFileSystemString ()))) ^ "backupJsps.zip")))
+            (self#backup_j2 (!fileBasicArrayList, (((!path)#toFileSystemString ()) ^ "backupJsps.zip")))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "backupJsps()", e))
         end)
@@ -229,6 +229,7 @@ class blisketBackupFactory () =
         directory <- ((Directory.getInstance ()) :> Directory.directory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.backup.BlisketBackupFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BlisketBackupFactory" (fun arguments -> Obj.repr (new blisketBackupFactory (Obj.obj arguments)))
 

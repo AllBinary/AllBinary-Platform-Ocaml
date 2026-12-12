@@ -65,6 +65,7 @@ class gatewayView ((transformInfoInterface_arg : TransformInfoInterface.transfor
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.payment.gateway.GatewayView"
   end [@@warning "-20"]
 let () = java_register_constructor "GatewayView" (fun arguments -> Obj.repr (new gatewayView (Obj.obj arguments)))
 

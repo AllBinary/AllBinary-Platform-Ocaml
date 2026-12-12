@@ -67,10 +67,10 @@ class inputAutomationModuleServiceFactory () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        inputAutomationModuleInterfaceArray <- (Obj.magic 0);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "InputAutomationModuleServiceFactory" (fun arguments -> Obj.repr (new inputAutomationModuleServiceFactory (Obj.obj arguments)))
 

@@ -110,11 +110,10 @@ class repairTechnology ((maxLevel_arg : int)) =
 
     initializer
       begin
-        level <- 0;
-        ();
         ();
         maxLevel <- maxLevel_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.RepairTechnology"
   end
 let () = java_register_constructor "RepairTechnology" (fun arguments -> Obj.repr (new repairTechnology (Obj.obj arguments)))
 

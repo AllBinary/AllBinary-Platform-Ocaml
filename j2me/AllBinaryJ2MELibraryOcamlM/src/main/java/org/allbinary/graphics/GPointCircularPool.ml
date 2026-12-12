@@ -34,6 +34,7 @@ class gPointCircularPool ((size : int)) =
             (self#oBJECT_ARRAY).(index) <- (Obj.magic ((CustomGPoint.getInstance3 (0, 0))))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.GPointCircularPool"
   end
 let () = java_register_constructor "GPointCircularPool" (fun arguments -> Obj.repr (new gPointCircularPool (Obj.obj arguments)))
 

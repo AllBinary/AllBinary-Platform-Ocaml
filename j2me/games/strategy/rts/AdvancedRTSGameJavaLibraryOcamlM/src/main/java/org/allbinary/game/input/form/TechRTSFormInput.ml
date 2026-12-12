@@ -98,11 +98,11 @@ class techRTSFormInput ((groupInterface : Group.group array)) =
       begin
         eVENT <- ((new AllBinaryEventObject.allBinaryEventObject ((Obj.magic self))) :> AllBinaryEventObject.allBinaryEventObject);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
         noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.TechRTSFormInput"
   end
 let () = java_register_constructor "TechRTSFormInput" (fun arguments -> Obj.repr (new techRTSFormInput (Obj.obj arguments)))
 

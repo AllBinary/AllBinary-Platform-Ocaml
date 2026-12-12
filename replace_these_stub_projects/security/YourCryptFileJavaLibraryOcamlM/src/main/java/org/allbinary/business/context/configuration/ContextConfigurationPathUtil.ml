@@ -38,6 +38,7 @@ class contextConfigurationPathUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.configuration.ContextConfigurationPathUtil"
   end
 let () = java_register_constructor "ContextConfigurationPathUtil" (fun arguments -> Obj.repr (new contextConfigurationPathUtil (Obj.obj arguments)))
 

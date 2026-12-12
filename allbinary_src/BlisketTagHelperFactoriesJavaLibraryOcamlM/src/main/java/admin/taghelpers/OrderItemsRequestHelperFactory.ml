@@ -52,6 +52,7 @@ class orderItemsRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.OrderItemsRequestHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderItemsRequestHelperFactory" (fun arguments -> Obj.repr (new orderItemsRequestHelperFactory (Obj.obj arguments)))
 

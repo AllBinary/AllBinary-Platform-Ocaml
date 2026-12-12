@@ -509,7 +509,7 @@ class basicItem () =
     method getTotal : 'return. unit -> 'return = fun () ->
         begin
         let itemTotal : Money.money ref = ref (((Money.new_money_1_Money (price)) :> Money.money)) in ();
-        ignore ((!itemTotal)#multiply_j1_int ((Obj.obj (java_new "Integer" (Obj.repr (number))))));
+        ignore ((!itemTotal)#multiply_j1_int (number));
         (Obj.magic (!itemTotal))
         end
     
@@ -540,7 +540,7 @@ class basicItem () =
         ignore ((!hashMap)#put (basicItemData#mEDIUMIMAGE, mediumImage));
         ignore ((!hashMap)#put (basicItemData#lARGEIMAGE, largeImage));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))) in ();
+        let time : string ref = ref ((string_of_int ((!calendar)#getTimeInMillis ()))) in ();
         ignore ((!hashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         ignore ((!hashMap)#put (basicItemData#pRICE, (java_string_of (Obj.repr price))));
         ignore ((!hashMap)#put (basicItemData#cOMMENT, comment));
@@ -580,7 +580,7 @@ class basicItem () =
         ignore ((!values)#add ((self#getMediumImage ())));
         ignore ((!values)#add ((self#getLargeImage ())));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))) in ();
+        let time : string ref = ref ((string_of_int ((!calendar)#getTimeInMillis ()))) in ();
         ignore ((!values)#add (!time));
         ignore ((!values)#add (!time));
         ignore ((!values)#add ((java_string_of (Obj.repr price))));
@@ -605,36 +605,6 @@ class basicItem () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        downloads <- "";
-        ();
-        ();
-        ();
-        ();
-        downloadable <- false;
-        ();
-        ();
         ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
@@ -670,6 +640,7 @@ class basicItem () =
         permissions <- !eMPTY;
         specials <- !eMPTY
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.BasicItem"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicItem_1 (jself : Obj.t) ((itemHashMap : java_hash_map)) : unit =

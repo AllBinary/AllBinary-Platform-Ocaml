@@ -75,6 +75,7 @@ class abSqlTableUtil () =
         sqlStrings <- ((SqlStrings.getInstance ()) :> SqlStrings.sqlStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlTableUtil"
   end
 let () = java_register_constructor "AbSqlTableUtil" (fun arguments -> Obj.repr (new abSqlTableUtil (Obj.obj arguments)))
 

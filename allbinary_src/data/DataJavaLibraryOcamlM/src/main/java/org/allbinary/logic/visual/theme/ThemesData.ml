@@ -36,6 +36,7 @@ class themesData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.theme.ThemesData"
   end
 let () = java_register_constructor "ThemesData" (fun arguments -> Obj.repr (new themesData (Obj.obj arguments)))
 

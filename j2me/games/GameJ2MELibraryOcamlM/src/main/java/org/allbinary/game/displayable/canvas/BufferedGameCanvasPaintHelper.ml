@@ -81,6 +81,7 @@ class bufferedGameCanvasPaintHelper ((_gameCanvas_arg : AllBinaryGameCanvas.allB
         ();
         raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No Longer Used")))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BufferedGameCanvasPaintHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BufferedGameCanvasPaintHelper" (fun arguments -> Obj.repr (new bufferedGameCanvasPaintHelper (Obj.obj arguments)))
 

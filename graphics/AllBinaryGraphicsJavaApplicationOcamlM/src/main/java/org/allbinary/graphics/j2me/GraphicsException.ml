@@ -49,6 +49,7 @@ class graphicsException ((msg : string), (obj : Obj.t), (method_ : string)) =
         end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.GraphicsException"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_graphicsException_3_String_String_String (jself : Obj.t) ((msg : string), (className : string), (method_ : string)) : unit =

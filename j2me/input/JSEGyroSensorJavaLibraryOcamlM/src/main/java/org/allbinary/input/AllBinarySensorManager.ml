@@ -65,6 +65,7 @@ class allBinarySensorManager () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.AllBinarySensorManager"
   end
 let () = java_register_constructor "AllBinarySensorManager" (fun arguments -> Obj.repr (new allBinarySensorManager (Obj.obj arguments)))
 

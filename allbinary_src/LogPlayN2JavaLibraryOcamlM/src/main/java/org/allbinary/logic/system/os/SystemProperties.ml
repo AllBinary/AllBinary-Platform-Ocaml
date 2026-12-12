@@ -69,6 +69,7 @@ class systemProperties () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.SystemProperties"
   end
 let () = java_register_constructor "SystemProperties" (fun arguments -> Obj.repr (new systemProperties (Obj.obj arguments)))
 

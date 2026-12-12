@@ -91,15 +91,12 @@ class htmlInput ((before_arg : string), (type__arg : string), (name_arg : string
         tYPE <- "TYPE=\"";
         nAME <- "NAME=\"";
         ();
-        ();
-        ();
-        ();
-        ();
         before <- before_arg;
         type_ <- type__arg;
         name <- name_arg;
         after <- after_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlInput"
   end
 let () = java_register_constructor "HtmlInput" (fun arguments -> Obj.repr (new htmlInput (Obj.obj arguments)))
 

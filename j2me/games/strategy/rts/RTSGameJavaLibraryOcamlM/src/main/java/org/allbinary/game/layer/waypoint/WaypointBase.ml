@@ -119,11 +119,11 @@ class waypointBase ((sound_arg : Sound.sound)) =
     initializer
       begin
         connectedWaypointList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ();
         allBinaryGameLayerManagerP <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         ();
         sound <- sound_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.WaypointBase"
   end
 let () = java_register_constructor "WaypointBase" (fun arguments -> Obj.repr (new waypointBase (Obj.obj arguments)))
 

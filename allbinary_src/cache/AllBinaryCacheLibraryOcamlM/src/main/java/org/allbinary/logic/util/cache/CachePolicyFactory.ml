@@ -58,6 +58,7 @@ class cachePolicyFactory () =
         oNE_MINUTE_ONE_HUNDRED_MAX <- ((new CachePolicy.cachePolicy (nAME, ((1000 * 60) * 1), 100)) :> CachePolicy.cachePolicy);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.CachePolicyFactory"
   end
 let () = java_register_constructor "CachePolicyFactory" (fun arguments -> Obj.repr (new cachePolicyFactory (Obj.obj arguments)))
 

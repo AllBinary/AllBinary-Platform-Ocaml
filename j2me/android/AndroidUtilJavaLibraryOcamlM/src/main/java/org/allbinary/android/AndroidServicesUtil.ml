@@ -80,6 +80,7 @@ class androidServicesUtil () =
         sERVICE_NOT_FOUND_RUNNING <- "Service not found Running: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.AndroidServicesUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidServicesUtil" (fun arguments -> Obj.repr (new androidServicesUtil (Obj.obj arguments)))
 

@@ -113,6 +113,7 @@ class raw () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$raw"
   end
 let () = java_register_constructor "raw" (fun arguments -> Obj.repr (new raw (Obj.obj arguments)))
 

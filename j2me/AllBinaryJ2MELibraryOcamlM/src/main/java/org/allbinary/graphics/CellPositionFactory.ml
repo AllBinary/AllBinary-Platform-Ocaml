@@ -105,11 +105,10 @@ class cellPositionFactory () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         nONE <- ((new CellPosition.cellPosition ((- 1), (- 1), (- 1), (- 1))) :> CellPosition.cellPosition);
         cellPositionArray <- (Array.make_matrix (0) (0) (Obj.magic 0));
-        columns <- 0;
-        rows <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.CellPositionFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CellPositionFactory" (fun arguments -> Obj.repr (new cellPositionFactory (Obj.obj arguments)))
 

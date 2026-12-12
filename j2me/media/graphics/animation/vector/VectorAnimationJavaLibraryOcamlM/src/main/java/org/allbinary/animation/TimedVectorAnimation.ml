@@ -43,6 +43,7 @@ class timedVectorAnimation ((currentPoints_arg : int array array array), (basicC
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.TimedVectorAnimation"
   end
 let () = java_register_constructor "TimedVectorAnimation" (fun arguments -> Obj.repr (new timedVectorAnimation (Obj.obj arguments)))
 

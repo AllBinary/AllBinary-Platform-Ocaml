@@ -48,12 +48,11 @@ class adjustedLeftToRightImageAnimation (image_arg, (sequenceArray_arg : int arr
 
     initializer
       begin
-        dx <- 0;
-        dy <- 0;
         ();
         (* super(...) is the inherit clause *) ();
         (self#init (dx_arg, dy_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AdjustedLeftToRightImageAnimation"
   end
 let () = java_register_constructor "AdjustedLeftToRightImageAnimation" (fun arguments -> Obj.repr (new adjustedLeftToRightImageAnimation (Obj.obj arguments)))
 

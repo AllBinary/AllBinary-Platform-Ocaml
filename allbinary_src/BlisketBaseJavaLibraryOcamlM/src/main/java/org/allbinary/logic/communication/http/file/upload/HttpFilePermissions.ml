@@ -60,12 +60,11 @@ class httpFilePermissions ((fullPath : AbPath.abPath)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        ();
         userRoles <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         file <- Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr ((new AbPath.abPath (((Obj.magic fullPath)#toFileSystemString ()), (FileUploadData.getInstance ())#fILE)))))));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
-            ignore ((Obj.magic logUtil)#putF (("Loading Privileges: " ^ java_string_of (Obj.repr (((Obj.magic fullPath)#toFileSystemString ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
+            ignore ((Obj.magic logUtil)#putF (("Loading Privileges: " ^ ((Obj.magic fullPath)#toFileSystemString ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         if (self#isFile ()) then begin
             ignore (userRoles#add ((BasicUserRoleFactory.getInstance ())#aDMINISTRATOR))
@@ -74,6 +73,7 @@ class httpFilePermissions ((fullPath : AbPath.abPath)) =
             ignore ((Obj.magic logUtil)#putF (("User Roles: " ^ java_string_of (Obj.repr (userRoles))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.file.upload.HttpFilePermissions"
   end [@@warning "-20"]
 let () = java_register_constructor "HttpFilePermissions" (fun arguments -> Obj.repr (new httpFilePermissions (Obj.obj arguments)))
 

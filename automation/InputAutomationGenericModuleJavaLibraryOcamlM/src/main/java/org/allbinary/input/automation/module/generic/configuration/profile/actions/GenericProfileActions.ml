@@ -37,9 +37,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.w3c.dom.Node *)
 (* import org.w3c.dom.NodeList *)
 
-let dEFAULT_PROFILE_ACTIONS_PATH : string = ((Obj.magic (java_call_static "GenericProfiles.get_dEFAULT_PROFILES_PATH" (Obj.repr ()))) ^ "actions/")
-let get_dEFAULT_PROFILE_ACTIONS_PATH () = dEFAULT_PROFILE_ACTIONS_PATH
+let dEFAULT_PROFILE_ACTIONS_PATH_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_dEFAULT_PROFILE_ACTIONS_PATH : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !dEFAULT_PROFILE_ACTIONS_PATH_cell with Lazy.Undefined -> java_null)
+let set_dEFAULT_PROFILE_ACTIONS_PATH value' = dEFAULT_PROFILE_ACTIONS_PATH_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GenericProfileActions.get_dEFAULT_PROFILE_ACTIONS_PATH" (fun _ -> Obj.repr (get_dEFAULT_PROFILE_ACTIONS_PATH ()))
+let () = java_register_static "GenericProfileActions.set_dEFAULT_PROFILE_ACTIONS_PATH" (fun value' -> set_dEFAULT_PROFILE_ACTIONS_PATH value'; Obj.repr ())
 let jskip_genericProfileActions : bool ref = ref false
 class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string)) =
   object (self)
@@ -77,7 +79,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
 
     method save () : unit =
         begin
-        let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (((dEFAULT_PROFILE_ACTIONS_PATH ^ (self#getName ())) ^ commonFileStrings#_XML)))) :> java_file_output_stream)) in ();
+        let idFile : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr ((((Obj.obj (get_dEFAULT_PROFILE_ACTIONS_PATH ()) : string) ^ (self#getName ())) ^ commonFileStrings#_XML)))) :> java_file_output_stream)) in ();
         let idOutData : java_data_output_stream ref = ref (((Obj.obj (java_new "DataOutputStream" (Obj.repr (!idFile)))) :> java_data_output_stream)) in ();
         ignore ((!idOutData)#writeBytes ((XmlDocumentHelper.toString ((self#toXmlDoc ())))))
         end
@@ -85,7 +87,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
 
     method getFile ((name_arg : string)) : java_file =
         begin
-        let fileName : string ref = ref (((dEFAULT_PROFILE_ACTIONS_PATH ^ name_arg) ^ commonFileStrings#_XML)) in ();
+        let fileName : string ref = ref ((((Obj.obj (get_dEFAULT_PROFILE_ACTIONS_PATH ()) : string) ^ name_arg) ^ commonFileStrings#_XML)) in ();
         ((new java_file (Obj.repr (!fileName))) :> java_file)
         end
     
@@ -246,10 +248,6 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
         let jskip = !jskip_genericProfileActions in jskip_genericProfileActions := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonFileStrings <- ((CommonDataFileStrings.getInstance ()) :> CommonDataFileStrings.commonDataFileStrings);
-        name <- "";
-        genericProfileActionsJPanel <- (Obj.repr (Obj.magic 0));
-        actionsDefaultListModelHelper <- ((Obj.magic 0) :> DefaultListModelHelper.defaultListModelHelper);
-        hashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         if not jskip then begin ();
         (self#setName (name_arg));
@@ -257,6 +255,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
         (self#load ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericProfileActions_3_GenericProfileActionsJPanel_AbPath_String (jself : Obj.t) (genericProfileActionsJPanel_arg, (_abPath : AbPath.abPath), (name_arg : string)) : unit =
@@ -284,5 +283,7 @@ let new_genericProfileActions_3_GenericProfileActionsJPanel_FileInputStream_Stri
   jinit_genericProfileActions_3_GenericProfileActionsJPanel_FileInputStream_String (Obj.repr self) jarguments;
   self
 let () = java_register_constructor "GenericProfileActions:3_GenericProfileActionsJPanel_FileInputStream_String" (fun arguments -> Obj.repr (new_genericProfileActions_3_GenericProfileActionsJPanel_FileInputStream_String (Obj.obj arguments)))
+
+let () = dEFAULT_PROFILE_ACTIONS_PATH_cell := lazy (Obj.repr (((Obj.magic (java_call_static "GenericProfiles.get_dEFAULT_PROFILES_PATH" (Obj.repr ()))) ^ "actions/")))
 
 

@@ -792,7 +792,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if ((!features)#isFeature (touchFeatureFactory#aUTO_HIDE_SHOW_SCREEN_BUTTONS)) then begin
-            if ((((gameLayerManager#getGameInfo ())#getCurrentLevel ()) - (self#getStartLevel ())) == 1) then begin
+            if ((((gameLayerManager#getGameInfo ())#getCurrentLevel ()) - (self#getStartLevel ())) = 1) then begin
                 (self#setTouchPaintableP ((NullPaintable.getInstance ())))
             end
         end
@@ -1913,17 +1913,11 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         endLevelIntermissionInterface <- ((new Intermission.intermission ()) :> IntermissionInterface.intermissionInterface);
         gameLayerManager <- ((AllBinaryGameLayerManager.getNullInstance ()) :> AllBinaryGameLayerManager.allBinaryGameLayerManager);
         gameState <- (gameStateFactory#nO_GAME_STATE :> GameState.gameState);
-        gameOver <- false;
-        initialized <- false;
         gameStateTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
-        ();
-        highScoreSubmitted <- false;
         realHighScoresPaintable <- ((new HighScoresPaintable.highScoresPaintable ()) :> HighScoresPaintable.highScoresPaintable);
         highScoresPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         localPlayerGameInputList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        isCheating <- false;
         hashtable <- (Obj.repr (self#stdUtil)#nULL_TABLE);
-        isSingleKeyRepeatableProcessing <- false;
         gameInitializationInterfaceFactoryInterface <- ((BasicBuildGameInitializerFactory.get_nULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY ()) :> BasicBuildGameInitializerFactory.basicBuildGameInitializerFactory);
         touchButtonsPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         touchPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
@@ -1940,8 +1934,6 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         startIntermissionPaintable <- ((NullInitUpdatePaintable.getInstance ()) :> InitUpdatePaintable.initUpdatePaintable);
         mainStateProcessor <- ((Processor.getInstance ()) :> Processor.processor);
         processGameProcessor <- ((Processor.getInstance ()) :> Processor.processor);
-        ();
-        startLevel <- 0;
         mainMenuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
         popupMenuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
         menuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
@@ -1959,10 +1951,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         screenCapture <- ((ScreenCaptureFactory.getInstance ()) :> ScreenCapture.screenCapture);
         basicMotionGesturesHandler <- (Obj.repr (Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))));
         gameKeyEventHandler <- ((GameKeyEventHandler.getInstance ()) :> GameKeyEventHandler.gameKeyEventHandler);
-        gameBehavior <- (Obj.repr (Obj.magic 0));
-        menuBehavior <- (Obj.repr (Obj.magic 0));
         progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
-        fontHeightP <- 0;
         gameCanvasStartListener <- ((NullDemoPaintable.get_nULL_DEMO_PAINTABLE ()) :> DemoPaintableInterface.demoPaintableInterface);
         rawGameInputProcessor <- ((Obj.obj (java_new "GameCanvasInputProcessor" (Obj.repr ((Obj.magic self))))) :> InputProcessor.inputProcessor);
         rawInputProcessor <- ((Obj.obj (java_new "FormInputProcessor" (Obj.repr ((Obj.magic self))))) :> InputProcessor.inputProcessor);
@@ -1986,6 +1975,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         (self#initSpecialPaint ());
         ignore ((DisplayChangeEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.AllBinaryGameCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "AllBinaryGameCanvas" (fun arguments -> Obj.repr (new allBinaryGameCanvas (Obj.obj arguments)))
 

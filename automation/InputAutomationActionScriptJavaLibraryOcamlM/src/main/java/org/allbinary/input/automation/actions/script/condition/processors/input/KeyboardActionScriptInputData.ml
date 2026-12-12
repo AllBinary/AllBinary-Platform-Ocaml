@@ -51,6 +51,7 @@ class keyboardActionScriptInputData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputData"
   end
 let () = java_register_constructor "KeyboardActionScriptInputData" (fun arguments -> Obj.repr (new keyboardActionScriptInputData (Obj.obj arguments)))
 

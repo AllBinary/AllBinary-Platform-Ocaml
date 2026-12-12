@@ -30,6 +30,7 @@ class abDataInputStream (out) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.AbDataInputStream"
   end
 let () = java_register_constructor "AbDataInputStream" (fun arguments -> Obj.repr (new abDataInputStream (Obj.obj arguments)))
 

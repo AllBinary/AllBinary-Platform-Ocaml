@@ -129,9 +129,9 @@ class staticPagesRequestHelper ((propertiesHashMap_arg : java_hash_map), pageCon
         begin
         (try
             let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (storeName)) :> StoreFrontInterface.storeFrontInterface)) in ();
-            let fromAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((((!storeFrontInterface)#getTestHtmlPath ()) + ((!storeFrontInterface)#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            let toAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((((URLGLOBALS.getWebappPath ()) ^ ((!storeFrontInterface)#getName ())) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getStaticPath ())))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            ignore ((FileUtil.getInstance ())#copy (!fromAbPath, !toAbPath));
+            let fromAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((((!storeFrontInterface)#getTestHtmlPath ()) ^ ((!storeFrontInterface)#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            let toAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((((URLGLOBALS.getWebappPath ()) ^ ((!storeFrontInterface)#getName ())) ^ (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR) ^ ((!storeFrontInterface)#getStaticPath ())), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
+            ignore ((FileUtil.getInstance ())#copy_j2_AbPath_AbPath (!fromAbPath, !toAbPath));
             let success : string ref = ref ("Made Public") in ();
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "makePublic()"))
@@ -151,15 +151,12 @@ class staticPagesRequestHelper ((propertiesHashMap_arg : java_hash_map), pageCon
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        storeName <- "";
-        searchParams <- ((Obj.magic 0) :> SearchParams.searchParams);
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         xslFile <- (Obj.magic (propertiesHashMap_arg#get ((TransformInfoData.getInstance ())#tEMPLATEFILENAME)));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StaticPagesRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "StaticPagesRequestHelper" (fun arguments -> Obj.repr (new staticPagesRequestHelper (Obj.obj arguments)))
 

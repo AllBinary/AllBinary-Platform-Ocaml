@@ -102,6 +102,7 @@ class choiceGroupImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ChoiceGroupImageUtil"
   end
 let () = java_register_constructor "ChoiceGroupImageUtil" (fun arguments -> Obj.repr (new choiceGroupImageUtil (Obj.obj arguments)))
 

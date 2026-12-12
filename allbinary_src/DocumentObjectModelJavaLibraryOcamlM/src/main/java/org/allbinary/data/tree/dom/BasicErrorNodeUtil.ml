@@ -44,6 +44,7 @@ class basicErrorNodeUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.BasicErrorNodeUtil"
   end
 let () = java_register_constructor "BasicErrorNodeUtil" (fun arguments -> Obj.repr (new basicErrorNodeUtil (Obj.obj arguments)))
 

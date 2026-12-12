@@ -94,14 +94,6 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
         maxTileId <- maxTileId_arg;
@@ -172,6 +164,7 @@ class basicTopViewGeographicMapCellTypeFactory (tileTypeToTileIdsMap, (maxTileId
             ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory"
   end
 let () = java_register_constructor "BasicTopViewGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new basicTopViewGeographicMapCellTypeFactory (Obj.obj arguments)))
 

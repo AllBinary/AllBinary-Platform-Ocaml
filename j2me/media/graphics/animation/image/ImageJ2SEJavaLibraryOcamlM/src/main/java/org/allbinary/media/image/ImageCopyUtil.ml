@@ -82,7 +82,7 @@ class imageCopyUtil () =
         end;
         let originalBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#getBufferedImage ((Obj.magic originalImage))))) in ();
         let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageUtil)#createBufferedImageWithLargerCanvas ((Obj.magic !originalBufferedImage), !newWidth, !newHeight)))) in ();
-        let image : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "J2SEImmutableImage" (Obj.repr ((Obj.magic !bufferedImage))))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "J2SEImmutableImage:1_Image" (Obj.repr ((Obj.magic !bufferedImage))))))) in ();
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-20"]
 
@@ -95,6 +95,7 @@ class imageCopyUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageCopyUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCopyUtil" (fun arguments -> Obj.repr (new imageCopyUtil (Obj.obj arguments)))
 

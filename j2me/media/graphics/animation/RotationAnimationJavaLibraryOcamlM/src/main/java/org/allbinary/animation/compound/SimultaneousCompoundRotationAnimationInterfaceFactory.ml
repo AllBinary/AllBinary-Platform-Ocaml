@@ -48,6 +48,7 @@ class simultaneousCompoundRotationAnimationInterfaceFactory ((basicAnimationInte
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.SimultaneousCompoundRotationAnimationInterfaceFactory"
   end
 let () = java_register_constructor "SimultaneousCompoundRotationAnimationInterfaceFactory" (fun arguments -> Obj.repr (new simultaneousCompoundRotationAnimationInterfaceFactory (Obj.obj arguments)))
 

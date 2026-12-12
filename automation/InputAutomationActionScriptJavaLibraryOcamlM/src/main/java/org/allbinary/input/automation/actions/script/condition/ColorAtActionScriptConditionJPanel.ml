@@ -366,34 +366,12 @@ class colorAtActionScriptConditionJPanel ((colorAtActionScriptConditionInterface
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        blueJLabel <- (Obj.repr (Obj.magic 0));
-        colorAtActionJButton <- (Obj.repr (Obj.magic 0));
-        colorAtActionJDialog <- (Obj.repr (Obj.magic 0));
-        colorAtXJTextField <- (Obj.repr (Obj.magic 0));
-        colorAtYJTextField <- (Obj.repr (Obj.magic 0));
-        colorRangeJLabel <- (Obj.repr (Obj.magic 0));
-        greenJLabel <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        locationJLabel <- (Obj.repr (Obj.magic 0));
-        maxBlueJTextField <- (Obj.repr (Obj.magic 0));
-        maxGreenJTextField <- (Obj.repr (Obj.magic 0));
-        maxJLabel <- (Obj.repr (Obj.magic 0));
-        maxRedJTextField <- (Obj.repr (Obj.magic 0));
-        minBlueJTextField <- (Obj.repr (Obj.magic 0));
-        minGreenJTextField <- (Obj.repr (Obj.magic 0));
-        minJLabel <- (Obj.repr (Obj.magic 0));
-        minRedJTextField <- (Obj.repr (Obj.magic 0));
-        okJButton <- (Obj.repr (Obj.magic 0));
-        redJLabel <- (Obj.repr (Obj.magic 0));
-        titleJLabel <- (Obj.repr (Obj.magic 0));
-        xJLabel <- (Obj.repr (Obj.magic 0));
-        yJLabel <- (Obj.repr (Obj.magic 0));
-        ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR));
         (self#initComponents ());
         colorAtActionScriptConditionInterface <- colorAtActionScriptConditionInterface_arg;
         (self#set ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ColorAtActionScriptConditionJPanel" (fun arguments -> Obj.repr (new colorAtActionScriptConditionJPanel (Obj.obj arguments)))
 

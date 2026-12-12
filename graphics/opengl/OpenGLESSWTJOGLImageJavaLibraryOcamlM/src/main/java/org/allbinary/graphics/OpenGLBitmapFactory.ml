@@ -32,7 +32,7 @@ class openGLBitmapFactory () =
     method decodeStream : 'any1 'return. 'any1 -> 'return = fun (inputStream) ->
         let inputStream = Obj.repr inputStream in
         begin
-        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr (((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic inputStream)))))))))))
+        (Obj.magic ((Obj.obj (java_new "OpenGLBitmap" (Obj.repr ((Obj.repr (((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream_j1 ((Obj.magic inputStream)))))))))))
         end [@@warning "-7-20"]
     
 
@@ -53,6 +53,7 @@ class openGLBitmapFactory () =
         aRGB_8888 <- (Obj.repr (Obj.obj (java_new "OpenGLBitmapConfig" (Obj.repr ((Obj.repr ((Obj.magic 0))))))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.OpenGLBitmapFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "OpenGLBitmapFactory" (fun arguments -> Obj.repr (new openGLBitmapFactory (Obj.obj arguments)))
 

@@ -65,6 +65,7 @@ class positionStrings () =
         dZ_LABEL <- "dz: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.math.PositionStrings"
   end
 let () = java_register_constructor "PositionStrings" (fun arguments -> Obj.repr (new positionStrings (Obj.obj arguments)))
 

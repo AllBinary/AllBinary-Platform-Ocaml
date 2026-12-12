@@ -82,7 +82,7 @@ class uniqueIdGenerator () =
             let idOutFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileOutputStream.createFromAbFile" (Obj.repr ((Obj.magic newFile))))))) in ();
             idOutData := (new AbDataOutputStream.abDataOutputStream ((Obj.magic !idOutFile)));
             ignore ((!idOutData)#writeLong ((id + 1)));
-            let idLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (id))))) in ();
+            let idLong : int ref = ref (id) in ();
             (string_of_int (!idLong))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#iDLOGGING)) then begin
@@ -96,11 +96,11 @@ class uniqueIdGenerator () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        newFile <- (Obj.repr (Obj.magic 0));
         id <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.generator.UniqueIdGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "UniqueIdGenerator" (fun arguments -> Obj.repr (new uniqueIdGenerator (Obj.obj arguments)))
 

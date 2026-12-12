@@ -128,6 +128,7 @@ class initHelper ((_hashMap : java_hash_map), _pageContext) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.InitHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "InitHelper" (fun arguments -> Obj.repr (new initHelper (Obj.obj arguments)))
 

@@ -52,6 +52,7 @@ class gameStatisticsFactory () =
         stringBuffer <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.GameStatisticsFactory"
   end
 let () = java_register_constructor "GameStatisticsFactory" (fun arguments -> Obj.repr (new gameStatisticsFactory (Obj.obj arguments)))
 

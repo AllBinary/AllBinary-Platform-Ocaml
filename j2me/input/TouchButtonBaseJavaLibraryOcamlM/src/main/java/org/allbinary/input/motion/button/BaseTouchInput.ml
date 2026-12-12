@@ -50,6 +50,7 @@ class baseTouchInput () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BaseTouchInput"
   end
 let () = java_register_constructor "BaseTouchInput" (fun arguments -> Obj.repr (new baseTouchInput (Obj.obj arguments)))
 

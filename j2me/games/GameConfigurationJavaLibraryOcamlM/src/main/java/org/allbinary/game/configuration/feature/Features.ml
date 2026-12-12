@@ -154,12 +154,11 @@ class features () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         defaultList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.Features"
   end [@@warning "-20"]
 let () = java_register_constructor "Features" (fun arguments -> Obj.repr (new features (Obj.obj arguments)))
 

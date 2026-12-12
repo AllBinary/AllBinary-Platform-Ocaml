@@ -33,6 +33,7 @@ class cacheTypeFactory () =
         cACHE_VECTOR <- (Obj.repr (Obj.obj (java_new "CacheType" (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING, (StringUtil.getInstance ())#eMPTY_STRING)))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.CacheTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CacheTypeFactory" (fun arguments -> Obj.repr (new cacheTypeFactory (Obj.obj arguments)))
 

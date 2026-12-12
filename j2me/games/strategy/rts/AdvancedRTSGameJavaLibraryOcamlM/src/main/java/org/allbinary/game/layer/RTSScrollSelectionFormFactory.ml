@@ -49,6 +49,7 @@ class rTSScrollSelectionFormFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSScrollSelectionFormFactory"
   end
 let () = java_register_constructor "RTSScrollSelectionFormFactory" (fun arguments -> Obj.repr (new rTSScrollSelectionFormFactory (Obj.obj arguments)))
 

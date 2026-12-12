@@ -43,6 +43,7 @@ class gameKeyUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameKeyUtil"
   end
 let () = java_register_constructor "GameKeyUtil" (fun arguments -> Obj.repr (new gameKeyUtil (Obj.obj arguments)))
 

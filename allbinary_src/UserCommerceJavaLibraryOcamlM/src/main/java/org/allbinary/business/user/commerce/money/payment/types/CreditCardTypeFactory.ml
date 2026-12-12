@@ -46,6 +46,7 @@ class creditCardTypeFactory () =
         aMERICANEXPRESS <- ((new CreditCardType.creditCardType ("AMX")) :> CreditCardType.creditCardType);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.types.CreditCardTypeFactory"
   end
 let () = java_register_constructor "CreditCardTypeFactory" (fun arguments -> Obj.repr (new creditCardTypeFactory (Obj.obj arguments)))
 

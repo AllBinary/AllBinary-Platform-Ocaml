@@ -51,6 +51,7 @@ class itemFactoryUnused () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.ItemFactoryUnused"
   end
 let () = java_register_constructor "ItemFactoryUnused" (fun arguments -> Obj.repr (new itemFactoryUnused (Obj.obj arguments)))
 

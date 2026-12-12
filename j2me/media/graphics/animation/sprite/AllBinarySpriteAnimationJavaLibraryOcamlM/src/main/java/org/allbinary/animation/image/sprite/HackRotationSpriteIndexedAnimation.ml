@@ -111,12 +111,11 @@ class hackRotationSpriteIndexedAnimation (sprite_arg, image_arg, (angleInfo_arg 
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         sprite <- Obj.repr (sprite_arg);
         image <- Obj.repr (image_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "HackRotationSpriteIndexedAnimation" (fun arguments -> Obj.repr (new hackRotationSpriteIndexedAnimation (Obj.obj arguments)))
 

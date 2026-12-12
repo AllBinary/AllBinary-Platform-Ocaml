@@ -78,7 +78,6 @@ class leftToRightImageAnimation (image_arg, (sequenceArray_arg : int array), (an
 
     initializer
       begin
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
@@ -87,6 +86,7 @@ class leftToRightImageAnimation (image_arg, (sequenceArray_arg : int array), (an
             (self#setFrame (((self#getSize ()) - 1)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.LeftToRightImageAnimation"
   end
 let () = java_register_constructor "LeftToRightImageAnimation" (fun arguments -> Obj.repr (new leftToRightImageAnimation (Obj.obj arguments)))
 

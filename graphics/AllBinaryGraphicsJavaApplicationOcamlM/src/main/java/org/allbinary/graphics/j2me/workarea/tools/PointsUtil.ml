@@ -42,6 +42,7 @@ class pointsUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.PointsUtil"
   end
 let () = java_register_constructor "PointsUtil" (fun arguments -> Obj.repr (new pointsUtil (Obj.obj arguments)))
 

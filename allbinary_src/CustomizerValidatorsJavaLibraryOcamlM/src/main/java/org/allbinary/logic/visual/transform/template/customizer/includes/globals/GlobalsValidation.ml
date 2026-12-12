@@ -97,10 +97,10 @@ class globalsValidation () =
         let jskip = !jskip_globalsValidation in jskip_globalsValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_globalsValidation_1_String (jself : Obj.t) ((storeName : string)) : unit =

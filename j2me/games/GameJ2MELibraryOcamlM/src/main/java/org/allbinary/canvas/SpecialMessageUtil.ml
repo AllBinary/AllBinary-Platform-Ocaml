@@ -52,6 +52,7 @@ class specialMessageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.SpecialMessageUtil"
   end
 let () = java_register_constructor "SpecialMessageUtil" (fun arguments -> Obj.repr (new specialMessageUtil (Obj.obj arguments)))
 

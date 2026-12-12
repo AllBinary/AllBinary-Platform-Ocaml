@@ -32,6 +32,7 @@ class geographicMapCellPositionBaseFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory"
   end
 let () = java_register_constructor "GeographicMapCellPositionBaseFactory" (fun arguments -> Obj.repr (new geographicMapCellPositionBaseFactory (Obj.obj arguments)))
 

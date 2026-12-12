@@ -32,6 +32,7 @@ class analogLocationInputProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.AnalogLocationInputProcessor"
   end
 let () = java_register_constructor "AnalogLocationInputProcessor" (fun arguments -> Obj.repr (new analogLocationInputProcessor (Obj.obj arguments)))
 

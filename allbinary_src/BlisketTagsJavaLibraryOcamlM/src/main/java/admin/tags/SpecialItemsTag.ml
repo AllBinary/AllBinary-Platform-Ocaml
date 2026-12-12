@@ -30,6 +30,7 @@ class specialItemsTag () =
         ignore (self#setTagHelperFactory ((new SpecialItemsHelperFactory.specialItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new SpecialItemsRequestHelperFactory.specialItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.SpecialItemsTag"
   end
 let () = java_register_constructor "SpecialItemsTag" (fun arguments -> Obj.repr (new specialItemsTag (Obj.obj arguments)))
 

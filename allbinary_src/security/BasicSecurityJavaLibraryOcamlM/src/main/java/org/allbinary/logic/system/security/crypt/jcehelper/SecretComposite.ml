@@ -71,13 +71,11 @@ class secretComposite ((secretKey_arg : java_secret_key), (cipher_arg : java_cip
       begin
         byteUtil <- ((ByteUtil.getInstance ()) :> ByteUtil.byteUtil);
         ();
-        ();
-        ();
-        ();
         secretKey <- secretKey_arg;
         cipher <- cipher_arg;
         key <- key_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite"
   end
 let () = java_register_constructor "SecretComposite" (fun arguments -> Obj.repr (new secretComposite (Obj.obj arguments)))
 

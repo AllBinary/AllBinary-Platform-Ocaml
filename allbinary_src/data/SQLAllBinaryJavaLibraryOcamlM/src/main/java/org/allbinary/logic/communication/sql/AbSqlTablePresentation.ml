@@ -28,6 +28,7 @@ class abSqlTablePresentation ((databaseConnectionInfoInterface_arg : DbConnectio
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.sql.AbSqlTablePresentation"
   end
 let () = java_register_constructor "AbSqlTablePresentation" (fun arguments -> Obj.repr (new abSqlTablePresentation (Obj.obj arguments)))
 

@@ -67,6 +67,7 @@ class initDbHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.db.InitDbHelperFactory"
   end
 let () = java_register_constructor "InitDbHelperFactory" (fun arguments -> Obj.repr (new initDbHelperFactory (Obj.obj arguments)))
 

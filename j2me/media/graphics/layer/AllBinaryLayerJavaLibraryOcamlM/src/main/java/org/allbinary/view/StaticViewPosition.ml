@@ -45,6 +45,7 @@ class staticViewPosition ((x_arg : int), (y_arg : int), (z_arg : int)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.view.StaticViewPosition"
   end
 let () = java_register_constructor "StaticViewPosition" (fun arguments -> Obj.repr (new staticViewPosition (Obj.obj arguments)))
 

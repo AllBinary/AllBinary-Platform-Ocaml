@@ -29,6 +29,7 @@ class headingData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData"
   end
 let () = java_register_constructor "HeadingData" (fun arguments -> Obj.repr (new headingData (Obj.obj arguments)))
 

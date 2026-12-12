@@ -106,7 +106,6 @@ class androidGameStatistics () =
     initializer
       begin
         view <- ((BaseViewWrapper.get_nULL_VIEW_WRAPPER ()) :> BaseViewWrapper.baseViewWrapper);
-        totalOnDraws <- 0;
         aNDROID_STRING_ARRAY <- (Array.make (14) (Obj.magic 0));
         tOTAL_ONDRAWS <- " Total onDraws: ";
         oNDRAWS_RATE <- " onDraws(/10) Sec: ";
@@ -116,6 +115,7 @@ class androidGameStatistics () =
             aNDROID_STRING_ARRAY.(index) <- (!stringUtil)#eMPTY_STRING
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.AndroidGameStatistics"
   end
 let () = java_register_constructor "AndroidGameStatistics" (fun arguments -> Obj.repr (new androidGameStatistics (Obj.obj arguments)))
 

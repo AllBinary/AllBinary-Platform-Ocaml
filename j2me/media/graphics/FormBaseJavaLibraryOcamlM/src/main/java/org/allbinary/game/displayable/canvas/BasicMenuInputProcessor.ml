@@ -77,6 +77,7 @@ class basicMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArray
         (* super(...) is the inherit clause *) ();
         canvas <- Obj.repr (gameCanvas)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BasicMenuInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicMenuInputProcessor" (fun arguments -> Obj.repr (new basicMenuInputProcessor (Obj.obj arguments)))
 

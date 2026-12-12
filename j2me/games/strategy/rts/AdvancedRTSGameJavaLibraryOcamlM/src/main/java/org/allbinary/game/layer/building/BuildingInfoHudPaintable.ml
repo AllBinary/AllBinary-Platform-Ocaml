@@ -124,10 +124,6 @@ class buildingInfoHudPaintable () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         hEALTH <- "Health:";
-        ();
-        ();
-        ();
-        ();
         rtsLayer <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
         currentHealth <- 0;
         ();
@@ -154,6 +150,7 @@ class buildingInfoHudPaintable () =
         healthHud <- !healthHud_arg;
         maxHealthHud <- !maxHealthHud_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.BuildingInfoHudPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "BuildingInfoHudPaintable" (fun arguments -> Obj.repr (new buildingInfoHudPaintable (Obj.obj arguments)))
 

@@ -22,6 +22,7 @@ class aBCustomGaugeItem ((label : string), (_maxValue : int), (_initialValue : i
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ABCustomGaugeItem"
   end
 let () = java_register_constructor "ABCustomGaugeItem" (fun arguments -> Obj.repr (new aBCustomGaugeItem (Obj.obj arguments)))
 

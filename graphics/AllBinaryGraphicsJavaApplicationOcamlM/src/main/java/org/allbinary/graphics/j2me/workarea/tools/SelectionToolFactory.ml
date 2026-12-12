@@ -33,6 +33,7 @@ class selectionToolFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.SelectionToolFactory"
   end
 let () = java_register_constructor "SelectionToolFactory" (fun arguments -> Obj.repr (new selectionToolFactory (Obj.obj arguments)))
 

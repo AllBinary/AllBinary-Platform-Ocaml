@@ -70,6 +70,7 @@ class solarisOperatingSystemFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "SolarisOperatingSystemFactory" (fun arguments -> Obj.repr (new solarisOperatingSystemFactory (Obj.obj arguments)))
 

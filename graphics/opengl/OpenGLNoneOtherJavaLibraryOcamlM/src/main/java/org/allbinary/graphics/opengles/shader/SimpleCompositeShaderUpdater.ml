@@ -27,6 +27,7 @@ class simpleCompositeShaderUpdater ((uniformBlockArray : string array), (uniform
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater"
   end
 let () = java_register_constructor "SimpleCompositeShaderUpdater" (fun arguments -> Obj.repr (new simpleCompositeShaderUpdater (Obj.obj arguments)))
 

@@ -48,6 +48,7 @@ class gameAdState ((adConfiguration : AdConfiguration.adConfiguration)) =
         (* super(...) is the inherit clause *) ();
         ignore ((VirtualKeyboardEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameAdState"
   end
 let () = java_register_constructor "GameAdState" (fun arguments -> Obj.repr (new gameAdState (Obj.obj arguments)))
 

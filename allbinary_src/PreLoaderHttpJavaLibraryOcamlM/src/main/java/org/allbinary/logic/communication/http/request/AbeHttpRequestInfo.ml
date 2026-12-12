@@ -99,15 +99,10 @@ class abeHttpRequestInfo () =
         abeHttpRequestInfoData <- ((AbeHttpRequestInfoData.getInstance ()) :> AbeHttpRequestInfoData.abeHttpRequestInfoData);
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.AbeHttpRequestInfo"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_abeHttpRequestInfo_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

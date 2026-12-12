@@ -41,7 +41,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         try
         begin
         (try
-            if ((Obj.repr ((UserName.getInstance ())#isValid (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Failed to validate username", (Obj.magic self), (self#commonStrings)#iS_VALID))
                 end;
@@ -75,7 +75,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((Obj.repr ((UserName.getInstance ())#isValid (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (((self#getWeblisketSession ())#getUserName ())))) == (Obj.repr false)) then begin
                 if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Failed to validate username", (Obj.magic self), "validationInfo()"))
                 end;
@@ -126,6 +126,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.user.EditValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditValidationView" (fun arguments -> Obj.repr (new editValidationView (Obj.obj arguments)))
 

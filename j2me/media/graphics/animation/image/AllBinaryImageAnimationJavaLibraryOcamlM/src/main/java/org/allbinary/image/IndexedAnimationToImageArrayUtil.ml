@@ -41,6 +41,7 @@ class indexedAnimationToImageArrayUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.IndexedAnimationToImageArrayUtil"
   end
 let () = java_register_constructor "IndexedAnimationToImageArrayUtil" (fun arguments -> Obj.repr (new indexedAnimationToImageArrayUtil (Obj.obj arguments)))
 

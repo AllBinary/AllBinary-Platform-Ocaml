@@ -37,14 +37,14 @@ class htmlLengthInput ((before_arg : string), (type__arg : string), (name_arg : 
 
     method setMaxLength ((length_arg : int)) : unit =
         begin
-        length <- (Obj.obj (java_new "String" (Obj.repr ((string_of_int length_arg)))));
+        length <- (java_string_of (Obj.repr ((string_of_int length_arg))));
         ignore (self#addAttribute (mAXLENGTH, length))
         end [@@warning "-7"]
     
 
     method setSize ((size_arg : int)) : unit =
         begin
-        size <- (Obj.obj (java_new "String" (Obj.repr ((string_of_int size_arg)))));
+        size <- (java_string_of (Obj.repr ((string_of_int size_arg))));
         ignore (self#addAttribute (mAXLENGTH, size))
         end [@@warning "-7"]
 
@@ -52,11 +52,10 @@ class htmlLengthInput ((before_arg : string), (type__arg : string), (name_arg : 
       begin
         mAXLENGTH <- "MAXLENGTH";
         sIZE <- "SIZE";
-        length <- "";
-        size <- "";
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.input.HtmlLengthInput"
   end
 let () = java_register_constructor "HtmlLengthInput" (fun arguments -> Obj.repr (new htmlLengthInput (Obj.obj arguments)))
 

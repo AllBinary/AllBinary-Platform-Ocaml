@@ -62,10 +62,10 @@ class userConfigurationView () =
       begin
         let jskip = !jskip_userConfigurationView in jskip_userConfigurationView := false;
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.configuration.UserConfigurationView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userConfigurationView_1_Node (jself : Obj.t) (node) : unit =

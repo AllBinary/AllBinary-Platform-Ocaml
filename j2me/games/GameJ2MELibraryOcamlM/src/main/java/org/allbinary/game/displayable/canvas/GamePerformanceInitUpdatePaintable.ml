@@ -99,10 +99,10 @@ class gamePerformanceInitUpdatePaintable () =
         yArray <- [| (halfHeight + 30); (halfHeight + 30); ((halfHeight + 30) + 15); ((halfHeight + 30) + 15); ((halfHeight + 30) + 30); ((halfHeight + 30) + 30); ((halfHeight + 30) + 45); ((halfHeight + 30) + 45) |];
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         baseRefreshHelperCharArray <- (Array.make_matrix (0) (0) '\000');
-        defaultStringWidth <- 0;
         rED <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable"
   end
 let () = java_register_constructor "GamePerformanceInitUpdatePaintable" (fun arguments -> Obj.repr (new gamePerformanceInitUpdatePaintable (Obj.obj arguments)))
 

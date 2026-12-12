@@ -53,9 +53,9 @@ class baseAnimationInterfaceFactoryInterfaceComposite ((basicAnimationInterfaceF
     initializer
       begin
         ();
-        ();
         basicAnimationInterfaceFactoryInterfaceArray <- basicAnimationInterfaceFactoryInterfaceArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.BaseAnimationInterfaceFactoryInterfaceComposite"
   end
 let () = java_register_constructor "BaseAnimationInterfaceFactoryInterfaceComposite" (fun arguments -> Obj.repr (new baseAnimationInterfaceFactoryInterfaceComposite (Obj.obj arguments)))
 

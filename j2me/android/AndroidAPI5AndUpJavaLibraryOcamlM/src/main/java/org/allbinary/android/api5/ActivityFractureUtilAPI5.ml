@@ -91,6 +91,7 @@ class activityFractureUtilAPI5 () =
         fEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT <- "android.hardware.touchscreen.multitouch.distinct";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.api5.ActivityFractureUtilAPI5"
   end
 let () = java_register_constructor "ActivityFractureUtilAPI5" (fun arguments -> Obj.repr (new activityFractureUtilAPI5 (Obj.obj arguments)))
 

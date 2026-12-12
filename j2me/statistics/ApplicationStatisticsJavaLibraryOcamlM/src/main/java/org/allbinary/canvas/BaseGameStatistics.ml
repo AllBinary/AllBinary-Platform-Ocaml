@@ -220,8 +220,6 @@ class baseGameStatistics () =
       begin
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (2147483647)) :> TimeDelayHelper.timeDelayHelper);
         updateDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (2000)) :> TimeDelayHelper.timeDelayHelper);
-        totalRefreshes <- 0;
-        totalFrames <- 0;
         gameTickTimeDelayHelper <- ((GameTickTimeDelayHelperFactory.getInstance ()) :> GameTickTimeDelayHelper.gameTickTimeDelayHelper);
         dEFAULT_SCALE_FACTOR <- (ScaleFactorFactory.getInstance ())#dEFAULT_SCALE_FACTOR;
         nOT <- "Not enough Time to Calculate";
@@ -235,6 +233,7 @@ class baseGameStatistics () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.BaseGameStatistics"
   end
 let () = java_register_constructor "BaseGameStatistics" (fun arguments -> Obj.repr (new baseGameStatistics (Obj.obj arguments)))
 

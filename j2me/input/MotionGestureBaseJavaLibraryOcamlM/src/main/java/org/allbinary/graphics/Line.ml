@@ -90,15 +90,12 @@ class line ((p1_arg : GPoint.gPoint), (p2_arg : GPoint.gPoint)) =
     initializer
       begin
         ();
-        ();
-        deltaX <- 0.0;
-        deltaY <- 0.0;
-        ();
         p1 <- (PointFactory.getInstance ())#zERO_ZERO;
         p2 <- p1;
         (self#setP1 (p1_arg));
         (self#setP2 (p2_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.Line"
   end
 let () = java_register_constructor "Line" (fun arguments -> Obj.repr (new line (Obj.obj arguments)))
 

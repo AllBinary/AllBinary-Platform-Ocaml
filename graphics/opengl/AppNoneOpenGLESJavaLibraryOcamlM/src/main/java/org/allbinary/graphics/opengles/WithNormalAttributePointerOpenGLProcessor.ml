@@ -41,6 +41,7 @@ class withNormalAttributePointerOpenGLProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.WithNormalAttributePointerOpenGLProcessor"
   end
 let () = java_register_constructor "WithNormalAttributePointerOpenGLProcessor" (fun arguments -> Obj.repr (new withNormalAttributePointerOpenGLProcessor (Obj.obj arguments)))
 

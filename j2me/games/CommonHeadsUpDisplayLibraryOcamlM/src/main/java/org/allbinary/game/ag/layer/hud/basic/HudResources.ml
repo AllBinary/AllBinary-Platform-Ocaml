@@ -40,6 +40,7 @@ class hudResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.hud.basic.HudResources"
   end
 let () = java_register_constructor "HudResources" (fun arguments -> Obj.repr (new hudResources (Obj.obj arguments)))
 

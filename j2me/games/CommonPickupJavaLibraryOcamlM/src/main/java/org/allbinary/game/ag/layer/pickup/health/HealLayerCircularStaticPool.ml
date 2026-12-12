@@ -43,6 +43,7 @@ class healLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinaryLa
         ();
         ignore (super#initAllBinaryLayerCircularPool (allbinaryLayerFactoryInterface, total))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.health.HealLayerCircularStaticPool"
   end
 let () = java_register_constructor "HealLayerCircularStaticPool" (fun arguments -> Obj.repr (new healLayerCircularStaticPool (Obj.obj arguments)))
 

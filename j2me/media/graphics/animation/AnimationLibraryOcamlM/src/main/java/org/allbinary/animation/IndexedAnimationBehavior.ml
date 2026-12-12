@@ -43,13 +43,10 @@ class indexedAnimationBehavior ((loopTotal_arg : int), (frameDelayTime_arg : int
     initializer
       begin
         ();
-        ();
-        elapsedTime <- 0;
-        loopIndex <- 0;
-        ();
         loopTotal <- loopTotal_arg;
         frameDelayTime <- frameDelayTime_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.IndexedAnimationBehavior"
   end
 let () = java_register_constructor "IndexedAnimationBehavior" (fun arguments -> Obj.repr (new indexedAnimationBehavior (Obj.obj arguments)))
 

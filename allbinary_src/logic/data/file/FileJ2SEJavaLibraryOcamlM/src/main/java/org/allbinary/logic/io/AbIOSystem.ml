@@ -52,6 +52,7 @@ class abIOSystem () =
         type_ <- "java.io";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.AbIOSystem"
   end
 let () = java_register_constructor "AbIOSystem" (fun arguments -> Obj.repr (new abIOSystem (Obj.obj arguments)))
 

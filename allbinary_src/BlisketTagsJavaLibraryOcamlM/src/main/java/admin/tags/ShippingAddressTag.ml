@@ -100,11 +100,11 @@ class shippingAddressTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        value <- "";
         ();
         ignore (self#setTagHelperFactory ((new ShippingAddressHelperFactory.shippingAddressHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new ShippingAddressHelperFactory.shippingAddressHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.ShippingAddressTag"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingAddressTag" (fun arguments -> Obj.repr (new shippingAddressTag (Obj.obj arguments)))
 

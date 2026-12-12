@@ -37,6 +37,7 @@ class openGLImageSpecificFactory () =
         updating <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLImageSpecificFactory"
   end
 let () = java_register_constructor "OpenGLImageSpecificFactory" (fun arguments -> Obj.repr (new openGLImageSpecificFactory (Obj.obj arguments)))
 

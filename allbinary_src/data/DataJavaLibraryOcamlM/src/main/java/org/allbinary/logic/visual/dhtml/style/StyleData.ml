@@ -40,6 +40,7 @@ class styleData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.StyleData"
   end
 let () = java_register_constructor "StyleData" (fun arguments -> Obj.repr (new styleData (Obj.obj arguments)))
 

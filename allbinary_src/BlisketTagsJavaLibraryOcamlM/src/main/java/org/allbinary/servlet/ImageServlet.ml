@@ -98,6 +98,7 @@ class imageServlet () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.servlet.ImageServlet"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageServlet" (fun arguments -> Obj.repr (new imageServlet (Obj.obj arguments)))
 

@@ -139,17 +139,6 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         bufferedImages <- (Obj.repr (Array.make (2) (Obj.magic 0)));
-        ();
-        isSameHeight <- false;
-        isSameWidth <- false;
-        ();
-        ();
-        ();
-        ();
-        ();
-        pixelsThatMatch <- 0;
-        pixelsIgnored <- 0;
-        tolerance <- 0;
         matchingPercent <- (float_of_int ((- 1)));
         ();
         name <- name_arg;
@@ -186,6 +175,7 @@ class imageComparisonResult ((name_arg : string), bufferedImage, bufferedImage2,
             ignore ((Obj.magic logUtil)#putF (("2: " ^ ((Obj.magic (!imageUtil))#toString (bufferedImage2))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ImageComparisonResult"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageComparisonResult" (fun arguments -> Obj.repr (new imageComparisonResult (Obj.obj arguments)))
 

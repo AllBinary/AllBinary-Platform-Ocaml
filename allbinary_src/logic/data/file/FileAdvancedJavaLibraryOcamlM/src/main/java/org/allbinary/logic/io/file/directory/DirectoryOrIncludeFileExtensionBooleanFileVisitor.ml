@@ -66,12 +66,12 @@ class directoryOrIncludeFileExtensionBooleanFileVisitor ((filterStringBasicArray
       begin
         let jskip = !jskip_directoryOrIncludeFileExtensionBooleanFileVisitor in jskip_directoryOrIncludeFileExtensionBooleanFileVisitor := false;
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         includesString <- (Obj.magic 0)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_directoryOrIncludeFileExtensionBooleanFileVisitor_2 (jself : Obj.t) ((filterStringBasicArrayList_arg : BasicArrayList.basicArrayList), (includesString_arg : string)) : unit =

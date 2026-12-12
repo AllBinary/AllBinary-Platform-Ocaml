@@ -31,6 +31,7 @@ class preLoadPlatformImage () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "javax.microedition.lcdui.PreLoadPlatformImage"
   end
 let () = java_register_constructor "PreLoadPlatformImage" (fun arguments -> Obj.repr (new preLoadPlatformImage (Obj.obj arguments)))
 

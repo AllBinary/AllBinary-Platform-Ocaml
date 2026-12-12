@@ -38,6 +38,7 @@ class themeComparator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.store.theme.ThemeComparator"
   end
 let () = java_register_constructor "ThemeComparator" (fun arguments -> Obj.repr (new themeComparator (Obj.obj arguments)))
 

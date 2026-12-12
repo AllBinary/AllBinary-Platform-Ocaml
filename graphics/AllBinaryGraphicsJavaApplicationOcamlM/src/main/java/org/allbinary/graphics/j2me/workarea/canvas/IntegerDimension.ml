@@ -53,12 +53,11 @@ class integerDimension ((width_arg : int), (height_arg : int)) =
 
     initializer
       begin
-        width <- 0;
-        height <- 0;
         ();
         (self#setWidth (width_arg));
         (self#setHeight (height_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension"
   end
 let () = java_register_constructor "IntegerDimension" (fun arguments -> Obj.repr (new integerDimension (Obj.obj arguments)))
 

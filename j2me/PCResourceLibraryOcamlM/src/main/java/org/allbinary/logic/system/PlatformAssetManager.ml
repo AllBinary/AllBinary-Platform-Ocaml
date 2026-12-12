@@ -40,6 +40,7 @@ class platformAssetManager () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.PlatformAssetManager"
   end
 let () = java_register_constructor "PlatformAssetManager" (fun arguments -> Obj.repr (new platformAssetManager (Obj.obj arguments)))
 

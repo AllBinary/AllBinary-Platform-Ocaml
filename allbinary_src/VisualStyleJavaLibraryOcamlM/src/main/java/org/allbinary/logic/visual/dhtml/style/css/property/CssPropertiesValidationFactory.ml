@@ -71,6 +71,7 @@ class cssPropertiesValidationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertiesValidationFactory"
   end
 let () = java_register_constructor "CssPropertiesValidationFactory" (fun arguments -> Obj.repr (new cssPropertiesValidationFactory (Obj.obj arguments)))
 

@@ -61,13 +61,10 @@ class advertisementProduct () =
 
     initializer
       begin
-        type_ <- "";
-        link <- "";
-        number <- 0;
-        constraint_ <- ((Obj.magic 0) :> TwoDimensionalConstraintInterface.twoDimensionalConstraintInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.product.AdvertisementProduct"
   end
 let () = java_register_constructor "AdvertisementProduct" (fun arguments -> Obj.repr (new advertisementProduct (Obj.obj arguments)))
 

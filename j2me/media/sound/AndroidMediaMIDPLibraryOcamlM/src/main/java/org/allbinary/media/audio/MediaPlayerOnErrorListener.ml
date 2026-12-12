@@ -22,6 +22,7 @@ class mediaPlayerOnErrorListener (jouter : Obj.t) () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$MediaPlayerOnErrorListener"
   end
 let () = java_register_constructor "MediaPlayerOnErrorListener" (fun arguments -> Obj.repr (new mediaPlayerOnErrorListener (Obj.repr 0) (Obj.obj arguments)))
 

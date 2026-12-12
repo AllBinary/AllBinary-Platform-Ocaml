@@ -54,6 +54,7 @@ class optimizedArtificialIntelligenceLayerProcessorForCollidableLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.ai.OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer"
   end
 let () = java_register_constructor "OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer" (fun arguments -> Obj.repr (new optimizedArtificialIntelligenceLayerProcessorForCollidableLayer (Obj.obj arguments)))
 

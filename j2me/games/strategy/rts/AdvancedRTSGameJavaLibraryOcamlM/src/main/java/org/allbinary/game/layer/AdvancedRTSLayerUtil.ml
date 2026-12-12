@@ -42,6 +42,7 @@ class advancedRTSLayerUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.AdvancedRTSLayerUtil"
   end
 let () = java_register_constructor "AdvancedRTSLayerUtil" (fun arguments -> Obj.repr (new advancedRTSLayerUtil (Obj.obj arguments)))
 

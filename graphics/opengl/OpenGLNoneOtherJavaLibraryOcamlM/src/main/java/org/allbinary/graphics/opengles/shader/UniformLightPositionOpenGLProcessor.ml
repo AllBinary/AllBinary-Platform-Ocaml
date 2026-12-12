@@ -39,6 +39,7 @@ class uniformLightPositionOpenGLProcessor (_shaderComposite, (_handleIndex : int
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.UniformLightPositionOpenGLProcessor"
   end
 let () = java_register_constructor "UniformLightPositionOpenGLProcessor" (fun arguments -> Obj.repr (new uniformLightPositionOpenGLProcessor (Obj.obj arguments)))
 

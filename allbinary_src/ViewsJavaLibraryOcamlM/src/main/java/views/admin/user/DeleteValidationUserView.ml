@@ -47,7 +47,7 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
         try
         begin
         (try
-            if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     raise (Java_return (Obj.repr (false)))
@@ -70,7 +70,7 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
         begin
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-            if ((Obj.repr ((UserName.getInstance ())#isValid (userName))) == (Obj.repr true)) then begin
+            if ((Obj.repr ((UserName.getInstance ())#isValid_j1 (userName))) == (Obj.repr true)) then begin
                 (self#set_user) (Obj.magic (((UserEntityFactory.getInstance ())#getUser (userName))));
                 if ((Obj.repr ((self#user))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((!stringBuffer)#append ("User does not exist.<br />"))
@@ -109,7 +109,6 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic ((self#getPageContext ())#getRequest ())))) in ();
         let hashMap : java_hash_map ref = ref ((((RequestParams.new_requestParams_1_HttpServletRequest ((Obj.magic !httpServletRequest)))#toHashMap ()) :> java_hash_map)) in ();
@@ -118,6 +117,7 @@ class deleteValidationUserView ((transformInfoInterface_arg : TransformInfoInter
             ignore ((Obj.magic logUtil)#putF (("User Name: " ^ userName), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "views.admin.user.DeleteValidationUserView"
   end [@@warning "-20"]
 let () = java_register_constructor "DeleteValidationUserView" (fun arguments -> Obj.repr (new deleteValidationUserView (Obj.obj arguments)))
 

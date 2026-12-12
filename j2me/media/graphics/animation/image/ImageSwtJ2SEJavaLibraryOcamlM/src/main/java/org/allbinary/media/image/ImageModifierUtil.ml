@@ -217,6 +217,7 @@ class imageModifierUtil () =
         features <- ((Features.getInstance ()) :> Features.features);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageModifierUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageModifierUtil" (fun arguments -> Obj.repr (new imageModifierUtil (Obj.obj arguments)))
 

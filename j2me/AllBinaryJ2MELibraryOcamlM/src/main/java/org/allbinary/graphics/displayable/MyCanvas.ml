@@ -266,11 +266,7 @@ class myCanvas ((name_arg : string), (childNameList_arg : BasicArrayList.basicAr
         canvasStrings <- ((CanvasStrings.getInstance ()) :> CanvasStrings.canvasStrings);
         stringUtil <- ((StringUtil.getInstance ()) :> StringUtil.stringUtil);
         displayInfo <- ((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton);
-        ();
-        ();
-        ();
         commandListener <- (Obj.repr (NullCommandListener.get_nULL_COMMAND_LISTENER ()));
-        paused <- false;
         touchME <- (Obj.repr (Obj.obj (java_new "TouchJ2ME" (Obj.repr ()))));
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), commonStrings#cONSTRUCTOR));
@@ -279,6 +275,7 @@ class myCanvas ((name_arg : string), (childNameList_arg : BasicArrayList.basicAr
         childNameList <- childNameList_arg;
         commandStack <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createStack ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.MyCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "MyCanvas" (fun arguments -> Obj.repr (new myCanvas (Obj.obj arguments)))
 

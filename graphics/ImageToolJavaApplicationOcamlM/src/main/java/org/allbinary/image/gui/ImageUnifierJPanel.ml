@@ -251,9 +251,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         begin
         if (((((((Obj.magic rowsJTextField)#getText ())#length ()) > 0) && ((((Obj.magic columnsJTextField)#getText ())#length ()) > 0)) && ((((Obj.magic cellWidthJTextField)#getText ())#length ()) > 0)) && ((((Obj.magic cellHeightJTextField)#getText ())#length ()) > 0)) then begin
             imageUnifierProperties <- (new ImageUnifierProperties.imageUnifierProperties ());
-            ignore (imageUnifierProperties#setRows ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic rowsJTextField)#getText ())))))));
-            ignore (imageUnifierProperties#setColumns ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic columnsJTextField)#getText ())))))));
-            let imageUnifierCell : ImageUnifierCell.imageUnifierCell ref = ref (((new ImageUnifierCell.imageUnifierCell ((Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic cellWidthJTextField)#getText ()))))), (Obj.obj (java_new "Integer" (Obj.repr (((Obj.magic cellHeightJTextField)#getText ()))))))) :> ImageUnifierCell.imageUnifierCell)) in ();
+            ignore (imageUnifierProperties#setRows (((Obj.magic rowsJTextField)#getText ())));
+            ignore (imageUnifierProperties#setColumns (((Obj.magic columnsJTextField)#getText ())));
+            let imageUnifierCell : ImageUnifierCell.imageUnifierCell ref = ref (((new ImageUnifierCell.imageUnifierCell (((Obj.magic cellWidthJTextField)#getText ()), ((Obj.magic cellHeightJTextField)#getText ()))) :> ImageUnifierCell.imageUnifierCell)) in ();
             ignore (imageUnifierProperties#setImageUnifierCell (!imageUnifierCell));
             let cellRatio : float ref = ref ((((java_to_float (Obj.repr (((!imageUnifierCell)#getWidth ())))) /. ((!imageUnifierCell)#getHeight ())))) in ();
             let cellRatioString : string ref = ref ((java_float_string !cellRatio)) in ();
@@ -583,37 +583,12 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         imagesRatioUtil <- ((ImagesRatioUtil.getInstance ()) :> ImagesRatioUtil.imagesRatioUtil);
-        imageProcessorInput <- ((Obj.magic 0) :> ImageProcessorInput.imageProcessorInput);
-        icon <- (Obj.repr (Obj.magic 0));
-        imageUnifierProperties <- ((Obj.magic 0) :> ImageUnifierProperties.imageUnifierProperties);
-        result <- (Obj.repr (Obj.magic 0));
         isImageFillIn <- true;
-        avgRatioJTextField <- (Obj.repr (Obj.magic 0));
-        cellHeightJTextField <- (Obj.repr (Obj.magic 0));
-        cellRatioJTextField <- (Obj.repr (Obj.magic 0));
-        cellWidthJTextField <- (Obj.repr (Obj.magic 0));
-        columnsJTextField <- (Obj.repr (Obj.magic 0));
-        downJButton <- (Obj.repr (Obj.magic 0));
-        fudgeItJButton <- (Obj.repr (Obj.magic 0));
-        imageJList <- (Obj.repr (Obj.magic 0));
-        jButton1 <- (Obj.repr (Obj.magic 0));
-        jButton2 <- (Obj.repr (Obj.magic 0));
-        jButtonOrder <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jLabel4 <- (Obj.repr (Obj.magic 0));
-        jLabel5 <- (Obj.repr (Obj.magic 0));
-        jLabel6 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jScrollPane1 <- (Obj.repr (Obj.magic 0));
-        jScrollPane2 <- (Obj.repr (Obj.magic 0));
-        rowsJTextField <- (Obj.repr (Obj.magic 0));
-        upJButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ());
         (self#setImageProcessorInput (imageProcessorInput_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.ImageUnifierJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageUnifierJPanel" (fun arguments -> Obj.repr (new imageUnifierJPanel (Obj.obj arguments)))
 

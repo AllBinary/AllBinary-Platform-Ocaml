@@ -48,13 +48,11 @@ class musicRunnable (baseMusicService_arg, player_arg, intent_arg) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         baseMusicService <- Obj.repr (baseMusicService_arg);
         player <- Obj.repr (player_arg);
         intent <- Obj.repr (intent_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.BaseMusicService$MusicRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "MusicRunnable" (fun arguments -> Obj.repr (new musicRunnable (Obj.obj arguments)))
 

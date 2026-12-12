@@ -55,6 +55,7 @@ class compoundTransform ((transformInfoInterface_arg : TransformInfoInterface.tr
         let templateInputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!objectConfig))#createInputStream ()))) in ();
         ignore (self#setInputStream ((Obj.magic !templateInputStream)))
       end
+    method jvmBinaryClassName () = "views.compound.CompoundTransform"
   end [@@warning "-20"]
 let () = java_register_constructor "CompoundTransform" (fun arguments -> Obj.repr (new compoundTransform (Obj.obj arguments)))
 

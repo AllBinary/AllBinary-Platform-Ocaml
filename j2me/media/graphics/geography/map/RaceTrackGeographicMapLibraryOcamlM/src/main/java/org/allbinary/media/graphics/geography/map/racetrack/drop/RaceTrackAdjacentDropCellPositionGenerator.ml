@@ -155,6 +155,7 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropCellPositionGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "RaceTrackAdjacentDropCellPositionGenerator" (fun arguments -> Obj.repr (new raceTrackAdjacentDropCellPositionGenerator (Obj.obj arguments)))
 

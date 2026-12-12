@@ -52,6 +52,7 @@ class delayedConstantVelocityMovement ((basicDecimal : BasicDecimal.basicDecimal
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.DelayedConstantVelocityMovement"
   end
 let () = java_register_constructor "DelayedConstantVelocityMovement" (fun arguments -> Obj.repr (new delayedConstantVelocityMovement (Obj.obj arguments)))
 

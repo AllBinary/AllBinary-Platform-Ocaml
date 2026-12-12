@@ -54,6 +54,7 @@ class viewExistingTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.payment.gateways.ViewExistingTag"
   end
 let () = java_register_constructor "ViewExistingTag" (fun arguments -> Obj.repr (new viewExistingTag (Obj.obj arguments)))
 

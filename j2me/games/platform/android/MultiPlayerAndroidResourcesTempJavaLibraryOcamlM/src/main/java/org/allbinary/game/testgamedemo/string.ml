@@ -23,6 +23,7 @@ class string () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.testgamedemo.R$string"
   end
 let () = java_register_constructor "string" (fun arguments -> Obj.repr (new string (Obj.obj arguments)))
 

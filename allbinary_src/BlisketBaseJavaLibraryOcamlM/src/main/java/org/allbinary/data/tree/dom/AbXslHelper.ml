@@ -44,7 +44,7 @@ class abXslHelper () =
         let xslPath = Obj.repr xslPath in
         let xmlPath = Obj.repr xmlPath in
         begin
-        (self#translate (((Obj.magic xslPath)#getPath ()), ((Obj.magic xmlPath)#getPath ())))
+        (self#translate_j2_String_String (((Obj.magic xslPath)#getPath ()), ((Obj.magic xmlPath)#getPath ())))
         end [@@warning "-20"]
     
 
@@ -52,7 +52,7 @@ class abXslHelper () =
         begin
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
-            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
+            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate_j3_StreamSource_StreamSource_StreamResult ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
@@ -62,7 +62,7 @@ class abXslHelper () =
         begin
         (try
             let outputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
-            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
+            (java_string_of (Obj.repr ((XslHelper.getInstance ())#translate_j3_StreamSource_StreamSource_StreamResult ((new StreamSource.streamSource (xsltFilePath)), (new StreamSource.streamSource (xmlFilePath)), (new StreamResult.streamResult (!outputStream))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             raise e
         end)
@@ -72,6 +72,7 @@ class abXslHelper () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.AbXslHelper"
   end
 let () = java_register_constructor "AbXslHelper" (fun arguments -> Obj.repr (new abXslHelper (Obj.obj arguments)))
 

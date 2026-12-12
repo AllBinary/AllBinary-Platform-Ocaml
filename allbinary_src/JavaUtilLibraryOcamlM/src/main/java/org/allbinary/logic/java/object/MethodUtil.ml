@@ -49,6 +49,7 @@ class methodUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.anyType.MethodUtil"
   end
 let () = java_register_constructor "MethodUtil" (fun arguments -> Obj.repr (new methodUtil (Obj.obj arguments)))
 

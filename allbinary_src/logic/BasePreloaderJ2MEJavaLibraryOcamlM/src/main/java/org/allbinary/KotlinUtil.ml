@@ -24,6 +24,7 @@ class kotlinUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.KotlinUtil"
   end
 let () = java_register_constructor "KotlinUtil" (fun arguments -> Obj.repr (new kotlinUtil (Obj.obj arguments)))
 

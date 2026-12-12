@@ -81,6 +81,7 @@ class capturedImageInputOutput () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.CapturedImageInputOutput"
   end [@@warning "-20"]
 let () = java_register_constructor "CapturedImageInputOutput" (fun arguments -> Obj.repr (new capturedImageInputOutput (Obj.obj arguments)))
 

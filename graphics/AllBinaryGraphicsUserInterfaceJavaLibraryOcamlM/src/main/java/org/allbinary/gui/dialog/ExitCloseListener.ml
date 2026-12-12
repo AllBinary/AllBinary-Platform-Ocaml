@@ -32,6 +32,7 @@ class exitCloseListener () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.gui.dialog.ExitCloseListener"
   end
 let () = java_register_constructor "ExitCloseListener" (fun arguments -> Obj.repr (new exitCloseListener (Obj.obj arguments)))
 

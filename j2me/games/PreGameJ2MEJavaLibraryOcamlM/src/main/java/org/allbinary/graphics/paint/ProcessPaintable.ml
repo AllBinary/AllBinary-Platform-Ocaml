@@ -31,6 +31,7 @@ class processPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.ProcessPaintable"
   end
 let () = java_register_constructor "ProcessPaintable" (fun arguments -> Obj.repr (new processPaintable (Obj.obj arguments)))
 

@@ -40,6 +40,7 @@ class androidInfoFactory () =
         version <- 8;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.AndroidInfoFactory"
   end
 let () = java_register_constructor "AndroidInfoFactory" (fun arguments -> Obj.repr (new androidInfoFactory (Obj.obj arguments)))
 

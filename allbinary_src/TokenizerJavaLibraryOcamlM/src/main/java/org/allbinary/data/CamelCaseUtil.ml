@@ -60,6 +60,7 @@ class camelCaseUtil () =
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.CamelCaseUtil"
   end
 let () = java_register_constructor "CamelCaseUtil" (fun arguments -> Obj.repr (new camelCaseUtil (Obj.obj arguments)))
 

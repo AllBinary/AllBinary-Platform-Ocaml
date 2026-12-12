@@ -47,6 +47,7 @@ class finalPositionRaceTrackFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.FinalPositionRaceTrackFactory"
   end
 let () = java_register_constructor "FinalPositionRaceTrackFactory" (fun arguments -> Obj.repr (new finalPositionRaceTrackFactory (Obj.obj arguments)))
 

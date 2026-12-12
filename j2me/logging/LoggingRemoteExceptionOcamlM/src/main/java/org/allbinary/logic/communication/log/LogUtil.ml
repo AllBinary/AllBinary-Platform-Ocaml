@@ -96,7 +96,7 @@ class logUtil () =
                 let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
                 isFirstException <- false;
                 if (((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0))))) then begin
-                    className := (Obj.obj (java_new "String" (Obj.repr ((java_get_class (Obj.repr anyType))))))
+                    className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
                 end;
                 let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
                 (try
@@ -125,11 +125,11 @@ class logUtil () =
         mESSAGE <- "message";
         isFirstException <- true;
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (200000)) :> TimeDelayHelper.timeDelayHelper);
-        abeClientInformation <- ((Obj.magic 0) :> AbeClientInformationInterface.abeClientInformationInterface);
         stringBuffer <- ((new StringMaker.stringMaker ()) :> StringMaker.stringMaker);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.LogUtil"
   end
 let () = java_register_constructor "LogUtil" (fun arguments -> Obj.repr (new logUtil (Obj.obj arguments)))
 

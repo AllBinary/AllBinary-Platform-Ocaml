@@ -30,6 +30,7 @@ class collidableBaseBehaviorFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableBaseBehaviorFactory"
   end
 let () = java_register_constructor "CollidableBaseBehaviorFactory" (fun arguments -> Obj.repr (new collidableBaseBehaviorFactory (Obj.obj arguments)))
 

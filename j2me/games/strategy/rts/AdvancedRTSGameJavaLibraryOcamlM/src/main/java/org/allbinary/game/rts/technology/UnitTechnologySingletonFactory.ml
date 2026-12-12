@@ -114,14 +114,10 @@ class unitTechnologySingletonFactory () =
 
     initializer
       begin
-        damage <- 0;
-        health <- 0;
-        reload <- 0;
-        repair <- 0;
-        speed <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.UnitTechnologySingletonFactory"
   end
 let () = java_register_constructor "UnitTechnologySingletonFactory" (fun arguments -> Obj.repr (new unitTechnologySingletonFactory (Obj.obj arguments)))
 

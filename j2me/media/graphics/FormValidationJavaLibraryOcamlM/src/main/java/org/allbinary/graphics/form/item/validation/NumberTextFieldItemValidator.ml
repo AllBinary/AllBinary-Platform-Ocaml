@@ -115,15 +115,12 @@ class numberTextFieldItemValidator (textFieldItem_arg, (maxChars_arg : int), (mi
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         textFieldItem <- Obj.repr (textFieldItem_arg);
         min <- min_arg;
         max <- max_arg;
         maxChars <- maxChars_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator"
   end [@@warning "-20"]
 let () = java_register_constructor "NumberTextFieldItemValidator" (fun arguments -> Obj.repr (new numberTextFieldItemValidator (Obj.obj arguments)))
 

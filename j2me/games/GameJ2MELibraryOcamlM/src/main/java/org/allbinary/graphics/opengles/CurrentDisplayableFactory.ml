@@ -216,6 +216,7 @@ class currentDisplayableFactory () =
         ignore (dEFAULT_CHILD_NAME_LIST#add ((GameInputMappingInstructionsCanvas.get_nAME ())));
         ignore (dEFAULT_CHILD_NAME_LIST#add ((HighScoresCanvas.get_nAME ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.CurrentDisplayableFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "CurrentDisplayableFactory" (fun arguments -> Obj.repr (new currentDisplayableFactory (Obj.obj arguments)))
 

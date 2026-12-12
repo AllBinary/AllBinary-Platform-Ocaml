@@ -206,12 +206,7 @@ class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBin
         paintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         highScoreCommandsFactory <- ((HighScoreCommandsFactory.getInstance ()) :> HighScoreCommandsFactory.highScoreCommandsFactory);
         waitPaintable <- ((new SimpleTextPaintable.simpleTextPaintable ((self#commonStrings)#pLEASE_WAIT_FOR_SERVER, (BasicColorFactory.getInstance ())#wHITE)) :> SimpleTextPaintable.simpleTextPaintable);
-        ();
-        ();
-        ();
         highScoresHelper <- ((new HighScoresHelperBase.highScoresHelperBase ()) :> HighScoresHelperBase.highScoresHelperBase);
-        ();
-        ();
         currentCommand <- (Obj.repr highScoreCommandsFactory#hIGH_SCORE_COMMANDS.(0));
         hasPainted <- false;
         ();
@@ -233,6 +228,7 @@ class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBin
         end;
         ignore ((SecondaryThreadPool.getInstance ())#runTask ((Obj.obj (java_new "HighScoreRunnable" (Obj.repr ((Obj.magic self)))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.displayable.HighScoresCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "HighScoresCanvas" (fun arguments -> Obj.repr (new highScoresCanvas (Obj.obj arguments)))
 

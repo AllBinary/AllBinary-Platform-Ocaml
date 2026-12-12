@@ -44,6 +44,7 @@ class nullServiceReference () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.osgi.framework.NullServiceReference"
   end
 let () = java_register_constructor "NullServiceReference" (fun arguments -> Obj.repr (new nullServiceReference (Obj.obj arguments)))
 

@@ -91,6 +91,7 @@ class editGenericBodyValidationView ((transformInfoInterface_arg : TransformInfo
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.bodies.generic.EditGenericBodyValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "EditGenericBodyValidationView" (fun arguments -> Obj.repr (new editGenericBodyValidationView (Obj.obj arguments)))
 

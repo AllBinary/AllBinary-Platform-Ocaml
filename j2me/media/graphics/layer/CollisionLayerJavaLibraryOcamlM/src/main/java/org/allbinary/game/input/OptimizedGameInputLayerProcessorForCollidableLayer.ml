@@ -54,6 +54,7 @@ class optimizedGameInputLayerProcessorForCollidableLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.OptimizedGameInputLayerProcessorForCollidableLayer"
   end
 let () = java_register_constructor "OptimizedGameInputLayerProcessorForCollidableLayer" (fun arguments -> Obj.repr (new optimizedGameInputLayerProcessorForCollidableLayer (Obj.obj arguments)))
 

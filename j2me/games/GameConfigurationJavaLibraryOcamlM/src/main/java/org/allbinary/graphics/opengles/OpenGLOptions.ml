@@ -47,6 +47,7 @@ class openGLOptions () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLOptions"
   end
 let () = java_register_constructor "OpenGLOptions" (fun arguments -> Obj.repr (new openGLOptions (Obj.obj arguments)))
 

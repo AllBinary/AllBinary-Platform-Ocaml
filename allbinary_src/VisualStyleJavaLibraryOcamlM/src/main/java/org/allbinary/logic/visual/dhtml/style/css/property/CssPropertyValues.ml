@@ -83,9 +83,9 @@ class cssPropertyValues () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         propertyValueVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_cssPropertyValues_1 (jself : Obj.t) (node) : unit =
@@ -110,7 +110,7 @@ let jinit_cssPropertyValues_1 (jself : Obj.t) (node) : unit =
         done;
         let size2 : int ref = ref ((((!indexPropertyValueHashMap)#keySet ())#size ())) in ();
         for index = 0 to !size2 - 1 do
-            let indexInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (index))))) in ();
+            let indexInt : int ref = ref (index) in ();
             let propertyValue : string ref = ref ((Obj.magic ((!indexPropertyValueHashMap)#get ((string_of_int (!indexInt)))))) in ();
             ignore (self#propertyValueVector#add (!propertyValue))
         done;
@@ -138,7 +138,7 @@ let rec new_cssPropertyValues_1 (node) =
         done;
         let size2 : int ref = ref ((((!indexPropertyValueHashMap)#keySet ())#size ())) in ();
         for index = 0 to !size2 - 1 do
-            let indexInt : int ref = ref ((Obj.obj (java_new "Integer" (Obj.repr (index))))) in ();
+            let indexInt : int ref = ref (index) in ();
             let propertyValue : string ref = ref ((Obj.magic ((!indexPropertyValueHashMap)#get ((string_of_int (!indexInt)))))) in ();
             ignore (self#propertyValueVector#add (!propertyValue))
         done;

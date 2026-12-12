@@ -54,11 +54,10 @@ class logConfigType ((name_arg : string), (description_arg : string)) =
     initializer
       begin
         ();
-        ();
-        ();
         name <- name_arg;
         description <- description_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigType"
   end
 let () = java_register_constructor "LogConfigType" (fun arguments -> Obj.repr (new logConfigType (Obj.obj arguments)))
 

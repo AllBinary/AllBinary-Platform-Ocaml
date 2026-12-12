@@ -72,6 +72,7 @@ class cssElementsValidationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.CssElementsValidationFactory"
   end
 let () = java_register_constructor "CssElementsValidationFactory" (fun arguments -> Obj.repr (new cssElementsValidationFactory (Obj.obj arguments)))
 

@@ -58,6 +58,7 @@ class releaseTouchInputToGameKeyEventAction () =
             ignore ((self#logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction"
   end
 let () = java_register_constructor "ReleaseTouchInputToGameKeyEventAction" (fun arguments -> Obj.repr (new releaseTouchInputToGameKeyEventAction (Obj.obj arguments)))
 

@@ -89,11 +89,10 @@ class basicTextEmailTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        subject <- "";
-        body <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.tags.BasicTextEmailTag"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicTextEmailTag" (fun arguments -> Obj.repr (new basicTextEmailTag (Obj.obj arguments)))
 

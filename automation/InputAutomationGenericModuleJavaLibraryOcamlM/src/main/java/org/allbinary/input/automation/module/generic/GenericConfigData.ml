@@ -56,6 +56,7 @@ class genericConfigData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.GenericConfigData"
   end
 let () = java_register_constructor "GenericConfigData" (fun arguments -> Obj.repr (new genericConfigData (Obj.obj arguments)))
 

@@ -41,6 +41,7 @@ let jskip_logConfig : bool ref = ref false
 class logConfig (node) =
   object (self)
     val mutable isEnabled : bool = false
+    method jfield_isEnabled = isEnabled
     method set_isEnabled value' = isEnabled <- value'
     val mutable name : string = ""
     method name = name
@@ -150,11 +151,6 @@ class logConfig (node) =
       begin
         let jskip = !jskip_logConfig in jskip_logConfig := false;
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         if not jskip then begin ();
         let enabledValueNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#eNABLE, ((Obj.magic node)#getChildNodes ()))))) in ();
         let isEnabledString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !enabledValueNode)))) in ();
@@ -168,6 +164,7 @@ class logConfig (node) =
         fileName <- (DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !fileValueNode)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.LogConfig"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_logConfig_4 (jself : Obj.t) ((aName : string), (aDescription : string), (aPath : string), (aFileName : string)) : unit =

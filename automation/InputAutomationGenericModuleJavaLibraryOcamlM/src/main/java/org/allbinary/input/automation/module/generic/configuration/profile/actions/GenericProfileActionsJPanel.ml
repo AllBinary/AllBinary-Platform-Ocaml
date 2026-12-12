@@ -302,22 +302,10 @@ class genericProfileActionsJPanel () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        genericProfileActions <- (Obj.repr (Obj.magic 0));
-        genericProfileActionJPanel <- ((Obj.magic 0) :> GenericProfileActionJPanel.genericProfileActionJPanel);
-        blankGenericProfileActionJPanel <- (Obj.repr (Obj.magic 0));
-        deleteActionJButton <- (Obj.repr (Obj.magic 0));
-        genericProfileActionsJList <- (Obj.repr (Obj.magic 0));
-        genericProfileActionsJPanel <- (Obj.repr (Obj.magic 0));
-        genericProfileActionsJScrollPane <- (Obj.repr (Obj.magic 0));
-        newActionJButton <- (Obj.repr (Obj.magic 0));
-        newProfileActionJDialog <- (Obj.repr (Obj.magic 0));
-        newProfileActionJLabel <- (Obj.repr (Obj.magic 0));
-        newProfileActionJTextField <- (Obj.repr (Obj.magic 0));
-        okNewProfileActionJButton <- (Obj.repr (Obj.magic 0));
-        saveJButton <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "GenericProfileActionsJPanel" (fun arguments -> Obj.repr (new genericProfileActionsJPanel (Obj.obj arguments)))
 

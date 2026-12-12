@@ -12,6 +12,7 @@ class booleanTest () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "BooleanTest"
   end
 let () = java_register_constructor "BooleanTest" (fun arguments -> Obj.repr (new booleanTest (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class itemIndexDx () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ItemIndexDx"
   end
 let () = java_register_constructor "ItemIndexDx" (fun arguments -> Obj.repr (new itemIndexDx (Obj.obj arguments)))
 

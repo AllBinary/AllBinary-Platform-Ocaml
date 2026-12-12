@@ -49,6 +49,7 @@ class activityFractureInputUtilFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.ActivityFractureInputUtilFactory"
   end
 let () = java_register_constructor "ActivityFractureInputUtilFactory" (fun arguments -> Obj.repr (new activityFractureInputUtilFactory (Obj.obj arguments)))
 

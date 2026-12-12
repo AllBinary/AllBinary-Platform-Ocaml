@@ -34,6 +34,7 @@ class gameInputMotionInfoAPI1 () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.motion.api1.GameInputMotionInfoAPI1"
   end
 let () = java_register_constructor "GameInputMotionInfoAPI1" (fun arguments -> Obj.repr (new gameInputMotionInfoAPI1 (Obj.obj arguments)))
 

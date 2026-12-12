@@ -37,9 +37,9 @@ class updateMyFontProcessor ((keyValueDrawCharArray : UpdateMyFontInterface.upda
     initializer
       begin
         ();
-        ();
         updateMeasurementProcessor <- keyValueDrawCharArray
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.font.UpdateMyFontProcessor"
   end
 let () = java_register_constructor "UpdateMyFontProcessor" (fun arguments -> Obj.repr (new updateMyFontProcessor (Obj.obj arguments)))
 

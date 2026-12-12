@@ -45,6 +45,7 @@ class keyCharDefaultComboBoxModelFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.processors.input.KeyCharDefaultComboBoxModelFactory"
   end
 let () = java_register_constructor "KeyCharDefaultComboBoxModelFactory" (fun arguments -> Obj.repr (new keyCharDefaultComboBoxModelFactory (Obj.obj arguments)))
 

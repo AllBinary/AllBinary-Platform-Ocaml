@@ -115,6 +115,7 @@ class demoGameMidlet ((clientInformationFactory : ClientInformationFactory.clien
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.DemoGameMidlet"
   end
 let () = java_register_constructor "DemoGameMidlet" (fun arguments -> Obj.repr (new demoGameMidlet (Obj.obj arguments)))
 

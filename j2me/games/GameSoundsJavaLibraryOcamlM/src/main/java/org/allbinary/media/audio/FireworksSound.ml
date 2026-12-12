@@ -33,6 +33,7 @@ class fireworksSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.FireworksSound"
   end
 let () = java_register_constructor "FireworksSound" (fun arguments -> Obj.repr (new fireworksSound (Obj.obj arguments)))
 

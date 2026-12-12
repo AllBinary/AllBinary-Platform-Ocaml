@@ -1032,7 +1032,7 @@ class storeFront () =
         ignore ((!dataVector)#add (testFtpUserName));
         ignore ((!dataVector)#add (testFtpPassword));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!dataVector)#add (!time));
         ignore ((!dataVector)#add (!time));
         (Obj.magic (!dataVector))
@@ -1070,7 +1070,7 @@ class storeFront () =
         ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTPUSERNAME, testFtpUserName));
         ignore ((!dataHashMap)#put ((!storeFrontData)#tESTFTPPASSWORD, testFtpPassword));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!dataHashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!dataHashMap :> java_hash_map)
         end
@@ -1116,7 +1116,6 @@ class storeFront () =
         staticPath <- (abPathUtil#nO_ABPATH :> AbPath.abPath);
         categoryPath <- (abPathUtil#nO_ABPATH :> AbPath.abPath);
         inventoryControl <- stringUtil#eMPTY_STRING;
-        ();
         subStores <- stringUtil#eMPTY_STRING;
         tagLocation <- stringUtil#eMPTY_STRING;
         packageLocation <- stringUtil#eMPTY_STRING;
@@ -1140,6 +1139,7 @@ class storeFront () =
         contextConfigurationInterface <- ((new ContextConfiguration.contextConfiguration ()) :> ContextConfigurationInterface.contextConfigurationInterface)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.context.modules.storefront.StoreFront"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_storeFront_1_HttpServletRequest (jself : Obj.t) (request) : unit =

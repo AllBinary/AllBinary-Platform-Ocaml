@@ -80,6 +80,7 @@ class gameConfigurationTextInput ((label_arg : string), (text_arg : string)) =
         (self#setLabel (label_arg));
         ignore ((Obj.magic (get_hashtable ()))#put ((self#getLabel ()), (Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameConfigurationTextInput"
   end
 let () = java_register_constructor "GameConfigurationTextInput" (fun arguments -> Obj.repr (new gameConfigurationTextInput (Obj.obj arguments)))
 

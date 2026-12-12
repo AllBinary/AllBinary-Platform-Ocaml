@@ -39,6 +39,7 @@ class raceTrackGameFeature ((name_arg : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature"
   end
 let () = java_register_constructor "RaceTrackGameFeature" (fun arguments -> Obj.repr (new raceTrackGameFeature (Obj.obj arguments)))
 

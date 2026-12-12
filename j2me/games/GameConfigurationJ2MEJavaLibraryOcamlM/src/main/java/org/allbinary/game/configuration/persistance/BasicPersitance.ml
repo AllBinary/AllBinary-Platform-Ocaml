@@ -122,12 +122,12 @@ class basicPersitance ((recordId_arg : string)) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         persistanceStrings <- ((PersistanceStrings.getInstance ()) :> PersistanceStrings.persistanceStrings);
         platformRecordIdUtil <- (Obj.repr (Obj.magic (java_call_static "PlatformRecordIdUtil.getInstance" (Obj.repr ()))));
-        ();
         valueList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         idList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
         recordId <- recordId_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.BasicPersitance"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicPersitance" (fun arguments -> Obj.repr (new basicPersitance (Obj.obj arguments)))
 

@@ -93,6 +93,7 @@ class destroyedEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.destroy.event.DestroyedEventHandler"
   end
 let () = java_register_constructor "DestroyedEventHandler" (fun arguments -> Obj.repr (new destroyedEventHandler (Obj.obj arguments)))
 

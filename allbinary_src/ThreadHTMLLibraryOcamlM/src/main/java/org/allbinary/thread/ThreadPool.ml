@@ -222,14 +222,12 @@ class threadPool ((_poolName : string), (_numThreads_arg : int), (_priority : in
         nULL_RUNNABLE <- ((NullRunnable.getInstance ()) :> NullRunnable.nullRunnable);
         threadPoolStrings <- ((ThreadPoolStrings.getInstance ()) :> ThreadPoolStrings.threadPoolStrings);
         threadObjectUtil <- (Obj.repr (Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))));
-        isAlive <- false;
         taskQueue <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        numThreads <- 0;
-        runningTask <- false;
         currentPriorityRunnable <- ((Obj.magic threadObjectUtil)#nULL_PRIORITY_RUNNABLE :> PriorityRunnable.priorityRunnable);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.ThreadPool"
   end [@@warning "-20"]
 let () = java_register_constructor "ThreadPool" (fun arguments -> Obj.repr (new threadPool (Obj.obj arguments)))
 

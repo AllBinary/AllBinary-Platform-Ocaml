@@ -61,11 +61,11 @@ class progressMidlet ((clientInformationFactory : ClientInformationFactory.clien
     initializer
       begin
         ();
-        ();
         ignore ((Globals.getInstance ())#init (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader ((Obj.magic self))), (StringUtil.getInstance ())#eMPTY_STRING));
         (self#preInit ());
         abeClientInformation <- ((Obj.magic clientInformationFactory)#getInstance ())
       end
+    method jvmBinaryClassName () = "org.allbinary.midlet.ProgressMidlet"
   end
 let () = java_register_constructor "ProgressMidlet" (fun arguments -> Obj.repr (new progressMidlet (Obj.obj arguments)))
 

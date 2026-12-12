@@ -10,6 +10,7 @@ class allBinaryImageItem () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.ImageItem"
   end
 let () = java_register_constructor "AllBinaryImageItem" (fun arguments -> Obj.repr (new allBinaryImageItem (Obj.obj arguments)))
 

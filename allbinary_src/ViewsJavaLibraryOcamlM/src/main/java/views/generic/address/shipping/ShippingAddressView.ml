@@ -92,12 +92,11 @@ class shippingAddressView ((transformInfoInterface_arg : TransformInfoInterface.
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        streetAddress <- ((Obj.magic 0) :> StreetAddress.streetAddress);
-        ();
         (* super(...) is the inherit clause *) ();
         let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (self#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         request <- Obj.repr ((Obj.magic (((!httpTransformInfoInterface)#getPageContext ())#getRequest ())))
       end
+    method jvmBinaryClassName () = "views.generic.address.shipping.ShippingAddressView"
   end [@@warning "-20"]
 let () = java_register_constructor "ShippingAddressView" (fun arguments -> Obj.repr (new shippingAddressView (Obj.obj arguments)))
 

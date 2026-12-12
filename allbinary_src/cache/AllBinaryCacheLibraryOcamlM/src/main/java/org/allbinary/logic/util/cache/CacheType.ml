@@ -54,11 +54,10 @@ class cacheType ((vendor_arg : string), (type__arg : string)) =
     initializer
       begin
         ();
-        ();
-        ();
         vendor <- vendor_arg;
         type_ <- type__arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.CacheType"
   end
 let () = java_register_constructor "CacheType" (fun arguments -> Obj.repr (new cacheType (Obj.obj arguments)))
 

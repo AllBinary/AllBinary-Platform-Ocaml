@@ -49,6 +49,7 @@ class dataOutputStreamFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.DataOutputStreamFactory"
   end
 let () = java_register_constructor "DataOutputStreamFactory" (fun arguments -> Obj.repr (new dataOutputStreamFactory (Obj.obj arguments)))
 

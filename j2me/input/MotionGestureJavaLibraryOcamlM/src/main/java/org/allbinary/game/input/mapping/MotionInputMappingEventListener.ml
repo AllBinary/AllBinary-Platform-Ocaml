@@ -46,6 +46,7 @@ class motionInputMappingEventListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.MotionInputMappingEventListener"
   end
 let () = java_register_constructor "MotionInputMappingEventListener" (fun arguments -> Obj.repr (new motionInputMappingEventListener (Obj.obj arguments)))
 

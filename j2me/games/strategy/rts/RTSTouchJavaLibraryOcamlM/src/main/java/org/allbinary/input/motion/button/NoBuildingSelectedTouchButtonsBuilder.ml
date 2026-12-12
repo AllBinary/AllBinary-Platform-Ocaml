@@ -49,6 +49,7 @@ class noBuildingSelectedTouchButtonsBuilder () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.NoBuildingSelectedTouchButtonsBuilder"
   end [@@warning "-20"]
 let () = java_register_constructor "NoBuildingSelectedTouchButtonsBuilder" (fun arguments -> Obj.repr (new noBuildingSelectedTouchButtonsBuilder (Obj.obj arguments)))
 

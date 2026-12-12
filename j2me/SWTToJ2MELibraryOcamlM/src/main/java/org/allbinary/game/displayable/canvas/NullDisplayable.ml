@@ -33,6 +33,7 @@ class nullDisplayable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullDisplayable"
   end
 let () = java_register_constructor "NullDisplayable" (fun arguments -> Obj.repr (new nullDisplayable (Obj.obj arguments)))
 

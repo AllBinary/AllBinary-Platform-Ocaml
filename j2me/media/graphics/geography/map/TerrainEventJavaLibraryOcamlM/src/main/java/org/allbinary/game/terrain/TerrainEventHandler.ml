@@ -94,6 +94,7 @@ class terrainEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.TerrainEventHandler"
   end
 let () = java_register_constructor "TerrainEventHandler" (fun arguments -> Obj.repr (new terrainEventHandler (Obj.obj arguments)))
 

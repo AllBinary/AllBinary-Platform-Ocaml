@@ -75,12 +75,11 @@ class rectangleFilledAnimation ((width : int), (height : int), (basicColor_arg :
     initializer
       begin
         ();
-        ();
-        ();
         widthP <- width;
         heightP <- height;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.RectangleFilledAnimation"
   end
 let () = java_register_constructor "RectangleFilledAnimation" (fun arguments -> Obj.repr (new rectangleFilledAnimation (Obj.obj arguments)))
 

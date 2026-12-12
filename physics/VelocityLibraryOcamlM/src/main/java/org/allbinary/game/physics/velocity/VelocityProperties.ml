@@ -190,12 +190,11 @@ class velocityProperties ((maxForwardVelocity_arg : int), (maxReverseVelocity_ar
 
     initializer
       begin
-        maxForwardVelocity <- 0;
-        maxReverseVelocity <- 0;
         ();
         (self#setMaxForwardVelocity (maxForwardVelocity_arg));
         (self#setMaxReverseVelocity (maxReverseVelocity_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.physics.velocity.VelocityProperties"
   end
 let () = java_register_constructor "VelocityProperties" (fun arguments -> Obj.repr (new velocityProperties (Obj.obj arguments)))
 

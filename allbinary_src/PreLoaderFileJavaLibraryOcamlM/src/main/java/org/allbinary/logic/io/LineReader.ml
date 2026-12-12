@@ -91,11 +91,7 @@ class lineReader ((fileName_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        fileName <- "";
-        string <- "";
         index <- 0;
-        idFile <- (Obj.repr (Obj.magic 0));
-        idData <- ((Obj.magic 0) :> java_data_input_stream);
         ();
         (try
             let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
@@ -110,6 +106,7 @@ class lineReader ((fileName_arg : string)) =
             end
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.LineReader"
   end [@@warning "-20"]
 let () = java_register_constructor "LineReader" (fun arguments -> Obj.repr (new lineReader (Obj.obj arguments)))
 

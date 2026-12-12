@@ -67,9 +67,9 @@ class mapSelectionRunnable (jouter : Obj.t) (inputProcessor_arg) =
     initializer
       begin
         ();
-        ();
         inputProcessor <- Obj.repr (inputProcessor_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.MapSelectionGameInputProcessor$MapSelectionRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "MapSelectionRunnable" (fun arguments -> Obj.repr (new mapSelectionRunnable (Obj.repr 0) (Obj.obj arguments)))
 

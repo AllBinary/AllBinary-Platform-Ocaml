@@ -66,6 +66,7 @@ class rootStoreThemeCategoryProperties ((transformInfoInterface_arg : TransformI
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_rootStoreThemeCategoryProperties_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (abPath_arg : AbPath.abPath)) : unit =

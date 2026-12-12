@@ -110,11 +110,10 @@ class speedTechnology ((maxLevel_arg : int)) =
 
     initializer
       begin
-        level <- 0;
-        ();
         ();
         maxLevel <- maxLevel_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.SpeedTechnology"
   end
 let () = java_register_constructor "SpeedTechnology" (fun arguments -> Obj.repr (new speedTechnology (Obj.obj arguments)))
 

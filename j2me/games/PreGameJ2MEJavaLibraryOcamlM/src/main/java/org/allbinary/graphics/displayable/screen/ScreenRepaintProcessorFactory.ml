@@ -48,6 +48,7 @@ class screenRepaintProcessorFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory"
   end
 let () = java_register_constructor "ScreenRepaintProcessorFactory" (fun arguments -> Obj.repr (new screenRepaintProcessorFactory (Obj.obj arguments)))
 

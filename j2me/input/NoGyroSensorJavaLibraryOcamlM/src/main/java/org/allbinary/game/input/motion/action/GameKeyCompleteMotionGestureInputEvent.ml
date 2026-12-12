@@ -80,6 +80,7 @@ class gameKeyCompleteMotionGestureInputEvent ((name_arg : string), (motionGestur
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent"
   end
 let () = java_register_constructor "GameKeyCompleteMotionGestureInputEvent" (fun arguments -> Obj.repr (new gameKeyCompleteMotionGestureInputEvent (Obj.obj arguments)))
 

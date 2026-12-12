@@ -95,11 +95,10 @@ class storeUriResolver ((parentTransformInfoInterface_arg : TransformInfoInterfa
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         uriResolverStrings <- ((URIResolverStrings.getInstance ()) :> URIResolverStrings.uRIResolverStrings);
         ();
-        ();
-        ();
         parentTransformInfoInterface <- parentTransformInfoInterface_arg;
         basicURIResolver <- Obj.repr (basicURIResolver_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.StoreUriResolver"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreUriResolver" (fun arguments -> Obj.repr (new storeUriResolver (Obj.obj arguments)))
 

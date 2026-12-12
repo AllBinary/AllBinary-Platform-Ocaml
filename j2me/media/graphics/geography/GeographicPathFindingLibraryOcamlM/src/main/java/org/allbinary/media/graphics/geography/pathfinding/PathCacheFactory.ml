@@ -82,6 +82,7 @@ class pathCacheFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PathCacheFactory" (fun arguments -> Obj.repr (new pathCacheFactory (Obj.obj arguments)))
 

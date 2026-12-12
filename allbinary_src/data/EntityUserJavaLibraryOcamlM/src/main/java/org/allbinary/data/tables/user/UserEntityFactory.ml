@@ -47,6 +47,7 @@ class userEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.UserEntityFactory"
   end
 let () = java_register_constructor "UserEntityFactory" (fun arguments -> Obj.repr (new userEntityFactory (Obj.obj arguments)))
 

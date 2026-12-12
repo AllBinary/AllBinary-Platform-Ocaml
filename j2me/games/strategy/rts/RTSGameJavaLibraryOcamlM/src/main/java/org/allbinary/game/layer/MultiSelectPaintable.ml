@@ -113,11 +113,10 @@ class multiSelectPaintable () =
         rootNamesString <- (StringUtil.getInstance ())#eMPTY_STRING;
         tOTAL <- "Total Selected: ";
         backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
-        totalWidth <- 0;
-        textLine2Y <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.MultiSelectPaintable"
   end
 let () = java_register_constructor "MultiSelectPaintable" (fun arguments -> Obj.repr (new multiSelectPaintable (Obj.obj arguments)))
 

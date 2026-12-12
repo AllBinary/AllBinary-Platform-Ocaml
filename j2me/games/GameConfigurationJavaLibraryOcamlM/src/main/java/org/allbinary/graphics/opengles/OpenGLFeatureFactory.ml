@@ -120,6 +120,7 @@ class openGLFeatureFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLFeatureFactory"
   end
 let () = java_register_constructor "OpenGLFeatureFactory" (fun arguments -> Obj.repr (new openGLFeatureFactory (Obj.obj arguments)))
 

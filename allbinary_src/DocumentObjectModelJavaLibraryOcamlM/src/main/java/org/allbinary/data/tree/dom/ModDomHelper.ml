@@ -47,6 +47,7 @@ class modDomHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.ModDomHelper"
   end
 let () = java_register_constructor "ModDomHelper" (fun arguments -> Obj.repr (new modDomHelper (Obj.obj arguments)))
 
@@ -65,7 +66,7 @@ and createNameNode : 'any1 'return. 'any1 * string -> 'return = fun (document, (
 and createIndexNode : 'any1 'return. 'any1 * int -> 'return = fun (document, (index : int)) ->
         let document = Obj.repr document in
         begin
-        (Obj.magic ((createTextNode ((Obj.magic document), (DomData.get_iNDEX ()), (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (index)))))))))
+        (Obj.magic ((createTextNode ((Obj.magic document), (DomData.get_iNDEX ()), (string_of_int index)))))
         end [@@warning "-20"]
 
 and createNameValueNodes : 'any1 'return. 'any1 * string * string * string -> 'return = fun (document, (elementName : string), (nameText : string), (valueText : string)) ->

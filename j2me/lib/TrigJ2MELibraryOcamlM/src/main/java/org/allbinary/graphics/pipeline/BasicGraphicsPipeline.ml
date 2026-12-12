@@ -138,11 +138,11 @@ class basicGraphicsPipeline ((points : BasicArrayList.basicArrayList)) =
 
     initializer
       begin
-        ();
         noDecimalTrigTable <- ((NoDecimalTrigTable.getInstance ()) :> NoDecimalTrigTable.noDecimalTrigTable);
         ();
         pointBasicArrayList <- points
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.pipeline.BasicGraphicsPipeline"
   end
 let () = java_register_constructor "BasicGraphicsPipeline" (fun arguments -> Obj.repr (new basicGraphicsPipeline (Obj.obj arguments)))
 

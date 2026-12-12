@@ -85,6 +85,7 @@ class fileItemUtil () =
         dEFAULT_CHARSET <- "ISO-8859-1";
         ()
       end
+    method jvmBinaryClassName () = "org.apache.commons.fileupload.FileItemUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "FileItemUtil" (fun arguments -> Obj.repr (new fileItemUtil (Obj.obj arguments)))
 

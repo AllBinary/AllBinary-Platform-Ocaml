@@ -30,6 +30,7 @@ class xmlOptionItemData () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData"
   end
 let () = java_register_constructor "XmlOptionItemData" (fun arguments -> Obj.repr (new xmlOptionItemData (Obj.obj arguments)))
 

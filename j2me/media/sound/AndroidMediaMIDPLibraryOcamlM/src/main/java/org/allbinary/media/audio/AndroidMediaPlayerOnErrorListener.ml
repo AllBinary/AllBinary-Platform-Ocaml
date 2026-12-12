@@ -34,9 +34,9 @@ class androidMediaPlayerOnErrorListener (jouter : Obj.t) (androidMediaPlayerWrap
       begin
         oN_ERROR <- "onError()";
         ();
-        ();
         androidMediaPlayerWrapperListener <- Obj.repr (androidMediaPlayerWrapperListener_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener$AndroidMediaPlayerOnErrorListener"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidMediaPlayerOnErrorListener" (fun arguments -> Obj.repr (new androidMediaPlayerOnErrorListener (Obj.repr 0) (Obj.obj arguments)))
 

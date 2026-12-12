@@ -48,6 +48,7 @@ class resizableListenerHandler () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ResizableListenerHandler"
   end
 let () = java_register_constructor "ResizableListenerHandler" (fun arguments -> Obj.repr (new resizableListenerHandler (Obj.obj arguments)))
 

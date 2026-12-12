@@ -104,6 +104,7 @@ class canvasStrings () =
         _PNG <- ".png";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.CanvasStrings"
   end
 let () = java_register_constructor "CanvasStrings" (fun arguments -> Obj.repr (new canvasStrings (Obj.obj arguments)))
 

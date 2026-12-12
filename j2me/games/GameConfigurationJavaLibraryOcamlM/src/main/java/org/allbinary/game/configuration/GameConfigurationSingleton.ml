@@ -65,11 +65,10 @@ class gameConfigurationSingleton () =
     initializer
       begin
         ();
-        ();
-        ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         hashtable <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameConfigurationSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "GameConfigurationSingleton" (fun arguments -> Obj.repr (new gameConfigurationSingleton (Obj.obj arguments)))
 

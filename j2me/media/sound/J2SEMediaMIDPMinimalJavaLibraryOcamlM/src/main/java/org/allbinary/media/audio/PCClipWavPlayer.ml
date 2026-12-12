@@ -201,8 +201,6 @@ class pCClipWavPlayer (inputStream) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         let audioInputStream_arg : Obj.t ref = ref ((Obj.repr (new AudioInputStream.audioInputStream ((new java_byte_array_input_stream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), (NullAudioFormat.get_nULL_AUDIO_FORMAT ()), 0)))) in ();
         let clip_arg : Obj.t ref = ref ((Obj.repr (new NullClip.nullClip ()))) in ();
         (try
@@ -218,6 +216,7 @@ class pCClipWavPlayer (inputStream) =
         audioInputStream <- Obj.repr ((Obj.magic !audioInputStream_arg));
         clip <- Obj.repr ((Obj.magic !clip_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.PCClipWavPlayer"
   end [@@warning "-20"]
 let () = java_register_constructor "PCClipWavPlayer" (fun arguments -> Obj.repr (new pCClipWavPlayer (Obj.obj arguments)))
 

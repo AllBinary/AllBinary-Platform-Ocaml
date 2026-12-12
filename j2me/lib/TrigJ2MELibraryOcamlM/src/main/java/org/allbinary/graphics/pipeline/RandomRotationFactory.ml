@@ -57,6 +57,7 @@ class randomRotationFactory () =
         angleFactory <- ((AngleFactory.getInstance ()) :> AngleFactory.angleFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.pipeline.RandomRotationFactory"
   end
 let () = java_register_constructor "RandomRotationFactory" (fun arguments -> Obj.repr (new randomRotationFactory (Obj.obj arguments)))
 

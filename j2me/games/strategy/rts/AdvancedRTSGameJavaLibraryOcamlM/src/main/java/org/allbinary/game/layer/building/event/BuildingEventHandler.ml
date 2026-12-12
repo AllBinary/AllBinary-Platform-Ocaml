@@ -46,6 +46,7 @@ class buildingEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.event.BuildingEventHandler"
   end
 let () = java_register_constructor "BuildingEventHandler" (fun arguments -> Obj.repr (new buildingEventHandler (Obj.obj arguments)))
 

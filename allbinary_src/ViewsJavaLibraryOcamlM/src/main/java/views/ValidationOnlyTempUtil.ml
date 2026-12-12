@@ -60,6 +60,7 @@ class validationOnlyTempUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "views.ValidationOnlyTempUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ValidationOnlyTempUtil" (fun arguments -> Obj.repr (new validationOnlyTempUtil (Obj.obj arguments)))
 

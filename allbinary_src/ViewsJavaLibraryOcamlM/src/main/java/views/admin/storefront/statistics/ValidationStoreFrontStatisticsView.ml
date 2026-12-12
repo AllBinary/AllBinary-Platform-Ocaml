@@ -88,10 +88,10 @@ class validationStoreFrontStatisticsView ((transformInfoInterface_arg : Transfor
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        newStoreFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.storefront.statistics.ValidationStoreFrontStatisticsView"
   end [@@warning "-20"]
 let () = java_register_constructor "ValidationStoreFrontStatisticsView" (fun arguments -> Obj.repr (new validationStoreFrontStatisticsView (Obj.obj arguments)))
 

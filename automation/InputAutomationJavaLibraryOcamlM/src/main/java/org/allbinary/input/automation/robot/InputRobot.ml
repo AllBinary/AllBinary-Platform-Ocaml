@@ -219,9 +219,9 @@ class inputRobot (graphicsDevice) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         robot <- Obj.repr ((new Robot.robot (graphicsDevice)))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.InputRobot"
   end [@@warning "-20"]
 let () = java_register_constructor "InputRobot" (fun arguments -> Obj.repr (new inputRobot (Obj.obj arguments)))
 

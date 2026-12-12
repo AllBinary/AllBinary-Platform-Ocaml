@@ -35,6 +35,7 @@ class poolInterfaceFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.PoolInterfaceFactory"
   end
 let () = java_register_constructor "PoolInterfaceFactory" (fun arguments -> Obj.repr (new poolInterfaceFactory (Obj.obj arguments)))
 

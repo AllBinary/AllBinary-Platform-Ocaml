@@ -44,6 +44,7 @@ class techEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rts.technology.event.TechEventHandler"
   end
 let () = java_register_constructor "TechEventHandler" (fun arguments -> Obj.repr (new techEventHandler (Obj.obj arguments)))
 

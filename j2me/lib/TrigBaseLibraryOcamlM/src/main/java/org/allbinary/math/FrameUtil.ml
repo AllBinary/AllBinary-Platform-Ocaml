@@ -68,6 +68,7 @@ class frameUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.math.FrameUtil"
   end
 let () = java_register_constructor "FrameUtil" (fun arguments -> Obj.repr (new frameUtil (Obj.obj arguments)))
 

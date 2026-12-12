@@ -47,6 +47,7 @@ class rectangleLayerBounds ((rectangle_arg : Rectangle.rectangle)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.bounds.RectangleLayerBounds"
   end
 let () = java_register_constructor "RectangleLayerBounds" (fun arguments -> Obj.repr (new rectangleLayerBounds (Obj.obj arguments)))
 

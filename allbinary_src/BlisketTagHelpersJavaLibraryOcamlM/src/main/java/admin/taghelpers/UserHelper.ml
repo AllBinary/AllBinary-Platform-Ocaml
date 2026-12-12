@@ -213,17 +213,13 @@ class userHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         hashMap <- hashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         path <- ((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH)));
         portion <- (new Portion.portion (hashMap_arg))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.UserHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "UserHelper" (fun arguments -> Obj.repr (new userHelper (Obj.obj arguments)))
 

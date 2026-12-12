@@ -36,6 +36,7 @@ class basicArrayListS ((size : int)) =
         end;
         (self#set_objectArray) ((Array.make (size) (Obj.magic 0)))
       end
+    method jvmBinaryClassName () = "org.allbinary.util.BasicArrayListS"
   end
 let () = java_register_constructor "BasicArrayListS" (fun arguments -> Obj.repr (new basicArrayListS (Obj.obj arguments)))
 

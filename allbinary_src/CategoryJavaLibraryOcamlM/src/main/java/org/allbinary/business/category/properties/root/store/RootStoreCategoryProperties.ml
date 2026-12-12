@@ -62,6 +62,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
     method category = category
     method set_category value' = category <- value'
     val mutable isRealRoot : bool = false
+    method jfield_isRealRoot = isRealRoot
     method set_isRealRoot value' = isRealRoot <- value'
     val mutable webAppAbPath : AbPath.abPath = (Obj.magic 0)
     method webAppAbPath = webAppAbPath
@@ -79,7 +80,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         begin
         let transformInfoHttpStoreInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref (((StoreFrontFactory.getInstance (((!transformInfoHttpStoreInterface)#getStoreName ()))) :> StoreFrontInterface.storeFrontInterface)) in ();
-        let postPath : string ref = ref ((java_string_of (Obj.repr (((!storeFrontInterface)#getCurrentHostNamePath ()))) ^ java_string_of (Obj.repr (((!storeFrontInterface)#getCategoryPath ()))))) in ();
+        let postPath : string ref = ref ((((!storeFrontInterface)#getCurrentHostNamePath ()) ^ ((!storeFrontInterface)#getCategoryPath ()))) in ();
         let httpServletRequest : Obj.t ref = ref ((Obj.repr (Obj.magic (((!transformInfoHttpStoreInterface)#getPageContext ())#getRequest ())))) in ();
         webAppAbPath <- (new AbPath.abPath ((java_string_of (Obj.repr (((Obj.magic (!httpServletRequest))#getContextPath ()))) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING));
         (self#setRootFilePath ((new AbPath.abPath (((URLGLOBALS.getMainPath ()) ^ !postPath), (StringUtil.getInstance ())#eMPTY_STRING))))
@@ -206,12 +207,6 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         let jskip = !jskip_rootStoreCategoryProperties in jskip_rootStoreCategoryProperties := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         pathData <- (Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))));
-        fileAbPath <- ((Obj.magic 0) :> AbPath.abPath);
-        ();
-        ();
-        ();
-        webAppAbPath <- ((Obj.magic 0) :> AbPath.abPath);
-        ();
         ();
         if not jskip then begin ();
         transformInfoInterface <- transformInfoInterface_arg;
@@ -222,6 +217,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
         (self#log ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (categoryAbPath : AbPath.abPath)) : unit =
@@ -252,7 +248,7 @@ let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_Node (jself : Obj
 let jinit_rootStoreCategoryProperties_2_TransformInfoInterface_HashMap (jself : Obj.t) ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (categoryPropertiesHashMap : java_hash_map)) : unit =
   let self : rootStoreCategoryProperties = Obj.magic jself in
         self#set_transformInfoInterface (transformInfoInterface_arg);
-        let categoryPath : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME)))))))) in ();
+        let categoryPath : string ref = ref ((java_string_of (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME))))))) in ();
         self#set_abPath ((new AbPath.abPath (!categoryPath, (StringUtil.getInstance ())#eMPTY_STRING)));
         self#set_category (((Obj.magic self#pathData)#getNameFromPath (!categoryPath)));
         if ((StringValidationUtil.getInstance ())#isEmpty (self#category)) then begin

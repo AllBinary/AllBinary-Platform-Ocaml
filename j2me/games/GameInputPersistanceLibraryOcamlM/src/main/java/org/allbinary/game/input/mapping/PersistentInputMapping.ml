@@ -186,11 +186,11 @@ class persistentInputMapping ((name : string)) =
         enumerationUtil <- ((EnumerationUtil.getInstance ()) :> EnumerationUtil.enumerationUtil);
         inputMapping <- ((new InputToGameKeyMapping.inputToGameKeyMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         inputMappingEventListenerInterface <- ((NullInputMappingEventListener.get_nULL_INPUT_MAPPING_EVENT_LISTENER ()) :> InputMappingEventListenerInterface.inputMappingEventListenerInterface);
-        ();
         inputMappingEvent <- ((new InputMappingEvent.inputMappingEvent ((Obj.magic self))) :> InputMappingEvent.inputMappingEvent);
         ();
         inputPersistance <- Obj.repr ((Obj.obj (java_new "InputPersistance" (Obj.repr (name)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.mapping.PersistentInputMapping"
   end [@@warning "-20"]
 let () = java_register_constructor "PersistentInputMapping" (fun arguments -> Obj.repr (new persistentInputMapping (Obj.obj arguments)))
 

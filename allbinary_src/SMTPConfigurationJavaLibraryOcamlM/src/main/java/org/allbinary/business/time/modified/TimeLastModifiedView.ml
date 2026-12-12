@@ -56,11 +56,11 @@ class timeLastModifiedView () =
     initializer
       begin
         let jskip = !jskip_timeLastModifiedView in jskip_timeLastModifiedView := false;
-        timeLastModified <- ((Obj.magic 0) :> TimeLastModified.timeLastModified);
         ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.time.modified.TimeLastModifiedView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_timeLastModifiedView_1_TimeLastModified (jself : Obj.t) ((timeLastModified_arg : TimeLastModified.timeLastModified)) : unit =

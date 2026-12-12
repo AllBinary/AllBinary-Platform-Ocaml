@@ -55,12 +55,11 @@ class layerInterfaceFactoryImageItem ((label : string), img, (layout : int), (al
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         animationArray <- animationArray_arg;
         layerInterfaceFactoryInterface <- layerInterfaceFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem"
   end
 let () = java_register_constructor "LayerInterfaceFactoryImageItem" (fun arguments -> Obj.repr (new layerInterfaceFactoryImageItem (Obj.obj arguments)))
 

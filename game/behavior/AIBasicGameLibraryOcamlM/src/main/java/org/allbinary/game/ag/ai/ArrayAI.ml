@@ -50,10 +50,10 @@ class arrayAI ((artificialIntelligenceInterface : ArtificialIntelligenceInterfac
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         artificialIntelligenceInterfaceArray <- artificialIntelligenceInterface
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ArrayAI"
   end
 let () = java_register_constructor "ArrayAI" (fun arguments -> Obj.repr (new arrayAI (Obj.obj arguments)))
 

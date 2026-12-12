@@ -84,6 +84,7 @@ class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext
         ignore (self#setStoreName ((StringUtil.getInstance ())#eMPTY_STRING))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttpContext"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoHttpContext_3 (jself : Obj.t) ((databaseHashMap : java_hash_map), (propertiesHashMap : java_hash_map), pageContext) : unit =

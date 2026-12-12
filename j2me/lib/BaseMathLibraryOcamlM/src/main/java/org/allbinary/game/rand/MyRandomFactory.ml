@@ -123,9 +123,9 @@ class myRandomFactory () =
       begin
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
         ();
-        ();
         rand <- (Obj.obj (java_new "Random" (Obj.repr ((Float.to_int (Unix.gettimeofday () *. 1000.0))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.rand.MyRandomFactory"
   end
 let () = java_register_constructor "MyRandomFactory" (fun arguments -> Obj.repr (new myRandomFactory (Obj.obj arguments)))
 

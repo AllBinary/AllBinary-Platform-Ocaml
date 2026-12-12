@@ -83,7 +83,6 @@ class keyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
       begin
         on <- true;
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         keys <- (Array.make (((Obj.magic hashtable)#size ())) (Obj.magic 0));
         let objectArray : Obj.t array ref = ref (((HashtableUtil.getInstance ())#getKeysAsArray (hashtable))) in ();
@@ -92,6 +91,7 @@ class keyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBina
             keys.(index) <- (Obj.magic ((Obj.magic hashtable)#get ((Obj.magic !objectArray.(index)))))
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.KeyPressesAI"
   end
 let () = java_register_constructor "KeyPressesAI" (fun arguments -> Obj.repr (new keyPressesAI (Obj.obj arguments)))
 

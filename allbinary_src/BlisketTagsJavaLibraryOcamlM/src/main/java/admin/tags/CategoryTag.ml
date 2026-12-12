@@ -108,11 +108,11 @@ class categoryTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        xsl <- "";
         ();
         ignore (self#setTagHelperFactory ((new CategoryHelperFactory.categoryHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new CategoryRequestHelperFactory.categoryRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.CategoryTag"
   end [@@warning "-20"]
 let () = java_register_constructor "CategoryTag" (fun arguments -> Obj.repr (new categoryTag (Obj.obj arguments)))
 

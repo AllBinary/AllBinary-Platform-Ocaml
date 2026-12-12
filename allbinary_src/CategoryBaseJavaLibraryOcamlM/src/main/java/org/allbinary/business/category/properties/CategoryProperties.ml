@@ -187,10 +187,10 @@ class categoryProperties () =
         let jskip = !jskip_categoryProperties in jskip_categoryProperties := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.CategoryProperties"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_categoryProperties_1_String (jself : Obj.t) ((name : string)) : unit =
@@ -203,7 +203,7 @@ let jinit_categoryProperties_1_Node (jself : Obj.t) (node) : unit =
   ignore self [@@warning "-26-27-32"]
 let jinit_categoryProperties_1_HashMap (jself : Obj.t) ((categoryPropertiesHashMap : java_hash_map)) : unit =
   let self : categoryProperties = Obj.magic jself in
-        self#set_category ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME))))))));
+        self#set_category ((java_string_of (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME)))))));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "CategoryProperties" (fun arguments -> Obj.repr (new categoryProperties (Obj.obj arguments)))
 let new_categoryProperties_1_String ((name : string)) =
@@ -216,7 +216,7 @@ let new_categoryProperties_1_Node (node) =
   self [@@warning "-26-27"]
 let new_categoryProperties_1_HashMap ((categoryPropertiesHashMap : java_hash_map)) =
   let self = new categoryProperties () in
-        self#set_category ((Obj.obj (java_new "String" (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME))))))));
+        self#set_category ((java_string_of (Obj.repr ((Obj.magic (categoryPropertiesHashMap#get ((CategoryData.getInstance ())#nAME)))))));
   self [@@warning "-26-27"]
 
 

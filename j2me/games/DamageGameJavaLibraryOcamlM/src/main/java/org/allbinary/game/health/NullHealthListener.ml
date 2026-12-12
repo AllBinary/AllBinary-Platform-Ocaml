@@ -36,6 +36,7 @@ class nullHealthListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.NullHealthListener"
   end
 let () = java_register_constructor "NullHealthListener" (fun arguments -> Obj.repr (new nullHealthListener (Obj.obj arguments)))
 

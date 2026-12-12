@@ -127,7 +127,7 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         ignore ((!values)#put ((BasicOptionItemData.get_oPTION_ONE_NINE_ITEM ()), (optionItem#get (8))));
         ignore ((!values)#put ((BasicOptionItemData.get_oPTION_ONE_NINE_VALUE ()), (optionValue#get (8))));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end [@@warning "-7"]
@@ -137,7 +137,7 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore ((!values)#add (id));
             let size : int ref = ref ((optionValue#size ())) in ();
@@ -206,18 +206,10 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        id <- "";
-        optionOneTitle <- "";
-        defaultOptionItem <- "";
-        defaultOptionValue <- "";
-        optionItem <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        optionValue <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        timeEntered <- "";
-        lastModified <- "";
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasicOptionItemsRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicOptionItemsRequestHelper" (fun arguments -> Obj.repr (new basicOptionItemsRequestHelper (Obj.obj arguments)))
 

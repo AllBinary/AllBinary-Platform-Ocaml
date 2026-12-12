@@ -49,6 +49,7 @@ class lifeLayer () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.life.LifeLayer"
   end
 let () = java_register_constructor "LifeLayer" (fun arguments -> Obj.repr (new lifeLayer (Obj.obj arguments)))
 

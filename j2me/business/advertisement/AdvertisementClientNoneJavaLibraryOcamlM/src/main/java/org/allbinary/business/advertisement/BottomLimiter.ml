@@ -75,13 +75,10 @@ class bottomLimiter () =
 
     initializer
       begin
-        bottom <- 0;
-        deltaY <- 0;
-        lower <- 0;
-        higher <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.BottomLimiter"
   end
 let () = java_register_constructor "BottomLimiter" (fun arguments -> Obj.repr (new bottomLimiter (Obj.obj arguments)))
 

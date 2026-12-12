@@ -54,6 +54,7 @@ class mineWeaponResources () =
         let sIZE : string array ref = ref ([| !sMALL; !mEDIUM; !sIZE_FOUR; !sIZE_FIVE; !sIZE_SIX |]) in ();
         ignore (super#init (!rOOT, !sIZE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources"
   end
 let () = java_register_constructor "MineWeaponResources" (fun arguments -> Obj.repr (new mineWeaponResources (Obj.obj arguments)))
 

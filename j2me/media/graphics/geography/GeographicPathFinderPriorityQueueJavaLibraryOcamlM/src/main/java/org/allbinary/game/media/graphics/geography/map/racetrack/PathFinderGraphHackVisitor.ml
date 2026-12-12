@@ -77,6 +77,7 @@ class pathFinderGraphHackVisitor ((geographicMapInterface_arg : BasicGeographicM
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.PathFinderGraphHackVisitor"
   end
 let () = java_register_constructor "PathFinderGraphHackVisitor" (fun arguments -> Obj.repr (new pathFinderGraphHackVisitor (Obj.obj arguments)))
 

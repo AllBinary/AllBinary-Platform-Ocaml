@@ -54,6 +54,7 @@ class allBinaryOrientationSensor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.gyro.AllBinaryOrientationSensor"
   end
 let () = java_register_constructor "AllBinaryOrientationSensor" (fun arguments -> Obj.repr (new allBinaryOrientationSensor (Obj.obj arguments)))
 

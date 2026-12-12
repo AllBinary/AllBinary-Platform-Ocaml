@@ -59,7 +59,7 @@ class cssStyleValidation () =
             let size : int ref = ref ((cssStyleElementVector#size ())) in ();
             for i = 0 to !size - 1 do
                 let styleValidationInterface : ValidationInterface.validationInterface ref = ref (((Obj.magic (cssStyleElementVector#get (i))) :> ValidationInterface.validationInterface)) in ();
-                if (not (java_boolean_value (Obj.repr ((!styleValidationInterface)#isValid ())))) then begin
+                if (not ((!styleValidationInterface)#isValid ())) then begin
                     isValid := false
                 end
             done;
@@ -121,11 +121,11 @@ class cssStyleValidation () =
         let jskip = !jskip_cssStyleValidation in jskip_cssStyleValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         cssStyleElementVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_cssStyleValidation_1_Document (jself : Obj.t) (document) : unit =

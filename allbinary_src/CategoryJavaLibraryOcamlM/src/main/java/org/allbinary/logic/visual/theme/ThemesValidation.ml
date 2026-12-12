@@ -78,11 +78,11 @@ class themesValidation () =
       begin
         let jskip = !jskip_themesValidation in jskip_themesValidation := false;
         ();
-        ();
         if not jskip then begin ();
         themeVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.theme.ThemesValidation"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_themesValidation_1_Node (jself : Obj.t) (_node) : unit =

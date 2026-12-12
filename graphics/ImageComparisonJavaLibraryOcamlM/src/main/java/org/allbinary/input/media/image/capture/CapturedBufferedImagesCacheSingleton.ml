@@ -50,6 +50,7 @@ class capturedBufferedImagesCacheSingleton () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton"
   end [@@warning "-20"]
 let () = java_register_constructor "CapturedBufferedImagesCacheSingleton" (fun arguments -> Obj.repr (new capturedBufferedImagesCacheSingleton (Obj.obj arguments)))
 

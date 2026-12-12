@@ -41,6 +41,7 @@ class machineAccessControlAddress () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.MachineAccessControlAddress"
   end
 let () = java_register_constructor "MachineAccessControlAddress" (fun arguments -> Obj.repr (new machineAccessControlAddress (Obj.obj arguments)))
 

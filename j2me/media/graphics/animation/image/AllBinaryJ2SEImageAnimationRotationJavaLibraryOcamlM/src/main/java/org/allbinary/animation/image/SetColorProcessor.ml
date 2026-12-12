@@ -44,6 +44,7 @@ class setColorProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.SetColorProcessor"
   end
 let () = java_register_constructor "SetColorProcessor" (fun arguments -> Obj.repr (new setColorProcessor (Obj.obj arguments)))
 

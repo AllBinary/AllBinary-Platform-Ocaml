@@ -42,6 +42,7 @@ class shaderInitializer () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderInitializer"
   end
 let () = java_register_constructor "ShaderInitializer" (fun arguments -> Obj.repr (new shaderInitializer (Obj.obj arguments)))
 

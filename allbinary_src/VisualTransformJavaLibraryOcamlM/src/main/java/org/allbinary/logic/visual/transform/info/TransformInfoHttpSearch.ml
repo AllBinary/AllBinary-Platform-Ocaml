@@ -72,6 +72,7 @@ class transformInfoHttpSearch ((searchRequest : SearchRequest.searchRequest)) =
         let dataFileName : string ref = ref (((Obj.magic searchRequest)#getXslFile ())) in ();
         ignore (self#setTemplateFile (!dataFileName))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch"
   end
 let () = java_register_constructor "TransformInfoHttpSearch" (fun arguments -> Obj.repr (new transformInfoHttpSearch (Obj.obj arguments)))
 

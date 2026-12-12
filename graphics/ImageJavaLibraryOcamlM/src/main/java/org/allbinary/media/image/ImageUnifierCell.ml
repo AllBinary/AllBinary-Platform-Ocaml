@@ -54,12 +54,11 @@ class imageUnifierCell ((width_arg : int), (height_arg : int)) =
 
     initializer
       begin
-        width <- (Obj.magic 0);
-        height <- (Obj.magic 0);
         ();
         (self#setWidth (width_arg));
         (self#setHeight (height_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.ImageUnifierCell"
   end
 let () = java_register_constructor "ImageUnifierCell" (fun arguments -> Obj.repr (new imageUnifierCell (Obj.obj arguments)))
 

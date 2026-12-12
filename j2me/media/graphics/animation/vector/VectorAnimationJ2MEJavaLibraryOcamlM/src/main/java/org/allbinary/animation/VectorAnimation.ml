@@ -206,6 +206,7 @@ class vectorAnimation ((currentPoints_arg : int array array array), (basicColor_
         (self#setPoints (currentPoints_arg));
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.VectorAnimation"
   end
 let () = java_register_constructor "VectorAnimation" (fun arguments -> Obj.repr (new vectorAnimation (Obj.obj arguments)))
 

@@ -57,6 +57,7 @@ class abKeys () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.AbKeys"
   end [@@warning "-20"]
 let () = java_register_constructor "AbKeys" (fun arguments -> Obj.repr (new abKeys (Obj.obj arguments)))
 

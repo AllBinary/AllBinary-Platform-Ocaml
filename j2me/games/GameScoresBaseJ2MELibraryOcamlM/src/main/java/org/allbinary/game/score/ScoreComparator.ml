@@ -100,9 +100,9 @@ class scoreComparator ((isHighestBest_arg : bool)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         isHighestBest <- isHighestBest_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.score.ScoreComparator"
   end [@@warning "-20"]
 let () = java_register_constructor "ScoreComparator" (fun arguments -> Obj.repr (new scoreComparator (Obj.obj arguments)))
 

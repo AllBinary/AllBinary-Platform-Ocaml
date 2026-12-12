@@ -75,6 +75,7 @@ class categoryComponent ((categoryInterface_arg : CategoryInterface.categoryInte
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.CategoryComponent"
   end
 let () = java_register_constructor "CategoryComponent" (fun arguments -> Obj.repr (new categoryComponent (Obj.obj arguments)))
 

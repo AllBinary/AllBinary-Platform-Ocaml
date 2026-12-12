@@ -80,14 +80,12 @@ class colorDelta ((rgb1_arg : int), (rgb2_arg : int)) =
 
     initializer
       begin
-        rgb1 <- 0;
-        rgb2 <- 0;
-        ();
         ();
         (self#setRgb1 (rgb1_arg));
         (self#setRgb2 (rgb2_arg));
         key <- (Obj.repr ((getKey (rgb1_arg, rgb2_arg))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.color.ColorDelta"
   end
 let () = java_register_constructor "ColorDelta" (fun arguments -> Obj.repr (new colorDelta (Obj.obj arguments)))
 

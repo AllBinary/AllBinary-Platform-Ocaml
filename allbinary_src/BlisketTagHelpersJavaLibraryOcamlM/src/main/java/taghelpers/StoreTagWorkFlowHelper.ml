@@ -64,12 +64,12 @@ class storeTagWorkFlowHelper ((hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), "StoreTagWorkFlowHelper()"))
         end;
         storeWorkFlowInterface <- ((StoreTagWorkFlowFactory.getInstance ())#getInstance (abeClientInformation, hashMap, pageContext))
       end
+    method jvmBinaryClassName () = "taghelpers.StoreTagWorkFlowHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreTagWorkFlowHelper" (fun arguments -> Obj.repr (new storeTagWorkFlowHelper (Obj.obj arguments)))
 

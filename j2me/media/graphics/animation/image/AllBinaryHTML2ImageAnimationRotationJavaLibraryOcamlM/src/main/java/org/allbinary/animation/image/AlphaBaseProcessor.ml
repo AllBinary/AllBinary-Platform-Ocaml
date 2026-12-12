@@ -38,6 +38,7 @@ class alphaBaseProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.AlphaBaseProcessor"
   end
 let () = java_register_constructor "AlphaBaseProcessor" (fun arguments -> Obj.repr (new alphaBaseProcessor (Obj.obj arguments)))
 

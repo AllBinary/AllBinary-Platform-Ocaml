@@ -40,10 +40,10 @@ class paymentProcessHelper ((propertiesHashMap : java_hash_map), pageContext) =
     initializer
       begin
         ();
-        ();
         let transformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (TransformInfoHttpFactory.getInstance (propertiesHashMap, pageContext))) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
         paymentProcessorComponent <- Obj.repr ((new PaymentProcessorComponent.paymentProcessorComponent ((!transformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface :> TransformInfoInterface.transformInfoInterface))))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.PaymentProcessHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentProcessHelper" (fun arguments -> Obj.repr (new paymentProcessHelper (Obj.obj arguments)))
 

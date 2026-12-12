@@ -75,6 +75,7 @@ class geographicMapCellTypeFactory () =
         geographicMapCellTypeArray <- (Obj.repr (Array.make (512) (Obj.magic 0)));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "GeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new geographicMapCellTypeFactory (Obj.obj arguments)))
 

@@ -31,6 +31,7 @@ class openGLImageCacheFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLImageCacheFactory"
   end
 let () = java_register_constructor "OpenGLImageCacheFactory" (fun arguments -> Obj.repr (new openGLImageCacheFactory (Obj.obj arguments)))
 

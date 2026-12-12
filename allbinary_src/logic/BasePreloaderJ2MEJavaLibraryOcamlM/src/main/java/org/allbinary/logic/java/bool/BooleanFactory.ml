@@ -58,14 +58,15 @@ class booleanFactory () =
 
     initializer
       begin
-        tRUE <- (Obj.obj (java_new "Boolean" (Obj.repr (true))));
-        fALSE <- (Obj.obj (java_new "Boolean" (Obj.repr (false))));
+        tRUE <- true;
+        fALSE <- false;
         tRUE_STRING <- (string_of_bool tRUE);
         fALSE_STRING <- (string_of_bool fALSE);
         yES <- "yes";
         nO <- "no";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.bool.BooleanFactory"
   end
 let () = java_register_constructor "BooleanFactory" (fun arguments -> Obj.repr (new booleanFactory (Obj.obj arguments)))
 

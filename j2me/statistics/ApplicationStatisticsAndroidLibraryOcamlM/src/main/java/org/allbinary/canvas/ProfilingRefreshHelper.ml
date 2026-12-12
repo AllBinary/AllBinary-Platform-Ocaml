@@ -78,12 +78,10 @@ class profilingRefreshHelper () =
     initializer
       begin
         firstTime <- true;
-        bestFrameProcessingTime <- 0;
-        worstFrameProcessingTime <- 0;
-        frameProcessingTimeElapsed <- 0;
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.canvas.ProfilingRefreshHelper"
   end
 let () = java_register_constructor "ProfilingRefreshHelper" (fun arguments -> Obj.repr (new profilingRefreshHelper (Obj.obj arguments)))
 

@@ -41,6 +41,7 @@ class pointsLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinary
         ();
         ignore (super#initAllBinaryLayerCircularPool (allbinaryLayerFactoryInterface, total))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool"
   end
 let () = java_register_constructor "PointsLayerCircularStaticPool" (fun arguments -> Obj.repr (new pointsLayerCircularStaticPool (Obj.obj arguments)))
 

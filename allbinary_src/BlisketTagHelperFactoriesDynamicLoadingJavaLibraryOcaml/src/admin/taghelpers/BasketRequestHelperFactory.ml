@@ -43,6 +43,7 @@ class basketRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.BasketRequestHelperFactory"
   end
 let () = java_register_constructor "BasketRequestHelperFactory" (fun arguments -> Obj.repr (new basketRequestHelperFactory (Obj.obj arguments)))
 

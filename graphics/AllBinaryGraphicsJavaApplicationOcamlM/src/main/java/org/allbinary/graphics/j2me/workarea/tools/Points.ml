@@ -67,9 +67,9 @@ class points () =
     initializer
       begin
         ();
-        ();
         pointVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.Points"
   end
 let () = java_register_constructor "Points" (fun arguments -> Obj.repr (new points (Obj.obj arguments)))
 

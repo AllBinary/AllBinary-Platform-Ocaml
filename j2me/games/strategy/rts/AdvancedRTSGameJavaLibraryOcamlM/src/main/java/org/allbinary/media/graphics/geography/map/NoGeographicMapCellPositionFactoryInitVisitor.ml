@@ -31,6 +31,7 @@ class noGeographicMapCellPositionFactoryInitVisitor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.NoGeographicMapCellPositionFactoryInitVisitor"
   end
 let () = java_register_constructor "NoGeographicMapCellPositionFactoryInitVisitor" (fun arguments -> Obj.repr (new noGeographicMapCellPositionFactoryInitVisitor (Obj.obj arguments)))
 

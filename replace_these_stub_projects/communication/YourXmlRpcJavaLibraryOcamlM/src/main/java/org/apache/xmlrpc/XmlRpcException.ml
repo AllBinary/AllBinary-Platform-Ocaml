@@ -13,6 +13,7 @@ class xmlRpcException ((_code : int), (message : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.apache.xmlrpc.XmlRpcException"
   end
 let () = java_register_constructor "XmlRpcException" (fun arguments -> Obj.repr (new xmlRpcException (Obj.obj arguments)))
 

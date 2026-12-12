@@ -35,9 +35,9 @@ class gDResources () =
     initializer
       begin
         resourceStringArray <- [|  |];
-        currentLayoutRequiredTotal <- 0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.gd.resource.GDResources"
   end
 let () = java_register_constructor "GDResources" (fun arguments -> Obj.repr (new gDResources (Obj.obj arguments)))
 

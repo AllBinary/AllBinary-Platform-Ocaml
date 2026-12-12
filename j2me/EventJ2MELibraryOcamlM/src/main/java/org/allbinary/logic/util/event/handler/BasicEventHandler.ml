@@ -166,9 +166,9 @@ class basicEventHandler () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         eventStrings <- ((EventStrings.getInstance ()) :> EventStrings.eventStrings);
         ();
-        ();
         eventListenerInterfaceList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.event.handler.BasicEventHandler"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicEventHandler" (fun arguments -> Obj.repr (new basicEventHandler (Obj.obj arguments)))
 

@@ -37,9 +37,9 @@ class verticalItemIndexDx (scrollCurrentSelectionForm_arg) =
     initializer
       begin
         ();
-        ();
         scrollCurrentSelectionForm <- Obj.repr (scrollCurrentSelectionForm_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.VerticalItemIndexDx"
   end [@@warning "-20"]
 let () = java_register_constructor "VerticalItemIndexDx" (fun arguments -> Obj.repr (new verticalItemIndexDx (Obj.obj arguments)))
 

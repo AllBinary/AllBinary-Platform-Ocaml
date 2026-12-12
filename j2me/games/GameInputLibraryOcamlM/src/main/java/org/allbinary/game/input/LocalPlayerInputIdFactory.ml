@@ -142,6 +142,7 @@ class localPlayerInputIdFactory () =
             deviceIdToplayerId.(index) <- (- 1)
         done
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.LocalPlayerInputIdFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LocalPlayerInputIdFactory" (fun arguments -> Obj.repr (new localPlayerInputIdFactory (Obj.obj arguments)))
 

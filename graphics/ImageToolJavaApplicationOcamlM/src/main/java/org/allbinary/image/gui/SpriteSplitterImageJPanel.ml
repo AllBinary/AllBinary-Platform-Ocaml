@@ -379,31 +379,11 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         ();
-        result <- (Obj.repr (Obj.magic 0));
-        generateJButton <- (Obj.repr (Obj.magic 0));
-        heightReductionTextField <- (Obj.repr (Obj.magic 0));
-        increaseHeightTextField <- (Obj.repr (Obj.magic 0));
-        increaseWidthTextField <- (Obj.repr (Obj.magic 0));
-        jLabel1 <- (Obj.repr (Obj.magic 0));
-        jLabel2 <- (Obj.repr (Obj.magic 0));
-        jLabel3 <- (Obj.repr (Obj.magic 0));
-        jLabel4 <- (Obj.repr (Obj.magic 0));
-        jLabel5 <- (Obj.repr (Obj.magic 0));
-        jLabel6 <- (Obj.repr (Obj.magic 0));
-        jLabel7 <- (Obj.repr (Obj.magic 0));
-        jLabel8 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jPanel2 <- (Obj.repr (Obj.magic 0));
-        spriteTypeJComboBox <- (Obj.repr (Obj.magic 0));
-        totalAnimationsJComboBox <- (Obj.repr (Obj.magic 0));
-        totalFramesJComboBox <- (Obj.repr (Obj.magic 0));
-        widthReductionTextField <- (Obj.repr (Obj.magic 0));
-        writeOverOriginalJCheckBox <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.SpriteSplitterImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "SpriteSplitterImageJPanel" (fun arguments -> Obj.repr (new spriteSplitterImageJPanel (Obj.obj arguments)))
 

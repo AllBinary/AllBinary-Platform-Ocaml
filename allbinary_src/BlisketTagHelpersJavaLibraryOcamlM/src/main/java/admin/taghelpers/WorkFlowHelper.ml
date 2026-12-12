@@ -113,13 +113,11 @@ class workFlowHelper ((hashMap_arg : java_hash_map), pageContext_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
-        ();
         hashMap <- hashMap_arg;
         pageContext <- Obj.repr (pageContext_arg);
         portion <- (new Portion.portion (hashMap_arg))
       end
+    method jvmBinaryClassName () = "admin.taghelpers.WorkFlowHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowHelper" (fun arguments -> Obj.repr (new workFlowHelper (Obj.obj arguments)))
 

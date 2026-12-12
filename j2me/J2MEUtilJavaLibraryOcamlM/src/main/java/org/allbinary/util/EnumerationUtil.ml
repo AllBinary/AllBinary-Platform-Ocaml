@@ -55,6 +55,7 @@ class enumerationUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.EnumerationUtil"
   end
 let () = java_register_constructor "EnumerationUtil" (fun arguments -> Obj.repr (new enumerationUtil (Obj.obj arguments)))
 

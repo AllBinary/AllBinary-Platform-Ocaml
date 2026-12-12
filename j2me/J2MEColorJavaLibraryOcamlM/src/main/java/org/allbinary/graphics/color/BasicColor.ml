@@ -120,16 +120,6 @@ class basicColor ((alphaValue : int), (value_arg : int), (name_arg : string)) =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         name <- name_arg;
         let tempValue : int ref = ref (0) in ();
         let basicColorUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "BasicColorUtil.getInstance" (Obj.repr ()))))) in ();
@@ -156,6 +146,7 @@ class basicColor ((alphaValue : int), (value_arg : int), (name_arg : string)) =
         blueComponent <- (((float_of_int (!blueInt))) /. 255.);
         value <- !tempValue
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColor"
   end
 let () = java_register_constructor "BasicColor" (fun arguments -> Obj.repr (new basicColor (Obj.obj arguments)))
 

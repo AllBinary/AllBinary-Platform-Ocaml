@@ -89,10 +89,10 @@ class orderHistoryTag () =
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        status <- "";
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.order.history.OrderHistoryTag"
   end [@@warning "-20"]
 let () = java_register_constructor "OrderHistoryTag" (fun arguments -> Obj.repr (new orderHistoryTag (Obj.obj arguments)))
 

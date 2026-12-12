@@ -732,31 +732,15 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
         waypointLogHelperP <- ((WaypointLogHelper.getInstance ()) :> WaypointLogHelper.waypointLogHelper);
         waypoint2LogHelperP <- ((Waypoint2LogHelper.getInstance ()) :> Waypoint2LogHelper.waypoint2LogHelper);
         waypointRunnableLogHelperP <- ((WaypointRunnableLogHelper.getInstance ()) :> WaypointRunnableLogHelper.waypointRunnableLogHelper);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         buildFrameTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (50)) :> TimeDelayHelper.timeDelayHelper);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         fireTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (700)) :> TimeDelayHelper.timeDelayHelper);
-        ();
         hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
         bUILD_VALUE <- 63;
-        ();
         healthInterface <- ((Health.get_nULL_HEALTH ()) :> Health.health);
         level <- 1;
         maxLevel <- 1;
         hackVerticleBuild <- bUILD_VALUE;
         slightAngle <- 0;
-        percentCompleteP <- 0;
         destroyed <- false;
         selected <- false;
         rtsLayerUtil <- (Obj.repr (Obj.magic (java_call_static "RTSLayerUtil.getInstance" (Obj.repr ()))));
@@ -783,6 +767,7 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
         animationInterface <- (initAnimationInterface :> Animation.animation);
         geographicMapCellPositionAreaBase <- ((new GeographicMapCellPositionArea.geographicMapCellPositionArea ((Obj.magic self))) :> GeographicMapCellPositionAreaBase.geographicMapCellPositionAreaBase)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.RTSLayer"
   end [@@warning "-20"]
 let () = java_register_constructor "RTSLayer" (fun arguments -> Obj.repr (new rTSLayer (Obj.obj arguments)))
 

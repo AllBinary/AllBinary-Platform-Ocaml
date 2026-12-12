@@ -39,6 +39,7 @@ class changedGameFeatureListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.ChangedGameFeatureListener"
   end
 let () = java_register_constructor "ChangedGameFeatureListener" (fun arguments -> Obj.repr (new changedGameFeatureListener (Obj.obj arguments)))
 

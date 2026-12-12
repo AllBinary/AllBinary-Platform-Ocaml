@@ -22,6 +22,7 @@ class e () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graph.E"
   end
 let () = java_register_constructor "E" (fun arguments -> Obj.repr (new e (Obj.obj arguments)))
 

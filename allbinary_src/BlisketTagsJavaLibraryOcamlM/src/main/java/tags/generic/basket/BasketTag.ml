@@ -55,6 +55,7 @@ class basketTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.generic.basket.BasketTag"
   end
 let () = java_register_constructor "BasketTag" (fun arguments -> Obj.repr (new basketTag (Obj.obj arguments)))
 

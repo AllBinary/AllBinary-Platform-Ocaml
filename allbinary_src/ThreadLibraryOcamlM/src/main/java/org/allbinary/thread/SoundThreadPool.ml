@@ -30,6 +30,7 @@ class soundThreadPool () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.SoundThreadPool"
   end
 let () = java_register_constructor "SoundThreadPool" (fun arguments -> Obj.repr (new soundThreadPool (Obj.obj arguments)))
 

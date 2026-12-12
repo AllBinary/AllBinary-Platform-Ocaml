@@ -33,6 +33,7 @@ class basicTouchButtonCellPositionFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory"
   end
 let () = java_register_constructor "BasicTouchButtonCellPositionFactory" (fun arguments -> Obj.repr (new basicTouchButtonCellPositionFactory (Obj.obj arguments)))
 

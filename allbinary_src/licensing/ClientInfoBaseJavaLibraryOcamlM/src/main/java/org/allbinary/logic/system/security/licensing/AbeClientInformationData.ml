@@ -96,6 +96,7 @@ class abeClientInformationData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.AbeClientInformationData"
   end
 let () = java_register_constructor "AbeClientInformationData" (fun arguments -> Obj.repr (new abeClientInformationData (Obj.obj arguments)))
 

@@ -50,6 +50,7 @@ class terrainEventCircularStaticPool () =
         eVENT_POOL <- ((new AllBinaryEventCircularPool.allBinaryEventCircularPool (20)) :> AllBinaryEventCircularPool.allBinaryEventCircularPool);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.terrain.TerrainEventCircularStaticPool"
   end
 let () = java_register_constructor "TerrainEventCircularStaticPool" (fun arguments -> Obj.repr (new terrainEventCircularStaticPool (Obj.obj arguments)))
 

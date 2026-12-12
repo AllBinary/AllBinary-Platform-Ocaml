@@ -48,10 +48,10 @@ class basicProjectileWeaponPart ((animationInterface_arg : Animation.animation),
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         weaponLayerCircularStaticPool <- weaponLayerCircularStaticPool_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.weapon.BasicProjectileWeaponPart"
   end
 let () = java_register_constructor "BasicProjectileWeaponPart" (fun arguments -> Obj.repr (new basicProjectileWeaponPart (Obj.obj arguments)))
 

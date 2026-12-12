@@ -85,7 +85,7 @@ class genericBodyValidation () =
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             begin
                 ignore ((!stringBuffer)#append ("Error: Data submitted is < "));
-                ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr ((BodyData.getInstance ())#mIN)))));
+                ignore ((!stringBuffer)#appendint ((BodyData.getInstance ())#mIN));
                 ignore ((!stringBuffer)#append (" or > "));
                 ignore ((!stringBuffer)#appendint ((AbSqlData.get_mAXBLOB ())))
             end;
@@ -123,11 +123,11 @@ class genericBodyValidation () =
         let jskip = !jskip_genericBodyValidation in jskip_genericBodyValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         body <- (StringUtil.getInstance ())#eMPTY_STRING
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_genericBodyValidation_1_Document (jself : Obj.t) (document) : unit =

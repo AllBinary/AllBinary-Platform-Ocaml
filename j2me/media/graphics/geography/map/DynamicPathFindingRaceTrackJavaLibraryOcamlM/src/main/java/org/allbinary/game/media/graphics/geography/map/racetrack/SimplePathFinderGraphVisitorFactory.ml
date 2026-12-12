@@ -45,13 +45,11 @@ class simplePathFinderGraphVisitorFactory ((edgeMinimum_arg : int), (minPathWeig
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         edgeMinimum <- edgeMinimum_arg;
         minPathWeight <- minPathWeight_arg;
         maxPathWeight <- maxPathWeight_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.media.graphics.geography.map.racetrack.SimplePathFinderGraphVisitorFactory"
   end
 let () = java_register_constructor "SimplePathFinderGraphVisitorFactory" (fun arguments -> Obj.repr (new simplePathFinderGraphVisitorFactory (Obj.obj arguments)))
 

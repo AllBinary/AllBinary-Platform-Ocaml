@@ -114,6 +114,7 @@ class collidableBaseBehavior ((collidable_arg : bool)) =
         ();
         collidable <- collidable_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.collision.CollidableBaseBehavior"
   end [@@warning "-20"]
 let () = java_register_constructor "CollidableBaseBehavior" (fun arguments -> Obj.repr (new collidableBaseBehavior (Obj.obj arguments)))
 

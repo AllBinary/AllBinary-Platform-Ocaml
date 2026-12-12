@@ -26,6 +26,7 @@ class demoGameMidletState () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.midlet.DemoGameMidletState"
   end
 let () = java_register_constructor "DemoGameMidletState" (fun arguments -> Obj.repr (new demoGameMidletState (Obj.obj arguments)))
 

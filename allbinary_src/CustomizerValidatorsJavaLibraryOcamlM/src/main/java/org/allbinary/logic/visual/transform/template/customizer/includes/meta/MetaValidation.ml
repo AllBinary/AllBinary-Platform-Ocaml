@@ -120,14 +120,11 @@ class metaValidation (_document) =
         let jskip = !jskip_metaValidation in jskip_metaValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        name <- "";
-        httpEquiv <- "";
-        ();
-        ();
         if not jskip then begin ();
         raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((CommonStrings.getInstance ())#nOT_IMPLEMENTED)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_metaValidation_4 (jself : Obj.t) ((htmlMetaAttributeData : HtmlMetaAttributeData.htmlMetaAttributeData), (label_arg : string), (attributeValue : string), (contentValue : string)) : unit =

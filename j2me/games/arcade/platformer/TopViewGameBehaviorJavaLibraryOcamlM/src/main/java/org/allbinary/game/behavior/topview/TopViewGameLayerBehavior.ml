@@ -102,7 +102,6 @@ class topViewGameLayerBehavior ((maxGravityActionIndex_arg : int)) =
 
     initializer
       begin
-        ();
         isJumpAction <- true;
         isJumpOver <- false;
         isFallingWithoutJumpAttempt <- false;
@@ -110,6 +109,7 @@ class topViewGameLayerBehavior ((maxGravityActionIndex_arg : int)) =
         ();
         maxGravityActionIndex <- maxGravityActionIndex_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.behavior.topview.TopViewGameLayerBehavior"
   end
 let () = java_register_constructor "TopViewGameLayerBehavior" (fun arguments -> Obj.repr (new topViewGameLayerBehavior (Obj.obj arguments)))
 

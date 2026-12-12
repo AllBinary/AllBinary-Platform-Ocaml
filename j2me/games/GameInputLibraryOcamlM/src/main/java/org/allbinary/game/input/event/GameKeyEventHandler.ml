@@ -91,6 +91,7 @@ class gameKeyEventHandler () =
         downGameKeyEventHandler <- ((DownGameKeyEventHandler.getInstance ()) :> DownGameKeyEventHandler.downGameKeyEventHandler);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.event.GameKeyEventHandler"
   end [@@warning "-20"]
 let () = java_register_constructor "GameKeyEventHandler" (fun arguments -> Obj.repr (new gameKeyEventHandler (Obj.obj arguments)))
 

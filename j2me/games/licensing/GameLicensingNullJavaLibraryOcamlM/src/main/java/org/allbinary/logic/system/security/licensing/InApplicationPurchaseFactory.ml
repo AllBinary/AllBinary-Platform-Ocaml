@@ -105,6 +105,7 @@ class inApplicationPurchaseFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory"
   end
 let () = java_register_constructor "InApplicationPurchaseFactory" (fun arguments -> Obj.repr (new inApplicationPurchaseFactory (Obj.obj arguments)))
 

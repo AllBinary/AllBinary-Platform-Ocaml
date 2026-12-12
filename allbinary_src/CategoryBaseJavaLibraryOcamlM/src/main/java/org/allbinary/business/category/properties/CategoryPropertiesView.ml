@@ -43,9 +43,9 @@ class categoryPropertiesView ((categoryPropertiesInterface_arg : CategoryPropert
     initializer
       begin
         ();
-        ();
         categoryPropertiesInterface <- categoryPropertiesInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.CategoryPropertiesView"
   end
 let () = java_register_constructor "CategoryPropertiesView" (fun arguments -> Obj.repr (new categoryPropertiesView (Obj.obj arguments)))
 

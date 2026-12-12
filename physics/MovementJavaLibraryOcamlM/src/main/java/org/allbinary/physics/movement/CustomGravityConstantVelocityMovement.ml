@@ -45,12 +45,12 @@ class customGravityConstantVelocityMovement ((speedBasicDecimal_arg : BasicDecim
 
     initializer
       begin
-        ();
         gravityUtil <- ((GravityUtil.getInstance ()) :> GravityUtil.gravityUtil);
         ();
         (* super(...) is the inherit clause *) ();
         customGravity <- customGravity_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.CustomGravityConstantVelocityMovement"
   end
 let () = java_register_constructor "CustomGravityConstantVelocityMovement" (fun arguments -> Obj.repr (new customGravityConstantVelocityMovement (Obj.obj arguments)))
 

@@ -56,12 +56,11 @@ class motionEventFactory ((source_arg : Obj.t), (id_arg : int)) =
     initializer
       begin
         ();
-        ();
-        ();
         source <- (Obj.repr (source_arg));
         id <- id_arg;
         index := ((Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#lAST_MOTION#getId ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.MotionEventFactory"
   end
 let () = java_register_constructor "MotionEventFactory" (fun arguments -> Obj.repr (new motionEventFactory (Obj.obj arguments)))
 

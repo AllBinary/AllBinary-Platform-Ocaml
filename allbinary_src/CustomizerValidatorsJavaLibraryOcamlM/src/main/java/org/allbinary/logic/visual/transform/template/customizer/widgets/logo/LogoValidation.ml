@@ -191,10 +191,6 @@ class logoValidation () =
       begin
         let jskip = !jskip_logoValidation in jskip_logoValidation := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        logoFileItem <- (Obj.repr (Obj.magic 0));
-        ();
-        ();
-        ();
         ();
         if not jskip then begin ();
         isFile <- false;
@@ -202,6 +198,7 @@ class logoValidation () =
         logoFile <- (Obj.magic 0)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_logoValidation_1_Node (jself : Obj.t) (node) : unit =

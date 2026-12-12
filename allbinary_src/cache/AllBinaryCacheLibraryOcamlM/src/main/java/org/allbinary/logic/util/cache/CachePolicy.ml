@@ -63,13 +63,11 @@ class cachePolicy ((name_arg : string), (maxTime_arg : int), (maxSize_arg : int)
     initializer
       begin
         ();
-        maxTime <- 0;
-        maxSize <- 0;
-        ();
         name <- name_arg;
         (self#setMaxTime (maxTime_arg));
         (self#setMaxSize (maxSize_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.CachePolicy"
   end
 let () = java_register_constructor "CachePolicy" (fun arguments -> Obj.repr (new cachePolicy (Obj.obj arguments)))
 

@@ -103,7 +103,7 @@ class motionGestureEvent ((source_arg : Obj.t), (id_arg : int), (motionGesture_a
         ignore ((!stringBuffer)#append (pREVIOUS));
         ignore ((!stringBuffer)#append (((!stringUtil)#toString (previousPoint))));
         ignore ((!stringBuffer)#append (hASHCODE));
-        ignore ((!stringBuffer)#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))));
+        ignore ((!stringBuffer)#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))));
         (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     
@@ -116,7 +116,6 @@ class motionGestureEvent ((source_arg : Obj.t), (id_arg : int), (motionGesture_a
     initializer
       begin
         motionGesture <- ((Obj.magic (java_call_static "TouchMotionGestureFactory.getInstance" (Obj.repr ())))#nO_MOTION :> MotionGestureInput.motionGestureInput);
-        ();
         previousPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         currentPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         commonLabels <- ((CommonLabels.getInstance ()) :> CommonLabels.commonLabels);
@@ -125,6 +124,7 @@ class motionGestureEvent ((source_arg : Obj.t), (id_arg : int), (motionGesture_a
         id <- id_arg;
         (self#setMotionGesture (motionGesture_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.MotionGestureEvent"
   end
 let () = java_register_constructor "MotionGestureEvent" (fun arguments -> Obj.repr (new motionGestureEvent (Obj.obj arguments)))
 

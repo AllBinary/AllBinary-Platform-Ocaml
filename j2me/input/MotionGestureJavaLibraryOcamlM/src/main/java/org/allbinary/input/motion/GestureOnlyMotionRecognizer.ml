@@ -26,9 +26,11 @@ let get_index () = !index
 let set_index value' = index := value'
 let () = java_register_static "GestureOnlyMotionRecognizer.get_index" (fun _ -> Obj.repr (get_index ()))
 let () = java_register_static "GestureOnlyMotionRecognizer.set_index" (fun value' -> set_index (Obj.obj value'); Obj.repr ())
-let pointCircularPool : GPointCircularPool.gPointCircularPool = ((new GPointCircularPool.gPointCircularPool (40)) :> GPointCircularPool.gPointCircularPool)
-let get_pointCircularPool () = pointCircularPool
+let pointCircularPool_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_pointCircularPool : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !pointCircularPool_cell with Lazy.Undefined -> java_null)
+let set_pointCircularPool value' = pointCircularPool_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "GestureOnlyMotionRecognizer.get_pointCircularPool" (fun _ -> Obj.repr (get_pointCircularPool ()))
+let () = java_register_static "GestureOnlyMotionRecognizer.set_pointCircularPool" (fun value' -> set_pointCircularPool value'; Obj.repr ())
 class gestureOnlyMotionRecognizer () =
   object
     inherit MotionRecognizer.motionRecognizer ()
@@ -43,7 +45,7 @@ class gestureOnlyMotionRecognizer () =
 
     method processStartMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
-        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
         ignore ((!point)#setX (x));
         ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processPressedMotionEvent (!point, deviceId, modifiers))
@@ -52,7 +54,7 @@ class gestureOnlyMotionRecognizer () =
 
     method processEndMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
-        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
         ignore ((!point)#setX (x));
         ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processReleasedMotionEvent (!point, deviceId, modifiers))
@@ -61,7 +63,7 @@ class gestureOnlyMotionRecognizer () =
 
     method processDraggedMotionEvent ((x : int), (y : int), (deviceId : int), (modifiers : int)) : unit =
         begin
-        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic (pointCircularPool#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
+        let point : CustomGPoint.customGPoint ref = ref (((Obj.magic ((Obj.obj (get_pointCircularPool ()) : GPointCircularPool.gPointCircularPool)#getNextInstance ())) :> CustomGPoint.customGPoint)) in ();
         ignore ((!point)#setX (x));
         ignore ((!point)#setY (y));
         ignore (motionGestureRecognizer#processDraggedMotionEvent (!point, deviceId, modifiers))
@@ -70,12 +72,13 @@ class gestureOnlyMotionRecognizer () =
     initializer
       begin
         ();
-        ();
-        ();
         id <- (let value = !index in index := !index + 1; value);
         motionGestureRecognizer <- (new MotionGestureRecognizer.motionGestureRecognizer (id))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.GestureOnlyMotionRecognizer"
   end
 let () = java_register_constructor "GestureOnlyMotionRecognizer" (fun arguments -> Obj.repr (new gestureOnlyMotionRecognizer (Obj.obj arguments)))
+
+let () = pointCircularPool_cell := lazy (Obj.repr ((new GPointCircularPool.gPointCircularPool (40))))
 
 

@@ -31,6 +31,7 @@ class genericProfileActionScriptConditionData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData"
   end
 let () = java_register_constructor "GenericProfileActionScriptConditionData" (fun arguments -> Obj.repr (new genericProfileActionScriptConditionData (Obj.obj arguments)))
 

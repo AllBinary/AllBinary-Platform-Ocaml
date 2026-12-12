@@ -80,7 +80,7 @@ class zipFileUtil () =
                         ignore ((Obj.magic (!outputStream))#closeEntry ());
                         ignore ((!streamUtil)#close ((Obj.magic !fileInputStream)))
                     with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ java_string_of (Obj.repr (((Obj.magic (!file))#getPath ())))), (Obj.magic self), "create()"))
+                        ignore ((Obj.magic logUtil)#putF (("Skipping File (Probably Local): " ^ ((Obj.magic (!file))#getPath ())), (Obj.magic self), "create()"))
                     end)
                 end;
                 current := !current + 1
@@ -134,6 +134,7 @@ class zipFileUtil () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.zip.ZipFileUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "ZipFileUtil" (fun arguments -> Obj.repr (new zipFileUtil (Obj.obj arguments)))
 

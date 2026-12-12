@@ -81,13 +81,11 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        removeJButton <- (Obj.repr (Obj.magic 0));
-        ();
         (self#initComponents ());
         genericProfileActionJPanel <- genericProfileActionJPanel_arg;
         profileActionScriptConditionInterface <- profileActionScriptConditionInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.RemoveActionScriptItemJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "RemoveActionScriptItemJPanel" (fun arguments -> Obj.repr (new removeActionScriptItemJPanel (Obj.obj arguments)))
 

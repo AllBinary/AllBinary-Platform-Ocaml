@@ -110,6 +110,7 @@ class mediaDataFactory () =
         wMF <- (Obj.repr (Obj.obj (java_new "MediaData" (Obj.repr ("wmf")))));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.media.MediaDataFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "MediaDataFactory" (fun arguments -> Obj.repr (new mediaDataFactory (Obj.obj arguments)))
 

@@ -184,6 +184,7 @@ class nullInputRobot () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.robot.NullInputRobot"
   end [@@warning "-20"]
 let () = java_register_constructor "NullInputRobot" (fun arguments -> Obj.repr (new nullInputRobot (Obj.obj arguments)))
 

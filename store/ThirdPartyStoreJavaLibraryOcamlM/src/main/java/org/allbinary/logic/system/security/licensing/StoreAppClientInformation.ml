@@ -36,10 +36,10 @@ class storeAppClientInformation ((name_arg : string), (version_arg : string), (s
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         longArrayIdentifier <- longArrayIdentifier_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.StoreAppClientInformation"
   end
 let () = java_register_constructor "StoreAppClientInformation" (fun arguments -> Obj.repr (new storeAppClientInformation (Obj.obj arguments)))
 

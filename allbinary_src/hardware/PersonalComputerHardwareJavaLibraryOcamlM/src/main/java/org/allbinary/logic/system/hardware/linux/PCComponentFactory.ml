@@ -114,6 +114,7 @@ class pCComponentFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.linux.PCComponentFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PCComponentFactory" (fun arguments -> Obj.repr (new pCComponentFactory (Obj.obj arguments)))
 

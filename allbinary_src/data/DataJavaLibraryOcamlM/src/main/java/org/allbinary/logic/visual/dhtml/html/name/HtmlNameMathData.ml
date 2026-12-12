@@ -52,6 +52,7 @@ class htmlNameMathData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData"
   end
 let () = java_register_constructor "HtmlNameMathData" (fun arguments -> Obj.repr (new htmlNameMathData (Obj.obj arguments)))
 

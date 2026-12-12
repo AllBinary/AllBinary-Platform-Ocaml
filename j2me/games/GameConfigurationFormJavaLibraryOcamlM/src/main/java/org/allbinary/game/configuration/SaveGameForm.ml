@@ -59,6 +59,7 @@ class saveGameForm (commandListener, (title_arg : string), (backgrounBasicColor 
         ignore ((Obj.magic meUtil)#appendItem ((Obj.magic self), (Obj.obj (java_new "TextField" (Obj.repr ("Name: ", !timeString, 30, (Obj.magic (java_call_static "TextField.get_aNY" (Obj.repr ())))))))));
         (self#initCommands (commandListener))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.SaveGameForm"
   end [@@warning "-20"]
 let () = java_register_constructor "SaveGameForm" (fun arguments -> Obj.repr (new saveGameForm (Obj.obj arguments)))
 

@@ -37,6 +37,7 @@ class transformInfoCustomUriTransformer ((abeClientInformation_arg : AbeClientIn
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref (((Obj.magic ((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance (abeClientInformation_arg, transformInfoInterface_arg))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
         ignore (self#setURIResolver ((Obj.magic (new CustomUriResolver.customUriResolver (((!transformInfoObjectConfigInterface)#getImportUriPath ()), (Obj.magic (self#getURIResolver ())))))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.TransformInfoCustomUriTransformer"
   end
 let () = java_register_constructor "TransformInfoCustomUriTransformer" (fun arguments -> Obj.repr (new transformInfoCustomUriTransformer (Obj.obj arguments)))
 

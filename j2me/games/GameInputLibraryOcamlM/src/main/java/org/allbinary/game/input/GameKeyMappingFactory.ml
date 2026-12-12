@@ -74,6 +74,7 @@ class gameKeyMappingFactory () =
         (self#setGameKey ((!gameKeyFactory)#lEVEL_DOWN));
         (self#setGameKey ((!gameKeyFactory)#lEVEL_UP))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.GameKeyMappingFactory"
   end
 let () = java_register_constructor "GameKeyMappingFactory" (fun arguments -> Obj.repr (new gameKeyMappingFactory (Obj.obj arguments)))
 

@@ -35,6 +35,7 @@ class nullAI () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.NullAI"
   end
 let () = java_register_constructor "NullAI" (fun arguments -> Obj.repr (new nullAI (Obj.obj arguments)))
 

@@ -288,14 +288,12 @@ class basicGeographicMap ((id_arg : int), (name_arg : string), (cellTypeIdToGeog
       begin
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
         ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         geographicMapCellPositionFactoryInterface <- Obj.repr (geographicMapCellPositionFactoryInterface_arg);
         geographicMapCellPositionFactory <- Obj.repr (((Obj.magic geographicMapCellPositionBaseFactory)#getInstance ((Obj.magic self))));
         geographicMapCellTypeFactory <- geographicMapCellTypeFactory_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.BasicGeographicMap"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicGeographicMap" (fun arguments -> Obj.repr (new basicGeographicMap (Obj.obj arguments)))
 

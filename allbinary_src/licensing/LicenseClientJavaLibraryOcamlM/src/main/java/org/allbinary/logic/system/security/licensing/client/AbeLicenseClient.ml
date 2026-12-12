@@ -81,6 +81,7 @@ class abeLicenseClient () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.client.AbeLicenseClient"
   end [@@warning "-20"]
 let () = java_register_constructor "AbeLicenseClient" (fun arguments -> Obj.repr (new abeLicenseClient (Obj.obj arguments)))
 

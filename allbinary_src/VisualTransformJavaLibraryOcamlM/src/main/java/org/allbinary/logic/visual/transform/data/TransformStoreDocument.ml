@@ -55,6 +55,7 @@ class transformStoreDocument ((searchRequest : SearchRequest.searchRequest)) =
         end)
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.data.TransformStoreDocument"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformStoreDocument_2 (jself : Obj.t) (pageContext, (weblisketSession : WeblisketSession.weblisketSession)) : unit =

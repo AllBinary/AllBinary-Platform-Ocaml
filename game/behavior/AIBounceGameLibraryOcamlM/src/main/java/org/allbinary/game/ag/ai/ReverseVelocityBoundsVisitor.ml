@@ -84,12 +84,11 @@ class reverseVelocityBoundsVisitor ((layerInterface_arg : LayerInterface.layerIn
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         layerInterface <- layerInterface_arg;
         let velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface ref = ref (((Obj.magic layerInterface_arg) :> VelocityInterfaceCompositeInterface.velocityInterfaceCompositeInterface)) in ();
         velocityInterface <- (Obj.magic ((!velocityInterfaceCompositeInterface)#getVelocityProperties ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.ReverseVelocityBoundsVisitor"
   end [@@warning "-20"]
 let () = java_register_constructor "ReverseVelocityBoundsVisitor" (fun arguments -> Obj.repr (new reverseVelocityBoundsVisitor (Obj.obj arguments)))
 

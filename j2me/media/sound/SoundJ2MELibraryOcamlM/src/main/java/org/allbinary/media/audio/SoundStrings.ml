@@ -54,6 +54,7 @@ class soundStrings () =
         cLOSING_SOUND <- "Closing Sound: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.SoundStrings"
   end
 let () = java_register_constructor "SoundStrings" (fun arguments -> Obj.repr (new soundStrings (Obj.obj arguments)))
 

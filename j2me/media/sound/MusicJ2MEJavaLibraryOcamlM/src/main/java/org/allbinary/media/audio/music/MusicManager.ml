@@ -79,6 +79,7 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
     method nextSongSound = nextSongSound
     method set_nextSongSound value' = nextSongSound <- value'
     val mutable reset : bool = false
+    method jfield_reset = reset
     method set_reset value' = reset <- value'
     val mutable noDuration : bool = false
     method noDuration = noDuration
@@ -146,13 +147,13 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
                     noDuration <- true
                 end;
                 if ((Obj.repr !endingCurrentSongSound) != (Obj.repr (NoSound.getInstance ()))) then begin
-                    if (((Obj.repr !endingCurrentSongSound) == (Obj.repr !startingCurrentSongSound)) && ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ()))))) then begin
+                    if (((Obj.repr !endingCurrentSongSound) == (Obj.repr !startingCurrentSongSound)) && ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) = (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ()))))) then begin
                         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (aLREADY_PLAYING))#append (((!endingCurrentSongSound)#getResource ()))))), (Obj.magic self), commonStrings#pROCESS))));
                         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append (((!endingCurrentSongSound)#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
                         ignore (((!endingCurrentSongSound)#getPlayerP ())#stop ());
                         (self#waitForStateChange (!endingCurrentSongSound, !startingCurrentSongSound))
                     end else begin
-                        if ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) then begin
+                        if ((((!endingCurrentSongSound)#getPlayerP ())#getState ()) = (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) then begin
                             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sTOPPING))#append (((!endingCurrentSongSound)#getResource ())))#append (sONG))#appendlong (!duration)))), (Obj.magic self), commonStrings#pROCESS))));
                             ignore (((!endingCurrentSongSound)#getPlayerP ())#stop ());
                             (self#waitForStateChange (!endingCurrentSongSound, !startingCurrentSongSound))
@@ -185,7 +186,7 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
         let endingCurrentSongSound = Obj.repr endingCurrentSongSound in
         let startingCurrentSongSound = Obj.repr startingCurrentSongSound in
         begin
-        while ((((Obj.magic endingCurrentSongSound)#getPlayerP ())#getState ()) == (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) do
+        while ((((Obj.magic endingCurrentSongSound)#getPlayerP ())#getState ()) = (Obj.magic (java_call_static "Player.get_sTARTED" (Obj.repr ())))) do
             ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (wAITING_FOR_MEDIA_TO_END, (Obj.magic self), commonStrings#pROCESS))));
             ignore (Unix.sleepf (Float.of_int (100) /. 1000.0))
         done;
@@ -231,15 +232,13 @@ class musicManager ((_musicServiceClass : string), (songList_arg : BasicArrayLis
         wAITING_FOR_MEDIA_TO_END <- "Waiting for media to end";
         aLREADY_PLAYING <- "Already Playing: ";
         aLREADY_ENDED <- "Last Song already ended: ";
-        ();
         currentSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
         nextSongSound <- ((NoSound.getInstance ()) :> Sound.sound);
-        reset <- false;
-        noDuration <- false;
         stopped <- true;
         ();
         songList <- songList_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicManager"
   end [@@warning "-20"]
 let () = java_register_constructor "MusicManager" (fun arguments -> Obj.repr (new musicManager (Obj.obj arguments)))
 

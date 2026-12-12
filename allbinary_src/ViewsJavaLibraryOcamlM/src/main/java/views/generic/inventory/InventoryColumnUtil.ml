@@ -63,6 +63,7 @@ class inventoryColumnUtil () =
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ()
       end
+    method jvmBinaryClassName () = "views.generic.inventory.InventoryColumnUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "InventoryColumnUtil" (fun arguments -> Obj.repr (new inventoryColumnUtil (Obj.obj arguments)))
 

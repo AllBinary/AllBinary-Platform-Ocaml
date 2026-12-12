@@ -35,6 +35,7 @@ class gameFeatureCanvas () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.GameFeatureCanvas"
   end
 let () = java_register_constructor "GameFeatureCanvas" (fun arguments -> Obj.repr (new gameFeatureCanvas (Obj.obj arguments)))
 

@@ -167,9 +167,9 @@ class androidMediaPlayerWrapper ((resource : string)) =
                 ()
             end else begin
                 let resourceUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))) in ();
-                let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic (!resourceUtil))#getContext ()), (java_int_value (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))) in ();
+                let mediaPlayer_arg : Obj.t ref = ref ((Obj.repr (MediaPlayer.create (((Obj.magic (!resourceUtil))#getContext ()), ((Obj.magic (!resourceUtil))#getResourceId (resource)))))) in ();
                 if ((Obj.repr ((Obj.magic !mediaPlayer_arg))) == (Obj.repr ((Obj.magic 0)))) then begin
-                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((java_string_of (Obj.repr ((Obj.magic (!resourceUtil))#getResourceId (resource)))))))))))
+                    raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Failed to create media player for: "))#append (resource))#append (" with id: "))#append ((string_of_int ((Obj.magic (!resourceUtil))#getResourceId (resource))))))))))
                 end;
                 (self#setMediaPlayer ((Obj.magic !mediaPlayer_arg)));
                 ignore ((Obj.magic mediaPlayer)#setLooping (false))
@@ -179,6 +179,7 @@ class androidMediaPlayerWrapper ((resource : string)) =
             raise e
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.AndroidMediaPlayerWrapper"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidMediaPlayerWrapper" (fun arguments -> Obj.repr (new androidMediaPlayerWrapper (Obj.obj arguments)))
 

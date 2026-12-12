@@ -55,6 +55,7 @@ class platformInputMappingFactory () =
         inputToGameKeyMapping <- ((PersistentInputMapping.getNullInstance ()) :> PersistentInputMapping.persistentInputMapping);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PlatformInputMappingFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "PlatformInputMappingFactory" (fun arguments -> Obj.repr (new platformInputMappingFactory (Obj.obj arguments)))
 

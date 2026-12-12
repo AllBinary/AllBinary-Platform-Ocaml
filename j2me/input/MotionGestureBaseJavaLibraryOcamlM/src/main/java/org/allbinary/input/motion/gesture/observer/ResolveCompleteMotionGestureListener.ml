@@ -59,6 +59,7 @@ class resolveCompleteMotionGestureListener () =
         ignore ((Obj.magic logUtil)#putF ("MotionGesture to CompleteMotionGesture Reciever", (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
         ignore ((CompleteMotionGestureInputEventHandler.getInstance ())#addListener ((new GameKeyFromMotionGestureEventListener.gameKeyFromMotionGestureEventListener ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGestureListener"
   end [@@warning "-20"]
 let () = java_register_constructor "ResolveCompleteMotionGestureListener" (fun arguments -> Obj.repr (new resolveCompleteMotionGestureListener (Obj.obj arguments)))
 

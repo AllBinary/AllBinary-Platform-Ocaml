@@ -29,7 +29,7 @@ let getKey : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (point_arg, colorDelta_ar
         let point_arg = Obj.repr point_arg in
         let colorDelta_arg = Obj.repr colorDelta_arg in
         begin
-        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint ((java_to_int (Obj.repr (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic point_arg))))))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((java_string_of (Obj.repr ((Obj.magic colorDelta_arg)#getKey ())))))))))
+        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic point_arg)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((java_string_of (Obj.repr ((Obj.magic colorDelta_arg)#getKey ())))))))))
         end [@@warning "-20"]
 
 let () = java_register_static "PixelDelta.getKey" (fun arguments -> Obj.repr (getKey (Obj.obj arguments)))
@@ -86,14 +86,12 @@ class pixelDelta ((point_arg : GPoint.gPoint), (colorDelta_arg : ColorDelta.colo
 
     initializer
       begin
-        point <- ((Obj.magic 0) :> GPoint.gPoint);
-        colorDelta <- ((Obj.magic 0) :> ColorDelta.colorDelta);
-        ();
         ();
         (self#setPoint (point_arg));
         (self#setColorDelta (colorDelta_arg));
         key <- (Obj.repr ((getKey ((self#getPoint ()), (self#getColorDelta ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.pixel.PixelDelta"
   end
 let () = java_register_constructor "PixelDelta" (fun arguments -> Obj.repr (new pixelDelta (Obj.obj arguments)))
 

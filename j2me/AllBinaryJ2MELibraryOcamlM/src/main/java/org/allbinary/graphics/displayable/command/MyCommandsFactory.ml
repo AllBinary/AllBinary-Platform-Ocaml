@@ -54,6 +54,7 @@ class myCommandsFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.command.MyCommandsFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "MyCommandsFactory" (fun arguments -> Obj.repr (new myCommandsFactory (Obj.obj arguments)))
 

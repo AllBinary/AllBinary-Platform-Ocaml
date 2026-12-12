@@ -44,6 +44,7 @@ class healthBarFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBarFactory"
   end
 let () = java_register_constructor "HealthBarFactory" (fun arguments -> Obj.repr (new healthBarFactory (Obj.obj arguments)))
 

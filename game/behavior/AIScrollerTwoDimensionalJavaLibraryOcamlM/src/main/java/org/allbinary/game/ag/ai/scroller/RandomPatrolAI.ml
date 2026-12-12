@@ -64,6 +64,7 @@ class randomPatrolAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.allBi
         (* super(...) is the inherit clause *) ();
         (self#updateRandomDistance ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.scroller.RandomPatrolAI"
   end
 let () = java_register_constructor "RandomPatrolAI" (fun arguments -> Obj.repr (new randomPatrolAI (Obj.obj arguments)))
 

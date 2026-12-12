@@ -52,6 +52,7 @@ class groupCommonFactory () =
         tO_LABEL <- " to: ";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.identification.GroupCommonFactory"
   end
 let () = java_register_constructor "GroupCommonFactory" (fun arguments -> Obj.repr (new groupCommonFactory (Obj.obj arguments)))
 

@@ -68,6 +68,7 @@ class httpStoreComponentView ((transformInfoInterface_arg : TransformInfoInterfa
         end;
         ignore (self#setTransformDocumentInterface ((TransformStoreDocumentFactory.getInstance_j2 ((self#getPageContext ()), (self#getWeblisketSession ())))))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.HttpStoreComponentView"
   end [@@warning "-20"]
 let () = java_register_constructor "HttpStoreComponentView" (fun arguments -> Obj.repr (new httpStoreComponentView (Obj.obj arguments)))
 

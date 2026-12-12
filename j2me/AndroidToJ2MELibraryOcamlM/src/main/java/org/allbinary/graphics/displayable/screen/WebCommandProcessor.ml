@@ -71,6 +71,7 @@ class webCommandProcessor () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.screen.WebCommandProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "WebCommandProcessor" (fun arguments -> Obj.repr (new webCommandProcessor (Obj.obj arguments)))
 

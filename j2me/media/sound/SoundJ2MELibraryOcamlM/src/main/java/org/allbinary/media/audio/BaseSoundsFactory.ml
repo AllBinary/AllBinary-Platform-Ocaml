@@ -50,9 +50,9 @@ class baseSoundsFactory () =
 
     initializer
       begin
-        initialized <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.BaseSoundsFactory"
   end
 let () = java_register_constructor "BaseSoundsFactory" (fun arguments -> Obj.repr (new baseSoundsFactory (Obj.obj arguments)))
 

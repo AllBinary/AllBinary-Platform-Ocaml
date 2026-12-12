@@ -38,6 +38,7 @@ class overScanColorFillPaintable ((basicColor_arg : BasicColor.basicColor)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.OverScanColorFillPaintable"
   end
 let () = java_register_constructor "OverScanColorFillPaintable" (fun arguments -> Obj.repr (new overScanColorFillPaintable (Obj.obj arguments)))
 

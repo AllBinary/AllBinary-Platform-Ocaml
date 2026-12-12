@@ -58,15 +58,13 @@ class healthBar ((layerInterface : AllBinaryLayer.allBinaryLayer), (healthInterf
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         allbinaryLayer <- layerInterface;
         animationInterface <- animationInterface_arg;
         healthInterface <- (healthInterface_arg :> HealthInterface.healthInterface);
         ignore (healthInterface#addListener ((Obj.magic self)));
         (self#onHealthChange ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.health.HealthBar"
   end
 let () = java_register_constructor "HealthBar" (fun arguments -> Obj.repr (new healthBar (Obj.obj arguments)))
 

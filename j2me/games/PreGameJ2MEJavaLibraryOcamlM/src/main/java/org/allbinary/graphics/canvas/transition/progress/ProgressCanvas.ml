@@ -223,14 +223,14 @@ class progressCanvas ((_title_arg : string), (backgroundBasicColor_arg : BasicCo
 
     method addEarlyPortion ((value_arg : int), (text_arg : string), (index : int)) : unit =
         begin
-        (self#setText ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (text_arg))#append ((java_string_of (Obj.repr ((SmallIntegerSingletonFactory.getInstance ())#getAt (index))))))))));
+        (self#setText ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (text_arg))#append ((string_of_int ((SmallIntegerSingletonFactory.getInstance ())#getAt (index)))))))));
         ignore ((Obj.magic gauge)#setValue ((((Obj.magic gauge)#getValue ()) +. ((self#getMaxValue ()) /. (float_of_int (value_arg))))))
         end [@@warning "-7"]
     
 
     method addPortion ((value_arg : int), (text_arg : string), (index : int)) : unit =
         begin
-        (self#setText ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (text_arg))#append ((java_string_of (Obj.repr ((SmallIntegerSingletonFactory.getInstance ())#getAt (index))))))))));
+        (self#setText ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (text_arg))#append ((string_of_int ((SmallIntegerSingletonFactory.getInstance ())#getAt (index)))))))));
         ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (text, (Obj.magic self), aDD_PORTION))));
         ignore ((Obj.magic gauge)#setValue ((((Obj.magic gauge)#getValue ()) +. ((self#getMaxValue ()) /. (float_of_int (value_arg))))))
         end [@@warning "-7"]
@@ -308,16 +308,12 @@ class progressCanvas ((_title_arg : string), (backgroundBasicColor_arg : BasicCo
 
     initializer
       begin
-        hasPainted <- false;
-        ();
         gAUGE_PAINTABLE <- ((Obj.obj (java_new "ProgressPaintable" (Obj.repr ((Obj.magic self))))) :> Paintable.paintable);
         maxValue <- 100.0;
-        ();
         tEXT <- (self#commonStrings)#lOADING;
         updateMyFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         myFontProcessor <- (updateMyFontProcessor :> MyFontProcessor.myFontProcessor);
         allbinaryMidlet <- ((AllBinaryMidlet.getNullInstance ()) :> AllBinaryMidlet.allBinaryMidlet);
-        value <- 0.0;
         text <- tEXT;
         background <- true;
         paintable <- (gAUGE_PAINTABLE :> PaintableInterface.paintableInterface);
@@ -346,6 +342,7 @@ class progressCanvas ((_title_arg : string), (backgroundBasicColor_arg : BasicCo
         backgroundBasicColor <- backgroundBasicColor_arg;
         gauge <- Obj.repr ((Obj.obj (java_new "ABCustomGaugeItem" (Obj.repr ((StringUtil.getInstance ())#eMPTY_STRING, (int_of_float (maxValue)), 0, backgroundBasicColor_arg, foregroundBasicColor)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.ProgressCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "ProgressCanvas" (fun arguments -> Obj.repr (new progressCanvas (Obj.obj arguments)))
 

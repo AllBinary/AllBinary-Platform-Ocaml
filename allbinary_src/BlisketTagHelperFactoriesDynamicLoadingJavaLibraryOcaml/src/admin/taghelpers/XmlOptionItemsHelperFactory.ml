@@ -43,6 +43,7 @@ class xmlOptionItemsHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.XmlOptionItemsHelperFactory"
   end
 let () = java_register_constructor "XmlOptionItemsHelperFactory" (fun arguments -> Obj.repr (new xmlOptionItemsHelperFactory (Obj.obj arguments)))
 

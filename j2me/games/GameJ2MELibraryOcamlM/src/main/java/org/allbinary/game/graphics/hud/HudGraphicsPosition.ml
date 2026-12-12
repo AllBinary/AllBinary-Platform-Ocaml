@@ -62,12 +62,12 @@ class hudGraphicsPosition ((point_arg : GPoint.gPoint), (anchor_arg : int)) =
 
     initializer
       begin
-        anchor <- 0;
         point <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         ();
         (self#setAnchor (anchor_arg));
         (self#setPoint (point_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.graphics.hud.HudGraphicsPosition"
   end
 let () = java_register_constructor "HudGraphicsPosition" (fun arguments -> Obj.repr (new hudGraphicsPosition (Obj.obj arguments)))
 

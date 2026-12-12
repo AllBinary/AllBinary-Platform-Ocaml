@@ -31,11 +31,11 @@ class basicGroupItemsTag () =
 
     initializer
       begin
-        propertiesHashMap <- ((Obj.magic 0) :> java_hash_map);
         ();
         ignore (self#setTagHelperFactory ((new BasicGroupItemsHelperFactory.basicGroupItemsHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new BasicGroupItemsRequestHelperFactory.basicGroupItemsRequestHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.BasicGroupItemsTag"
   end
 let () = java_register_constructor "BasicGroupItemsTag" (fun arguments -> Obj.repr (new basicGroupItemsTag (Obj.obj arguments)))
 

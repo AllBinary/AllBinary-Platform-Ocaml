@@ -43,6 +43,7 @@ class lifeLayerCircularStaticPool ((allbinaryLayerFactoryInterface : AllBinaryLa
         ();
         ignore (super#initAllBinaryLayerCircularPool (allbinaryLayerFactoryInterface, total))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool"
   end
 let () = java_register_constructor "LifeLayerCircularStaticPool" (fun arguments -> Obj.repr (new lifeLayerCircularStaticPool (Obj.obj arguments)))
 

@@ -16,6 +16,7 @@ class v () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graph.V"
   end
 let () = java_register_constructor "V" (fun arguments -> Obj.repr (new v (Obj.obj arguments)))
 

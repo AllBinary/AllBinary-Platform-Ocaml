@@ -33,6 +33,7 @@ class gameYouLoseSound () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.GameYouLoseSound"
   end
 let () = java_register_constructor "GameYouLoseSound" (fun arguments -> Obj.repr (new gameYouLoseSound (Obj.obj arguments)))
 

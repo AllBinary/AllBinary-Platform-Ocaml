@@ -36,6 +36,7 @@ class noBasicConstantVelocityMovement () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.NoBasicConstantVelocityMovement"
   end
 let () = java_register_constructor "NoBasicConstantVelocityMovement" (fun arguments -> Obj.repr (new noBasicConstantVelocityMovement (Obj.obj arguments)))
 

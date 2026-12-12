@@ -93,9 +93,9 @@ class contextUriResolver (basicURIResolver_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         uriResolverStrings <- ((URIResolverStrings.getInstance ()) :> URIResolverStrings.uRIResolverStrings);
         ();
-        ();
         basicURIResolver <- Obj.repr (basicURIResolver_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.ContextUriResolver"
   end [@@warning "-20"]
 let () = java_register_constructor "ContextUriResolver" (fun arguments -> Obj.repr (new contextUriResolver (Obj.obj arguments)))
 

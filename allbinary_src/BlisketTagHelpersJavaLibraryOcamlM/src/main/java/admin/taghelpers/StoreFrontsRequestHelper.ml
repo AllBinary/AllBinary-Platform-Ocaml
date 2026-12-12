@@ -134,11 +134,11 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
         (try
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Intall StoreFront Successfully: "));
-            ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (portion#getCurrent ())))));
+            ignore ((!stringBuffer)#appendint ((portion#getCurrent ())));
             ignore ((!stringBuffer)#append (" of "));
-            ignore ((!stringBuffer)#appendint ((java_int_value (Obj.repr (portion#getTotal ())))));
+            ignore ((!stringBuffer)#appendint ((portion#getTotal ())));
             let success : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            ignore (modifyingStoreFrontInterface#install ((java_int_value (Obj.repr (portion#getCurrent ()))), (java_int_value (Obj.repr (portion#getTotal ())))));
+            ignore (modifyingStoreFrontInterface#install ((portion#getCurrent ()), (portion#getTotal ())));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "install()"))
             end;
@@ -196,18 +196,13 @@ class storeFrontsRequestHelper ((hashMap : java_hash_map), pageContext_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        ();
-        ();
-        storeName <- "";
-        modifyingStoreFrontInterface <- ((Obj.magic 0) :> StoreFrontInterface.storeFrontInterface);
-        ();
-        ();
         pageContext <- Obj.repr (pageContext_arg);
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext_arg)#getRequest ())));
         weblisketSession <- (WeblisketSession.new_weblisketSession_2_HashMap_PageContext (hashMap, pageContext_arg));
         portion <- (new Portion.portion (hashMap));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.StoreFrontsRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "StoreFrontsRequestHelper" (fun arguments -> Obj.repr (new storeFrontsRequestHelper (Obj.obj arguments)))
 

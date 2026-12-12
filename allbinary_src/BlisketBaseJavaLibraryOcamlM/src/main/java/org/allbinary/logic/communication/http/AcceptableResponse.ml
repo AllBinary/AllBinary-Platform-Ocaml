@@ -40,6 +40,7 @@ class acceptableResponse ((candidate : string), (tagName : string), (index : int
         ignore ((Obj.magic (Obj.magic (!acceptableResponseUtil)))#candidateVector#addAt (index, candidate));
         ignore ((Obj.magic (Obj.magic (!acceptableResponseUtil)))#tagNameVector#addAt (index, tagName))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.AcceptableResponse"
   end [@@warning "-20"]
 let () = java_register_constructor "AcceptableResponse" (fun arguments -> Obj.repr (new acceptableResponse (Obj.obj arguments)))
 

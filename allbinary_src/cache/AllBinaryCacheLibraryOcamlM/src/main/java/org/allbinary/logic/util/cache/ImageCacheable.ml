@@ -43,6 +43,7 @@ class imageCacheable ((_name_arg : string), (_anyType : Obj.t)) =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.ImageCacheable"
   end
 let () = java_register_constructor "ImageCacheable" (fun arguments -> Obj.repr (new imageCacheable (Obj.obj arguments)))
 

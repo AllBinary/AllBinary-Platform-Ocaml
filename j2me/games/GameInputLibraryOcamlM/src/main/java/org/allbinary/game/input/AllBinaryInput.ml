@@ -66,12 +66,12 @@ class allBinaryInput ((id_arg : int), (name_arg : string)) =
 
     initializer
       begin
-        id <- 0;
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
         (self#setId (id_arg));
         (self#setName (name_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.Input"
   end
 let () = java_register_constructor "AllBinaryInput" (fun arguments -> Obj.repr (new allBinaryInput (Obj.obj arguments)))
 

@@ -117,14 +117,13 @@ class collidableDamageWeaponBehavior ((collidable_arg : bool)) =
 
     initializer
       begin
-        collided <- false;
-        ();
         ();
         (* super(...) is the inherit clause *) ();
         (self#setCollided (false));
         ignore (self#setCollidable (true));
         collisionHelper <- (CollidableHelperFactory.getInstance ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.CollidableDamageWeaponBehavior"
   end
 let () = java_register_constructor "CollidableDamageWeaponBehavior" (fun arguments -> Obj.repr (new collidableDamageWeaponBehavior (Obj.obj arguments)))
 

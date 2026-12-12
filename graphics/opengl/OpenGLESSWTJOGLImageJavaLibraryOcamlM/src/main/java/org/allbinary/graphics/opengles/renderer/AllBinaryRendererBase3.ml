@@ -53,6 +53,7 @@ class allBinaryRendererBase3 () =
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3"
   end
 let () = java_register_constructor "AllBinaryRendererBase3" (fun arguments -> Obj.repr (new allBinaryRendererBase3 (Obj.obj arguments)))
 

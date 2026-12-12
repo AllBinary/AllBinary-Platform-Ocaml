@@ -106,6 +106,7 @@ class unitGameResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.UnitGameResources"
   end
 let () = java_register_constructor "UnitGameResources" (fun arguments -> Obj.repr (new unitGameResources (Obj.obj arguments)))
 

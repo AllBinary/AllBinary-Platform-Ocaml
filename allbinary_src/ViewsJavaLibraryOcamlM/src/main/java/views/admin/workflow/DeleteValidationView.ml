@@ -108,13 +108,13 @@ class deleteValidationView ((transformInfoInterface_arg : TransformInfoInterface
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         workFlowName <- (((self#getPageContext ())#getRequest ())#getParameter ((WorkFlowData.getInstance ())#nAME));
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Name: " ^ workFlowName), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "views.admin.workflow.DeleteValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "DeleteValidationView" (fun arguments -> Obj.repr (new deleteValidationView (Obj.obj arguments)))
 

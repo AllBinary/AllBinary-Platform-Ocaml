@@ -75,6 +75,7 @@ class dropLayerFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.drop.DropLayerFactory"
   end
 let () = java_register_constructor "DropLayerFactory" (fun arguments -> Obj.repr (new dropLayerFactory (Obj.obj arguments)))
 

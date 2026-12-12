@@ -70,6 +70,7 @@ class commonGameInitialization ((resourceInitializationArray_arg : ResourceIniti
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.init.CommonGameInitialization"
   end
 let () = java_register_constructor "CommonGameInitialization" (fun arguments -> Obj.repr (new commonGameInitialization (Obj.obj arguments)))
 

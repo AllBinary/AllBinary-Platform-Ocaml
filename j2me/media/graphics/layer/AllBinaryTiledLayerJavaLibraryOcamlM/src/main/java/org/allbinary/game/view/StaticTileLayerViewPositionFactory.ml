@@ -33,6 +33,7 @@ class staticTileLayerViewPositionFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.view.StaticTileLayerViewPositionFactory"
   end
 let () = java_register_constructor "StaticTileLayerViewPositionFactory" (fun arguments -> Obj.repr (new staticTileLayerViewPositionFactory (Obj.obj arguments)))
 

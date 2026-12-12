@@ -152,6 +152,7 @@ class sWTJOGLProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.threed.SWTJOGLProcessor"
   end
 let () = java_register_constructor "SWTJOGLProcessor" (fun arguments -> Obj.repr (new sWTJOGLProcessor (Obj.obj arguments)))
 

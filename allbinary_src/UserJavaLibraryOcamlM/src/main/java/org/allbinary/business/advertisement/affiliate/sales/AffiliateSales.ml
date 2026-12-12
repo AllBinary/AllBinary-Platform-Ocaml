@@ -32,6 +32,7 @@ class affiliateSales () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.advertisement.affiliate.sales.AffiliateSales"
   end
 let () = java_register_constructor "AffiliateSales" (fun arguments -> Obj.repr (new affiliateSales (Obj.obj arguments)))
 

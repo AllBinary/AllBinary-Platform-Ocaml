@@ -89,6 +89,7 @@ class inputPersistance ((name : string)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.InputPersistance"
   end
 let () = java_register_constructor "InputPersistance" (fun arguments -> Obj.repr (new inputPersistance (Obj.obj arguments)))
 

@@ -53,10 +53,10 @@ class cssPropertyView () =
         let jskip = !jskip_cssPropertyView in jskip_cssPropertyView := false;
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_cssPropertyView_1_String (jself : Obj.t) ((name : string)) : unit =

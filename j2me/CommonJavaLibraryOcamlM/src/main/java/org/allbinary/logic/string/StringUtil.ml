@@ -89,7 +89,7 @@ class stringUtil () =
 
     initializer
       begin
-        iNIT_STRING <- (Obj.obj (java_new "String" (Obj.repr (""))));
+        iNIT_STRING <- (java_string_of (Obj.repr ("")));
         nULL_STRING <- "null";
         eMPTY_STRING <- "";
         oNE_EMPTY_STRING_ARRAY <- [| eMPTY_STRING |];
@@ -98,6 +98,7 @@ class stringUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.string.StringUtil"
   end
 let () = java_register_constructor "StringUtil" (fun arguments -> Obj.repr (new stringUtil (Obj.obj arguments)))
 

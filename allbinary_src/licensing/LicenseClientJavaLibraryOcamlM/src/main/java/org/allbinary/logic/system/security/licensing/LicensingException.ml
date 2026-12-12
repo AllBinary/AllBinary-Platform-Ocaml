@@ -36,6 +36,7 @@ class licensingException () =
         ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicensingException"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_licensingException_1 (jself : Obj.t) ((msg : string)) : unit =

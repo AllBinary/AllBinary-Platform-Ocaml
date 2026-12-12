@@ -136,7 +136,6 @@ class raceTrackDropCellPositionGenerator () =
     initializer
       begin
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ();
         sTRAIGHTAWAY <- 4;
         raceTrackGeographicMap <- ((NullRaceTrackGeographicMap.get_nULL_RACE_TRACK_GEOGRAPHIC_MAP ()) :> RaceTrackGeographicMapInterface.raceTrackGeographicMapInterface);
         raceTrackGeographicMapCellTypeFactory <- ((GeographicMapCellTypeFactory.getInstance ()) :> GeographicMapCellTypeFactory.geographicMapCellTypeFactory);
@@ -144,6 +143,7 @@ class raceTrackDropCellPositionGenerator () =
         ();
         timeDelayHelper <- (new TimeDelayHelper.timeDelayHelper (10000))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator"
   end
 let () = java_register_constructor "RaceTrackDropCellPositionGenerator" (fun arguments -> Obj.repr (new raceTrackDropCellPositionGenerator (Obj.obj arguments)))
 

@@ -38,6 +38,7 @@ class orthogonalLightingOpenGLProcessorFactory () =
         sceneLightsOrthogonalModeOpenGLProcessor <- ((NullOpenGLProcessorFactory.getInstance ()) :> OpenGLProcessor.openGLProcessor);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OrthogonalLightingOpenGLProcessorFactory"
   end
 let () = java_register_constructor "OrthogonalLightingOpenGLProcessorFactory" (fun arguments -> Obj.repr (new orthogonalLightingOpenGLProcessorFactory (Obj.obj arguments)))
 

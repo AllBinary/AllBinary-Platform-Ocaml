@@ -93,12 +93,12 @@ class cheatGameInputProcessor (gameCanvas_arg) =
     initializer
       begin
         pROCESS_GAME <- "processGame";
-        ();
         gameKeyFactory <- ((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory);
         ();
         (* super(...) is the inherit clause *) ();
         gameCanvas <- Obj.repr (gameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.CheatGameInputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "CheatGameInputProcessor" (fun arguments -> Obj.repr (new cheatGameInputProcessor (Obj.obj arguments)))
 

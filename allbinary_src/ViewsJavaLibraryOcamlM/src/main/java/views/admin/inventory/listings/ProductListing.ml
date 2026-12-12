@@ -152,7 +152,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
             end;
             let indexStr : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if (index > 0) then begin
-                indexStr := (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (index)))))
+                indexStr := (string_of_int index)
             end;
             ignore (keywordFilenameHashMap#put (keywordData, (!pageName ^ !indexStr)));
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
@@ -320,10 +320,6 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         directory <- ((Directory.getInstance ()) :> Directory.directory);
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
-        ();
-        ();
-        ();
-        ();
         iNVENTORY <- ".InventoryView";
         ();
         searchRequest <- searchRequest_arg;
@@ -331,6 +327,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
         staticPages <- (new StaticPagesEntity.staticPagesEntity ());
         inventory <- (new InventoryEntity.inventoryEntity ())
       end
+    method jvmBinaryClassName () = "views.admin.inventory.listings.ProductListing"
   end [@@warning "-20"]
 let () = java_register_constructor "ProductListing" (fun arguments -> Obj.repr (new productListing (Obj.obj arguments)))
 

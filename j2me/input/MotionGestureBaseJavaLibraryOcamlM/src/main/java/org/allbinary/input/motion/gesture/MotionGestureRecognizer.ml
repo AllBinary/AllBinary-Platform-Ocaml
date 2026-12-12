@@ -201,10 +201,6 @@ class motionGestureRecognizer ((id : int)) =
         intermediate <- (origin :> GPoint.gPoint);
         line <- ((new Line.line (origin, origin)) :> Line.line);
         ();
-        ();
-        ();
-        ();
-        ();
         motionEventCircularPool <- (MotionEventCircularPool.createPool (id));
         let motionGesturesHandler_arg : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "BasicEventHandler" (Obj.repr ()))))) in ();
         let movedMotionGesturesHandler_arg : Obj.t ref = ref ((Obj.repr (Obj.magic !motionGesturesHandler_arg))) in ();
@@ -221,6 +217,7 @@ class motionGestureRecognizer ((id : int)) =
         movedMotionGesturesHandler <- Obj.repr ((Obj.magic !movedMotionGesturesHandler_arg));
         scrolledMotionGesturesHandler <- Obj.repr ((Obj.magic !scrolledMotionGesturesHandler_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.MotionGestureRecognizer"
   end [@@warning "-20"]
 let () = java_register_constructor "MotionGestureRecognizer" (fun arguments -> Obj.repr (new motionGestureRecognizer (Obj.obj arguments)))
 

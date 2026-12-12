@@ -107,6 +107,7 @@ class loggingInitInfo () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.LoggingInitInfo"
   end
 let () = java_register_constructor "LoggingInitInfo" (fun arguments -> Obj.repr (new loggingInitInfo (Obj.obj arguments)))
 

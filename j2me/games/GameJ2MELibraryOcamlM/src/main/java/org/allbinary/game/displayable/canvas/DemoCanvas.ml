@@ -572,7 +572,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method updateDemoState () : unit =
         begin
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((SmallIntegerSingletonFactory.getInstance ())#createInstance (state)))), (Obj.magic self), sET_STATE))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((string_of_int ((SmallIntegerSingletonFactory.getInstance ())#createInstance (state))), (Obj.magic self), sET_STATE))));
         ignore ((self#getBasicGameDemoPaintable ())#setState (state));
         if (state = 0) then begin
             highScoresPaintable <- (NullPaintable.getInstance ());
@@ -629,7 +629,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         canvasThread <- ((Obj.magic threadFactoryUtil)#getInstanceGameCanvasRunnable ((Obj.magic !gameCanvas_arg)));
         ignore ((Obj.magic gameCanvas)#setThread (canvasThread));
         ignore ((Obj.magic threadFactoryUtil)#start (canvasThread));
-        if ((Obj.repr (self#getWait ())) == (Obj.repr (NullWaitGameRunnable.getInstance ())#wAIT)) then begin
+        if ((self#getWait ()) == (NullWaitGameRunnable.getInstance ())#wAIT) then begin
             ignore (self#setWait ((self#getTempWait ())))
         end
         end [@@warning "-7"]
@@ -1057,16 +1057,10 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         canvasThread <- ((Obj.magic (java_call_static "NullThread.get_nULL_THREAD" (Obj.repr ()))) :> java_thread);
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (6000)) :> TimeDelayHelper.timeDelayHelper);
         basicColor <- (basicColorFactory#rED :> BasicColor.basicColor);
-        ();
-        ();
         menuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
         menuForm <- ((ScrollSelectionForm.getNullScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm);
-        ();
-        initialized <- false;
-        ();
         defaultPaintableInterface <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         paintableInterface <- ((NullPaintable.getInstance ()) :> PaintableInterface.paintableInterface);
-        ();
         progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
         tempWait <- (NullWaitGameRunnable.getInstance ())#wAIT;
         inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
@@ -1097,6 +1091,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         demoGameRunnable <- Obj.repr ((Obj.obj (java_new "DemoGameStartupRunnable" (Obj.repr ((Obj.magic self))))));
         ignore ((DisplayChangeEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.DemoCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "DemoCanvas" (fun arguments -> Obj.repr (new demoCanvas (Obj.obj arguments)))
 

@@ -57,13 +57,13 @@ class openGLESImageProperties () =
         scaleY <- 1.0;
         scaleX2 <- 1.0;
         scaleY2 <- 1.0;
-        angle <- 0;
         redf <- 1.0;
         greenf <- 1.0;
         bluef <- 1.0;
         alphaf <- 1.0;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImageProperties"
   end
 let () = java_register_constructor "OpenGLESImageProperties" (fun arguments -> Obj.repr (new openGLESImageProperties (Obj.obj arguments)))
 

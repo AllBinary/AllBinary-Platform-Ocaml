@@ -31,6 +31,7 @@ class nullWaitGameRunnable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.NullWaitGameRunnable"
   end
 let () = java_register_constructor "NullWaitGameRunnable" (fun arguments -> Obj.repr (new nullWaitGameRunnable (Obj.obj arguments)))
 

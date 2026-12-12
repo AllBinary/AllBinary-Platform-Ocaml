@@ -40,6 +40,7 @@ class charArrayFactory () =
         zeroCharArray <- (Array.make (0) '\000');
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.character.CharArrayFactory"
   end
 let () = java_register_constructor "CharArrayFactory" (fun arguments -> Obj.repr (new charArrayFactory (Obj.obj arguments)))
 

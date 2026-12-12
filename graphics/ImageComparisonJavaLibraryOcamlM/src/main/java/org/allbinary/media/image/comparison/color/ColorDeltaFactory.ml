@@ -53,6 +53,7 @@ class colorDeltaFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.color.ColorDeltaFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "ColorDeltaFactory" (fun arguments -> Obj.repr (new colorDeltaFactory (Obj.obj arguments)))
 

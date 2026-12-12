@@ -195,16 +195,12 @@ class baseResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        ();
-        ();
-        ();
-        initialized <- false;
-        ();
         hashtable <- Obj.repr (hashtable_arg);
         rectangleHashtable <- Obj.repr (rectangleHashtable_arg);
         rectangleArrayOfArraysHashtable <- Obj.repr (rectangleArrayHashtable);
         name <- name_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "BaseResourceAnimationInterfaceFactoryInterfaceFactory" (fun arguments -> Obj.repr (new baseResourceAnimationInterfaceFactoryInterfaceFactory (Obj.obj arguments)))
 

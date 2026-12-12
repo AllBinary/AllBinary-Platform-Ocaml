@@ -133,14 +133,10 @@ class actionScriptItemJPanel () =
 
     initializer
       begin
-        childActionScriptConditionJPanel <- (Obj.repr (Obj.magic 0));
-        newActionScriptConditionJPanel <- (Obj.repr (Obj.magic 0));
-        newActionScriptInputJPanel <- (Obj.repr (Obj.magic 0));
-        removeJPanel <- (Obj.repr (Obj.magic 0));
-        scriptItemJPanel <- (Obj.repr (Obj.magic 0));
         ();
         (self#initComponents ())
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.ActionScriptItemJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "ActionScriptItemJPanel" (fun arguments -> Obj.repr (new actionScriptItemJPanel (Obj.obj arguments)))
 

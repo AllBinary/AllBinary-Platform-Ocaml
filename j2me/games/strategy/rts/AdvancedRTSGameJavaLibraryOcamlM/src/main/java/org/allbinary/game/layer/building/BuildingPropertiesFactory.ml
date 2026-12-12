@@ -92,6 +92,7 @@ class buildingPropertiesFactory () =
         damageFloatersPaintableInterface <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.building.BuildingPropertiesFactory"
   end
 let () = java_register_constructor "BuildingPropertiesFactory" (fun arguments -> Obj.repr (new buildingPropertiesFactory (Obj.obj arguments)))
 

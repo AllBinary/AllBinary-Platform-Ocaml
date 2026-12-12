@@ -35,6 +35,7 @@ class touchButtonsPaintableCompositeFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.button.TouchButtonsPaintableCompositeFactory"
   end
 let () = java_register_constructor "TouchButtonsPaintableCompositeFactory" (fun arguments -> Obj.repr (new touchButtonsPaintableCompositeFactory (Obj.obj arguments)))
 

@@ -36,6 +36,7 @@ class progressEndListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.ProgressEndListener"
   end
 let () = java_register_constructor "ProgressEndListener" (fun arguments -> Obj.repr (new progressEndListener (Obj.obj arguments)))
 

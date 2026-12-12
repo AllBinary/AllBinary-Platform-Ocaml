@@ -55,6 +55,7 @@ class licenseUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseUtil"
   end
 let () = java_register_constructor "LicenseUtil" (fun arguments -> Obj.repr (new licenseUtil (Obj.obj arguments)))
 

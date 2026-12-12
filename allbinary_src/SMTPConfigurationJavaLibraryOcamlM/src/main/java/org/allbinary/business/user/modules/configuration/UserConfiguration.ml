@@ -80,13 +80,11 @@ class userConfiguration () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         userEmailConfigurationInterface <- (Obj.magic (new UserEmailConfiguration.userEmailConfiguration ()));
         timeCreated <- (TimeCreated.new_timeCreated_1_long (0));
         timeLastModified <- (TimeLastModified.new_timeLastModified_1_long (0))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.configuration.UserConfiguration"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =

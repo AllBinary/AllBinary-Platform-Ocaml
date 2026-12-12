@@ -170,10 +170,10 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
     initializer
       begin
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         ownerLayer <- ownerLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.NoCacheWaypoint"
   end
 let () = java_register_constructor "NoCacheWaypoint" (fun arguments -> Obj.repr (new noCacheWaypoint (Obj.obj arguments)))
 

@@ -100,9 +100,9 @@ class basicUriResolver ((extension_arg : string)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         uriResolverStrings <- ((URIResolverStrings.getInstance ()) :> URIResolverStrings.uRIResolverStrings);
         ();
-        ();
         extension <- extension_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tree.dom.BasicUriResolver"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicUriResolver" (fun arguments -> Obj.repr (new basicUriResolver (Obj.obj arguments)))
 

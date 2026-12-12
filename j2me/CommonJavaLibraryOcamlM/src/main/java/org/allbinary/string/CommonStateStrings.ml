@@ -78,6 +78,7 @@ class commonStateStrings () =
         oN_START_COMMAND <- "onStartCommand";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.string.CommonStateStrings"
   end
 let () = java_register_constructor "CommonStateStrings" (fun arguments -> Obj.repr (new commonStateStrings (Obj.obj arguments)))
 

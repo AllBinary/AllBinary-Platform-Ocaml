@@ -73,6 +73,7 @@ class stdUtil () =
         nULL_MAP <- (Obj.repr (self#createHashMap ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.StdUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "StdUtil" (fun arguments -> Obj.repr (new stdUtil (Obj.obj arguments)))
 

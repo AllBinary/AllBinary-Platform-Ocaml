@@ -11,6 +11,7 @@ class invalidSyntaxException () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.osgi.framework.InvalidSyntaxException"
   end
 let () = java_register_constructor "InvalidSyntaxException" (fun arguments -> Obj.repr (new invalidSyntaxException (Obj.obj arguments)))
 

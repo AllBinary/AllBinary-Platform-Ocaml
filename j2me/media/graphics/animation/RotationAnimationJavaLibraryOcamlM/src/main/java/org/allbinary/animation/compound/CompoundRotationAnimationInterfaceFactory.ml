@@ -48,6 +48,7 @@ class compoundRotationAnimationInterfaceFactory ((basicAnimationInterfaceFactory
             ignore (ForcedLogUtil.log ("Using default AnimationBehaviorFactory with IndexedAnimationFactory", (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.compound.CompoundRotationAnimationInterfaceFactory"
   end
 let () = java_register_constructor "CompoundRotationAnimationInterfaceFactory" (fun arguments -> Obj.repr (new compoundRotationAnimationInterfaceFactory (Obj.obj arguments)))
 

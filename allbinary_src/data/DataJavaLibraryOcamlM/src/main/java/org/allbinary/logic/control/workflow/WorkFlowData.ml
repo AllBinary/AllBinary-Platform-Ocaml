@@ -48,6 +48,7 @@ class workFlowData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.workflow.WorkFlowData"
   end
 let () = java_register_constructor "WorkFlowData" (fun arguments -> Obj.repr (new workFlowData (Obj.obj arguments)))
 

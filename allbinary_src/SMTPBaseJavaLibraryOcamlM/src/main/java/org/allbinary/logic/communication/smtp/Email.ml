@@ -216,7 +216,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         try
         begin
         if isDebug then begin
-            raise (Java_return (Obj.repr (("More Logging Before This To Standard Out: " ^ (Obj.obj (java_new "String" (Obj.repr ((java_string_of (Obj.repr bs))))))))))
+            raise (Java_return (Obj.repr (("More Logging Before This To Standard Out: " ^ (java_string_of (Obj.repr ((java_string_of (Obj.repr bs)))))))))
         end else begin
             raise (Java_return (Obj.repr ("Debugging Is Off")))
         end
@@ -295,16 +295,13 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         let jskip = !jskip_email in jskip_email := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        msg <- (Obj.repr (Obj.magic 0));
-        properties <- ((Obj.magic 0) :> Allbinary_java_util.java_properties);
-        bs <- (Obj.magic 0);
-        ();
         ();
         if not jskip then begin ();
         isDebug <- false;
         (self#init_j7 (from, to_, subject, server, textBody, htmlAttachment, contentBase))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.Email"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_email_8 (jself : Obj.t) ((from : string), (to_ : string), (subject : string), (server : string), (textBody : string), (htmlAttachment : string), (contentBase : string), (isDebug_arg : bool)) : unit =

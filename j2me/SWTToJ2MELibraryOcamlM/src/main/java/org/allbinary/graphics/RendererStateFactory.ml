@@ -62,6 +62,7 @@ class rendererStateFactory () =
         surfaceChanged <- false;
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.RendererStateFactory"
   end
 let () = java_register_constructor "RendererStateFactory" (fun arguments -> Obj.repr (new rendererStateFactory (Obj.obj arguments)))
 

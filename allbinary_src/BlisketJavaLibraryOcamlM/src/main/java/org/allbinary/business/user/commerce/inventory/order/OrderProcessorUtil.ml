@@ -49,6 +49,7 @@ class orderProcessorUtil () =
         oRDER_PROCESSED <- "Order Processed";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.OrderProcessorUtil"
   end
 let () = java_register_constructor "OrderProcessorUtil" (fun arguments -> Obj.repr (new orderProcessorUtil (Obj.obj arguments)))
 

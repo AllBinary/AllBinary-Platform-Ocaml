@@ -71,6 +71,7 @@ class damageUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.combat.damage.DamageUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "DamageUtil" (fun arguments -> Obj.repr (new damageUtil (Obj.obj arguments)))
 

@@ -49,10 +49,10 @@ class capitalEvent ((anyType : Obj.t)) =
 
     initializer
       begin
-        value <- 0;
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.capital.event.CapitalEvent"
   end
 let () = java_register_constructor "CapitalEvent" (fun arguments -> Obj.repr (new capitalEvent (Obj.obj arguments)))
 

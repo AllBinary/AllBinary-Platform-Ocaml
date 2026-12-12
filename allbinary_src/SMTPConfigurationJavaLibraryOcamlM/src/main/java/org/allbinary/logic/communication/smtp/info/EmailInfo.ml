@@ -77,9 +77,6 @@ class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
       begin
         let jskip = !jskip_emailInfo in jskip_emailInfo := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        basicEmailInfo <- ((Obj.magic 0) :> BasicEmailInfo.basicEmailInfo);
-        htmlAttachment <- "";
-        contentBase <- "";
         ();
         if not jskip then begin ();
         if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
@@ -89,6 +86,7 @@ class emailInfo ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo)) =
         (self#init (basicEmailInfo_arg, (Obj.magic 0), (Obj.magic 0)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.info.EmailInfo"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_emailInfo_3 (jself : Obj.t) ((basicEmailInfo_arg : BasicEmailInfo.basicEmailInfo), (_htmlAttachment_arg : string), (_contentBase_arg : string)) : unit =

@@ -44,6 +44,7 @@ class forwardData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.forward.ForwardData"
   end
 let () = java_register_constructor "ForwardData" (fun arguments -> Obj.repr (new forwardData (Obj.obj arguments)))
 

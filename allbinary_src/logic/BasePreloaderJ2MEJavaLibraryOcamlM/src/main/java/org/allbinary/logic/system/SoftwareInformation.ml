@@ -68,13 +68,11 @@ class softwareInformation ((name_arg : string), (version_arg : string), (shortNa
     initializer
       begin
         ();
-        ();
-        ();
-        ();
         name <- name_arg;
         version <- version_arg;
         shortName <- (java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (shortName_arg))#append ((KotlinUtil.getShortName ())))))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.SoftwareInformation"
   end
 let () = java_register_constructor "SoftwareInformation" (fun arguments -> Obj.repr (new softwareInformation (Obj.obj arguments)))
 

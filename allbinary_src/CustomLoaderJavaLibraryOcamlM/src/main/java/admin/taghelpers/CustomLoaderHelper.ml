@@ -68,6 +68,7 @@ class customLoaderHelper () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.CustomLoaderHelper"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_customLoaderHelper_2 (jself : Obj.t) ((_hashMap : java_hash_map), _pageContext) : unit =

@@ -46,7 +46,7 @@ class testInputAutomationActionWorker ((sleep_arg : int), (inputAutomationAction
     method process () : unit =
         begin
         ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#pROCESS));
-        let hashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((InputRobotFactory.getInstance ())#get_j0 ()))) in ();
         let set : Obj.t ref = ref ((Obj.repr ((Obj.magic (!hashtable))#keySet ()))) in ();
         let inputTypeNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!inputTypeNameArray))) in ();
@@ -63,11 +63,11 @@ class testInputAutomationActionWorker ((sleep_arg : int), (inputAutomationAction
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         ignore ((Obj.magic logUtil)#putF ("BasicTestAttackWorder", (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
         sleep <- sleep_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.TestInputAutomationActionWorker"
   end [@@warning "-20"]
 let () = java_register_constructor "TestInputAutomationActionWorker" (fun arguments -> Obj.repr (new testInputAutomationActionWorker (Obj.obj arguments)))
 

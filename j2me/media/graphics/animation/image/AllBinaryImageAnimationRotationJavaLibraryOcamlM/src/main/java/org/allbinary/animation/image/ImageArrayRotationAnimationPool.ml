@@ -48,6 +48,7 @@ class imageArrayRotationAnimationPool ((cacheableInterfaceFactoryInterface_arg :
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.ImageArrayRotationAnimationPool"
   end
 let () = java_register_constructor "ImageArrayRotationAnimationPool" (fun arguments -> Obj.repr (new imageArrayRotationAnimationPool (Obj.obj arguments)))
 

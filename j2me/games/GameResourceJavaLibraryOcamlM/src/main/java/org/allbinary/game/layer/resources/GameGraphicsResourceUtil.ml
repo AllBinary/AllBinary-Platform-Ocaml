@@ -116,6 +116,7 @@ class gameGraphicsResourceUtil () =
             ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#cONSTRUCTOR, e))
         end)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.resources.GameGraphicsResourceUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "GameGraphicsResourceUtil" (fun arguments -> Obj.repr (new gameGraphicsResourceUtil (Obj.obj arguments)))
 

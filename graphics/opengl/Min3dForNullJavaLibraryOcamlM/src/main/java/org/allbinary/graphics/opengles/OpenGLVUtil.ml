@@ -31,6 +31,7 @@ class openGLVUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLVUtil"
   end
 let () = java_register_constructor "OpenGLVUtil" (fun arguments -> Obj.repr (new openGLVUtil (Obj.obj arguments)))
 

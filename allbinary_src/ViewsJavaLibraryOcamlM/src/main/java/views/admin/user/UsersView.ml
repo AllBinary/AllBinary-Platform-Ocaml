@@ -90,10 +90,10 @@ class usersView ((transformInfoInterface_arg : TransformInfoInterface.transformI
     initializer
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        userVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.user.UsersView"
   end [@@warning "-20"]
 let () = java_register_constructor "UsersView" (fun arguments -> Obj.repr (new usersView (Obj.obj arguments)))
 

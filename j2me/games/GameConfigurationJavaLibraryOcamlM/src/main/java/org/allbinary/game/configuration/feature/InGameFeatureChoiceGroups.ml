@@ -57,6 +57,7 @@ class inGameFeatureChoiceGroups () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups"
   end [@@warning "-20"]
 let () = java_register_constructor "InGameFeatureChoiceGroups" (fun arguments -> Obj.repr (new inGameFeatureChoiceGroups (Obj.obj arguments)))
 

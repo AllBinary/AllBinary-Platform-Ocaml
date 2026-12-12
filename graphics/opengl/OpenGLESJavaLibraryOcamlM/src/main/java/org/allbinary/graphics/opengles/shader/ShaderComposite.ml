@@ -103,14 +103,6 @@ class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : 
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         useProgramShaderOpenGLProcessor <- ((NullOpenGLProcessorFactory.getInstance ()) :> OpenGLProcessor.openGLProcessor);
         shaderMatrixOpenGLProcessor <- ((NullOpenGLProcessorFactory.getInstance ()) :> OpenGLProcessor.openGLProcessor);
         colorEnableVertexAttribArrayOpenGLProcessor <- ((NullOpenGLProcessorFactory.getInstance ()) :> OpenGLProcessor.openGLProcessor);
@@ -125,7 +117,6 @@ class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : 
         uniformLightColorOpenGLProcessor <- ((NullOpenGLTextureProcessor.getInstance ()) :> OpenGLObject3dProcessor.openGLObject3dProcessor);
         uniformCameraPositionOpenGLProcessor <- ((NullOpenGLTextureProcessor.getInstance ()) :> OpenGLObject3dProcessor.openGLObject3dProcessor);
         uniformTextureUnitOpenGLProcessor <- ((NullOpenGLTextureProcessor.getInstance ()) :> OpenGLObject3dProcessor.openGLObject3dProcessor);
-        programHandle <- 0;
         ();
         requiresOpenGLVersion <- requiresOpenGLVersion_arg;
         shaderArray <- shaderArray_arg;
@@ -136,6 +127,7 @@ class shaderComposite ((requiresOpenGLVersion_arg : string), (shaderArray_arg : 
         vertexOpenGLProcessor <- vertexOpenGLProcessor_arg;
         disableProgramShaderOpenGLProcessor <- disableProgramShaderOpenGLProcessor_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.ShaderComposite"
   end [@@warning "-20"]
 let () = java_register_constructor "ShaderComposite" (fun arguments -> Obj.repr (new shaderComposite (Obj.obj arguments)))
 

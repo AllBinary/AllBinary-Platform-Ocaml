@@ -40,6 +40,7 @@ class noMovementFactory () =
         movement <- ((new Movement.movement ()) :> Movement.movement);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.physics.movement.NoMovementFactory"
   end
 let () = java_register_constructor "NoMovementFactory" (fun arguments -> Obj.repr (new noMovementFactory (Obj.obj arguments)))
 

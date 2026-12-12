@@ -21,7 +21,7 @@ open Allbinary_java [@@warning "-33"]
 
 class gameConfigurationGauge ((gameConfiguration : GameConfiguration.gameConfiguration)) =
   object
-    inherit Gauge.gauge (((Obj.magic gameConfiguration)#getName ()), (java_boolean_value (Obj.repr ((Obj.magic gameConfiguration)#isModifiable ()))), ((java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMaxValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ())))), ((java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getValue ()))) - (java_int_value (Obj.repr ((Obj.magic gameConfiguration)#getMinValue ())))))
+    inherit Gauge.gauge (((Obj.magic gameConfiguration)#getName ()), ((Obj.magic gameConfiguration)#isModifiable ()), (((Obj.magic gameConfiguration)#getMaxValue ()) - ((Obj.magic gameConfiguration)#getMinValue ())), (((Obj.magic gameConfiguration)#getValue ()) - ((Obj.magic gameConfiguration)#getMinValue ())))
     
 
     initializer
@@ -29,6 +29,7 @@ class gameConfigurationGauge ((gameConfiguration : GameConfiguration.gameConfigu
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.GameConfigurationGauge"
   end
 let () = java_register_constructor "GameConfigurationGauge" (fun arguments -> Obj.repr (new gameConfigurationGauge (Obj.obj arguments)))
 

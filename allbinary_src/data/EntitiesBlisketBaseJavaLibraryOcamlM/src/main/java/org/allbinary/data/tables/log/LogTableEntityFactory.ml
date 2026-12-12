@@ -54,6 +54,7 @@ class logTableEntityFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.log.LogTableEntityFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "LogTableEntityFactory" (fun arguments -> Obj.repr (new logTableEntityFactory (Obj.obj arguments)))
 

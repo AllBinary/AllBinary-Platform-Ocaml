@@ -91,13 +91,13 @@ class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapp
 
     initializer
       begin
-        ();
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
         ();
         (* super(...) is the inherit clause *) ();
         gameInputMappingArray <- gameInputMappingArray_arg;
         (self#update (nONE, nONE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.paint.help.BasicInputMappingHelpPaintable"
   end
 let () = java_register_constructor "BasicInputMappingHelpPaintable" (fun arguments -> Obj.repr (new basicInputMappingHelpPaintable (Obj.obj arguments)))
 

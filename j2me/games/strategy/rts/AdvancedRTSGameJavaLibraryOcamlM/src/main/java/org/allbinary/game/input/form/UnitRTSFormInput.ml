@@ -140,8 +140,6 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         let smallIntegerSingletonFactory : SmallIntegerSingletonFactory.smallIntegerSingletonFactory ref = ref (((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory)) in ();
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
@@ -149,6 +147,7 @@ class unitRTSFormInput ((groupInterface : Group.group array)) =
         newUnitGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nEW_UNIT, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE));
         ignore ((self#getHashtable ())#put ((WorkWaypoint.get_iD ()), ((!smallIntegerSingletonFactory)#getAt (50))))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.UnitRTSFormInput"
   end
 let () = java_register_constructor "UnitRTSFormInput" (fun arguments -> Obj.repr (new unitRTSFormInput (Obj.obj arguments)))
 

@@ -32,6 +32,7 @@ class nullRecordStore () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.persistance.NullRecordStore"
   end
 let () = java_register_constructor "NullRecordStore" (fun arguments -> Obj.repr (new nullRecordStore (Obj.obj arguments)))
 

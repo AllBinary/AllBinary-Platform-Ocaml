@@ -55,11 +55,11 @@ class paymentGatewayViewAbstract ((transformInfoInterface_arg : TransformInfoInt
 
     initializer
       begin
-        paymentGatewayPrimaryKey <- ((Obj.magic 0) :> PaymentGatewayPrimaryKey.paymentGatewayPrimaryKey);
         ();
         (* super(...) is the inherit clause *) ();
         (self#getFormData ((Obj.magic ((self#getPageContext ())#getRequest ()))))
       end
+    method jvmBinaryClassName () = "views.admin.payment.gateway.PaymentGatewayViewAbstract"
   end
 let () = java_register_constructor "PaymentGatewayViewAbstract" (fun arguments -> Obj.repr (new paymentGatewayViewAbstract (Obj.obj arguments)))
 

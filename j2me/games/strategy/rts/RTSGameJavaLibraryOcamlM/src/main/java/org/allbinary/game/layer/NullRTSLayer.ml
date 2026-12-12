@@ -137,6 +137,7 @@ class nullRTSLayer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.NullRTSLayer"
   end
 let () = java_register_constructor "NullRTSLayer" (fun arguments -> Obj.repr (new nullRTSLayer (Obj.obj arguments)))
 

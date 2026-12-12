@@ -100,6 +100,7 @@ class deleteValidationStoreFrontView ((transformInfoInterface_arg : TransformInf
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.admin.storefront.DeleteValidationStoreFrontView"
   end [@@warning "-20"]
 let () = java_register_constructor "DeleteValidationStoreFrontView" (fun arguments -> Obj.repr (new deleteValidationStoreFrontView (Obj.obj arguments)))
 

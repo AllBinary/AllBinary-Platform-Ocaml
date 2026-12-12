@@ -48,6 +48,7 @@ class pointsResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.layer.pickup.points.PointsResources"
   end
 let () = java_register_constructor "PointsResources" (fun arguments -> Obj.repr (new pointsResources (Obj.obj arguments)))
 

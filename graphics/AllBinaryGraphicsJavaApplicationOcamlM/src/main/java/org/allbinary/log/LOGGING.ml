@@ -21,11 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayListD *)
 (* import org.allbinary.logic.StdUtil *)
 
-let logging : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList))
-let get_logging () = !logging
-let set_logging value' = logging := value'
+let logging_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_logging : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !logging_cell with Lazy.Undefined -> java_null)
+let set_logging value' = logging_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LOGGING.get_logging" (fun _ -> Obj.repr (get_logging ()))
-let () = java_register_static "LOGGING.set_logging" (fun value' -> set_logging (Obj.obj value'); Obj.repr ())
+let () = java_register_static "LOGGING.set_logging" (fun value' -> set_logging value'; Obj.repr ())
 let gRAPHICSPAINT_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
 let get_gRAPHICSPAINT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !gRAPHICSPAINT_cell with Lazy.Undefined -> java_null)
 let set_gRAPHICSPAINT value' = gRAPHICSPAINT_cell := Lazy.from_val (Obj.repr value')
@@ -121,14 +121,6 @@ let get_wINDOWEVENT : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !wIND
 let set_wINDOWEVENT value' = wINDOWEVENT_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LOGGING.get_wINDOWEVENT" (fun _ -> Obj.repr (get_wINDOWEVENT ()))
 let () = java_register_static "LOGGING.set_wINDOWEVENT" (fun value' -> set_wINDOWEVENT value'; Obj.repr ())
-
-let contains : 'any1. 'any1 -> bool = fun (logType) ->
-        let logType = Obj.repr logType in
-        begin
-        (!logging#contains ((java_string_of (Obj.repr (Obj.magic logType)))))
-        end [@@warning "-20"]
-
-let () = java_register_static "LOGGING.contains" (fun arguments -> Obj.repr (contains (Obj.obj arguments)))
 class lOGGING ((value : string)) =
   object
     val mutable name : string = ""
@@ -145,12 +137,21 @@ class lOGGING ((value : string)) =
     initializer
       begin
         ();
-        ();
         name <- value;
-        ignore (!logging#add (value))
+        ignore ((Obj.obj (get_logging ()) : BasicArrayList.basicArrayList)#add (value))
       end
+    method jvmBinaryClassName () = "org.allbinary.log.LOGGING"
   end
 let () = java_register_constructor "LOGGING" (fun arguments -> Obj.repr (new lOGGING (Obj.obj arguments)))
+
+let contains : 'any1. 'any1 -> bool = fun (logType) ->
+        let logType = Obj.repr logType in
+        begin
+        ((Obj.obj (get_logging ()) : BasicArrayList.basicArrayList)#contains ((java_string_of (Obj.repr (Obj.magic logType)))))
+        end [@@warning "-20"]
+let () = java_register_static "LOGGING.contains" (fun arguments -> Obj.repr (contains (Obj.obj arguments)))
+
+let () = logging_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 let () = gRAPHICSPAINT_cell := lazy (Obj.repr ((new lOGGING ("Graphics Paint"))))
 

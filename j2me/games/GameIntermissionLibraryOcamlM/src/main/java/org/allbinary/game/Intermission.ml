@@ -63,12 +63,12 @@ class intermission () =
 
     initializer
       begin
-        enabled <- false;
         timeElapsedHelper <- ((new TimeDelayHelper.timeDelayHelper (0)) :> TimeDelayHelper.timeDelayHelper);
         intermissionEnableListener <- ((NullIntermissionEnableListener.getInstance ()) :> IntermissionEnableListenerInterface.intermissionEnableListenerInterface);
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.Intermission"
   end
 let () = java_register_constructor "Intermission" (fun arguments -> Obj.repr (new intermission (Obj.obj arguments)))
 

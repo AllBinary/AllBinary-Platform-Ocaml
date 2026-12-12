@@ -37,9 +37,9 @@ class stringLocationPaintable ((value_arg : string)) =
     initializer
       begin
         ();
-        ();
         value <- value_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.StringLocationPaintable"
   end
 let () = java_register_constructor "StringLocationPaintable" (fun arguments -> Obj.repr (new stringLocationPaintable (Obj.obj arguments)))
 

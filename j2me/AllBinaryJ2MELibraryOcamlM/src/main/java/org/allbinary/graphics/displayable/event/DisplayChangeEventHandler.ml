@@ -45,6 +45,7 @@ class displayChangeEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.displayable.event.DisplayChangeEventHandler"
   end
 let () = java_register_constructor "DisplayChangeEventHandler" (fun arguments -> Obj.repr (new displayChangeEventHandler (Obj.obj arguments)))
 

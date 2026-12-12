@@ -96,6 +96,7 @@ class imageCache () =
     method totalLoaded = totalLoaded
     method set_totalLoaded value' = totalLoaded <- value'
     val mutable progressEnded : bool = false
+    method jfield_progressEnded = progressEnded
     method set_progressEnded value' = progressEnded <- value'
     val mutable hasAnyLazyAnimationFactories : bool = false
     method hasAnyLazyAnimationFactories = hasAnyLazyAnimationFactories
@@ -316,7 +317,7 @@ class imageCache () =
     method creatImage : 'return. string -> 'return = fun ((key : string)) ->
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic resourceUtil)#getResourceAsStream (key)))) in ();
-        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream ((Obj.magic !inputStream))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream_j1 ((Obj.magic !inputStream))))) in ();
         ignore ((Obj.magic (!image))#setName (key));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-7"]
@@ -514,6 +515,7 @@ class imageCache () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageCache"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageCache" (fun arguments -> Obj.repr (new imageCache (Obj.obj arguments)))
 

@@ -48,6 +48,7 @@ class basicColorSetUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.color.BasicColorSetUtil"
   end
 let () = java_register_constructor "BasicColorSetUtil" (fun arguments -> Obj.repr (new basicColorSetUtil (Obj.obj arguments)))
 

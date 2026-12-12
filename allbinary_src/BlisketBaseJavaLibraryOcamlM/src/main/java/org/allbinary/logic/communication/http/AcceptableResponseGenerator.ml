@@ -73,6 +73,7 @@ class acceptableResponseGenerator () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.AcceptableResponseGenerator"
   end [@@warning "-20"]
 let () = java_register_constructor "AcceptableResponseGenerator" (fun arguments -> Obj.repr (new acceptableResponseGenerator (Obj.obj arguments)))
 

@@ -114,17 +114,13 @@ class cssElementView () =
         tITLE <- "title";
         dESCRIPTION <- "description";
         ();
-        ();
-        ();
-        cssElementVector <- ((Obj.magic 0) :> BasicArrayList.basicArrayList);
-        ();
-        ();
         cssPropertyVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         title <- (!stringUtil)#eMPTY_STRING;
         description <- (!stringUtil)#eMPTY_STRING;
         value <- (!stringUtil)#eMPTY_STRING
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.dhtml.style.css.CssElementView"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =

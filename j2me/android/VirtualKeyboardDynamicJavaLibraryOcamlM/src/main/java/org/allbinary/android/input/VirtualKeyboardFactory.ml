@@ -53,6 +53,7 @@ class virtualKeyboardFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.android.input.VirtualKeyboardFactory"
   end
 let () = java_register_constructor "VirtualKeyboardFactory" (fun arguments -> Obj.repr (new virtualKeyboardFactory (Obj.obj arguments)))
 

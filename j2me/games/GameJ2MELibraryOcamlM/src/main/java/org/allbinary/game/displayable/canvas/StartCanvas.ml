@@ -515,7 +515,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
 
     method updateDemoState () : unit =
         begin
-        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((java_string_of (Obj.repr ((SmallIntegerSingletonFactory.getInstance ())#createInstance (state)))), (Obj.magic self), sET_STATE))));
+        ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr ((string_of_int ((SmallIntegerSingletonFactory.getInstance ())#createInstance (state))), (Obj.magic self), sET_STATE))));
         ignore ((self#getBasicGameDemoPaintable ())#setState (state));
         if (state = 0) then begin
             highScoresPaintable <- (NullPaintable.getInstance ());
@@ -870,14 +870,10 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         highScoresPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         state <- 0;
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (6000)) :> TimeDelayHelper.timeDelayHelper);
-        ();
         menuInputProcessor <- ((NoMenuInputProcessor.getInstance ()) :> BasicMenuInputProcessor.basicMenuInputProcessor);
         menuForm <- ((ScrollSelectionForm.getNullScrollSelectionForm ()) :> ScrollSelectionForm.scrollSelectionForm);
-        ();
-        initialized <- false;
         defaultPaintableInterface <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         paintableInterface <- ((NullPaintable.getInstance ()) :> PaintableInterface.paintableInterface);
-        ();
         tempWait <- (NullWaitGameRunnable.getInstance ())#wAIT;
         inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameRunnable <- ((NullWaitGameRunnable.getInstance ()) :> GameRunnable.gameRunnable);
@@ -905,6 +901,7 @@ class startCanvas ((abeClientInformation : AbeClientInformationInterface.abeClie
         end;
         ignore ((DisplayChangeEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.StartCanvas"
   end [@@warning "-20"]
 let () = java_register_constructor "StartCanvas" (fun arguments -> Obj.repr (new startCanvas (Obj.obj arguments)))
 

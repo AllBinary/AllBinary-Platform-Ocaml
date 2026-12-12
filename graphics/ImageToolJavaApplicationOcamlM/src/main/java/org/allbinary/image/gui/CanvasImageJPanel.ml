@@ -290,25 +290,11 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         imageStrings <- ((ImageStrings.getInstance ()) :> ImageStrings.imageStrings);
         ();
-        result <- (Obj.repr (Obj.magic 0));
-        generateJButton <- (Obj.repr (Obj.magic 0));
-        heightReductionTextField <- (Obj.repr (Obj.magic 0));
-        heightReductionTextField1 <- (Obj.repr (Obj.magic 0));
-        jLabel4 <- (Obj.repr (Obj.magic 0));
-        jLabel5 <- (Obj.repr (Obj.magic 0));
-        jLabel6 <- (Obj.repr (Obj.magic 0));
-        jLabel7 <- (Obj.repr (Obj.magic 0));
-        jLabel8 <- (Obj.repr (Obj.magic 0));
-        jPanel1 <- (Obj.repr (Obj.magic 0));
-        jPanel2 <- (Obj.repr (Obj.magic 0));
-        widthReductionTextField <- (Obj.repr (Obj.magic 0));
-        widthReductionTextField1 <- (Obj.repr (Obj.magic 0));
-        writeOverOriginalJCheckBox <- (Obj.repr (Obj.magic 0));
-        ();
         (* super(...) is the inherit clause *) ();
         (self#initComponents ());
         imageProcessorInput <- imageProcessorInput_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.image.gui.CanvasImageJPanel"
   end [@@warning "-20"]
 let () = java_register_constructor "CanvasImageJPanel" (fun arguments -> Obj.repr (new canvasImageJPanel (Obj.obj arguments)))
 

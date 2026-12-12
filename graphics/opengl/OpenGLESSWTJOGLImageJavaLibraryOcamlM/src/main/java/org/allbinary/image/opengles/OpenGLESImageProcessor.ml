@@ -58,6 +58,7 @@ class openGLESImageProcessor () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImageProcessor"
   end
 let () = java_register_constructor "OpenGLESImageProcessor" (fun arguments -> Obj.repr (new openGLESImageProcessor (Obj.obj arguments)))
 

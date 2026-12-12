@@ -97,6 +97,7 @@ class licenseInitInfo () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.LicenseInitInfo"
   end
 let () = java_register_constructor "LicenseInitInfo" (fun arguments -> Obj.repr (new licenseInitInfo (Obj.obj arguments)))
 

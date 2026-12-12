@@ -64,11 +64,10 @@ class defaultListModelHelper () =
     initializer
       begin
         ();
-        ();
-        ();
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         defaultListModel <- Obj.repr ((new DefaultListModel.defaultListModel ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.DefaultListModelHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "DefaultListModelHelper" (fun arguments -> Obj.repr (new defaultListModelHelper (Obj.obj arguments)))
 

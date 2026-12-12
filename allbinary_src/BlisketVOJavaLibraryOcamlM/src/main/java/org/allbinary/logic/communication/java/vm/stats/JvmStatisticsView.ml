@@ -42,6 +42,7 @@ class jvmStatisticsView () =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsView"
   end
 let () = java_register_constructor "JvmStatisticsView" (fun arguments -> Obj.repr (new jvmStatisticsView (Obj.obj arguments)))
 

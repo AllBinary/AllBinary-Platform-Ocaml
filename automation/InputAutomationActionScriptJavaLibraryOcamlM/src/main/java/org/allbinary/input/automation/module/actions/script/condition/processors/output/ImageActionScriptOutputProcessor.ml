@@ -56,6 +56,7 @@ class imageActionScriptOutputProcessor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor"
   end [@@warning "-20"]
 let () = java_register_constructor "ImageActionScriptOutputProcessor" (fun arguments -> Obj.repr (new imageActionScriptOutputProcessor (Obj.obj arguments)))
 

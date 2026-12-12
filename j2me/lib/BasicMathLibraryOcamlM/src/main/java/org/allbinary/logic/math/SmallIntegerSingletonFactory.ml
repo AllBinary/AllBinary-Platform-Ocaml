@@ -95,10 +95,10 @@ class smallIntegerSingletonFactory () =
     method initWithRange ((value : int), (negativeValue : int)) : unit =
         begin
         for index = (value - 1) downto lastMin do
-            iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- (Obj.obj (java_new "Integer" (Obj.repr (index))))
+            iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- index
         done;
         for index = (negativeValue - 1) downto lastNegativeMin do
-            iNTEGER_ARRAY.(index) <- (Obj.obj (java_new "Integer" (Obj.repr ((- index)))))
+            iNTEGER_ARRAY.(index) <- (- index)
         done;
         if (lastMin < value) then begin
             lastMin <- value;
@@ -114,10 +114,10 @@ class smallIntegerSingletonFactory () =
         begin
         if ((lastMin < pOSITIVE_MAX) || (lastNegativeMin < nEGATIVE_MAX)) then begin
             for index = (pOSITIVE_MAX - 1) downto lastMin do
-                iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- (Obj.obj (java_new "Integer" (Obj.repr (index))))
+                iNTEGER_ARRAY.((index + nEGATIVE_MAX)) <- index
             done;
             for index = (nEGATIVE_MAX - 1) downto lastNegativeMin do
-                iNTEGER_ARRAY.(index) <- (Obj.obj (java_new "Integer" (Obj.repr ((- index)))))
+                iNTEGER_ARRAY.(index) <- (- index)
             done;
             lastMin <- pOSITIVE_MAX;
             mIN <- lastMin;
@@ -148,7 +148,7 @@ class smallIntegerSingletonFactory () =
         begin
         let integer : int ref = ref ((self#getAt (index))) in ();
         if ((Obj.repr (!integer)) == (Obj.repr ((Obj.magic 0)))) then begin
-            integer := (Obj.obj (java_new "Integer" (Obj.repr (index))))
+            integer := index
         end;
         !integer
         end
@@ -175,6 +175,7 @@ class smallIntegerSingletonFactory () =
         ();
         (self#initWithRange (23, 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.SmallIntegerSingletonFactory"
   end
 let () = java_register_constructor "SmallIntegerSingletonFactory" (fun arguments -> Obj.repr (new smallIntegerSingletonFactory (Obj.obj arguments)))
 

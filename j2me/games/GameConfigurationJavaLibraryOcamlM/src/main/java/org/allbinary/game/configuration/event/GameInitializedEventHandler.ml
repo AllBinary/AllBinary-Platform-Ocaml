@@ -45,6 +45,7 @@ class gameInitializedEventHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.configuration.event.GameInitializedEventHandler"
   end
 let () = java_register_constructor "GameInitializedEventHandler" (fun arguments -> Obj.repr (new gameInitializedEventHandler (Obj.obj arguments)))
 

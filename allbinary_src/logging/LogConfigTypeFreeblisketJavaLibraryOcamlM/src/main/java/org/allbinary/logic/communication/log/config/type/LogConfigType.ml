@@ -21,11 +21,11 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
-let availableLogConfigTypes : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList))
-let get_availableLogConfigTypes () = !availableLogConfigTypes
-let set_availableLogConfigTypes value' = availableLogConfigTypes := value'
+let availableLogConfigTypes_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_availableLogConfigTypes : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !availableLogConfigTypes_cell with Lazy.Undefined -> java_null)
+let set_availableLogConfigTypes value' = availableLogConfigTypes_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "LogConfigType.get_availableLogConfigTypes" (fun _ -> Obj.repr (get_availableLogConfigTypes ()))
-let () = java_register_static "LogConfigType.set_availableLogConfigTypes" (fun value' -> set_availableLogConfigTypes (Obj.obj value'); Obj.repr ())
+let () = java_register_static "LogConfigType.set_availableLogConfigTypes" (fun value' -> set_availableLogConfigTypes value'; Obj.repr ())
 class logConfigType ((name_arg : string), (description_arg : string)) =
   object (self)
     val mutable logUtil : Obj.t = Obj.repr 0
@@ -67,13 +67,14 @@ class logConfigType ((name_arg : string), (description_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         name <- name_arg;
         description <- description_arg;
-        ignore (!availableLogConfigTypes#add ((Obj.magic self)))
+        ignore ((Obj.obj (get_availableLogConfigTypes ()) : BasicArrayList.basicArrayList)#add ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigType"
   end [@@warning "-20"]
 let () = java_register_constructor "LogConfigType" (fun arguments -> Obj.repr (new logConfigType (Obj.obj arguments)))
+
+let () = availableLogConfigTypes_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 
 

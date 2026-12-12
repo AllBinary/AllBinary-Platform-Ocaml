@@ -45,9 +45,9 @@ class animationCompositePaintable ((animationInterface_arg : Animation.animation
     initializer
       begin
         ();
-        ();
         animationInterface <- animationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.AnimationCompositePaintable"
   end
 let () = java_register_constructor "AnimationCompositePaintable" (fun arguments -> Obj.repr (new animationCompositePaintable (Obj.obj arguments)))
 

@@ -38,6 +38,7 @@ class nullIntermissionEnableListener () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.NullIntermissionEnableListener"
   end
 let () = java_register_constructor "NullIntermissionEnableListener" (fun arguments -> Obj.repr (new nullIntermissionEnableListener (Obj.obj arguments)))
 

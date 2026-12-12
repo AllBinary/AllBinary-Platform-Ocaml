@@ -80,6 +80,7 @@ class changedPixelsUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.comparison.ChangedPixelsUtil"
   end
 let () = java_register_constructor "ChangedPixelsUtil" (fun arguments -> Obj.repr (new changedPixelsUtil (Obj.obj arguments)))
 

@@ -258,13 +258,6 @@ class waypointRTSFormInput ((groupInterface : Group.group array), (isPrimaryWayp
     initializer
       begin
         wAYPOINT_EVENT <- ((new RTSLayerEvent.rTSLayerEvent (((NullRTSLayer.get_nULL_RTS_LAYER ()) : NullRTSLayer.nullRTSLayer :> PathFindingLayerInterface.pathFindingLayerInterface))) :> RTSLayerEvent.rTSLayerEvent);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         stickyAssociatedRtsLayer <- ((NullPathFindingLayer.get_nULL_PATH_FINDING_LAYER ()) :> PathFindingLayerInterface.pathFindingLayerInterface);
         ();
         (* super(...) is the inherit clause *) ();
@@ -278,6 +271,7 @@ class waypointRTSFormInput ((groupInterface : Group.group array), (isPrimaryWayp
         newWaypointGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nEW_WAYPOINT, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE));
         noMoneyGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nO_MONEY, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#wHITE, (BooleanFactory.getInstance ())#fALSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.WaypointRTSFormInput"
   end
 let () = java_register_constructor "WaypointRTSFormInput" (fun arguments -> Obj.repr (new waypointRTSFormInput (Obj.obj arguments)))
 

@@ -99,6 +99,7 @@ class mirrorImageUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.image.MirrorImageUtil"
   end [@@warning "-20"]
 let () = java_register_constructor "MirrorImageUtil" (fun arguments -> Obj.repr (new mirrorImageUtil (Obj.obj arguments)))
 

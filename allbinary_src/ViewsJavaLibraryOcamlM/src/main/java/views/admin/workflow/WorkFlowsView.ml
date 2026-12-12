@@ -86,10 +86,10 @@ class workFlowsView ((transformInfoInterface_arg : TransformInfoInterface.transf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         workFlowsVector <- (((WorkFlowEntityFactory.getInstance ())#create2 ())#get (((self#getWeblisketSession ())#getStoreName ())))
       end
+    method jvmBinaryClassName () = "views.admin.workflow.WorkFlowsView"
   end [@@warning "-20"]
 let () = java_register_constructor "WorkFlowsView" (fun arguments -> Obj.repr (new workFlowsView (Obj.obj arguments)))
 

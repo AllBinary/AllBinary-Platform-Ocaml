@@ -74,12 +74,6 @@ class compositeShaderUpdater ((uniformBlockArray_arg : string array), (uniformAr
         commonSeps <- ((CommonSeps.getInstance ()) :> CommonSeps.commonSeps);
         shaderStrings <- ((ShaderStrings.getInstance ()) :> ShaderStrings.shaderStrings);
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         uniformBlockArray <- uniformBlockArray_arg;
         uniformBlockHandleArray <- (Array.make ((Array.length uniformBlockArray)) 0);
         uniformArray <- uniformArray_arg;
@@ -87,6 +81,7 @@ class compositeShaderUpdater ((uniformBlockArray_arg : string array), (uniformAr
         attributeArray <- attributeArray_arg;
         attributeHandleArray <- attributeHandleArray_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater"
   end
 let () = java_register_constructor "CompositeShaderUpdater" (fun arguments -> Obj.repr (new compositeShaderUpdater (Obj.obj arguments)))
 

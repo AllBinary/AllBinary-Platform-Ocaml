@@ -115,9 +115,9 @@ class sounds ((soundsFactoryInterface_arg : SoundsFactoryInterface.soundsFactory
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         soundStrings <- ((SoundStrings.getInstance ()) :> SoundStrings.soundStrings);
         ();
-        ();
         soundsFactoryInterface <- soundsFactoryInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.Sounds"
   end [@@warning "-20"]
 let () = java_register_constructor "Sounds" (fun arguments -> Obj.repr (new sounds (Obj.obj arguments)))
 

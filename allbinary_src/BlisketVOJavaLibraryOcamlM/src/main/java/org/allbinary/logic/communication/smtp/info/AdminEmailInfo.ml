@@ -54,6 +54,7 @@ class adminEmailInfo ((subject_arg : string), (textBody_arg : string)) =
         end;
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.info.AdminEmailInfo"
   end [@@warning "-20"]
 let () = java_register_constructor "AdminEmailInfo" (fun arguments -> Obj.repr (new adminEmailInfo (Obj.obj arguments)))
 

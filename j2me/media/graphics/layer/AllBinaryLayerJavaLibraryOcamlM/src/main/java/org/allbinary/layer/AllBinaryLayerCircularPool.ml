@@ -41,6 +41,7 @@ class allBinaryLayerCircularPool () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.layer.AllBinaryLayerCircularPool"
   end
 let () = java_register_constructor "AllBinaryLayerCircularPool" (fun arguments -> Obj.repr (new allBinaryLayerCircularPool (Obj.obj arguments)))
 

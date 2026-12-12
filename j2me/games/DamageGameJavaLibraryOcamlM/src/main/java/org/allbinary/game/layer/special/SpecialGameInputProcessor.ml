@@ -30,9 +30,9 @@ class specialGameInputProcessor ((collidableDestroyableDamageableLayer_arg : Col
     initializer
       begin
         ();
-        ();
         collidableDestroyableDamageableLayer <- collidableDestroyableDamageableLayer_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.special.SpecialGameInputProcessor"
   end
 let () = java_register_constructor "SpecialGameInputProcessor" (fun arguments -> Obj.repr (new specialGameInputProcessor (Obj.obj arguments)))
 

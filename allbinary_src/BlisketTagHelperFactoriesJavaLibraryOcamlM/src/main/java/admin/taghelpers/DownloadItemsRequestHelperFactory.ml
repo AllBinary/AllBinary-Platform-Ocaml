@@ -52,6 +52,7 @@ class downloadItemsRequestHelperFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "admin.taghelpers.DownloadItemsRequestHelperFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "DownloadItemsRequestHelperFactory" (fun arguments -> Obj.repr (new downloadItemsRequestHelperFactory (Obj.obj arguments)))
 

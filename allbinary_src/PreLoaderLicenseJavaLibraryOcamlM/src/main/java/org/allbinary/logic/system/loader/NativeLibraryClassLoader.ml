@@ -31,6 +31,7 @@ class nativeLibraryClassLoader (parent) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.loader.NativeLibraryClassLoader"
   end
 let () = java_register_constructor "NativeLibraryClassLoader" (fun arguments -> Obj.repr (new nativeLibraryClassLoader (Obj.obj arguments)))
 

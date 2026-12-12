@@ -34,6 +34,7 @@ class aBHashtable () =
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ABHashtable"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_aBHashtable_1 (jself : Obj.t) ((initialCapacity : int)) : unit =

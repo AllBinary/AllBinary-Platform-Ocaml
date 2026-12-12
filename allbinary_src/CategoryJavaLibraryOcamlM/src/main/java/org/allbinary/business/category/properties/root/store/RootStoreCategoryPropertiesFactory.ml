@@ -61,11 +61,11 @@ class rootStoreCategoryPropertiesFactory ((transformInfoInterface : TransformInf
         let jskip = !jskip_rootStoreCategoryPropertiesFactory in jskip_rootStoreCategoryPropertiesFactory := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         if not jskip then begin ();
         categoryPropertiesInterface <- (Obj.magic (new RootStoreCategoryProperties.rootStoreCategoryProperties (transformInfoInterface)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (jself : Obj.t) ((transformInfoInterface : TransformInfoInterface.transformInfoInterface), (abPath : AbPath.abPath)) : unit =

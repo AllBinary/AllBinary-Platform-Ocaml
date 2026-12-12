@@ -84,11 +84,6 @@ class basicUserRole ((aRole : string), (aDisplayValue : string), (a_int_RoleId :
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
         m_int_RoleId <- a_int_RoleId;
         role <- aRole;
         displayValue <- aDisplayValue;
@@ -96,6 +91,7 @@ class basicUserRole ((aRole : string), (aDisplayValue : string), (a_int_RoleId :
         sessionInactivityTimeout <- aSessionInactivityTimeout;
         ignore ((Obj.magic (java_call_static "BasicUserRoles.getInstance" (Obj.repr ())))#roleVector#add ((Obj.magic self)))
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.role.BasicUserRole"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jsuper_4 ((aRole : string), (a_int_RoleId : int), (aSessionTimeout : int), (aSessionInactivityTimeout : int)) = (aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout) [@@warning "-27-32"]

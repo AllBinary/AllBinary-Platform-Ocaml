@@ -28,6 +28,7 @@ class allBinaryMagneticFieldSensor () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor"
   end
 let () = java_register_constructor "AllBinaryMagneticFieldSensor" (fun arguments -> Obj.repr (new allBinaryMagneticFieldSensor (Obj.obj arguments)))
 

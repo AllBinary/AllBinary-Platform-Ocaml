@@ -376,6 +376,7 @@ class echoPaymentGatewayData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.EchoPaymentGatewayData"
   end
 let () = java_register_constructor "EchoPaymentGatewayData" (fun arguments -> Obj.repr (new echoPaymentGatewayData (Obj.obj arguments)))
 

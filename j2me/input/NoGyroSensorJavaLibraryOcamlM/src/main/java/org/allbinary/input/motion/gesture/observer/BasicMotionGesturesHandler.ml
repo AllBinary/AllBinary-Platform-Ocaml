@@ -45,6 +45,7 @@ class basicMotionGesturesHandler () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler"
   end
 let () = java_register_constructor "BasicMotionGesturesHandler" (fun arguments -> Obj.repr (new basicMotionGesturesHandler (Obj.obj arguments)))
 

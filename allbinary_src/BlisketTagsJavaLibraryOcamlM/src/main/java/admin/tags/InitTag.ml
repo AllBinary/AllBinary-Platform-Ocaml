@@ -29,6 +29,7 @@ class initTag () =
         ignore (self#setTagHelperFactory ((new InitHelperFactory.initHelperFactory ())));
         ignore (self#setTagRequestHelperFactory ((new InitHelperFactory.initHelperFactory ())))
       end
+    method jvmBinaryClassName () = "admin.tags.InitTag"
   end
 let () = java_register_constructor "InitTag" (fun arguments -> Obj.repr (new initTag (Obj.obj arguments)))
 

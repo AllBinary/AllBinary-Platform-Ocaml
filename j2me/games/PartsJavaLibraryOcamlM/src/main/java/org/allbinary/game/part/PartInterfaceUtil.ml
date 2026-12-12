@@ -35,6 +35,7 @@ class partInterfaceUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.PartInterfaceUtil"
   end
 let () = java_register_constructor "PartInterfaceUtil" (fun arguments -> Obj.repr (new partInterfaceUtil (Obj.obj arguments)))
 

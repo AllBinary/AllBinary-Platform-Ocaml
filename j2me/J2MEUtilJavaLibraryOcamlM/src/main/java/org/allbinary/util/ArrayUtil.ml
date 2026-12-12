@@ -178,6 +178,7 @@ class arrayUtil () =
         mathUtil <- ((MathUtil.getInstance ()) :> MathUtil.mathUtil);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.util.ArrayUtil"
   end
 let () = java_register_constructor "ArrayUtil" (fun arguments -> Obj.repr (new arrayUtil (Obj.obj arguments)))
 

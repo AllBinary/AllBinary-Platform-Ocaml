@@ -63,6 +63,7 @@ class selectValidationView ((transformInfoInterface_arg : TransformInfoInterface
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.address.billing.SelectValidationView"
   end
 let () = java_register_constructor "SelectValidationView" (fun arguments -> Obj.repr (new selectValidationView (Obj.obj arguments)))
 

@@ -83,15 +83,12 @@ class textFieldItemValidator (textFieldItem_arg, (min_arg : int), (max_arg : int
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         textFieldItem <- Obj.repr (textFieldItem_arg);
         min <- min_arg;
         max <- max_arg;
         allowOnEmpty <- allowOnEmpty_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.item.validation.TextFieldItemValidator"
   end [@@warning "-20"]
 let () = java_register_constructor "TextFieldItemValidator" (fun arguments -> Obj.repr (new textFieldItemValidator (Obj.obj arguments)))
 

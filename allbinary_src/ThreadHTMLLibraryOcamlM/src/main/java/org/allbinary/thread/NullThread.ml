@@ -31,6 +31,7 @@ class nullThread () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.NullThread"
   end
 let () = java_register_constructor "NullThread" (fun arguments -> Obj.repr (new nullThread (Obj.obj arguments)))
 

@@ -38,9 +38,9 @@ class gameCanvasNonBotPaintable (gameCanvas_arg) =
     initializer
       begin
         ();
-        ();
         gameCanvas <- Obj.repr (gameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameCanvasNonBotPaintable"
   end [@@warning "-20"]
 let () = java_register_constructor "GameCanvasNonBotPaintable" (fun arguments -> Obj.repr (new gameCanvasNonBotPaintable (Obj.obj arguments)))
 

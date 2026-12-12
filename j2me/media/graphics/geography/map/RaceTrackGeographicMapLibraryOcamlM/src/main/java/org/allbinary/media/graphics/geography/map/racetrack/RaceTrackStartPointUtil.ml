@@ -45,6 +45,7 @@ class raceTrackStartPointUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackStartPointUtil"
   end
 let () = java_register_constructor "RaceTrackStartPointUtil" (fun arguments -> Obj.repr (new raceTrackStartPointUtil (Obj.obj arguments)))
 

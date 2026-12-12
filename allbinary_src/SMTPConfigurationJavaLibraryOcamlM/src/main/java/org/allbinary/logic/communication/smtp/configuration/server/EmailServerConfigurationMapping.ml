@@ -57,9 +57,9 @@ class emailServerConfigurationMapping ((emailServerConfigurationInterface_arg : 
     initializer
       begin
         ();
-        ();
         emailServerConfigurationInterface <- emailServerConfigurationInterface_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping"
   end
 let () = java_register_constructor "EmailServerConfigurationMapping" (fun arguments -> Obj.repr (new emailServerConfigurationMapping (Obj.obj arguments)))
 

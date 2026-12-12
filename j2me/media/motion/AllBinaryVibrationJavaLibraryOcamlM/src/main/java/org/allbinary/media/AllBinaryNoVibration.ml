@@ -37,6 +37,7 @@ class allBinaryNoVibration () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.AllBinaryNoVibration"
   end
 let () = java_register_constructor "AllBinaryNoVibration" (fun arguments -> Obj.repr (new allBinaryNoVibration (Obj.obj arguments)))
 

@@ -115,6 +115,7 @@ class user () =
     method password = password
     method set_password value' = password <- value'
     val mutable enable : string = ""
+    method jfield_enable = enable
     method set_enable value' = enable <- value'
     val mutable permissions : string = ""
     method permissions = permissions
@@ -170,10 +171,10 @@ class user () =
         begin
         (try
             let valid : bool ref = ref (true) in ();
-            if (not (java_boolean_value (Obj.repr ((UserName.getInstance ())#isValid (userName))))) then begin
+            if (not ((UserName.getInstance ())#isValid_j1 (userName))) then begin
                 valid := false
             end;
-            if (not (java_boolean_value (Obj.repr (password#isValid ())))) then begin
+            if (not (password#isValid ())) then begin
                 valid := false
             end;
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();
@@ -520,7 +521,7 @@ class user () =
         ignore ((!values)#addAllList ((password#toVector (secret))));
         ignore ((!values)#add (enable));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#add (!time));
         ignore ((!values)#add (!time));
         (Obj.magic (!values))
@@ -555,7 +556,7 @@ class user () =
         ignore (let target : java_hashtable = Obj.magic ((!values)) in let source : java_hashtable = Obj.magic ((password#toHashMap (secret))) in let keys = source#keys () in while keys#hasMoreElements () do let key = keys#nextElement () in ignore (target#put (key, source#get key)) done);
         ignore ((!values)#put ((EntryData.getInstance ())#eNABLE, enable));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end
@@ -622,35 +623,13 @@ class user () =
       begin
         let jskip = !jskip_user in jskip_user := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
-        userName <- "";
-        prefixName <- "";
-        firstName <- "";
-        lastName <- "";
-        middleName <- "";
-        suffixName <- "";
-        company <- "";
-        positionAtCompany <- "";
-        mainEmail <- "";
-        secondaryEmail <- "";
-        homePhone <- "";
-        cellPhone <- "";
-        workPhone <- "";
-        otherContact <- "";
-        electronicDevice <- "";
-        fax <- "";
-        role <- ((Obj.magic 0) :> UserRole.userRole);
-        encryption <- "";
-        secret <- "";
-        ();
-        enable <- "";
-        permissions <- "";
-        ();
         ();
         if not jskip then begin ();
         userConfigurationInterface <- (UserConfigurationInterfaceFactory.getInstance_j0 ());
         password <- (new Password.password ((StringUtil.getInstance ())#eMPTY_STRING))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.User"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_user_1_HttpServletRequest (jself : Obj.t) (request) : unit =

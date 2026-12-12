@@ -67,6 +67,7 @@ class imageFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.ImageFactory"
   end
 let () = java_register_constructor "ImageFactory" (fun arguments -> Obj.repr (new imageFactory (Obj.obj arguments)))
 

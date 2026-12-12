@@ -57,12 +57,12 @@ class affiliateUser () =
       begin
         let jskip = !jskip_affiliateUser in jskip_affiliateUser := false;
         ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
         affiliateSales <- (new AffiliateSales.affiliateSales ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.modules.customer.affiliate.AffiliateUser"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_affiliateUser_1 (jself : Obj.t) ((userHashMap : java_hash_map)) : unit =

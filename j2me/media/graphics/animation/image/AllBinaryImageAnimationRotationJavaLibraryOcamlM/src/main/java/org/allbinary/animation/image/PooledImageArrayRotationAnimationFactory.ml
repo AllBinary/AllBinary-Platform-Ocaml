@@ -53,12 +53,12 @@ class pooledImageArrayRotationAnimationFactory (image, (_width : int), (_height 
       begin
         allBinaryImageRotationAnimationInfo <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
         ();
-        ();
         animationBehaviorFactory <- animationBehaviorFactory_arg;
-        let totalAngle : int ref = ref ((java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))) in ();
+        let totalAngle : int ref = ref ((AngleFactory.getInstance ())#tOTAL_ANGLE) in ();
         let imageArray : Obj.t ref = ref ((Obj.repr ((ImageToRotationImageArrayUtil.getInstance ())#generate (image, angleIncrement, !totalAngle)))) in ();
         allBinaryImageRotationAnimationInfo <- (Obj.repr ((new ImageArrayRotationAnimationInfo.imageArrayRotationAnimationInfo ((Obj.magic !imageArray), angleIncrement, !totalAngle, dx, dy))))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.PooledImageArrayRotationAnimationFactory"
   end
 let () = java_register_constructor "PooledImageArrayRotationAnimationFactory" (fun arguments -> Obj.repr (new pooledImageArrayRotationAnimationFactory (Obj.obj arguments)))
 
@@ -66,7 +66,7 @@ let createFactory : 'any1 'any2 'return. 'any1 * 'any2 -> 'return = fun (image, 
         let image = Obj.repr image in
         let animationBehaviorFactory_arg = Obj.repr animationBehaviorFactory_arg in
         begin
-        let totalAngle : int ref = ref ((java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))) in ();
+        let totalAngle : int ref = ref ((AngleFactory.getInstance ())#tOTAL_ANGLE) in ();
         let angleIncrement : int ref = ref (((!totalAngle / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))) in ();
         (Obj.magic ((new pooledImageArrayRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), (- ((((Obj.magic image)#getWidth ()) asr 2))), (- ((((Obj.magic image)#getHeight ()) asr 2))), !angleIncrement, (Obj.magic animationBehaviorFactory_arg)))))
         end [@@warning "-20"]
@@ -75,7 +75,7 @@ and createDXY : 'any1 'any4 'return. 'any1 * int * int * 'any4 -> 'return = fun 
         let image = Obj.repr image in
         let animationBehaviorFactory_arg = Obj.repr animationBehaviorFactory_arg in
         begin
-        let totalAngle : int ref = ref ((java_to_int (Obj.repr ((AngleFactory.getInstance ())#tOTAL_ANGLE)))) in ();
+        let totalAngle : int ref = ref ((AngleFactory.getInstance ())#tOTAL_ANGLE) in ();
         let angleIncrement : int ref = ref (((!totalAngle / ((GameConfigurationCentral.getInstance ())#getGameControlFidelity ())))) in ();
         (Obj.magic ((new pooledImageArrayRotationAnimationFactory ((Obj.magic image), ((Obj.magic image)#getWidth ()), ((Obj.magic image)#getHeight ()), dx, dy, !angleIncrement, (Obj.magic animationBehaviorFactory_arg)))))
         end [@@warning "-20"]

@@ -83,6 +83,7 @@ class platformKeyFactory () =
         androidKeyFactory <- ((ActivityFractureControllerUtilFactory.getInstance ()) :> AndroidKeyFactory.androidKeyFactory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PlatformKeyFactory"
   end
 let () = java_register_constructor "PlatformKeyFactory" (fun arguments -> Obj.repr (new platformKeyFactory (Obj.obj arguments)))
 

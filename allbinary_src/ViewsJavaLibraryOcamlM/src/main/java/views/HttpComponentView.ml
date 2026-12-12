@@ -140,8 +140,6 @@ class httpComponentView ((transformInfoInterface_arg : TransformInfoInterface.tr
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
-        ();
-        transformDocumentInterface <- ((Obj.magic 0) :> TransformDocumentInterface.transformDocumentInterface);
         nO_TYPE <- 0;
         ();
         (* super(...) is the inherit clause *) ();
@@ -151,6 +149,7 @@ class httpComponentView ((transformInfoInterface_arg : TransformInfoInterface.tr
         domNodeInterfaceVector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         (self#setTransformDocumentInterface ((TransformHttpRequestDocumentFactory.getInstance ((self#getPageContext ()), (self#getWeblisketSession ())))))
       end
+    method jvmBinaryClassName () = "views.HttpComponentView"
   end [@@warning "-20"]
 let () = java_register_constructor "HttpComponentView" (fun arguments -> Obj.repr (new httpComponentView (Obj.obj arguments)))
 

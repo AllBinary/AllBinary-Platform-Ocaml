@@ -105,6 +105,7 @@ class newThemeValidationView ((transformInfoInterface_arg : TransformInfoInterfa
         (* super(...) is the inherit clause *) ();
         (self#set_styleValidationInterface) (Obj.magic ((new CssStyleValidation.cssStyleValidation ())))
       end
+    method jvmBinaryClassName () = "views.business.context.modules.storefront.customizer.includes.style.theme.NewThemeValidationView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewThemeValidationView" (fun arguments -> Obj.repr (new newThemeValidationView (Obj.obj arguments)))
 

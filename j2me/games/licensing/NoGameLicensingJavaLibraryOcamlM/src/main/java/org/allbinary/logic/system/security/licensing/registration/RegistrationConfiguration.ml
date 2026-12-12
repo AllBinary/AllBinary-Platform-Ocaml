@@ -71,6 +71,7 @@ class registrationConfiguration () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration"
   end
 let () = java_register_constructor "RegistrationConfiguration" (fun arguments -> Obj.repr (new registrationConfiguration (Obj.obj arguments)))
 

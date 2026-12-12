@@ -337,9 +337,9 @@ class abFile ((file_arg : java_file)) =
     initializer
       begin
         ();
-        ();
         file <- file_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.io.file.AbFile"
   end
 let () = java_register_constructor "AbFile" (fun arguments -> Obj.repr (new abFile (Obj.obj arguments)))
 

@@ -82,55 +82,55 @@ class jvmStatistics () =
 
     method getFreeMemoryBytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getFreeMemoryBytes ())))))
+        (self#getFreeMemoryBytes ())
         end
     
 
     method getFreeMemoryKilobytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getFreeMemoryKilobytes ())))))
+        (self#getFreeMemoryKilobytes ())
         end
     
 
     method getFreeMemoryMegabytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getFreeMemoryMegabytes ())))))
+        (self#getFreeMemoryMegabytes ())
         end
     
 
     method getMaxMemoryBytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getMaxMemoryBytes ())))))
+        (self#getMaxMemoryBytes ())
         end
     
 
     method getMaxMemoryKilobytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getMaxMemoryKilobytes ())))))
+        (self#getMaxMemoryKilobytes ())
         end
     
 
     method getMaxMemoryMegabytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getMaxMemoryMegabytes ())))))
+        (self#getMaxMemoryMegabytes ())
         end
     
 
     method getTotalMemoryBytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getTotalMemoryBytes ())))))
+        (self#getTotalMemoryBytes ())
         end
     
 
     method getTotalMemoryKilobytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getTotalMemoryKilobytes ())))))
+        (self#getTotalMemoryKilobytes ())
         end
     
 
     method getTotalMemoryMegabytesLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getTotalMemoryMegabytes ())))))
+        (self#getTotalMemoryMegabytes ())
         end
     
 
@@ -196,7 +196,7 @@ class jvmStatistics () =
 
     method getNumberOfThreadsLong () : int =
         begin
-        (Obj.obj (java_new "Long" (Obj.repr ((self#getNumberOfThreads ())))))
+        (self#getNumberOfThreads ())
         end
     
 
@@ -214,9 +214,9 @@ class jvmStatistics () =
     initializer
       begin
         ();
-        ();
         runtime <- Obj.repr ((Runtime.getRuntime ()))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.java.vm.stats.JvmStatistics"
   end [@@warning "-20"]
 let () = java_register_constructor "JvmStatistics" (fun arguments -> Obj.repr (new jvmStatistics (Obj.obj arguments)))
 

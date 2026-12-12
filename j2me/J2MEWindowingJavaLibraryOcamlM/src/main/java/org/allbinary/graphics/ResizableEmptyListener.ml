@@ -30,6 +30,7 @@ class resizableEmptyListener () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.ResizableEmptyListener"
   end
 let () = java_register_constructor "ResizableEmptyListener" (fun arguments -> Obj.repr (new resizableEmptyListener (Obj.obj arguments)))
 

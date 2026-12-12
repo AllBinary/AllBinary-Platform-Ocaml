@@ -91,6 +91,7 @@ class flagGameResources () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.waypoint.FlagGameResources"
   end
 let () = java_register_constructor "FlagGameResources" (fun arguments -> Obj.repr (new flagGameResources (Obj.obj arguments)))
 

@@ -20,6 +20,7 @@ class cryptFileWriter ((_decryptedExtension : string), (_encryptedExtension : st
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.crypt.file.CryptFileWriter"
   end
 let () = java_register_constructor "CryptFileWriter" (fun arguments -> Obj.repr (new cryptFileWriter (Obj.obj arguments)))
 

@@ -78,6 +78,7 @@ class aggression ((ram_arg : int), (projectile_arg : int), (drops_arg : int)) =
         (self#setProjectile (projectile_arg));
         (self#setDrops (drops_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.Aggression"
   end
 let () = java_register_constructor "Aggression" (fun arguments -> Obj.repr (new aggression (Obj.obj arguments)))
 

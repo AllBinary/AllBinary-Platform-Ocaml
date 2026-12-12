@@ -61,10 +61,10 @@ class userNameOrderHistoryTag () =
 
     initializer
       begin
-        status <- "";
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "tags.admin.UserNameOrderHistoryTag"
   end
 let () = java_register_constructor "UserNameOrderHistoryTag" (fun arguments -> Obj.repr (new userNameOrderHistoryTag (Obj.obj arguments)))
 

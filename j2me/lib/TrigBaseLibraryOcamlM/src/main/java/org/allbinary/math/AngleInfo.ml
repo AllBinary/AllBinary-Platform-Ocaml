@@ -78,12 +78,12 @@ class angleInfo ((angleIncrementInfo_arg : AngleIncrementInfo.angleIncrementInfo
 
     initializer
       begin
-        ();
         angle <- 0;
         frameUtil <- ((FrameUtil.getInstance ()) :> FrameUtil.frameUtil);
         ();
         angleIncrementInfo <- angleIncrementInfo_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.math.AngleInfo"
   end
 let () = java_register_constructor "AngleInfo" (fun arguments -> Obj.repr (new angleInfo (Obj.obj arguments)))
 

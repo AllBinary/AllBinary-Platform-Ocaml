@@ -43,6 +43,7 @@ class raceGameStateFactory () =
         rED_LIGHT_GAME_STATE <- (((GameStateFactory.getInstance ())#createGameState ("RED_LIGHT_GAME_STATE")) :> GameState.gameState);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.state.RaceGameStateFactory"
   end
 let () = java_register_constructor "RaceGameStateFactory" (fun arguments -> Obj.repr (new raceGameStateFactory (Obj.obj arguments)))
 

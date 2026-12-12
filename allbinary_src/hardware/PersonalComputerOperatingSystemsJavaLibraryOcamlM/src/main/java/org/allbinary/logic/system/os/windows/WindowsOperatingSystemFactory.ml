@@ -80,6 +80,7 @@ class windowsOperatingSystemFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "WindowsOperatingSystemFactory" (fun arguments -> Obj.repr (new windowsOperatingSystemFactory (Obj.obj arguments)))
 

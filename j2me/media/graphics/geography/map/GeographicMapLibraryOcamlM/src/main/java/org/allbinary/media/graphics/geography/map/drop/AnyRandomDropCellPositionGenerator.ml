@@ -73,6 +73,7 @@ class anyRandomDropCellPositionGenerator () =
         geographicMapInterface <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.drop.AnyRandomDropCellPositionGenerator"
   end
 let () = java_register_constructor "AnyRandomDropCellPositionGenerator" (fun arguments -> Obj.repr (new anyRandomDropCellPositionGenerator (Obj.obj arguments)))
 

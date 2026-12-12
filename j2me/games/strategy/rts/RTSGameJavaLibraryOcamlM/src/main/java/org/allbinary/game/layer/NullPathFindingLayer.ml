@@ -244,6 +244,7 @@ class nullPathFindingLayer () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.NullPathFindingLayer"
   end
 let () = java_register_constructor "NullPathFindingLayer" (fun arguments -> Obj.repr (new nullPathFindingLayer (Obj.obj arguments)))
 

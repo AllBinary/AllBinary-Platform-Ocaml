@@ -88,6 +88,7 @@ class newUserView ((transformInfoInterface_arg : TransformInfoInterface.transfor
         (* super(...) is the inherit clause *) ();
         (self#set_user) (Obj.magic ((NewUserFactory.getInstance_j0 ())))
       end
+    method jvmBinaryClassName () = "views.admin.user.NewUserView"
   end [@@warning "-20"]
 let () = java_register_constructor "NewUserView" (fun arguments -> Obj.repr (new newUserView (Obj.obj arguments)))
 

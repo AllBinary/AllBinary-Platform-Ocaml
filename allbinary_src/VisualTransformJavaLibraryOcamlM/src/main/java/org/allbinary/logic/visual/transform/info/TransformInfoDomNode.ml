@@ -76,11 +76,10 @@ class transformInfoDomNode () =
         let jskip = !jskip_transformInfoDomNode in jskip_transformInfoDomNode := false;
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
-        ();
         if not jskip then begin ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.TransformInfoDomNode"
   end [@@warning "-20"]
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_transformInfoDomNode_1_Node (jself : Obj.t) (node) : unit =

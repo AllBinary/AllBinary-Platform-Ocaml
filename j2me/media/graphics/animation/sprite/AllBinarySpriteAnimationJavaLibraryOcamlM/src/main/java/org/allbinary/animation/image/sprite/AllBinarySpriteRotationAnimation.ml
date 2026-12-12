@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 
 class allBinarySpriteRotationAnimation (sprite_arg, image_arg, (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
-    inherit HackRotationSpriteIndexedAnimation.hackRotationSpriteIndexedAnimation (sprite_arg, image_arg, (AngleInfo.getInstance ((java_to_int (Obj.repr ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((Obj.magic sprite_arg)#getRawFrameCount ())))))))), animationBehavior)
+    inherit HackRotationSpriteIndexedAnimation.hackRotationSpriteIndexedAnimation (sprite_arg, image_arg, (AngleInfo.getInstance ((((AngleFactory.getInstance ())#tOTAL_ANGLE / ((Obj.magic sprite_arg)#getRawFrameCount ()))))), animationBehavior)
     
     
 
@@ -85,6 +85,7 @@ class allBinarySpriteRotationAnimation (sprite_arg, image_arg, (animationBehavio
         (* super(...) is the inherit clause *) ();
         ignore ((self#angleInfo)#adjustAngle (((self#sprite)#getFrame ())))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimation"
   end
 let () = java_register_constructor "AllBinarySpriteRotationAnimation" (fun arguments -> Obj.repr (new allBinarySpriteRotationAnimation (Obj.obj arguments)))
 

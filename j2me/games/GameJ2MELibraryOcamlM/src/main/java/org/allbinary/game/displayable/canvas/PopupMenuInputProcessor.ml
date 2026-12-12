@@ -144,10 +144,10 @@ class popupMenuInputProcessor ((gameKeyEventList_arg : BasicArrayList.basicArray
         cLICK_DELAY <- 120;
         clickTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (cLICK_DELAY)) :> TimeDelayHelper.timeDelayHelper);
         ();
-        ();
         (* super(...) is the inherit clause *) ();
         rectangle <- rectangle_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PopupMenuInputProcessor"
   end
 let () = java_register_constructor "PopupMenuInputProcessor" (fun arguments -> Obj.repr (new popupMenuInputProcessor (Obj.obj arguments)))
 

@@ -82,6 +82,7 @@ class rectangleCollisionUtil () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.collision.RectangleCollisionUtil"
   end
 let () = java_register_constructor "RectangleCollisionUtil" (fun arguments -> Obj.repr (new rectangleCollisionUtil (Obj.obj arguments)))
 

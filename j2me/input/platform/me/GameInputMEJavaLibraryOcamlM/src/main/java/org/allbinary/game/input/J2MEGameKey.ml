@@ -55,6 +55,7 @@ class j2MEGameKey ((key : int), (keyName : string)) =
             ignore ((!inputFactory)#add (!id, (Obj.magic self)))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.J2MEGameKey"
   end
 let () = java_register_constructor "J2MEGameKey" (fun arguments -> Obj.repr (new j2MEGameKey (Obj.obj arguments)))
 

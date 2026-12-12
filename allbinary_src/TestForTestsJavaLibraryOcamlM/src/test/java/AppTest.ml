@@ -33,6 +33,7 @@ class appTest () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "AppTest"
   end
 let () = java_register_constructor "AppTest" (fun arguments -> Obj.repr (new appTest (Obj.obj arguments)))
 

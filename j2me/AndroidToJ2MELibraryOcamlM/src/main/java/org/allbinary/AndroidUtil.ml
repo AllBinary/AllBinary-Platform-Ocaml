@@ -20,9 +20,11 @@ open Allbinary_java [@@warning "-33"]
 (* import android.app.Activity *)
 (* import android.os.Build *)
 
-let nULL_ACTIVITY : Obj.t = (Obj.repr (new Activity.activity ()))
-let get_nULL_ACTIVITY () = Obj.magic nULL_ACTIVITY
+let nULL_ACTIVITY_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_ACTIVITY : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_ACTIVITY_cell with Lazy.Undefined -> java_null)
+let set_nULL_ACTIVITY value' = nULL_ACTIVITY_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "AndroidUtil.get_nULL_ACTIVITY" (fun _ -> Obj.repr (get_nULL_ACTIVITY ()))
+let () = java_register_static "AndroidUtil.set_nULL_ACTIVITY" (fun value' -> set_nULL_ACTIVITY value'; Obj.repr ())
 let version_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
 let get_version : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !version_cell with Lazy.Undefined -> java_null)
 let set_version value' = version_cell := Lazy.from_val (Obj.repr value')
@@ -42,6 +44,7 @@ class androidUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AndroidUtil"
   end
 let () = java_register_constructor "AndroidUtil" (fun arguments -> Obj.repr (new androidUtil (Obj.obj arguments)))
 
@@ -55,6 +58,8 @@ let isMemoryRestrictive () : bool =
         end
         with Java_return value -> Obj.obj value
 let () = java_register_static "AndroidUtil.isMemoryRestrictive" (fun arguments -> Obj.repr (isMemoryRestrictive (Obj.obj arguments)))
+
+let () = nULL_ACTIVITY_cell := lazy (Obj.repr ((new Activity.activity ())))
 
 let () = version_cell := lazy (Obj.repr ((Allbinary_java_exception.java_parse_int ((Build.get_vERSION ())#sDK))))
 

@@ -75,6 +75,7 @@ class basicArrayListPool ((cacheableInterfaceFactoryInterface_arg : CacheableInt
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.util.cache.BasicArrayListPool"
   end
 let () = java_register_constructor "BasicArrayListPool" (fun arguments -> Obj.repr (new basicArrayListPool (Obj.obj arguments)))
 

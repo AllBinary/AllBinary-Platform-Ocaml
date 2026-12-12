@@ -144,14 +144,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
       begin
         basicSetColorUtil <- ((BasicColorSetUtil.getInstance ()) :> BasicColorSetUtil.basicColorSetUtil);
         drawStringUtil <- ((DrawVerticalStringUtil.getInstance ()) :> DrawVerticalStringUtil.drawVerticalStringUtil);
-        ();
-        ();
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        ();
-        bORDER <- 0;
-        heightOffset <- 0;
-        offset <- 0;
-        animationInterface <- ((Obj.magic 0) :> Animation.animation);
         ();
         foregroundBasicColor <- foregroundBasicColor_arg;
         label <- nAME;
@@ -163,6 +156,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         end;
         (self#init (rectangle_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable"
   end
 let () = java_register_constructor "BasicPopupMenuPaintable" (fun arguments -> Obj.repr (new basicPopupMenuPaintable (Obj.obj arguments)))
 

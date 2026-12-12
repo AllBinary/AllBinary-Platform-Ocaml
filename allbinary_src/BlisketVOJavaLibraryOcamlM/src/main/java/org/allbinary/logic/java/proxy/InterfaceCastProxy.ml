@@ -43,9 +43,9 @@ class interfaceCastProxy ((anyType_arg : Obj.t)) =
     initializer
       begin
         ();
-        ();
         anyType <- (Obj.repr (anyType_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.java.proxy.InterfaceCastProxy"
   end
 let () = java_register_constructor "InterfaceCastProxy" (fun arguments -> Obj.repr (new interfaceCastProxy (Obj.obj arguments)))
 

@@ -97,14 +97,6 @@ class raceTrackGeographicMapCellTypeFactory () =
       begin
         eMPTY_CELL_TYPE <- ((new GeographicMapCellType.geographicMapCellType (0, (- 1))) :> GeographicMapCellType.geographicMapCellType);
         eASY_CELL_TYPE <- (eMPTY_CELL_TYPE :> GeographicMapCellType.geographicMapCellType);
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         fINISH_LINE_ROAD_CELL_TYPE <- ((GeographicMapCellType.get_nULL_GEOGRAPHIC_MAP_CELL_TYPE ()) :> GeographicMapCellType.geographicMapCellType);
         ();
         let raceTrackGeographicMapCellTypes : RaceTrackGeographicMapCellTypes.raceTrackGeographicMapCellTypes ref = ref (((RaceTrackGeographicMapCellTypes.getInstance ()) :> RaceTrackGeographicMapCellTypes.raceTrackGeographicMapCellTypes)) in ();
@@ -117,6 +109,7 @@ class raceTrackGeographicMapCellTypeFactory () =
         sTART_LINE_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#sTART_LINE_ROAD_CELL_TYPE;
         dEFAULT_FINISH_LINE_ROAD_CELL_TYPE <- (!raceTrackGeographicMapCellTypes)#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory"
   end
 let () = java_register_constructor "RaceTrackGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellTypeFactory (Obj.obj arguments)))
 

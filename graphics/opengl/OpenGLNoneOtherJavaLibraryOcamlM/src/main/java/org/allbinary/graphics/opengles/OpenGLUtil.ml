@@ -36,6 +36,7 @@ class openGLUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.opengles.OpenGLUtil"
   end
 let () = java_register_constructor "OpenGLUtil" (fun arguments -> Obj.repr (new openGLUtil (Obj.obj arguments)))
 

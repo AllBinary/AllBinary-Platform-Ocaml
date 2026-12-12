@@ -38,6 +38,7 @@ class basicHighScoresGameInfoFactory () =
         sINGLE_PLAYER_SERVER <- ((new GameInfo.gameInfo ((GameTypeFactory.getInstance ())#sINGLE_PLAYER, (GameMode.get_sERVER ()), (PlayerTypesFactory.getInstance ())#pLAYER_TYPE_ONE, 0, 0)) :> GameInfo.gameInfo);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.BasicHighScoresGameInfoFactory"
   end
 let () = java_register_constructor "BasicHighScoresGameInfoFactory" (fun arguments -> Obj.repr (new basicHighScoresGameInfoFactory (Obj.obj arguments)))
 

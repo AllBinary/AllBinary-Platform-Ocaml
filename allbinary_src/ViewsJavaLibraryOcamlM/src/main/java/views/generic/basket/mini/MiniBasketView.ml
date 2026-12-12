@@ -45,7 +45,7 @@ class miniBasketView ((transformInfoInterface_arg : TransformInfoInterface.trans
             let basketInterface : BasketInterface.basketInterface ref = ref (((((self#getWeblisketSession ())#getOrder ())#getBasket ()) :> BasketInterface.basketInterface)) in ();
             let basketNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_bASKET ()))))) in ();
             let totalNumberNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((SearchData.get_tOTAL_NUMBER_ITEMS ()))))) in ();
-            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((java_string_of (Obj.repr ((!basketInterface)#getNumberOfItems ()))))))) in ();
+            let totalNumberTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode ((string_of_int ((!basketInterface)#getNumberOfItems ())))))) in ();
             ignore ((Obj.magic (!totalNumberNode))#appendChild ((Obj.magic !totalNumberTextNode)));
             let totalWeightNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((BasketData.get_tOTALWEIGHT ()))))) in ();
             let totalWeightTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createTextNode (((!basketInterface)#getTotalWeight ()))))) in ();
@@ -91,6 +91,7 @@ class miniBasketView ((transformInfoInterface_arg : TransformInfoInterface.trans
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "views.generic.basket.mini.MiniBasketView"
   end [@@warning "-20"]
 let () = java_register_constructor "MiniBasketView" (fun arguments -> Obj.repr (new miniBasketView (Obj.obj arguments)))
 

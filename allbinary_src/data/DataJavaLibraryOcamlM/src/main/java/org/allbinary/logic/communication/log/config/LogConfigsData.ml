@@ -34,6 +34,7 @@ class logConfigsData () =
         nAME <- "LOG_CONFIGS_NAME";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.LogConfigsData"
   end
 let () = java_register_constructor "LogConfigsData" (fun arguments -> Obj.repr (new logConfigsData (Obj.obj arguments)))
 

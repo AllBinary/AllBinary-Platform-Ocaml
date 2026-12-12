@@ -162,13 +162,6 @@ class item () =
       begin
         let jskip = !jskip_item in jskip_item := false;
         ();
-        ();
-        ();
-        ();
-        shippedDate <- "";
-        ();
-        special <- "";
-        ();
         if not jskip then begin ();
         let eMPTY : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         group <- !eMPTY;
@@ -178,6 +171,7 @@ class item () =
         shippingAddress <- (new StreetAddress.streetAddress ())
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.item.Item"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_item_1 (jself : Obj.t) ((itemHashMap : java_hash_map)) : unit =

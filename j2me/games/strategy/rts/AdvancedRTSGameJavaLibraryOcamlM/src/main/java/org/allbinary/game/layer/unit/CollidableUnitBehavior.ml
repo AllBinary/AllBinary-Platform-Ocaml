@@ -158,6 +158,7 @@ class collidableUnitBehavior ((collidable_arg : bool)) =
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.unit.CollidableUnitBehavior"
   end
 let () = java_register_constructor "CollidableUnitBehavior" (fun arguments -> Obj.repr (new collidableUnitBehavior (Obj.obj arguments)))
 

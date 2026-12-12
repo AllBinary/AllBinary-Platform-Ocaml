@@ -121,12 +121,8 @@ class velocityWidget ((powerOfTenVelocity_arg : int), (location_arg : int), (dir
       begin
         kILOMETERS_PER_HOUR_STR <- [| ' '; 'k'; 'm'; '/'; 'h' |];
         totalChars <- (Array.length kILOMETERS_PER_HOUR_STR);
-        ();
-        ();
         string <- (PrimitiveLongSingleton.getInstance ())#zERO;
         totalDigits <- 1;
-        ();
-        ();
         offset <- 0;
         offset2 <- 0;
         ();
@@ -137,6 +133,7 @@ class velocityWidget ((powerOfTenVelocity_arg : int), (location_arg : int), (dir
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (powerOfTenVelocity_arg));
         (self#set_updateMaxHeight) (14)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.hud.basic.VelocityWidget"
   end
 let () = java_register_constructor "VelocityWidget" (fun arguments -> Obj.repr (new velocityWidget (Obj.obj arguments)))
 

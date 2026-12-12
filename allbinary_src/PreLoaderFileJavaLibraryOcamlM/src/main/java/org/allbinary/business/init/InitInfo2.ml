@@ -50,6 +50,7 @@ class initInfo2 () =
         directory <- ((Directory.getInstance ()) :> Directory.directory);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.init.InitInfo2"
   end
 let () = java_register_constructor "InitInfo2" (fun arguments -> Obj.repr (new initInfo2 (Obj.obj arguments)))
 

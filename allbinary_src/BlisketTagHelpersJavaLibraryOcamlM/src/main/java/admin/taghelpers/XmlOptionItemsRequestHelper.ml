@@ -81,7 +81,7 @@ class xmlOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         ignore ((!values)#put ((XmlOptionItemData.get_xML_FILE_STATUS ()), xmlFileStatus));
         ignore ((!values)#put ((XmlOptionItemData.get_oPTION_XML_FILE ()), optionXmlFile));
         let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-        let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+        let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#lASTMODIFIED, !time));
         (!values :> java_hash_map)
         end [@@warning "-7"]
@@ -91,7 +91,7 @@ class xmlOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore ((!values)#add (id));
             ignore ((!values)#add (xmlFileStatus));
@@ -157,15 +157,10 @@ class xmlOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        id <- "";
-        xmlFileStatus <- "";
-        optionXmlFile <- "";
-        timeEntered <- "";
-        lastModified <- "";
-        ();
         request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
         (self#getFormData ())
       end
+    method jvmBinaryClassName () = "admin.taghelpers.XmlOptionItemsRequestHelper"
   end [@@warning "-20"]
 let () = java_register_constructor "XmlOptionItemsRequestHelper" (fun arguments -> Obj.repr (new xmlOptionItemsRequestHelper (Obj.obj arguments)))
 

@@ -42,9 +42,9 @@ class geologicalGeographicMapCellPositionFactory ((resourcePerMapCellType_arg : 
     initializer
       begin
         ();
-        ();
         resourcePerMapCellType <- resourcePerMapCellType_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactory"
   end
 let () = java_register_constructor "GeologicalGeographicMapCellPositionFactory" (fun arguments -> Obj.repr (new geologicalGeographicMapCellPositionFactory (Obj.obj arguments)))
 

@@ -56,6 +56,7 @@ class basicWorkFlowTag () =
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "tags.workflow.processing.basic.BasicWorkFlowTag"
   end [@@warning "-20"]
 let () = java_register_constructor "BasicWorkFlowTag" (fun arguments -> Obj.repr (new basicWorkFlowTag (Obj.obj arguments)))
 

@@ -35,13 +35,14 @@ class basicGeographicMapFactory () =
         let geographicMapCellPositionFactoryInterface = Obj.repr geographicMapCellPositionFactoryInterface in
         let geographicMapCellTypeFactory = Obj.repr geographicMapCellTypeFactory in
         begin
-        (Obj.magic ((new BasicGeographicMap.basicGeographicMap (((SmallIntegerSingletonFactory.getInstance ())#getAt ((((java_int_value (Obj.repr ((Obj.magic raceTrackInfo)#getId ()))) + 100) + 1))), ((Obj.magic raceTrackInfo)#getName ()), ((Obj.magic raceTrackData)#getCellTypeIdToGeographicMapCellTypeArray ()), ((Obj.magic tiledLayerFactoryInterface)#getMiniInstance ((Obj.magic raceTrackData))), (BasicColorFactory.getInstance ())#cLEAR_COLOR, (BasicColorFactory.getInstance ())#cLEAR_COLOR, (Obj.magic geographicMapCellPositionFactoryInterface), (new GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory ()), (Obj.magic geographicMapCellTypeFactory)))))
+        (Obj.magic ((new BasicGeographicMap.basicGeographicMap (((SmallIntegerSingletonFactory.getInstance ())#getAt (((((Obj.magic raceTrackInfo)#getId ()) + 100) + 1))), ((Obj.magic raceTrackInfo)#getName ()), ((Obj.magic raceTrackData)#getCellTypeIdToGeographicMapCellTypeArray ()), ((Obj.magic tiledLayerFactoryInterface)#getMiniInstance ((Obj.magic raceTrackData))), (BasicColorFactory.getInstance ())#cLEAR_COLOR, (BasicColorFactory.getInstance ())#cLEAR_COLOR, (Obj.magic geographicMapCellPositionFactoryInterface), (new GeographicMapCellPositionBaseFactory.geographicMapCellPositionBaseFactory ()), (Obj.magic geographicMapCellTypeFactory)))))
         end [@@warning "-20"]
 
     initializer
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.BasicGeographicMapFactory"
   end
 let () = java_register_constructor "BasicGeographicMapFactory" (fun arguments -> Obj.repr (new basicGeographicMapFactory (Obj.obj arguments)))
 

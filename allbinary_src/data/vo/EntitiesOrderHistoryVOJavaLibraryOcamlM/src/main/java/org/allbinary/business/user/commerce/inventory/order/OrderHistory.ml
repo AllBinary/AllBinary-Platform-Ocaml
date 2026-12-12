@@ -257,10 +257,10 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
         ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
         ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (orderDate))))))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (shipDate))))))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (transDate))))))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (cancelDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (orderDate))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (shipDate))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (transDate))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (cancelDate))))))));
         ignore ((!hashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
         ignore ((!hashMap)#put ((OrderHistoryData.get_sUBTOTAL ()), (java_string_of (Obj.repr subTotal))));
         ignore ((!hashMap)#put ((OrderHistoryData.get_tOTAL ()), (java_string_of (Obj.repr total))));
@@ -305,23 +305,11 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
       begin
         let jskip = !jskip_orderHistory in jskip_orderHistory := false;
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ()
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.inventory.order.OrderHistory"
   end
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_orderHistory_2_BasketInterface_OrderHistory (jself : Obj.t) ((basketInterface : BasketInterface.basketInterface), orderHistory) : unit =

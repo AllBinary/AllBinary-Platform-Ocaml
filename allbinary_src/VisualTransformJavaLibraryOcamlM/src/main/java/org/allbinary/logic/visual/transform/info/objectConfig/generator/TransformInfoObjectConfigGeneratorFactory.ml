@@ -62,6 +62,7 @@ class transformInfoObjectConfigGeneratorFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory"
   end [@@warning "-20"]
 let () = java_register_constructor "TransformInfoObjectConfigGeneratorFactory" (fun arguments -> Obj.repr (new transformInfoObjectConfigGeneratorFactory (Obj.obj arguments)))
 

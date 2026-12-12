@@ -96,6 +96,7 @@ class licenseClientAndServerTest ((options : string array)) =
             done
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.LicenseClientAndServerTest"
   end [@@warning "-20"]
 let () = java_register_constructor "LicenseClientAndServerTest" (fun arguments -> Obj.repr (new licenseClientAndServerTest (Obj.obj arguments)))
 

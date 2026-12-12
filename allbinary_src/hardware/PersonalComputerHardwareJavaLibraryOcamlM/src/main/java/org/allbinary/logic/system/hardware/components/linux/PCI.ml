@@ -41,9 +41,9 @@ class pCI ((data_arg : string)) =
     initializer
       begin
         ();
-        ();
         data <- data_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.hardware.components.linux.PCI"
   end
 let () = java_register_constructor "PCI" (fun arguments -> Obj.repr (new pCI (Obj.obj arguments)))
 

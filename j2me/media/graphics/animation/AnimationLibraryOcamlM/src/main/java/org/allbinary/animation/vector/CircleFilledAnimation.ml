@@ -63,13 +63,12 @@ class circleFilledAnimation ((width_arg : int), (height_arg : int), (basicColor_
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         width <- width_arg;
         height <- height_arg;
         (self#setBasicColorP (basicColor_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.vector.CircleFilledAnimation"
   end
 let () = java_register_constructor "CircleFilledAnimation" (fun arguments -> Obj.repr (new circleFilledAnimation (Obj.obj arguments)))
 

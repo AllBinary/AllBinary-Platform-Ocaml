@@ -41,9 +41,9 @@ class musicManagerPlayerListener (jouter : Obj.t) (musicManager_arg) =
     initializer
       begin
         ();
-        ();
         musicManager <- Obj.repr (musicManager_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.music.MusicManager$MusicManagerPlayerListener"
   end [@@warning "-20"]
 let () = java_register_constructor "MusicManagerPlayerListener" (fun arguments -> Obj.repr (new musicManagerPlayerListener (Obj.repr 0) (Obj.obj arguments)))
 

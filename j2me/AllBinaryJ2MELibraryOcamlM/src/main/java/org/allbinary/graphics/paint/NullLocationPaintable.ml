@@ -31,6 +31,7 @@ class nullLocationPaintable () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.paint.NullLocationPaintable"
   end
 let () = java_register_constructor "NullLocationPaintable" (fun arguments -> Obj.repr (new nullLocationPaintable (Obj.obj arguments)))
 

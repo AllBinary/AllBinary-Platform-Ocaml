@@ -87,6 +87,7 @@ class weaponLayerArrayLayerCircularStaticPool () =
         tHREE_WEAPONLAYER_ARRAY <- (Array.make (mAX) [||]);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.weapon.WeaponLayerArrayLayerCircularStaticPool"
   end
 let () = java_register_constructor "WeaponLayerArrayLayerCircularStaticPool" (fun arguments -> Obj.repr (new weaponLayerArrayLayerCircularStaticPool (Obj.obj arguments)))
 

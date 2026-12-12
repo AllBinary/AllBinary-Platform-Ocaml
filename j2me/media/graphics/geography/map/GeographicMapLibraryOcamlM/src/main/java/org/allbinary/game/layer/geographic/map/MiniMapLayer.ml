@@ -147,12 +147,6 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         allBinaryTiledLayer <- ((Obj.magic geographicMapInterface)#getAllBinaryTiledLayer ());
         geographicMapCellPositionFactory <- ((Obj.magic geographicMapInterface)#getGeographicMapCellPositionFactory ());
@@ -163,6 +157,7 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         ignore ((Obj.magic (java_call_static "GeographicMapCellPositionEventHandler.getInstance" (Obj.repr ())))#addListener ((Obj.magic self)));
         (self#init ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.layer.geographic.map.MiniMapLayer"
   end
 let () = java_register_constructor "MiniMapLayer" (fun arguments -> Obj.repr (new miniMapLayer (Obj.obj arguments)))
 

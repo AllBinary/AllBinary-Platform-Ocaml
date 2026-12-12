@@ -56,6 +56,7 @@ class basicWeaponPartCircularPool () =
         basicWeaponPart <- ((BasicWeaponPart.get_nULL_BASIC_WEAPON_PART ()) :> BasicWeaponPart.basicWeaponPart);
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.part.weapon.BasicWeaponPartCircularPool"
   end
 let () = java_register_constructor "BasicWeaponPartCircularPool" (fun arguments -> Obj.repr (new basicWeaponPartCircularPool (Obj.obj arguments)))
 

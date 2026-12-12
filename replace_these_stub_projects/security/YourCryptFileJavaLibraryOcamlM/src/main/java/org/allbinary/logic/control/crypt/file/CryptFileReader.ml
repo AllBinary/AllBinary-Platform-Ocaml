@@ -27,6 +27,7 @@ class cryptFileReader ((_decryptedExtension : string), (_encryptedExtension : st
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.control.crypt.file.CryptFileReader"
   end
 let () = java_register_constructor "CryptFileReader" (fun arguments -> Obj.repr (new cryptFileReader (Obj.obj arguments)))
 

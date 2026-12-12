@@ -73,15 +73,12 @@ class keyValueDrawCharArray ((label : string), (x : int)) =
     initializer
       begin
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
-        ();
-        ();
-        valueX <- 0;
         value <- ((CharArrayFactory.getInstance ())#getZeroCharArray ());
-        len <- 0;
         ();
         lABEL <- label;
         labelX <- x
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.draw.KeyValueDrawCharArray"
   end
 let () = java_register_constructor "KeyValueDrawCharArray" (fun arguments -> Obj.repr (new keyValueDrawCharArray (Obj.obj arguments)))
 

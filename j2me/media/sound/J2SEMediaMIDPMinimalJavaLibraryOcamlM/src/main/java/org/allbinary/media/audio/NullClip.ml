@@ -28,9 +28,11 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.sound.sampled.LineListener *)
 (* import javax.sound.sampled.LineUnavailableException *)
 
-let nULL_CONTROL : NullJ2SEControl.nullJ2SEControl = ((new NullJ2SEControl.nullJ2SEControl ((BooleanControl.get_type_ ())#mUTE)) :> NullJ2SEControl.nullJ2SEControl)
-let get_nULL_CONTROL () = nULL_CONTROL
+let nULL_CONTROL_cell : Obj.t Lazy.t ref = ref (Lazy.from_val java_null)
+let get_nULL_CONTROL : 'r. unit -> 'r = fun () -> Obj.magic (try Lazy.force !nULL_CONTROL_cell with Lazy.Undefined -> java_null)
+let set_nULL_CONTROL value' = nULL_CONTROL_cell := Lazy.from_val (Obj.repr value')
 let () = java_register_static "NullClip.get_nULL_CONTROL" (fun _ -> Obj.repr (get_nULL_CONTROL ()))
+let () = java_register_static "NullClip.set_nULL_CONTROL" (fun value' -> set_nULL_CONTROL value'; Obj.repr ())
 class nullClip () =
   object (self)
     
@@ -204,7 +206,7 @@ class nullClip () =
 
     method getControl : 'any1 'return. 'any1 -> 'return = fun (_control) ->
         begin
-        (Obj.magic (nULL_CONTROL))
+        (Obj.magic ((Obj.obj (get_nULL_CONTROL ()) : NullJ2SEControl.nullJ2SEControl)))
         end [@@warning "-20"]
     
 
@@ -223,7 +225,10 @@ class nullClip () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.audio.NullClip"
   end
 let () = java_register_constructor "NullClip" (fun arguments -> Obj.repr (new nullClip (Obj.obj arguments)))
+
+let () = nULL_CONTROL_cell := lazy (Obj.repr ((new NullJ2SEControl.nullJ2SEControl ((BooleanControl.get_type_ ())#mUTE))))
 
 

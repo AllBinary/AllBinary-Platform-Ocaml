@@ -29,6 +29,7 @@ class multipartRequestParamsData () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.communication.http.request.MultipartRequestParamsData"
   end
 let () = java_register_constructor "MultipartRequestParamsData" (fun arguments -> Obj.repr (new multipartRequestParamsData (Obj.obj arguments)))
 

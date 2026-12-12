@@ -54,8 +54,6 @@ class geographicMapCellPosition ((column_arg : int), (row_arg : int), (columns :
     initializer
       begin
         ();
-        ();
-        ();
         (* super(...) is the inherit clause *) ();
         let x : int ref = ref (((self#getColumn ()) * width)) in ();
         let y : int ref = ref (((self#getRow ()) * height)) in ();
@@ -63,6 +61,7 @@ class geographicMapCellPosition ((column_arg : int), (row_arg : int), (columns :
         point <- ((!pointFactory)#createXY (!x, !y));
         midPoint <- ((!pointFactory)#createXY ((!x + ((width asr 1))), (!y + ((height asr 1)))))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.GeographicMapCellPosition"
   end
 let () = java_register_constructor "GeographicMapCellPosition" (fun arguments -> Obj.repr (new geographicMapCellPosition (Obj.obj arguments)))
 

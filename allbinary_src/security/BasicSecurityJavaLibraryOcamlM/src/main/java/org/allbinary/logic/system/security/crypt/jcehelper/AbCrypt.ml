@@ -90,9 +90,9 @@ class abCrypt ((algorithm_arg : string)) =
         tsUtil <- (Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))));
         secretComposite <- ((BaseSecretComposite.get_nULL_SECRET_COMPOSITE ()) :> BaseSecretComposite.baseSecretComposite);
         ();
-        ();
         algorithm <- algorithm_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt"
   end [@@warning "-20"]
 let () = java_register_constructor "AbCrypt" (fun arguments -> Obj.repr (new abCrypt (Obj.obj arguments)))
 

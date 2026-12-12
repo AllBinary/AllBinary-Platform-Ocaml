@@ -27,6 +27,7 @@ class moneyException () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.commerce.money.MoneyException"
   end
 let () = java_register_constructor "MoneyException" (fun arguments -> Obj.repr (new moneyException (Obj.obj arguments)))
 

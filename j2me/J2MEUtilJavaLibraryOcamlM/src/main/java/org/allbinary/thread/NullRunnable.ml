@@ -36,6 +36,7 @@ class nullRunnable () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.thread.NullRunnable"
   end
 let () = java_register_constructor "NullRunnable" (fun arguments -> Obj.repr (new nullRunnable (Obj.obj arguments)))
 

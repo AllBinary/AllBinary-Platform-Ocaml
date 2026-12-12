@@ -58,6 +58,7 @@ class nullIndexedAnimationFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.NullIndexedAnimationFactory"
   end
 let () = java_register_constructor "NullIndexedAnimationFactory" (fun arguments -> Obj.repr (new nullIndexedAnimationFactory (Obj.obj arguments)))
 

@@ -96,7 +96,7 @@ class password ((password_arg : string)) =
         password <- ((StringUtil.getInstance ())#getNonNull (password));
         let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
         let vector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-        ignore ((!vector)#add ((string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))));
+        ignore ((!vector)#add ((string_of_int !random)));
         ignore ((!vector)#add (secret));
         ignore ((!vector)#add (((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
         (Obj.magic (!vector))
@@ -108,7 +108,7 @@ class password ((password_arg : string)) =
         password <- ((StringUtil.getInstance ())#getNonNull (password));
         let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
         let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
-        ignore ((!values)#put ((EntryData.getInstance ())#eNCRYPTION, (string_of_int (Obj.obj (java_new "Integer" (Obj.repr (!random)))))));
+        ignore ((!values)#put ((EntryData.getInstance ())#eNCRYPTION, (string_of_int !random)));
         ignore ((!values)#put ((UserData.get_sECRET ()), secret));
         ignore ((!values)#put ((UserData.get_pASSWORD ()), ((Obj.obj (java_new "SuperCrypt" (Obj.repr (!random))))#encrypt (password))));
         (!values :> java_hash_map)
@@ -118,9 +118,9 @@ class password ((password_arg : string)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         password <- password_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.business.user.password.Password"
   end [@@warning "-20"]
 let () = java_register_constructor "Password" (fun arguments -> Obj.repr (new password (Obj.obj arguments)))
 

@@ -100,6 +100,7 @@ class multiKeyPressesAI (hashtable, (ownerLayerInterface_arg : AllBinaryLayer.al
         (* super(...) is the inherit clause *) ();
         (self#update ())
       end
+    method jvmBinaryClassName () = "org.allbinary.game.ag.ai.MultiKeyPressesAI"
   end
 let () = java_register_constructor "MultiKeyPressesAI" (fun arguments -> Obj.repr (new multiKeyPressesAI (Obj.obj arguments)))
 

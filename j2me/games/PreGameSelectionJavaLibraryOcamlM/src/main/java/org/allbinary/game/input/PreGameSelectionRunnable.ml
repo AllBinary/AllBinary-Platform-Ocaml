@@ -64,9 +64,9 @@ class preGameSelectionRunnable (jouter : Obj.t) (inputProcessor_arg) =
     initializer
       begin
         ();
-        ();
         inputProcessor <- Obj.repr (inputProcessor_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.PreGameSelectionGameInputProcessor$PreGameSelectionRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "PreGameSelectionRunnable" (fun arguments -> Obj.repr (new preGameSelectionRunnable (Obj.repr 0) (Obj.obj arguments)))
 

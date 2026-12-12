@@ -38,6 +38,7 @@ class emptyRaceRaceTrackGeographicMapCellTypeFactory () =
         (self#set_eASY_CELL_TYPE) (Obj.magic ((new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Easy", 19, 1, 0))));
         (self#set_fINISH_LINE_ROAD_CELL_TYPE) (Obj.magic ((self#dEFAULT_FINISH_LINE_ROAD_CELL_TYPE)))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory"
   end
 let () = java_register_constructor "EmptyRaceRaceTrackGeographicMapCellTypeFactory" (fun arguments -> Obj.repr (new emptyRaceRaceTrackGeographicMapCellTypeFactory (Obj.obj arguments)))
 

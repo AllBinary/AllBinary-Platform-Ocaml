@@ -36,6 +36,7 @@ class basicBuildGameInitializerFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.init.BasicBuildGameInitializerFactory"
   end
 let () = java_register_constructor "BasicBuildGameInitializerFactory" (fun arguments -> Obj.repr (new basicBuildGameInitializerFactory (Obj.obj arguments)))
 

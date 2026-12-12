@@ -65,6 +65,7 @@ class gameMode ((name_arg : string)) =
         ();
         (self#setName (name_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.GameMode"
   end
 let () = java_register_constructor "GameMode" (fun arguments -> Obj.repr (new gameMode (Obj.obj arguments)))
 

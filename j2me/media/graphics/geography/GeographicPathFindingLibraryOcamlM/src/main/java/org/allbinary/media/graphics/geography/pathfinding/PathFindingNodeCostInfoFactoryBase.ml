@@ -44,6 +44,7 @@ class pathFindingNodeCostInfoFactoryBase () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase"
   end
 let () = java_register_constructor "PathFindingNodeCostInfoFactoryBase" (fun arguments -> Obj.repr (new pathFindingNodeCostInfoFactoryBase (Obj.obj arguments)))
 

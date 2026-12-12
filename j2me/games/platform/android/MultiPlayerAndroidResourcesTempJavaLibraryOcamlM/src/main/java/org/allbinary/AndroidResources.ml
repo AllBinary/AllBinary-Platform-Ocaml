@@ -37,6 +37,7 @@ class androidResources () =
         string <- (Obj.repr (new String.string ()));
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.AndroidResources"
   end [@@warning "-20"]
 let () = java_register_constructor "AndroidResources" (fun arguments -> Obj.repr (new androidResources (Obj.obj arguments)))
 

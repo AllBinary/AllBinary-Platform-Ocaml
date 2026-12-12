@@ -55,6 +55,7 @@ class normalJ2MEDefaultGameInputMapping () =
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#kEY_NUM0, (!gameKeyFactory)#kEY_NUM0));
         ignore ((!inputToGameKeyMapping)#add ((!gameKeyFactory)#kEY_NUM1, (!gameKeyFactory)#fIRE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping"
   end
 let () = java_register_constructor "NormalJ2MEDefaultGameInputMapping" (fun arguments -> Obj.repr (new normalJ2MEDefaultGameInputMapping (Obj.obj arguments)))
 

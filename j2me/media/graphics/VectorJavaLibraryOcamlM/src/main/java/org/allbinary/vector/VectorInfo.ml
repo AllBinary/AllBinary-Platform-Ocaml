@@ -85,15 +85,12 @@ class vectorInfo ((width_arg : int), (height_arg : int), (points_arg : int array
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
         width <- width_arg;
         height <- height_arg;
         points <- points_arg;
         totalFrames <- totalFrames_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.vector.VectorInfo"
   end
 let () = java_register_constructor "VectorInfo" (fun arguments -> Obj.repr (new vectorInfo (Obj.obj arguments)))
 

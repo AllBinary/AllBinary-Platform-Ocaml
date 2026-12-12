@@ -80,6 +80,7 @@ class featuredResourceRelativeRelationshipFactory () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory"
   end
 let () = java_register_constructor "FeaturedResourceRelativeRelationshipFactory" (fun arguments -> Obj.repr (new featuredResourceRelativeRelationshipFactory (Obj.obj arguments)))
 

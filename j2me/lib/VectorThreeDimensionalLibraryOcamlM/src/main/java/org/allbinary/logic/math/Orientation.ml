@@ -65,6 +65,7 @@ class orientation ((yaw_arg : int), (pitch_arg : int), (roll_arg : int)) =
         ignore (pitch#setint (pitch_arg));
         ignore (roll#setint (roll_arg))
       end
+    method jvmBinaryClassName () = "org.allbinary.logic.math.Orientation"
   end
 let () = java_register_constructor "Orientation" (fun arguments -> Obj.repr (new orientation (Obj.obj arguments)))
 

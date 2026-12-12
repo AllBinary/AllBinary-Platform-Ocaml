@@ -96,6 +96,7 @@ class cryptService () =
         ignore ((Globals.getInstance ())#init ((Obj.magic java_null), "./"));
         ignore ((Obj.magic logUtil)#putF (("Set Globals: " ^ (URLGLOBALS.getWebappPath ())), (Obj.magic self), commonStrings#cONSTRUCTOR))
       end
+    method jvmBinaryClassName () = "org.allbinary.bundle.logic.system.loader.CryptService"
   end [@@warning "-20"]
 let () = java_register_constructor "CryptService" (fun arguments -> Obj.repr (new cryptService (Obj.obj arguments)))
 

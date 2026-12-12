@@ -59,9 +59,9 @@ class gameCanvasPauseRunnable (allBinaryGameCanvas_arg) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        ();
         allBinaryGameCanvas <- Obj.repr (allBinaryGameCanvas_arg)
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable"
   end [@@warning "-20"]
 let () = java_register_constructor "GameCanvasPauseRunnable" (fun arguments -> Obj.repr (new gameCanvasPauseRunnable (Obj.obj arguments)))
 

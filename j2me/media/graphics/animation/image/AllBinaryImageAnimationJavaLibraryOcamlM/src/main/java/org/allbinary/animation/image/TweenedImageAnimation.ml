@@ -121,11 +121,6 @@ class tweenedImageAnimation (image_arg, (dx_arg : int), (dy_arg : int), (totalFr
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
-        ();
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
         (* super(...) is the inherit clause *) ();
@@ -135,6 +130,7 @@ class tweenedImageAnimation (image_arg, (dx_arg : int), (dy_arg : int), (totalFr
         totalFrames <- totalFrames_arg;
         circularIndexUtil <- (CircularIndexUtil.createInstance (totalFrames))
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.image.TweenedImageAnimation"
   end [@@warning "-20"]
 let () = java_register_constructor "TweenedImageAnimation" (fun arguments -> Obj.repr (new tweenedImageAnimation (Obj.obj arguments)))
 

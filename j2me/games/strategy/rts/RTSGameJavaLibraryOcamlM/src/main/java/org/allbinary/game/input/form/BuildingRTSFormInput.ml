@@ -334,16 +334,6 @@ class buildingRTSFormInput ((groupInterface : Group.group array), (isUnitProduce
 
     initializer
       begin
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         dropCellPositionHistory <- ((DropCellPositionHistory.getInstance ()) :> DropCellPositionHistory.dropCellPositionHistory);
         ();
         (* super(...) is the inherit clause *) ();
@@ -360,6 +350,7 @@ class buildingRTSFormInput ((groupInterface : Group.group array), (isUnitProduce
         buildingGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#bUILDING, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
         mapEdgeGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#mAP_EDGE, ((!smallIntegerSingletonFactory)#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE))
       end
+    method jvmBinaryClassName () = "org.allbinary.game.input.form.BuildingRTSFormInput"
   end
 let () = java_register_constructor "BuildingRTSFormInput" (fun arguments -> Obj.repr (new buildingRTSFormInput (Obj.obj arguments)))
 

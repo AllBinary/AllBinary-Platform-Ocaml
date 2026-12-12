@@ -54,6 +54,7 @@ class viewUnusedTag () =
         ();
         ()
       end
+    method jvmBinaryClassName () = "tags.admin.payment.gateways.ViewUnusedTag"
   end
 let () = java_register_constructor "ViewUnusedTag" (fun arguments -> Obj.repr (new viewUnusedTag (Obj.obj arguments)))
 

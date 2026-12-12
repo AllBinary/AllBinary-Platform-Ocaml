@@ -54,14 +54,6 @@ class raceTrackGeographicMapCellTypes () =
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         bOTTOM_LEFT_TURN_ROAD_CELL_TYPE <- (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Bottom Left Turn", 1, 1, 0));
         bOTTOM_RIGHT_TURN_ROAD_CELL_TYPE <- (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Bottom Right Turn", 2, 1, 0));
         tOP_LEFT_TURN_ROAD_CELL_TYPE <- (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Top Left Turn", 3, 1, 0));
@@ -71,6 +63,7 @@ class raceTrackGeographicMapCellTypes () =
         sTART_LINE_ROAD_CELL_TYPE <- (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Start Line", 7, 1, 0));
         dEFAULT_FINISH_LINE_ROAD_CELL_TYPE <- (new RaceTrackGeographicMapCellType.raceTrackGeographicMapCellType ("Finish Line", 8, 1, 0))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes"
   end
 let () = java_register_constructor "RaceTrackGeographicMapCellTypes" (fun arguments -> Obj.repr (new raceTrackGeographicMapCellTypes (Obj.obj arguments)))
 

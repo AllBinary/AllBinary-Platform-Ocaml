@@ -59,6 +59,7 @@ class openGLResources () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.platform.OpenGLResources"
   end
 let () = java_register_constructor "OpenGLResources" (fun arguments -> Obj.repr (new openGLResources (Obj.obj arguments)))
 

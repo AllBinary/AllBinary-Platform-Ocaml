@@ -68,12 +68,6 @@ class captionAnimation ((animationInterface_arg : Animation.animation), (overlay
     initializer
       begin
         ();
-        ();
-        ();
-        ();
-        ();
-        ();
-        ();
         animationInterface <- animationInterface_arg;
         overlayAnimationInterface <- overlayAnimationInterface_arg;
         captionDx <- captionDx_arg;
@@ -81,6 +75,7 @@ class captionAnimation ((animationInterface_arg : Animation.animation), (overlay
         dx <- dx_arg;
         dy <- dy_arg
       end
+    method jvmBinaryClassName () = "org.allbinary.animation.caption.CaptionAnimation"
   end
 let () = java_register_constructor "CaptionAnimation" (fun arguments -> Obj.repr (new captionAnimation (Obj.obj arguments)))
 

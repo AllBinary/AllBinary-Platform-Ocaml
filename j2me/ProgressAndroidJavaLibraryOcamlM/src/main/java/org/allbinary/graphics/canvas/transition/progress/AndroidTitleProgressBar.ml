@@ -148,6 +148,7 @@ class androidTitleProgressBar ((title_arg : string), (backgroundBasicColor_arg :
         ();
         (* super(...) is the inherit clause *) ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar"
   end
 let () = java_register_constructor "AndroidTitleProgressBar" (fun arguments -> Obj.repr (new androidTitleProgressBar (Obj.obj arguments)))
 

@@ -62,6 +62,7 @@ class alwaysRepaintBehavior () =
         nAME <- "AlwaysRepaintBehavior";
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.game.displayable.AlwaysRepaintBehavior"
   end
 let () = java_register_constructor "AlwaysRepaintBehavior" (fun arguments -> Obj.repr (new alwaysRepaintBehavior (Obj.obj arguments)))
 

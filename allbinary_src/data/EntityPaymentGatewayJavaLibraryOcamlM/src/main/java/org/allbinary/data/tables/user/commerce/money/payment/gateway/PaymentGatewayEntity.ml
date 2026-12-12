@@ -64,7 +64,7 @@ class paymentGatewayEntity () =
             ignore ((!vector)#add (((new PaymentGatewayIdGenerator.paymentGatewayIdGenerator ())#getNext ())));
             ignore ((!vector)#addAllList (((new PaymentGatewayEncryptedMapping.paymentGatewayEncryptedMapping ((Obj.magic paymentGatewayInterface)))#toVector ())));
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((!vector)#add (!time));
             ignore ((!vector)#add (!time));
             ignore (super#insert (!vector));
@@ -84,7 +84,7 @@ class paymentGatewayEntity () =
         begin
         (try
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
-            let time : string ref = ref ((Obj.obj (java_new "String" (Obj.repr ((string_of_int (Obj.obj (java_new "Long" (Obj.repr (((!calendar)#getTimeInMillis ()))))))))))) in ();
+            let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((Obj.magic paymentGatewayInterface)#setLastModified (!time));
             let whereKeyValuePairs : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), ((Obj.magic paymentGatewayInterface)#getStoreName ())));
@@ -312,6 +312,7 @@ class paymentGatewayEntity () =
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#cONSTRUCTOR, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end
       end
+    method jvmBinaryClassName () = "org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntity"
   end [@@warning "-20"]
 let () = java_register_constructor "PaymentGatewayEntity" (fun arguments -> Obj.repr (new paymentGatewayEntity (Obj.obj arguments)))
 

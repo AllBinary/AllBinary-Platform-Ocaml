@@ -48,11 +48,11 @@ class geographicMapCellPositionEventUtil ((anyType : Obj.t)) =
 
     initializer
       begin
-        ();
         geographicMapCellPositionEventHandler <- ((GeographicMapCellPositionEventHandler.getInstance ()) :> GeographicMapCellPositionEventHandler.geographicMapCellPositionEventHandler);
         ();
         geographicMapCellPositionEvent <- (new GeographicMapCellPositionEvent.geographicMapCellPositionEvent ((Obj.repr (anyType)), (CellPositionFactory.getInstance ())#nONE))
       end
+    method jvmBinaryClassName () = "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil"
   end
 let () = java_register_constructor "GeographicMapCellPositionEventUtil" (fun arguments -> Obj.repr (new geographicMapCellPositionEventUtil (Obj.obj arguments)))
 

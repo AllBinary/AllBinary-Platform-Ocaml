@@ -32,6 +32,7 @@ class scrollSelectionFormNoneFactory () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.graphics.form.ScrollSelectionFormNoneFactory"
   end
 let () = java_register_constructor "ScrollSelectionFormNoneFactory" (fun arguments -> Obj.repr (new scrollSelectionFormNoneFactory (Obj.obj arguments)))
 

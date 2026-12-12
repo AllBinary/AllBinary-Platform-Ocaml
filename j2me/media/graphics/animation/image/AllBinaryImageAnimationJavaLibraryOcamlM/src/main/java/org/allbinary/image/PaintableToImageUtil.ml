@@ -33,6 +33,7 @@ class paintableToImageUtil () =
       begin
         ()
       end
+    method jvmBinaryClassName () = "org.allbinary.image.PaintableToImageUtil"
   end
 let () = java_register_constructor "PaintableToImageUtil" (fun arguments -> Obj.repr (new paintableToImageUtil (Obj.obj arguments)))
 
