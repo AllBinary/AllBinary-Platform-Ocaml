@@ -257,10 +257,10 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
         ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));
         ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATE ()), transDate));
         ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATE ()), cancelDate));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (orderDate))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (shipDate))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (transDate))))))));
-        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr (cancelDate))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (orderDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (shipDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_tRANSDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (transDate))))))))))));
+        ignore ((!hashMap)#put ((OrderHistoryData.get_cANCELDATEFORMATTED ()), (java_string_of (Obj.repr (Obj.obj (java_new "Date" (Obj.repr ((Obj.obj (java_new "Long" (Obj.repr (cancelDate))))))))))));
         ignore ((!hashMap)#put ((OrderHistoryData.get_sTATUS ()), status));
         ignore ((!hashMap)#put ((OrderHistoryData.get_sUBTOTAL ()), (java_string_of (Obj.repr subTotal))));
         ignore ((!hashMap)#put ((OrderHistoryData.get_tOTAL ()), (java_string_of (Obj.repr total))));

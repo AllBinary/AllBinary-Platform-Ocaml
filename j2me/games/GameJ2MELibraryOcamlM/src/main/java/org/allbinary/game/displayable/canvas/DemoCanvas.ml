@@ -769,15 +769,21 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
                 ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic !demoGameRunnable_arg)));
                 ignore ((Obj.magic (!currentDisplayableFactory))#setMyCanvas ((Obj.magic self)))
             end else begin
-                while (self#isRunning ()) do
-                    (self#run3 ())
-                done;
-                (self#end_ ())
+                (self#runCanvasLoop ())
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((self#logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#rUN, e))
         end);
         ignore ((self#logUtil)#putF ((self#commonStrings)#eND_RUNNABLE, (Obj.magic self), (self#commonStrings)#rUN))
+        end [@@warning "-7"]
+    
+
+    method runCanvasLoop () : unit =
+        begin
+        while (self#isRunning ()) do
+            (self#run3 ())
+        done;
+        (self#end_ ())
         end [@@warning "-7"]
     
 

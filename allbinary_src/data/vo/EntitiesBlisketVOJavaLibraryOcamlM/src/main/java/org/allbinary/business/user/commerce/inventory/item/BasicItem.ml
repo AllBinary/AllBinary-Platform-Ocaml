@@ -509,7 +509,7 @@ class basicItem () =
     method getTotal : 'return. unit -> 'return = fun () ->
         begin
         let itemTotal : Money.money ref = ref (((Money.new_money_1_Money (price)) :> Money.money)) in ();
-        ignore ((!itemTotal)#multiply_j1_int (number));
+        ignore ((!itemTotal)#multiply_j1_int ((Obj.obj (java_new "Integer" (Obj.repr (number))))));
         (Obj.magic (!itemTotal))
         end
     

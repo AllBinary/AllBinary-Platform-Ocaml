@@ -176,10 +176,10 @@ let jinit_imageActionScriptOutput_1 (jself : Obj.t) (node) : unit =
                 let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
                 if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_sAVE ()))) == 0) then begin
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
-                    (self#setSaved (!booleanString))
+                    (self#setSaved ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
                 end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_dISPLAY ()))) == 0) then begin
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
-                    (self#setSaved (!booleanString))
+                    (self#setSaved ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
                 end else if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((ImageActionScriptOutputData.get_tYPES ()))) == 0) then begin
                     (self#setImageTypes ((ImageTypes.new_imageTypes_1 ((Obj.magic !childNode)))))
                 end else begin

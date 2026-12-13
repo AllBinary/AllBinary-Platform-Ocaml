@@ -40,7 +40,7 @@ class editValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
             raise (Java_return (Obj.repr (false)))
         end;
         let billingAddressesEntity : BillingAddressesEntity.billingAddressesEntity ref = ref (((new BillingAddressesEntity.billingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> BillingAddressesEntity.billingAddressesEntity)) in ();
-        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 (value))));
+        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value))))))));
         if ((Obj.repr ((self#streetAddress))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;

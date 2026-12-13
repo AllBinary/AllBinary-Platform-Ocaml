@@ -113,7 +113,7 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (listLength)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr (listLength)))
+            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (listLength)))))))
         end else begin
             raise (Java_return (Obj.repr (0)))
         end
@@ -137,7 +137,7 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (startPage)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr (startPage)))
+            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (startPage)))))))
         end else begin
             raise (Java_return (Obj.repr (0)))
         end
@@ -149,7 +149,7 @@ class searchParams (request) =
         try
         begin
         if ((Obj.repr (endPage)) != (Obj.repr ((Obj.magic 0)))) then begin
-            raise (Java_return (Obj.repr (endPage)))
+            raise (Java_return (Obj.repr ((Obj.obj (java_new "Integer" (Obj.repr (endPage)))))))
         end else begin
             raise (Java_return (Obj.repr (0)))
         end

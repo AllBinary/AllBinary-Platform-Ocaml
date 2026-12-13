@@ -122,8 +122,8 @@ class money () =
             dollarStr := (java_string_of (Obj.repr ((String.sub usDollarStr (0) ((!index) - (0))))));
             centsStr := (java_string_of (Obj.repr ((String.sub usDollarStr ((!index + 1)) (String.length usDollarStr - ((!index + 1)))))))
         end;
-        localUnit := (!dollarStr * 100);
-        localUnit := (!localUnit + !centsStr);
+        localUnit := ((Obj.obj (java_new "Long" (Obj.repr (!dollarStr)))) * 100);
+        localUnit := (!localUnit + (Obj.obj (java_new "Long" (Obj.repr (!centsStr)))));
         !localUnit
         end
     

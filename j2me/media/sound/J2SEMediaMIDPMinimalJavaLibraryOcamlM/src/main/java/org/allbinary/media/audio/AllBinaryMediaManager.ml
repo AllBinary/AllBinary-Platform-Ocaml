@@ -99,7 +99,7 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
 and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
         try
         begin
-        if (String.starts_with ~prefix:((Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ())))) resource) then begin
+        if ((((Obj.repr (resource)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr ((Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ()))))) != (Obj.repr ((Obj.magic 0))))) && (String.starts_with ~prefix:((Obj.magic (java_call_static "Manager.get_tONE_DEVICE_LOCATOR" (Obj.repr ())))) resource)) then begin
             raise (Java_return (Obj.repr ((createPlayerFromInputStream ((new java_byte_array_input_stream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), ((AudioContentTypeDataFactory.getInstance ())#mIME_AUDIO_TONE#getName ()))))))
         end else if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#sOUND)) then begin
             (try

@@ -41,7 +41,7 @@ class deleteValidationView ((transformInfoInterface_arg : TransformInfoInterface
             raise (Java_return (Obj.repr (false)))
         end;
         let billingAddressesEntity : ShippingAddressesEntity.shippingAddressesEntity ref = ref (((new ShippingAddressesEntity.shippingAddressesEntity (((self#getWeblisketSession ())#getUserName ()))) :> ShippingAddressesEntity.shippingAddressesEntity)) in ();
-        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 (value))));
+        (self#set_streetAddress) (Obj.magic (((!billingAddressesEntity)#get_j1 ((Obj.obj (java_new "Integer" (Obj.repr (value))))))));
         if ((Obj.repr ((self#streetAddress))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr (false)))
         end;

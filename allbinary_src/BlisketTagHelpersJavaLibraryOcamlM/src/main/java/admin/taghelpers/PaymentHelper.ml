@@ -66,7 +66,7 @@ class paymentHelper ((hashMap : java_hash_map), pageContext) =
             let paymentEntity : PaymentEntity.paymentEntity ref = ref ((((PaymentEntityFactory.getInstance ())#getPaymentEntityInstance ()) :> PaymentEntity.paymentEntity)) in ();
             let paymentInterface : PaymentInterface.paymentInterface ref = ref (((PaymentFactory.getInstance ((Obj.magic request))) :> PaymentInterface.paymentInterface)) in ();
             ignore ((!paymentEntity)#add ((weblisketSession#getUserName ()), !paymentInterface));
-            ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), ((!paymentEntity)#getLastId ((weblisketSession#getUserName ())))));
+            ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (((!paymentEntity)#getLastId ((weblisketSession#getUserName ())))))))));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "addPayment()"))
             end;
@@ -86,7 +86,7 @@ class paymentHelper ((hashMap : java_hash_map), pageContext) =
         (try
             let success : string ref = ref ("Successfully Selected Payment") in ();
             let paymentEntity : PaymentEntity.paymentEntity ref = ref ((((PaymentEntityFactory.getInstance ())#getPaymentEntityInstance ()) :> PaymentEntity.paymentEntity)) in ();
-            ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), value));
+            ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (value))))));
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "selectPayment()"))
             end;
@@ -106,10 +106,10 @@ class paymentHelper ((hashMap : java_hash_map), pageContext) =
         (try
             let success : string ref = ref ("Successfully Removed Payment") in ();
             let paymentEntity : PaymentEntity.paymentEntity ref = ref ((((PaymentEntityFactory.getInstance ())#getPaymentEntityInstance ()) :> PaymentEntity.paymentEntity)) in ();
-            ignore ((!paymentEntity)#remove ((weblisketSession#getUserName ()), value));
+            ignore ((!paymentEntity)#remove ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (value))))));
             let paymentInterface : PaymentInterface.paymentInterface ref = ref ((((!paymentEntity)#getDefault ((weblisketSession#getUserName ()))) :> PaymentInterface.paymentInterface)) in ();
             if ((Obj.repr (!paymentInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
-                ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), ((!paymentEntity)#getLastId ((weblisketSession#getUserName ())))))
+                ignore ((!paymentEntity)#setDefault ((weblisketSession#getUserName ()), (Obj.obj (java_new "Integer" (Obj.repr (((!paymentEntity)#getLastId ((weblisketSession#getUserName ())))))))))
             end;
             if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "removePayment()"))

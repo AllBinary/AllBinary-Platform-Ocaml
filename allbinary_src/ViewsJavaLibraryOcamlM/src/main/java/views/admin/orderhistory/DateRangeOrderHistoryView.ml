@@ -277,7 +277,7 @@ class dateRangeOrderHistoryView ((transformInfoInterface_arg : TransformInfoInte
                     end else if ((String.compare command (vIEWALLORDERS)) == 0) then begin
                         rangeDate := (string_of_int !currentTime)
                     end;
-                    let rangeDateLong : int ref = ref (!rangeDate) in ();
+                    let rangeDateLong : int ref = ref ((Obj.obj (java_new "Long" (Obj.repr (!rangeDate))))) in ();
                     fromDate <- (string_of_int (!currentTime - !rangeDateLong));
                     let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int !currentTime))))) in ();
                     toDate <- !time

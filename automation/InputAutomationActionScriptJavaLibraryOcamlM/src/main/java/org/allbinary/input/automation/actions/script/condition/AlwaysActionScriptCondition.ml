@@ -128,7 +128,7 @@ let jinit_alwaysActionScriptCondition_1 (jself : Obj.t) (node) : unit =
                 let childNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
                 if ((((Obj.magic (!childNode))#getNodeName ())#compareTo ((AlwaysActionScriptConditionData.get_iS_ON ()))) == 0) then begin
                     let booleanString : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !childNode)))) in ();
-                    (self#setIsOn (!booleanString))
+                    (self#setIsOn ((Obj.obj (java_new "Boolean" (Obj.repr (!booleanString))))))
                 end else begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Action Script Condition Unknown Node")))
                 end
