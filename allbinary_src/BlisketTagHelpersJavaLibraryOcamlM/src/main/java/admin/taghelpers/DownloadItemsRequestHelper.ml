@@ -49,13 +49,13 @@ class downloadItemsRequestHelper ((hashMap : java_hash_map), _pageContext) =
             let vector : BasicArrayList.basicArrayList ref = ref (((downloadableItem#toVector ()) :> BasicArrayList.basicArrayList)) in ();
             ignore (((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ())#insert (!vector));
             let success : string ref = ref ((("Successfully inserted " ^ java_string_of (Obj.repr ((downloadableItem#getId ())))) ^ " into downloaditems table")) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ((("Failed to insert " ^ java_string_of (Obj.repr ((downloadableItem#getId ())))) ^ " into downloaditems table")) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "inserts()", e))
             end;
             !error
@@ -68,13 +68,13 @@ class downloadItemsRequestHelper ((hashMap : java_hash_map), _pageContext) =
         (try
             ignore (((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ())#delete ((downloadableItem#getId ())));
             let success : string ref = ref ("Successfully deleted") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to delete") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
             end;
             !error
@@ -88,13 +88,13 @@ class downloadItemsRequestHelper ((hashMap : java_hash_map), _pageContext) =
             let success : string ref = ref ("Update Successful") in ();
             let values : java_hash_map ref = ref (((downloadableItem#toHashMap ()) :> java_hash_map)) in ();
             ignore (((DownloadItemsEntityFactory.getInstance ())#getDownloadItemsEntityInstance ())#update (!values));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (((java_string_of (Obj.repr ((downloadableItem#getId ()))) ^ (CommonSeps.getInstance ())#sPACE) ^ !success), (Obj.magic self), "update()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (("Failed to update: " ^ java_string_of (Obj.repr ((downloadableItem#getId ()))))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error

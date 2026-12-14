@@ -47,7 +47,7 @@ class downloadableItemView ((downloadableItem_arg : DownloadableItem.downloadabl
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toXmlNode"))
         end;
         let hashMap : java_hash_map ref = ref (((downloadableItem#toHashMap ()) :> java_hash_map)) in ();

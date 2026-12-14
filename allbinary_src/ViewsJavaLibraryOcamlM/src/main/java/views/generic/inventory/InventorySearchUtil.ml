@@ -79,7 +79,7 @@ class inventorySearchUtil () =
         let storeFrontInterface : StoreFrontInterface.storeFrontInterface ref = ref ((((Obj.magic searchRequest)#getStoreFront ()) :> StoreFrontInterface.storeFrontInterface)) in ();
         let inventorySearchUtil : InventoryColumnUtil.inventoryColumnUtil ref = ref (((InventoryColumnUtil.getInstance ()) :> InventoryColumnUtil.inventoryColumnUtil)) in ();
         let column : BasicArrayList.basicArrayList ref = ref ((((!inventorySearchUtil)#getColumnWhereLike (!inventoryEntityInterface, ((!storeFrontInterface)#getCategoryPath ()), basicItemData#iD)) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Number Of Items Found: " ^ java_string_of (Obj.repr (((!column)#size ())))), (Obj.magic self), "search"))
         end;
         let subStoreVector : BasicArrayList.basicArrayList ref = ref ((((!storeFrontInterface)#getSubStores ()) :> BasicArrayList.basicArrayList)) in ();
@@ -89,7 +89,7 @@ class inventorySearchUtil () =
             let substoreIdColumn : BasicArrayList.basicArrayList ref = ref ((((!inventorySearchUtil)#getColumnWhereLike (!inventoryEntityInterface, !subStore, basicItemData#iD)) :> BasicArrayList.basicArrayList)) in ();
             ignore ((!column)#addAllList (!substoreIdColumn))
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Number Of Items Found Including SubStores: " ^ java_string_of (Obj.repr (((!column)#size ())))), (Obj.magic self), "search"))
         end;
         (Obj.magic (!column))
@@ -103,7 +103,7 @@ class inventorySearchUtil () =
         ignore ((Obj.magic inventoryNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((Obj.magic viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_PAGES ()), commonPhoneStrings#zERO))));
         ignore ((Obj.magic inventoryNode)#appendChild ((ModDomHelper.createNameValueNodes_j3_Document_String_String (((Obj.magic viewDocumentInterface)#getDoc ()), (SearchData.get_tOTAL_NUMBER_ITEMS ()), commonPhoneStrings#zERO))));
         let success : string ref = ref ((XmlDocumentHelper.toString (((Obj.magic viewDocumentInterface)#getDoc ())))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("No Results Xml: " ^ !success), (Obj.magic self), "search"))
         end;
         !success
@@ -228,7 +228,7 @@ class inventorySearchUtil () =
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "search", e))
             end;
             (Obj.magic 0)

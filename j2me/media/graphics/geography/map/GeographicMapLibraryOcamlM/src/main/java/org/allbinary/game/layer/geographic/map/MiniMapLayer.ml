@@ -154,7 +154,7 @@ class miniMapLayer ((geographicMapInterface : BasicGeographicMap.basicGeographic
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         basicColorList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         positionList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
-        ignore ((Obj.magic (java_call_static "GeographicMapCellPositionEventHandler.getInstance" (Obj.repr ())))#addListener ((Obj.magic self)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "GeographicMapCellPositionEventHandler.getInstance" (java_call_static "GeographicMapCellPositionEventHandler.getInstance" (Obj.repr ()))))#addListener ((Obj.magic self)));
         (self#init ())
       end
     method jvmBinaryClassName () = "org.allbinary.game.layer.geographic.map.MiniMapLayer"

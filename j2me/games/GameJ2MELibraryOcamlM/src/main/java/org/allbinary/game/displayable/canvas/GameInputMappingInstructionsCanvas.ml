@@ -92,7 +92,7 @@ class gameInputMappingInstructionsCanvas (commandListener_arg, (allBinaryGameLay
         ();
         (* super(...) is the inherit clause *) ();
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cONSTRUCTOR));
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
+        colorFillPaintable <- ((Obj.magic (Allbinary_java_null.java_non_null "ColorFillPaintableFactory.getInstance" (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ()))))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
     method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas"
   end

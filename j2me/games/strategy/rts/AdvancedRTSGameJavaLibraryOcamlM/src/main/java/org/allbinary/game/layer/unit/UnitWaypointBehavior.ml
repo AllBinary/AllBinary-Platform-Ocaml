@@ -139,7 +139,7 @@ class unitWaypointBehavior (associatedAdvancedRTSGameLayer_arg, (fakeWaypoint : 
     method addWaypointFromBuilding : 'any1. 'any1 -> unit = fun (advancedRTSGameLayer) ->
         let advancedRTSGameLayer = Obj.repr advancedRTSGameLayer in
         begin
-        if (((Obj.repr (Obj.magic advancedRTSGameLayer)) == (Obj.repr ((Obj.magic (java_call_static "PrimaryWaypointHelper.getInstance" (Obj.repr ())))#getWaypointLayer ()))) || ((Obj.repr ((Obj.magic advancedRTSGameLayer)#getParentLayer ())) == (Obj.repr ((Obj.magic associatedAdvancedRTSGameLayer)#getParentLayer ())))) then begin
+        if (((Obj.repr (Obj.magic advancedRTSGameLayer)) == (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "PrimaryWaypointHelper.getInstance" (java_call_static "PrimaryWaypointHelper.getInstance" (Obj.repr ()))))#getWaypointLayer ()))) || ((Obj.repr ((Obj.magic advancedRTSGameLayer)#getParentLayer ())) == (Obj.repr ((Obj.magic associatedAdvancedRTSGameLayer)#getParentLayer ())))) then begin
             if (not (targetList#contains ((Obj.magic advancedRTSGameLayer)))) then begin
                 ignore ((Obj.magic associatedAdvancedRTSGameLayer)#waypointLogHelperP#addWaypointFromBuilding ((Obj.magic associatedAdvancedRTSGameLayer), (Obj.magic advancedRTSGameLayer)));
                 if ((Obj.magic advancedRTSGameLayer)#isDestroyed ()) then begin

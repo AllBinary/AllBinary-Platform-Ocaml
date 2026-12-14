@@ -487,7 +487,7 @@ class storeFront () =
             end;
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
@@ -952,7 +952,7 @@ class storeFront () =
                 (self#installMedia (!fromDirectoryAbPath, (current - !installTotal), (total - !installTotal)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "install()", e))
             end;
             raise e
@@ -1042,7 +1042,7 @@ class storeFront () =
     method toHashMap () : java_hash_map =
         begin
         let storeFrontData : StoreFrontData.storeFrontData ref = ref (((StoreFrontData.getInstance ()) :> StoreFrontData.storeFrontData)) in ();
-        let dataHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let dataHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!dataHashMap)#put ((!storeFrontData)#nAME, name));
         ignore ((!dataHashMap)#put ((!storeFrontData)#hOMEHOSTNAME, homeHostName));
         ignore ((!dataHashMap)#put ((!storeFrontData)#hOMEHOSTNAMEPATH, (java_string_of (Obj.repr homeHostNamePath))));
@@ -1145,7 +1145,7 @@ class storeFront () =
 let jinit_storeFront_1_HttpServletRequest (jself : Obj.t) (request) : unit =
   let self : storeFront = Obj.magic jself in
         (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF ("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", (Obj.magic self), "StoreFront"))
         end;
         (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ("Admin"))));
@@ -1163,7 +1163,7 @@ let () = java_register_constructor "StoreFront" (fun arguments -> Obj.repr (new 
 let new_storeFront_1_HttpServletRequest (request) =
   let self = new storeFront () in
         (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF ("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", (Obj.magic self), "StoreFront"))
         end;
         (self#setContextConfigurationInterface (((ContextConfigurationInterfaceFactory.getInstance ())#getInstance ("Admin"))));

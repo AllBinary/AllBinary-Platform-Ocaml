@@ -48,7 +48,7 @@ class transformGeneratorUtil () =
         let ownerTransformInfoInterface = Obj.repr ownerTransformInfoInterface in
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Generating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generate()"))
             end;
             let componentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getName ()), (Obj.magic ownerTransformInfoInterface))) :> TransformInterface.transformInterface)) in ();
@@ -62,7 +62,7 @@ class transformGeneratorUtil () =
             end;
             ignore ((new StoreFileGenerator.storeFileGenerator (((!componentInterface)#getTransformInfoInterface ())))#process (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate a view", (Obj.magic self), "generate()", e))
             end;
             raise e
@@ -75,7 +75,7 @@ class transformGeneratorUtil () =
         let ownerTransformInfoInterface = Obj.repr ownerTransformInfoInterface in
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Generating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "generate()"))
             end;
             let componentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), ((Obj.magic transformInfoInterface)#getName ()), (Obj.magic ownerTransformInfoInterface))) :> TransformInterface.transformInterface)) in ();
@@ -89,7 +89,7 @@ class transformGeneratorUtil () =
             end;
             ignore ((new StoreFileGenerator.storeFileGenerator (((!componentInterface)#getTransformInfoInterface ())))#process (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate a view", (Obj.magic self), "generate()", e))
             end;
             raise e

@@ -244,7 +244,7 @@ class abFile ((file_arg : java_file)) =
     method equals : 'any1. 'any1 -> bool = fun (obj) ->
         let obj = Obj.repr obj in
         begin
-        ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#equalsNotstring (file, obj))
+        ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#equalsNotstring (file, obj))
         end
     
 

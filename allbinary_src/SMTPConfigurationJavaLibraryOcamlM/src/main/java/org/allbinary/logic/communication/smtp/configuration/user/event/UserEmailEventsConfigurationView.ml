@@ -60,7 +60,7 @@ class userEmailEventsConfigurationView () =
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((UserEmailEventsConfigurationData.get_nAME ()))))) in ();
         let emailEventHashMap : java_hash_map ref = ref ((((self#getUserEmailEventsConfigurationInterface ())#getEventConfigurationHashMap ()) :> java_hash_map)) in ();
         let set : Obj.t ref = ref ((Obj.repr ((!emailEventHashMap)#keySet ()))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Number Of Email Events Specified in file: " ^ java_string_of (Obj.repr (((Obj.magic (!set))#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         let eventNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();

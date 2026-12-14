@@ -61,7 +61,7 @@ class userName () =
         (try
             (self#isValid_j1 (userName))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), "isUserNameValid()", e))
             end;
             false
@@ -81,18 +81,18 @@ class userName () =
         (try
             let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
             let valid : bool ref = ref ((!booleanFactory)#tRUE) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                 ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                     ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
                 valid := (!booleanFactory)#fALSE
             end;
             !valid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false
@@ -105,18 +105,18 @@ class userName () =
         (try
             let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
             let valid : bool ref = ref ((!booleanFactory)#tRUE) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                 ignore ((Obj.magic logUtil)#putF (("UserName: " ^ aUserName), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (aUserName, 5, (UserData.get_mAXLEN ())))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                     ignore ((Obj.magic logUtil)#putF ("UserName is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
                 valid := (!booleanFactory)#fALSE
             end;
             !valid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
             false

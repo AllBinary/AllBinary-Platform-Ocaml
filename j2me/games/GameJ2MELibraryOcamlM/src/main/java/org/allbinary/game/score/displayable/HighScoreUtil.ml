@@ -81,7 +81,7 @@ class highScoreUtil ((highScoresFactoryInterface_arg : HighScoresFactoryInterfac
 
     method update ((name : string)) : unit =
         begin
-        ignore ((Obj.magic (java_call_static "HighScoreNamePersistanceSingleton.getInstance" (Obj.repr ())))#save (abeClientInformation, gameInfo, name));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "HighScoreNamePersistanceSingleton.getInstance" (java_call_static "HighScoreNamePersistanceSingleton.getInstance" (Obj.repr ()))))#save (abeClientInformation, gameInfo, name));
         ignore ((Obj.magic highScore)#setName (name))
         end
     

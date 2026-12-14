@@ -34,7 +34,7 @@ class logUserEmailEventListenerModule () =
     method onEmailSendRequest : 'any1. 'any1 -> unit = fun (userEmailInfoEvent) ->
         let userEmailInfoEvent = Obj.repr userEmailInfoEvent in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let message : string ref = ref (("Logging EmailEvent - Temporary Listener for debugging.\n\n" ^ (java_string_of (Obj.repr (Obj.magic userEmailInfoEvent))))) in ();
             ignore ((Obj.magic logUtil)#putF (!message, (Obj.magic self), "onEmailSendRequest"))
         end

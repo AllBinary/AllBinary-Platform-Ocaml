@@ -32,7 +32,7 @@ class basicGenerator () =
 
     method process ((input : string)) : string =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ("Processing", (Obj.magic self), (self#commonStrings)#pROCESS))
         end;
         input

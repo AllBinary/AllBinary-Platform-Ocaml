@@ -106,7 +106,7 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
 
     method getHashMap () : java_hash_map =
         begin
-        let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let values : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!values)#put (basicItemData#iD, id));
         ignore ((!values)#put ((BasicOptionItemData.get_oPTION_ONE_ONE_ITEM ()), (optionItem#get (0))));
         ignore ((!values)#put ((BasicOptionItemData.get_oPTION_ONE_ONE_VALUE ()), (optionValue#get (0))));
@@ -149,13 +149,13 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
             ignore ((!values)#add (!time));
             ignore (((BasicOptionItemsEntityFactory.getInstance ())#getBasicOptionItemsEntityInstance ())#insert (!values));
             let success : string ref = ref ((("Successfully inserted " ^ id) ^ " into items table")) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "insert()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ((("Failed to insert " ^ id) ^ " into items table")) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "inserts()", e))
             end;
             !error
@@ -168,13 +168,13 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
         (try
             ignore (((BasicOptionItemsEntityFactory.getInstance ())#getBasicOptionItemsEntityInstance ())#delete (id));
             let success : string ref = ref ("Successfully deleted") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (!success, (Obj.magic self), "delete()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to delete") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "delete()", e))
             end;
             !error
@@ -188,13 +188,13 @@ class basicOptionItemsRequestHelper ((_hashMap : java_hash_map), pageContext) =
             let success : string ref = ref ("Update Pricing Successful") in ();
             let values : java_hash_map ref = ref (((self#getHashMap ()) :> java_hash_map)) in ();
             ignore (((BasicOptionItemsEntityFactory.getInstance ())#getBasicOptionItemsEntityInstance ())#update (!values));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (id))#append ((CommonSeps.getInstance ())#sPACE))#append (!success)))), (Obj.magic self), "update()"))
             end;
             !success
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref (("Failed to update: " ^ id)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "update()", e))
             end;
             !error

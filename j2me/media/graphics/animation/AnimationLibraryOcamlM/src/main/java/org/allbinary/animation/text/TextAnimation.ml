@@ -64,7 +64,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         fontHeight <- ((Obj.magic (!font))#getHeight ());
         let adjustedFontHeight : int ref = ref ((int_of_float ((-. (((float_of_int (fontHeight)) *. 2.00)))))) in ();
-        offsetY <- (if ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) then !adjustedFontHeight else 0);
+        offsetY <- (if ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) then !adjustedFontHeight else 0);
         ignore (textChangeListener#onMeasure ());
         textChangeListener <- (TextChangeListener.getInstance ());
         myFontProcessor <- (MyFontProcessor.getInstance ())

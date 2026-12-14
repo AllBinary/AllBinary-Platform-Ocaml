@@ -120,7 +120,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         let categoryInterface = Obj.repr categoryInterface in
         begin
         ignore (self#removeDuplicateChild ((Obj.magic categoryInterface)));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF ("adding", (Obj.magic self), "addChild"))
         end;
         let childCategoryHierarchyInterface : CategoryHierarchyInterface.categoryHierarchyInterface ref = ref ((((Obj.magic categoryInterface)#getHierarchy ()) :> CategoryHierarchyInterface.categoryHierarchyInterface)) in ();
@@ -304,7 +304,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
 
     method log () : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Category Name: "));
             ignore ((!stringBuffer)#append ((categoryPropertiesInterface#getValue ())));
@@ -327,7 +327,7 @@ class category ((categoryPropertiesFactoryInterface : CategoryPropertiesFactoryI
         cATEGORY <- 0;
         ();
         if not jskip then begin ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), "Category(CategoryPropertiesFactoryInterface)"))
         end;
         categoryPropertiesInterface <- ((Obj.magic categoryPropertiesFactoryInterface)#getInstance ());

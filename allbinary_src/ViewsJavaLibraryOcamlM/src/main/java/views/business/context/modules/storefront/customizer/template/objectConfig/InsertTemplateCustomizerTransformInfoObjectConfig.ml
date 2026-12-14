@@ -42,13 +42,13 @@ class insertTemplateCustomizerTransformInfoObjectConfig ((transformInfoInterface
 
     method set ((aParentViewName : string)) : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Setting: " ^ aParentViewName), (Obj.magic self), "set()"))
         end;
         let document : Obj.t ref = ref ((Obj.repr (self#toXmlDoc ()))) in ();
         let parentComponentsNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!document))#getElementsByTagName ((TransformInfosData.getInstance ())#nAME)))) in ();
         if (((Obj.repr ((Obj.magic !parentComponentsNodeList))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!parentComponentsNodeList))#getLength ()) > 0)) then begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Replacing", (Obj.magic self), "set()"))
             end;
             let componentNode : Obj.t ref = ref ((Obj.repr ((((Obj.magic (!parentComponentsNodeList))#item (0))#getChildNodes ())#item (0)))) in ();
@@ -57,7 +57,7 @@ class insertTemplateCustomizerTransformInfoObjectConfig ((transformInfoInterface
             end;
             ignore (((Obj.magic (!parentComponentsNodeList))#item (0))#appendChild (((TransformInfoDomNodeView.new_transformInfoDomNodeView_1_String (aParentViewName))#toXmlNode ((Obj.magic !document)))))
         end else begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Setting", (Obj.magic self), "set()"))
             end;
             let objectConfigNode : Obj.t ref = ref ((Obj.repr (((Obj.magic (!document))#getElementsByTagName ((TransformInfoObjectConfigData.getInstance ())#nAME))#item (0)))) in ();

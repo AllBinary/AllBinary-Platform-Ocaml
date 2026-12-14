@@ -53,7 +53,7 @@ class gameFeatureItemStateListener (gameOptionsForm_arg) =
             let itemLabel : string ref = ref (((Obj.magic item)#getLabel ())) in ();
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#iTEM_LABEL))#append (!itemLabel)))), (Obj.magic self), "itemStateChanged"));
             if (java_instanceof (Obj.repr (Obj.magic item)) "GameConfigurationGauge") then begin
-                ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#change ((Obj.magic gameOptionsForm), (Obj.magic (Obj.magic item))))
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationUtil.getInstance" (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ()))))#change ((Obj.magic gameOptionsForm), (Obj.magic (Obj.magic item))))
             end else if (java_instanceof (Obj.repr (Obj.magic item)) "ChoiceGroup") then begin
                 let gameFeatureUtil : GameFeatureUtil.gameFeatureUtil ref = ref (((GameFeatureUtil.getInstance ()) :> GameFeatureUtil.gameFeatureUtil)) in ();
                 if ((!gameFeatureUtil)#isExclusive (!itemLabel)) then begin

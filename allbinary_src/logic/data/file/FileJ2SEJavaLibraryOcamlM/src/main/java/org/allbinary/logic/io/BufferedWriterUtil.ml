@@ -55,7 +55,7 @@ class bufferedWriterUtil () =
             ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ path), (Obj.magic self), commonStrings#cREATE));
             ignore ((Obj.magic (!abFile))#delete ())
         end else begin
-            let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (path))) in ();
+            let name : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "AbPathData.getInstance" (java_call_static "AbPathData.getInstance" (Obj.repr ()))))#removeNameFromPath (path))) in ();
             let abFileDirectory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!name)))))) in ();
             if ((Obj.magic (!abFileDirectory))#exists ()) then begin
                 ()
@@ -77,7 +77,7 @@ class bufferedWriterUtil () =
             ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ path), (Obj.magic self), commonStrings#cREATE));
             ignore ((Obj.magic (!abFile))#delete ())
         end else begin
-            let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (path))) in ();
+            let name : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "AbPathData.getInstance" (java_call_static "AbPathData.getInstance" (Obj.repr ()))))#removeNameFromPath (path))) in ();
             let abFileDirectory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!name)))))) in ();
             if ((Obj.magic (!abFileDirectory))#exists ()) then begin
                 ()
@@ -100,7 +100,7 @@ class bufferedWriterUtil () =
             ignore ((Obj.magic logUtil)#putF ((rEMOVING_OLD ^ ((Obj.magic abFile)#getPath ())), (Obj.magic self), commonStrings#cREATE));
             ignore ((Obj.magic abFile)#delete ())
         end else begin
-            let name : string ref = ref (((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#removeNameFromPath (((Obj.magic abFile)#getAbsolutePath ())))) in ();
+            let name : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "AbPathData.getInstance" (java_call_static "AbPathData.getInstance" (Obj.repr ()))))#removeNameFromPath (((Obj.magic abFile)#getAbsolutePath ())))) in ();
             let abFileDirectory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (!name)))))) in ();
             if ((Obj.magic (!abFileDirectory))#exists ()) then begin
                 ()

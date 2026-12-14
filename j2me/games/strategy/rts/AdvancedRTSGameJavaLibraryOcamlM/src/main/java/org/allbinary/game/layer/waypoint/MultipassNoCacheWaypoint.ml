@@ -92,7 +92,7 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
         let customMapArray : int array array ref = ref (((Obj.magic (!customMapGenerator))#getCustomMapArray ())) in ();
         !customMapArray.(((!startGeographicMapCellPosition)#getRow ())).(((!startGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
         !customMapArray.(((!endGeographicMapCellPosition)#getRow ())).(((!endGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ());
-        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ())))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
+        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PathFindingInfoFactory.getInstance" (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ()))))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
         (Obj.magic (!pathFindingInfo))
         end
         with Java_return value -> Obj.obj value [@@warning "-7-20"]
@@ -110,7 +110,7 @@ class multipassNoCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.path
             end;
             let geographicMapCompositeInterface : GeographicMapCompositeInterface.geographicMapCompositeInterface ref = ref (((Obj.magic (self#allBinaryGameLayerManagerP)) :> GeographicMapCompositeInterface.geographicMapCompositeInterface)) in ();
             let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((!geographicMapCompositeInterface)#getGeographicMapInterface ()).(0) :> BasicGeographicMap.basicGeographicMap)) in ();
-            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#createN (!geographicMapInterface, (Obj.magic pathFindingInfo), 2, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
+            let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PathGenerator.getInstance" (java_call_static "PathGenerator.getInstance" (Obj.repr ()))))#createN (!geographicMapInterface, (Obj.magic pathFindingInfo), 2, (Obj.magic multipassState))) :> BasicArrayList.basicArrayList)) in ();
             if (((Obj.repr (!list)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr !list) != (Obj.repr ((BasicArrayListUtil.getInstance ())#getImmutableInstance ())))) then begin
                 if (((!list)#size ()) < 1) then begin
                     raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Path may have been cleared by clearing caching")))

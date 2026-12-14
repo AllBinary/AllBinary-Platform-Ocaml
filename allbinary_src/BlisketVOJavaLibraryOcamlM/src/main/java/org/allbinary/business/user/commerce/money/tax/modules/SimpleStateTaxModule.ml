@@ -80,7 +80,7 @@ class simpleStateTaxModule () =
         let fileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ (storeFrontInterface#getName ())) ^ sTATETAXPATH), sTATETAXFILE)) :> AbPath.abPath)) in ();
         let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!fileAbPath))) in ();
         document <- Obj.repr ((DomDocumentHelper.create_j1_String (!data)));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
             ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), "getTaxRate"))
         end;
         let state : string ref = ref ((streetAddress#getState ())) in ();
@@ -118,7 +118,7 @@ class simpleStateTaxModule () =
             let fileAbPath : AbPath.abPath ref = ref (((new AbPath.abPath (((((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((FREEBLISKET_PATH_GLOBALS.getInstance ())#xSLPATH))) ^ (storeFrontInterface#getName ())) ^ sTATETAXPATH), sTATETAXFILE)) :> AbPath.abPath)) in ();
             let data : string ref = ref (((Obj.obj (java_new "CryptFileReader" (Obj.repr ((TransformInfoObjectConfigData.getInstance ())#uNCRYPTED_EXTENSION, (TransformInfoObjectConfigData.getInstance ())#eNCRYPTED_EXTENSION))))#get (!fileAbPath))) in ();
             document <- Obj.repr ((DomDocumentHelper.create_j1_String (!data)));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Tax Doc: " ^ (XmlDocumentHelper.toString ((Obj.magic document)))), (Obj.magic self), commonStrings#iS_VALID))
             end;
             let country : string ref = ref ((streetAddress#getCountry ())) in ();
@@ -128,7 +128,7 @@ class simpleStateTaxModule () =
                 let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
                 let taxNodeChildren : Obj.t ref = ref ((Obj.repr ((Obj.magic (!node))#getChildNodes ()))) in ();
                 let streetAddressNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((StreetAddressData.get_nAME ()), (Obj.magic !taxNodeChildren))))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append ("StreetAddress Node: "));
                     ignore ((!stringBuffer)#append (((Obj.magic (!streetAddressNode))#getNodeName ())));
@@ -152,7 +152,7 @@ class simpleStateTaxModule () =
             done;
             false
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false

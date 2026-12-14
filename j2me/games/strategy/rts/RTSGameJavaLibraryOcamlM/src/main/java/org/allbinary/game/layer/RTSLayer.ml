@@ -734,7 +734,7 @@ class rTSLayer (remoteInfo, (groupInterface_arg : Group.group array), (rootName_
         waypointRunnableLogHelperP <- ((WaypointRunnableLogHelper.getInstance ()) :> WaypointRunnableLogHelper.waypointRunnableLogHelper);
         buildFrameTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (50)) :> TimeDelayHelper.timeDelayHelper);
         fireTimeHelper <- ((new TimeDelayHelper.timeDelayHelper (700)) :> TimeDelayHelper.timeDelayHelper);
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         bUILD_VALUE <- 63;
         healthInterface <- ((Health.get_nULL_HEALTH ()) :> Health.health);
         level <- 1;

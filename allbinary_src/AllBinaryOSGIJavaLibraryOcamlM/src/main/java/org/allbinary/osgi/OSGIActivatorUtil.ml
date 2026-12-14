@@ -56,13 +56,13 @@ let rec registerAsService : 'any1 'any2. 'any1 * 'any2 * string -> unit = fun (b
         let bundleContext = Obj.repr bundleContext in
         let anyType = Obj.repr anyType in
         begin
-        ignore (registerAsService_j4 ((Obj.magic bundleContext), anyType, serviceName, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+        ignore (registerAsService_j4 ((Obj.magic bundleContext), anyType, serviceName, ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
         end [@@warning "-20"]
 and registerAsService_j3 : 'any1 'any2. 'any1 * 'any2 * string -> unit = fun (bundleContext, anyType, (serviceName : string)) ->
         let bundleContext = Obj.repr bundleContext in
         let anyType = Obj.repr anyType in
         begin
-        ignore (registerAsService_j4 ((Obj.magic bundleContext), anyType, serviceName, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+        ignore (registerAsService_j4 ((Obj.magic bundleContext), anyType, serviceName, ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
         end [@@warning "-20"]
 let () = java_register_static "OSGIActivatorUtil.registerAsService" (fun arguments -> Obj.repr (registerAsService (Obj.obj arguments)))
 let () = java_register_static "OSGIActivatorUtil.registerAsService_j3" (fun arguments -> Obj.repr (registerAsService_j3 (Obj.obj arguments)))

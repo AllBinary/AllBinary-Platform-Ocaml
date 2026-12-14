@@ -73,7 +73,7 @@ class userEmailEventConfiguration () =
         ();
         (self#setName ((StringUtil.getInstance ())#eMPTY_STRING));
         (self#setEventListenerClassPath ((StringUtil.getInstance ())#eMPTY_STRING));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF ("New", (Obj.magic self), " Constructor"))
         end
       end
@@ -84,7 +84,7 @@ let jinit_userEmailEventConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_ma
   let self : userEmailEventConfiguration = Obj.magic jself in
         (self#setName ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_nAME ()))))));
         (self#setEventListenerClassPath ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()))))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Log: " ^ java_string_of (Obj.repr ((self#log ())))), (Obj.magic self), " Constructor"))
         end;
   ignore self [@@warning "-26-27"]
@@ -93,7 +93,7 @@ let rec new_userEmailEventConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new userEmailEventConfiguration () in
         (self#setName ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_nAME ()))))));
         (self#setEventListenerClassPath ((Obj.magic (hashMap#get ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()))))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Log: " ^ java_string_of (Obj.repr ((self#log ())))), (Obj.magic self), " Constructor"))
         end;
   self

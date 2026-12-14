@@ -253,7 +253,7 @@ class allBinaryJ2SEImageRotationAnimation (originalImage, image_arg, (angleInfo_
         (Obj.magic originalImageArray).(0) <- originalImage;
         imageToShow <- Obj.repr (image_arg);
         (Obj.magic twoImages).(0) <- image_arg;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageForRotation (image_arg))
+        (Obj.magic twoImages).(1) <- ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImageForRotation (image_arg))
       end
     method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation"
   end [@@warning "-20"]

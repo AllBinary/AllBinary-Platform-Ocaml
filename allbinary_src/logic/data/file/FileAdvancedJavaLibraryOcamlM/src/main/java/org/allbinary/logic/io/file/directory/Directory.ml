@@ -54,7 +54,7 @@ class directory () =
         try
         begin
         (try
-            let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (directory)))) in ();
+            let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#getInstance (directory)))) in ();
             if (not ((Obj.magic (!directoryFile))#isDirectory ())) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Directories: " ^ directory), (Obj.magic self), "create"))));
                 if (not ((Obj.magic (!directoryFile))#mkdirs ())) then begin
@@ -73,7 +73,7 @@ class directory () =
         try
         begin
         (try
-            let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (directory)))) in ();
+            let directoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#getInstance (directory)))) in ();
             if (not ((Obj.magic (!directoryFile))#isDirectory ())) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (("Creating Directories: " ^ directory), (Obj.magic self), "create"))));
                 if (not ((Obj.magic (!directoryFile))#mkdirs ())) then begin
@@ -91,7 +91,7 @@ class directory () =
 
     method remove ((existingDirectory : string)) : unit =
         begin
-        let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
+        let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#getInstance (existingDirectory)))) in ();
         if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
             if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("Did not remove category: " ^ existingDirectory) ^ " because files exist"))))
@@ -105,7 +105,7 @@ class directory () =
 
     method remove_j1_String ((existingDirectory : string)) : unit =
         begin
-        let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (existingDirectory)))) in ();
+        let existingDirectoryFile : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#getInstance (existingDirectory)))) in ();
         if ((Obj.magic (!existingDirectoryFile))#isDirectory ()) then begin
             if ((Array.length ((Obj.magic (!existingDirectoryFile))#list ())) > 0) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ((("Did not remove category: " ^ existingDirectory) ^ " because files exist"))))

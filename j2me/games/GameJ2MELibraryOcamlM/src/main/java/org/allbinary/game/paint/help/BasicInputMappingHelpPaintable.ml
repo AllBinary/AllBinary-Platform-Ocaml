@@ -43,7 +43,7 @@ class basicInputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapp
 
     method update : 'any1 'any2. 'any1 * 'any2 -> unit = fun (_selectedGameKey, _selectedInput) ->
         begin
-        let gameKeyMapping : PersistentInputMapping.persistentInputMapping ref = ref ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ()) :> PersistentInputMapping.persistentInputMapping)) in ();
+        let gameKeyMapping : PersistentInputMapping.persistentInputMapping ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ()) :> PersistentInputMapping.persistentInputMapping)) in ();
         let eQUAL : string ref = ref (" = ") in ();
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         let size : int ref = ref ((Array.length gameInputMappingArray)) in ();

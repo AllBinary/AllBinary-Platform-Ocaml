@@ -45,12 +45,12 @@ class transformsGeneratorUtil () =
         let abeClientInformation = Obj.repr abeClientInformation in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig(2)"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
         let result : string ref = ref ((self#generateComponentsFromObjectConfig_j4 ((Obj.magic abeClientInformation), !transformInfoObjectConfigInterface, (Obj.magic transformInfoInterface), group))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("End Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig(2)"))
         end;
         !result
@@ -62,11 +62,11 @@ class transformsGeneratorUtil () =
         let transformInfoObjectConfigInterface = Obj.repr transformInfoObjectConfigInterface in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         let transformInfoObjectConfigComponentVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic transformInfoObjectConfigInterface)#getTransformsGroup (group)) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Processing "));
             ignore ((!stringBuffer)#appendint (((!transformInfoObjectConfigComponentVector)#size ())));
@@ -82,7 +82,7 @@ class transformsGeneratorUtil () =
             let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic ((!transformInfoObjectConfigComponentVector)#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
             ignore ((TransformGeneratorUtil.getInstance ())#generate_j3_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -97,11 +97,11 @@ class transformsGeneratorUtil () =
         let transformInfoObjectConfigInterface = Obj.repr transformInfoObjectConfigInterface in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Started Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         let transformInfoObjectConfigComponentVector : BasicArrayList.basicArrayList ref = ref ((((Obj.magic transformInfoObjectConfigInterface)#getTransformsGroup (group)) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Processing "));
             ignore ((!stringBuffer)#appendint (((!transformInfoObjectConfigComponentVector)#size ())));
@@ -117,7 +117,7 @@ class transformsGeneratorUtil () =
             let transformInfoObjectConfigComponent : TransformInfoDomNode.transformInfoDomNode ref = ref (((Obj.magic ((!transformInfoObjectConfigComponentVector)#get (index))) :> TransformInfoDomNode.transformInfoDomNode)) in ();
             ignore ((TransformGeneratorUtil.getInstance ())#generate_j3_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface ((Obj.magic abeClientInformation), !transformInfoObjectConfigComponent, (Obj.magic transformInfoInterface)))
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Done Group: " ^ group), (Obj.magic self), "generateComponentsFromObjectConfig()"))
         end;
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();

@@ -42,7 +42,7 @@ class previewGeneratorStoreFrontContextView ((transformInfoInterface_arg : Trans
             ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#pARTIAL, ((CommonSeps.getInstance ())#sPACE ^ (TransformInfosData.getInstance ())#pREVIEW)));
             (self#view_j1 ((TransformInfosData.getInstance ())#pREVIEW))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
@@ -56,7 +56,7 @@ class previewGeneratorStoreFrontContextView ((transformInfoInterface_arg : Trans
             ignore (((!httpTransformInfoInterface)#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#pARTIAL, ((CommonSeps.getInstance ())#sPACE ^ (TransformInfosData.getInstance ())#pREVIEW)));
             (self#view_j1 ((TransformInfosData.getInstance ())#pREVIEW))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e

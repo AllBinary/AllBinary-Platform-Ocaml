@@ -150,7 +150,7 @@ class raceTrackAdjacentDropCellPositionGenerator () =
         layerCoveringCellPositionsUtil <- ((LayerCoveringCellPositionsUtil.getInstance ()) :> LayerCoveringCellPositionsUtil.layerCoveringCellPositionsUtil);
         groupCommonFactory <- ((GroupCommonFactory.getInstance ()) :> GroupCommonFactory.groupCommonFactory);
         surroundingCellPositions <- (Array.make (4) (Obj.magic 0));
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         geographicMapDirectionUtil <- ((GeographicMapDirectionUtil.getInstance ()) :> GeographicMapDirectionUtil.geographicMapDirectionUtil);
         ();
         ()

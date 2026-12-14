@@ -77,7 +77,7 @@ class buildingPropertiesFactory () =
 
     method getHashtable : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+        (Obj.magic (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
         end
     
 

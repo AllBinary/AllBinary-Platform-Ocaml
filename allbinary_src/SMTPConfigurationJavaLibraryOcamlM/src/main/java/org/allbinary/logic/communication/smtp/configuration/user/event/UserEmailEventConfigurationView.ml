@@ -71,7 +71,7 @@ class userEmailEventConfigurationView () =
 let jinit_userEmailEventConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : userEmailEventConfigurationView = Obj.magic jself in
         let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let name : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList)))) in ();
         ignore ((!hashMap)#put ((UserEmailEventConfigurationData.get_nAME ()), !name));
         let eventListenerClassPath : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (Obj.magic !childNodeList)))) in ();
@@ -86,7 +86,7 @@ let () = java_register_constructor "UserEmailEventConfigurationView" (fun argume
 let new_userEmailEventConfigurationView_1_Node (node) =
   let self = new userEmailEventConfigurationView () in
         let childNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let name : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_nAME ()), (Obj.magic !childNodeList)))) in ();
         ignore ((!hashMap)#put ((UserEmailEventConfigurationData.get_nAME ()), !name));
         let eventListenerClassPath : string ref = ref ((DomNodeHelper.getTextNodeValue_j2 ((UserEmailEventConfigurationData.get_lISTENER_CLASSPATH ()), (Obj.magic !childNodeList)))) in ();

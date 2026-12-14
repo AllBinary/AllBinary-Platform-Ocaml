@@ -115,8 +115,8 @@ class noCacheWaypoint ((ownerLayer_arg : PathFindingLayerInterface.pathFindingLa
         let customMapArray : int array array ref = ref (((Obj.magic (!customMapGenerator))#getCustomMapArray ())) in ();
         !customMapArray.(((Obj.magic startGeographicMapCellPosition)#getRow ())).(((Obj.magic startGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getStartType ());
         !customMapArray.(((!endGeographicMapCellPosition)#getRow ())).(((!endGeographicMapCellPosition)#getColumn ())) <- ((!raceTrackGeographicMapCellTypeFactory)#getEndType ());
-        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ())))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
-        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#getInstanceNoCache (!geographicMapInterface, !pathFindingInfo, 2)) :> BasicArrayList.basicArrayList)) in ();
+        let pathFindingInfo : PathFindingInfo.pathFindingInfo ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PathFindingInfoFactory.getInstance" (java_call_static "PathFindingInfoFactory.getInstance" (Obj.repr ()))))#getInstancePathFindingInfo (!raceTrackGeographicMap, !customMapArray)) :> PathFindingInfo.pathFindingInfo)) in ();
+        let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PathGenerator.getInstance" (java_call_static "PathGenerator.getInstance" (Obj.repr ()))))#getInstanceNoCache (!geographicMapInterface, !pathFindingInfo, 2)) :> BasicArrayList.basicArrayList)) in ();
         if (((!list)#size ()) < 1) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Path may have been cleared by clearing caching")))
         end;

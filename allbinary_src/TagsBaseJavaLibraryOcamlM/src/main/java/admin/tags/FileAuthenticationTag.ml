@@ -180,7 +180,7 @@ class fileAuthenticationTag () =
             ignore (weblisketSession#clear ());
             (TagSupport.get_eVAL_BODY_INCLUDE ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidateSession()", e))
             end;
             (TagSupport.get_sKIP_BODY ())
@@ -198,7 +198,7 @@ class fileAuthenticationTag () =
                 let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
                 let timeFirst : int ref = ref ((((!calendar)#getTimeInMillis ()) - !sessionTimout)) in ();
                 if (!timeFirst > !timeCreated) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore ((!stringBuffer)#append ("Session Is Old - Timeout: "));
                         ignore ((!stringBuffer)#appendlong (!sessionTimout));
@@ -211,13 +211,13 @@ class fileAuthenticationTag () =
                     raise (Java_return (Obj.repr ((java_boolean_value (Obj.repr true)))))
                 end
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Role Is Not In Session", (Obj.magic self), "isSessionOld()"))
                 end
             end;
             (self#isRarelyUsedSession ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isSessionOld()", e))
             end;
             false
@@ -234,7 +234,7 @@ class fileAuthenticationTag () =
             let timePassed : int ref = ref ((role#getSessionInactivityTimeout ())) in ();
             let calendar : java_calendar ref = ref (((java_calendar_get_instance ()) :> java_calendar)) in ();
             let timeFirst : int ref = ref ((((!calendar)#getTimeInMillis ()) - !lastAccess)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Session Is Rarely Used - Timeout: "));
                 ignore ((!stringBuffer)#appendlong (!lastAccess));
@@ -245,7 +245,7 @@ class fileAuthenticationTag () =
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "isRarelyUsedSession()"))
             end
         end else begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#aUTHENTICATION)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Role Is Not In Session", (Obj.magic self), "isRarelyUsedSession()"))
             end
         end;
@@ -259,7 +259,7 @@ class fileAuthenticationTag () =
             (self#makeSessionValid ((BasicUserRoleFactory.getInstance ())#iNSTALLER, userName));
             (java_boolean_value (Obj.repr true))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isRoleValid()", e))
             end;
             false
@@ -275,7 +275,7 @@ class fileAuthenticationTag () =
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to set valid role") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "validRole()", e))
             end;
             !error
@@ -293,7 +293,7 @@ class fileAuthenticationTag () =
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to set role invalid") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "invalidRole()", e))
             end;
             !error
@@ -317,7 +317,7 @@ class fileAuthenticationTag () =
             end;
             (java_boolean_value (Obj.repr false))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isAuthenticationSessionValid()", e))
             end;
             false
@@ -330,7 +330,7 @@ class fileAuthenticationTag () =
         try
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF (((("Starting for User: " ^ userName) ^ " Attempt: ") ^ java_string_of (Obj.repr ((weblisketSession#getAttempts ())))), (Obj.magic self), "processIfNewLogin()"))
             end;
             if (((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare userName ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && ((String.compare password ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) then begin
@@ -351,7 +351,7 @@ class fileAuthenticationTag () =
             (self#nextAttempt ());
             (java_boolean_value (Obj.repr false))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "processIfNewLogin()", e))
             end;
             false
@@ -373,7 +373,7 @@ class fileAuthenticationTag () =
                 (java_boolean_value (Obj.repr false))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isSetToInvalidate()", e))
             end;
             false
@@ -390,12 +390,12 @@ class fileAuthenticationTag () =
             request <- Obj.repr ((Obj.magic ((Obj.magic pageContext)#getRequest ())));
             weblisketSession <- (new BasicWeblisketSession.basicWeblisketSession (pageContext));
             (self#getFormData ());
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Started", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
             end;
             if ((Obj.repr (command)) != (Obj.repr ((Obj.magic 0)))) then begin
                 if ((String.compare command ((GLOBALS2.get_cHANGEPASSWORD ()))) == 0) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Change Password", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                     end;
                     if (not (self#changePassword ())) then begin
@@ -406,14 +406,14 @@ class fileAuthenticationTag () =
                         raise (Java_return (Obj.repr (sKIP_BODY)))
                     end
                 end else if ((String.compare command ((WeblisketSessionData.get_iNVALIDATESESSION ()))) == 0) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                         ignore ((Obj.magic logUtil)#putF ("INVALIDATESESSION", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                     end;
                     raise (Java_return (Obj.repr ((self#invalidateSession ()))))
                 end else begin
                     if (self#isSessionOld ()) then begin
                         if (self#processInvalidation ()) then begin
-                            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                                 ignore ((Obj.magic logUtil)#putF ("Processing Invalidation", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                             end;
                             ignore (((Obj.magic pageContext)#getOut ())#print ("Please login again.<p>"));
@@ -423,7 +423,7 @@ class fileAuthenticationTag () =
                                 raise (Java_return (Obj.repr ((TagSupport.get_eVAL_BODY_INCLUDE ()))))
                             end
                         end else begin
-                            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                                 ignore ((Obj.magic logUtil)#putF ("Preparing session for invalidation", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                             end;
                             if ((String.compare command ((GLOBALS2.get_pROCESSBODYIFAUTHENTICATED ()))) == 0) then begin
@@ -434,7 +434,7 @@ class fileAuthenticationTag () =
                         end
                     end;
                     if (((((((Obj.repr (userName)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare userName ((!stringUtil)#eMPTY_STRING)) == 0))) && ((((Obj.repr (password)) == (Obj.repr ((Obj.magic 0)))) || ((String.compare password ((!stringUtil)#eMPTY_STRING)) == 0)))) && ((Obj.repr (roles)) != (Obj.repr ((Obj.magic 0))))) && (self#isAuthenticationSessionValid ())) then begin
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Authenticated session is valid", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                         end;
                         if ((String.compare command ((GLOBALS2.get_pROCESSBODYIFAUTHENTICATED ()))) == 0) then begin
@@ -444,11 +444,11 @@ class fileAuthenticationTag () =
                         end
                     end;
                     if ((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && (self#processIfNewLogin ())) then begin
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Processing new login.", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                         end;
                         if (self#isRoleValid ()) then begin
-                            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                                 ignore ((Obj.magic logUtil)#putF ("Role is valid - Processing new login", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                             end;
                             ignore (((Obj.magic pageContext)#getOut ())#print ((self#validRole ())));
@@ -458,7 +458,7 @@ class fileAuthenticationTag () =
                                 raise (Java_return (Obj.repr (sKIP_BODY)))
                             end
                         end else begin
-                            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                                 ignore ((Obj.magic logUtil)#putF ("Role is not valid - Processing new login", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                             end;
                             ignore (((Obj.magic pageContext)#getOut ())#print ((self#invalidRole ())));
@@ -469,14 +469,14 @@ class fileAuthenticationTag () =
                             end
                         end
                     end else begin
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                             ignore ((Obj.magic logUtil)#putF ("Invalid Login", (Obj.magic self), (self#tagStrings)#dO_START_TAG))
                         end;
                         if (((((Obj.repr (userName)) != (Obj.repr ((Obj.magic 0)))) && ((String.compare userName ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) && ((Obj.repr (password)) != (Obj.repr ((Obj.magic 0))))) && ((String.compare password ((StringUtil.getInstance ())#eMPTY_STRING)) != 0)) then begin
                             ignore (((Obj.magic pageContext)#getOut ())#print ("Sorry your username and/or password is invalid.<p>"))
                         end
                     end;
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore ((!stringBuffer)#append ("Major authentication error - userName: "));
                         ignore ((!stringBuffer)#append (userName));

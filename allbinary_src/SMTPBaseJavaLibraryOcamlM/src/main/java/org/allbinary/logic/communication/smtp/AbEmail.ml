@@ -77,7 +77,7 @@ class abEmail ((server : string), (from : string), (to_ : string), (subject : st
     initializer
       begin
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
             email <- (Email.new_email_8 (from, to_, subject, server, textBody, htmlAttachment, contentBase, true))
         end else begin
             email <- (new Email.email (from, to_, subject, server, textBody, htmlAttachment, contentBase))

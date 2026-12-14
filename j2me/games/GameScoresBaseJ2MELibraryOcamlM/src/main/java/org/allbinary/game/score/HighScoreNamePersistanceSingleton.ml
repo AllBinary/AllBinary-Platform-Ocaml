@@ -159,7 +159,7 @@ class highScoreNamePersistanceSingleton () =
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (self#save ((Obj.magic abeClientInformation), (Obj.magic gameInfo), name));
-            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e)))))), (Obj.magic self), commonStrings#lOAD))
+            ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append (commonStrings#eXCEPTION_LABEL))#append (((Obj.magic (Allbinary_java_null.java_non_null "ExceptionUtil.getInstance" (java_call_static "ExceptionUtil.getInstance" (Obj.repr ()))))#getStackTrace (e)))))), (Obj.magic self), commonStrings#lOAD))
         end));
         name
         end [@@warning "-20"]

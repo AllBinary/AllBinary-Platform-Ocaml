@@ -50,7 +50,7 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreCategoryPropertiesFactory.rootStoreCategoryPropertiesFactory (transformInfoInterface))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -63,7 +63,7 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (new RootStoreCategoryPropertiesFactory.rootStoreCategoryPropertiesFactory (transformInfoInterface))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (new Category.category (!categoryPropertiesFactoryInterface)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -79,7 +79,7 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
             let categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface ref = ref (((Obj.magic (RootStoreCategoryPropertiesFactory.new_rootStoreCategoryPropertiesFactory_2_TransformInfoInterface_AbPath (Obj.magic (transformInfoInterface, (Obj.magic categoryPath))))) :> CategoryPropertiesFactoryInterface.categoryPropertiesFactoryInterface)) in ();
             (Obj.magic ((Obj.magic (Category.new_category_2 (!categoryPropertiesFactoryInterface, !level)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -96,7 +96,7 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
             let level : int ref = ref ((CategoryUtil.getPathLevel (!categoryPath))) in ();
             (Obj.magic ((Obj.magic (Category.new_category_2 (!categoryPropertiesFactoryInterface, !level)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eNTITYFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "getInstance(String, int)", e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -107,7 +107,7 @@ class storeCategoryFactory ((transformInfoInterface_arg : TransformInfoInterface
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)"))
         end;
         transformInfoInterface <- transformInfoInterface_arg

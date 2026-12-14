@@ -139,7 +139,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         if (((Obj.repr ((Obj.magic !componentsNodeList))) != (Obj.repr ((Obj.magic 0)))) && (((Obj.magic (!componentsNodeList))#getLength ()) > 0)) then begin
             let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, (((Obj.magic (!componentsNodeList))#item (0))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             let numberOfViews : int ref = ref (((!viewNodeVector)#size ())) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Number Of "));
                 ignore ((!stringBuffer)#append (nodeName));
@@ -206,7 +206,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
 
     method getTransformsGroup : 'return. string -> 'return = fun ((group : string)) ->
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Started: " ^ group), (Obj.magic self), "getTransformsGroup()"))
         end;
         let viewVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -227,7 +227,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
             done with Java_break -> ());
             let viewNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, ((Obj.magic (!componentsNode))#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             let numberOfViews : int ref = ref (((!viewNodeVector)#size ())) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Number Of Nodes: " ^ java_string_of (Obj.repr (!numberOfViews))), (Obj.magic self), "getTransformsGroup()"))
             end;
             let size : int ref = ref (((!viewNodeVector)#size ())) in ();
@@ -236,7 +236,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
                 ignore ((!viewVector)#add ((Obj.obj (java_new "TransformInfoDomNode:1_Node" (Obj.repr ((Obj.magic !viewNode)))))))
             done
         end else begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 if ((Obj.repr ((Obj.magic !componentsNodeList))) == (Obj.repr ((Obj.magic 0)))) then begin
                     ignore ((Obj.magic logUtil)#putF ("Number Of Nodes: NULL", (Obj.magic self), "getTransformsGroup()"))
                 end else begin
@@ -321,7 +321,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
                 raise (Java_return (Obj.repr ((Obj.magic 0))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ("DOM Document error", (Obj.magic self), commonStrings#tOSTRING))
             end;
             (Obj.magic 0)
@@ -338,7 +338,7 @@ class transformInfoObjectConfig ((transformInfoInterface : TransformInfoInterfac
         if not jskip then begin ();
         ownerTransformInfoInterface <- transformInfoInterface;
         (self#createDocument ());
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr (ownerTransformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -363,7 +363,7 @@ let jinit_transformInfoObjectConfig_2 (jself : Obj.t) ((transformInfoInterface :
         if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#setOutputTypeName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !node)))))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr (self#ownerTransformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -384,7 +384,7 @@ let jinit_transformInfoObjectConfig_3 (jself : Obj.t) ((transformInfoInterface :
         ignore ((Obj.magic (!configNameAttr))#setValue (name));
         let objectConfigNode : Obj.t ref = ref ((Obj.repr (((Obj.magic self#document)#getElementsByTagName ((TransformInfoObjectConfigData.getInstance ())#nAME))#item (0)))) in ();
         ignore ((Obj.magic (!objectConfigNode))#appendChild ((Obj.magic !configNameAttr)));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr (self#ownerTransformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -407,7 +407,7 @@ let new_transformInfoObjectConfig_2 ((transformInfoInterface : TransformInfoInte
         if ((Obj.repr ((Obj.magic !node))) != (Obj.repr ((Obj.magic 0)))) then begin
             (self#setOutputTypeName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !node)))))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr (self#ownerTransformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -430,7 +430,7 @@ let new_transformInfoObjectConfig_3 ((transformInfoInterface : TransformInfoInte
         ignore ((Obj.magic (!configNameAttr))#setValue (name));
         let objectConfigNode : Obj.t ref = ref ((Obj.repr (((Obj.magic self#document)#getElementsByTagName ((TransformInfoObjectConfigData.getInstance ())#nAME))#item (0)))) in ();
         ignore ((Obj.magic (!objectConfigNode))#appendChild ((Obj.magic !configNameAttr)));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr (self#ownerTransformInfoInterface)) != (Obj.repr ((Obj.magic 0)))) then begin

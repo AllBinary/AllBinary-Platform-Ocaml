@@ -64,7 +64,7 @@ class trueTypeFontUtil () =
         begin
         (try
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            let file : java_file ref = ref (((((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getFilesDir ()) :> java_file)) in ();
+            let file : java_file ref = ref (((((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getContext ())#getFilesDir ()) :> java_file)) in ();
             let path : string ref = ref ((((!file)#getAbsolutePath ()) ^ (CanvasStrings.getInstance ())#fONT_ATLAS)) in ();
             ignore ((Obj.magic logUtil)#putF (!path, (Obj.magic self), (!commonStrings)#cONSTRUCTOR));
             let fos : java_file_output_stream ref = ref (((new java_file_output_stream (Obj.repr (!path))) :> java_file_output_stream)) in ();

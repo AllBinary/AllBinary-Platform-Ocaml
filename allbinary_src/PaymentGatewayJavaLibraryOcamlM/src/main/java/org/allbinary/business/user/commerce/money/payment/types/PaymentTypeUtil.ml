@@ -93,7 +93,7 @@ class paymentTypeUtil () =
 
     method initDefault ((storeName : string)) : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
             ignore ((Obj.magic logUtil)#putF (("initDefault Payment: " ^ defaultName), (Obj.magic self), "initDefault"))
         end;
         if ((StringValidationUtil.getInstance ())#isEmpty (defaultName)) then begin
@@ -111,7 +111,7 @@ class paymentTypeUtil () =
                 let node : Obj.t ref = ref ((Obj.repr ((Obj.magic (!nodeList))#item (index)))) in ();
                 let defaultPaymentGatewayNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((EntryData.getInstance ())#dEFAULT, ((Obj.magic (!node))#getChildNodes ()))))) in ();
                 let defaultPaymentGatewayNodeValue : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !defaultPaymentGatewayNode)))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
                     ignore ((Obj.magic logUtil)#putF (("DefaultPaymentGatewayNodeValue: " ^ !defaultPaymentGatewayNodeValue), (Obj.magic self), "initDefault"))
                 end;
                 if (not ((StringValidationUtil.getInstance ())#isEmpty (!defaultPaymentGatewayNodeValue))) then begin
@@ -125,7 +125,7 @@ class paymentTypeUtil () =
     method getDefault : 'return. string -> 'return = fun ((storeName : string)) ->
         try
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getDefault"))
         end;
         (self#initDefault (storeName));

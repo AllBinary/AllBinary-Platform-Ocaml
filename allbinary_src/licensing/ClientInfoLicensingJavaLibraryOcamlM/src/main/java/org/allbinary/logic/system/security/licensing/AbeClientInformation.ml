@@ -38,8 +38,8 @@ class abeClientInformation ((name_arg : string), (version_arg : string), (specia
     method init () : unit =
         begin
         (try
-            ignore (self#setOperatingSystemInterface (((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())));
-            let licenseInitInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ()))) in ();
+            ignore (self#setOperatingSystemInterface (((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())));
+            let licenseInitInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#read ()))) in ();
             ignore (self#setLicenseId (((Obj.magic (!licenseInitInfo))#getLicenseId ())));
             ignore (self#setLicenseServers (((Obj.magic (!licenseInitInfo))#getServerList ())));
             let stringValidationUtil : StringValidationUtil.stringValidationUtil ref = ref (((StringValidationUtil.getInstance ()) :> StringValidationUtil.stringValidationUtil)) in ();

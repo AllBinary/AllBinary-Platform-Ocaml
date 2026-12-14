@@ -99,7 +99,7 @@ and getAllAsVector : 'return. unit -> 'return = fun () ->
 let () = java_register_static "InputImageType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "InputImageType.getAllAsVector" (fun arguments -> Obj.repr (getAllAsVector (Obj.obj arguments)))
 
-let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ())))
 
 let () = tYPE_VECTOR_cell := lazy (Obj.repr ((new BasicArrayListD.basicArrayListD ())))
 

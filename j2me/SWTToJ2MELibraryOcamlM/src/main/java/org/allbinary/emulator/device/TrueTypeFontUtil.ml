@@ -70,17 +70,17 @@ class trueTypeFontUtil () =
                 let openGLCapabilities : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "OpenGLCapabilities.getInstance" (Obj.repr ()))))) in ();
                 if (((Obj.magic (!openGLCapabilities))#isTextureSizeValid (1024)) && ((self#scale) = 2)) then begin
                     let fONT_ATLAS_1024 : string ref = ref ("/font_1024.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_1024)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getResourceAsStream (!fONT_ATLAS_1024)))))))) in ();
                     ignore ((Obj.magic (!image))#setName ((!canvasStrings)#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end else if ((Obj.magic (!openGLCapabilities))#isTextureSizeValid (512)) then begin
                     let fONT_ATLAS_512 : string ref = ref ("/font_512.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
                     ignore ((Obj.magic (!image))#setName ((!canvasStrings)#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end else begin
                     let fONT_ATLAS_512 : string ref = ref ("/font_512.png") in ();
-                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
+                    let image : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "Image.createImageFromInputStream" (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getResourceAsStream (!fONT_ATLAS_512)))))))) in ();
                     ignore ((Obj.magic (!image))#setName ((!canvasStrings)#fONT_ATLAS));
                     fontImage <- Obj.repr ((Obj.magic ((Obj.magic preResourceImageUtil)#encapsulate ((Obj.magic !image)))))
                 end;

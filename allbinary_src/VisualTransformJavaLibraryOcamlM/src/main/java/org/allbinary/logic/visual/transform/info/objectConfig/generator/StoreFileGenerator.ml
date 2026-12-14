@@ -65,7 +65,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
 
     method process ((input : string)) : string =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ("Processing", (Obj.magic self), commonStrings#pROCESS))
         end;
         if (not ((Obj.magic file)#exists ())) then begin
@@ -77,7 +77,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Could Not Create: " ^ (java_string_of (Obj.repr fileAbPath))))))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ("Processed", (Obj.magic self), commonStrings#pROCESS))
         end;
         (StringUtil.getInstance ())#eMPTY_STRING
@@ -100,7 +100,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         if ((!stringValidationUtil)#isEmpty (!fileName)) then begin
             let transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface ref = ref (((Obj.magic transformInfoInterface) :> TransformInfoHttpStoreInterface.transformInfoHttpStoreInterface)) in ();
             fileName := (String.sub ((Obj.magic transformInfoInterface)#getName ()) (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1)) (String.length ((Obj.magic transformInfoInterface)#getName ()) - (((String.length ((!transformInfoHttpStoreInterface)#getStoreName ())) + 1))));
-            let outputMappingHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let outputMappingHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#pREVIEW, "Preview"));
             ignore ((!outputMappingHashMap)#put ((TransformInfosData.getInstance ())#sMALL_PREVIEW, "SmallPreview"));
             ignore ((!outputMappingHashMap)#put ((CommonSeps.getInstance ())#sPACE, (StringUtil.getInstance ())#eMPTY_STRING));
@@ -125,7 +125,7 @@ class storeFileGenerator ((transformInfoInterface : TransformInfoInterface.trans
         abPath := (new AbPath.abPath ((java_string_of (Obj.repr (!abPath))), (java_string_of (Obj.repr (!stringBuffer)))));
         fileAbPath <- !abPath;
         file <- Obj.repr ((Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (fileAbPath)))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("File: " ^ (java_string_of (Obj.repr fileAbPath))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end

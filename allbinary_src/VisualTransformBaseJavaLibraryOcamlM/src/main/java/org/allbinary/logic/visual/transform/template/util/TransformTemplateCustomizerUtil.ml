@@ -72,7 +72,7 @@ class transformTemplateCustomizerUtil () =
         begin
         let sPACE : string ref = ref ((CommonSeps.getInstance ())#sPACE) in ();
         let oNE_EMPTY_STRING_ARRAY : string array ref = ref ((StringUtil.getInstance ())#oNE_EMPTY_STRING_ARRAY) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ([| (viewName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
         ignore ((!hashMap)#put ([| (storeName ^ !sPACE) |], !oNE_EMPTY_STRING_ARRAY));
         ignore ((!hashMap)#put ([| cUSTOMIZER_NAME |], !oNE_EMPTY_STRING_ARRAY));
@@ -85,7 +85,7 @@ class transformTemplateCustomizerUtil () =
         ignore ((!hashMap)#put ([| gLOBALS_UPDATE |], !oNE_EMPTY_STRING_ARRAY));
         let replace : Replace.replace ref = ref (((Obj.magic 0) :> Replace.replace)) in ();
         let rootViewName : string ref = ref (((!replace)#all (viewName))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("RootViewName for ObjectConfig: " ^ !rootViewName), (Obj.magic self), "getPageNameHack"))
         end;
         !rootViewName

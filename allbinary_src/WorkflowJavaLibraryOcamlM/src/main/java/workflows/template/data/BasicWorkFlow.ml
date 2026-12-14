@@ -75,7 +75,7 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
     method process () : int =
         try
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#pROCESS))
         end;
         if (java_boolean_value (Obj.repr (validationDomNodeInterface#isValid ()))) then begin
@@ -94,7 +94,7 @@ class basicWorkFlow ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         abeClientInformation <- ((Obj.magic (java_call_static "ServiceClientInformationInterfaceFactory.getInstance" (Obj.repr ()))) :> AbeClientInformationInterface.abeClientInformationInterface);
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#wORKFLOW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Properties: " ^ (java_string_of (Obj.repr propertiesHashMap_arg))), (Obj.magic self), "BasicWorkFlow()"))
         end;
         propertiesHashMap <- propertiesHashMap_arg;

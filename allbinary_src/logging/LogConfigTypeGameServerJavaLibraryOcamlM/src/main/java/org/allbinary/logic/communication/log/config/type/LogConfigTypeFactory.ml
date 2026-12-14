@@ -56,7 +56,7 @@ class logConfigTypeFactory () =
         gAME_SIMULATOR <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Game Simulator", nO_DESCRIPTION)))));
         cUSTOM_TYPES <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Custom Types", nO_DESCRIPTION)))));
         ();
-        ignore ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#add ((Obj.magic iNIT_SERVER)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#add ((Obj.magic iNIT_SERVER)))
       end
     method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory"
   end [@@warning "-20"]

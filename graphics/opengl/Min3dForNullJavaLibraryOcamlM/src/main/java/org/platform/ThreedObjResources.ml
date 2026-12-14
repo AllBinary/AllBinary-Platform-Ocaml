@@ -45,7 +45,7 @@ class threedObjResources () =
 
     initializer
       begin
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         ()
       end
     method jvmBinaryClassName () = "org.platform.ThreedObjResources"

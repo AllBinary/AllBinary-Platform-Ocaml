@@ -24,7 +24,7 @@ open Allbinary_java [@@warning "-33"]
 
 let removeAllListeners () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#removeAllListeners ());
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#removeAllListeners ());
         ignore ((GameKeyEventHandler.getInstance ())#removeAllListeners ());
         ignore ((GameInputMotionEventProcessorFactory.getInstance ())#addListener ())
         end

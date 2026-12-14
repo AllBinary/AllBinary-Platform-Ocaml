@@ -85,7 +85,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((!orderInterface)#setPaymentMethod (!paymentGateway));
                 paymentGatewayBoolean := true
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Successfully set PaymentGateway Order: "));
                 ignore ((!stringBuffer)#append (((!orderInterface)#getId ())));
@@ -95,7 +95,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
             end;
             !paymentGatewayBoolean
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Failed to set PaymentGateway for Order: "));
                 (try
@@ -121,7 +121,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
             let order : OrderInterface.orderInterface ref = ref (((weblisketSession#getOrder ()) :> OrderInterface.orderInterface)) in ();
             ignore ((!order)#setStoreName ((storeFrontInterface#getName ())));
             let result : string ref = ref (((OrderProcessorUtil.getInstance ())#process ((weblisketSession#getUserName ()), (Obj.magic !order)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGS)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Successfully Processed Order: " ^ !result), (Obj.magic self), "processOrder()"))
             end;
             !result
@@ -134,7 +134,7 @@ class orderHelper ((propertiesHashMap_arg : java_hash_map), pageContext_arg) =
                 ignore ((!stringBuffer)#append (" Exception Getting Id"))
             end);
             let error : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), (self#commonStrings)#pROCESS, e))
             end;
             !error

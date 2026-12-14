@@ -34,7 +34,7 @@ class colorFillPaintableFactory () =
         let basicColor = Obj.repr basicColor in
         try
         begin
-        let operatingSystem : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+        let operatingSystem : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
         if ((!operatingSystem)#isOverScan ()) then begin
             raise (Java_return (Obj.repr ((new OverScanColorFillPaintable.overScanColorFillPaintable ((Obj.magic basicColor))))))
         end else begin

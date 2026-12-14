@@ -47,7 +47,7 @@ class systemHardwareFactory () =
         begin
         (try
             if ((Obj.repr hardwareInterface) == (Obj.repr (NoHardware.getInstance ()))) then begin
-                hardwareInterface <- ((Obj.magic (java_call_static "HardwareFactory.getInstance" (Obj.repr ())))#getInstance ((Obj.magic operatingSystemInterface)))
+                hardwareInterface <- ((Obj.magic (Allbinary_java_null.java_non_null "HardwareFactory.getInstance" (java_call_static "HardwareFactory.getInstance" (Obj.repr ()))))#getInstance ((Obj.magic operatingSystemInterface)))
             end;
             ignore ((Obj.magic logUtil)#putF ("Found Hardware", (Obj.magic self), commonStrings#cONSTRUCTOR))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

@@ -516,10 +516,10 @@ class basicItem () =
 
     method toHashMap () : java_hash_map =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toHashMap"))
         end;
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put (basicItemData#iD, itemId));
         ignore ((!hashMap)#put (basicItemData#nUMBER, number));
         ignore ((!hashMap)#put (basicItemData#iNBASKETS, inBaskets));
@@ -556,7 +556,7 @@ class basicItem () =
 
     method toVector : 'return. unit -> 'return = fun () ->
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "toVector"))
         end;
         let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -606,7 +606,7 @@ class basicItem () =
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         basicItemData <- ((BasicItemData.getInstance ()) :> BasicItemData.basicItemData);
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end;
         let eMPTY : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
@@ -645,7 +645,7 @@ class basicItem () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_basicItem_1 (jself : Obj.t) ((itemHashMap : java_hash_map)) : unit =
   let self : basicItem = Obj.magic jself in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "Constructor(HashMap)"))
         end;
         self#set_itemId ((Obj.magic (itemHashMap#get (self#basicItemData#iD))));
@@ -681,7 +681,7 @@ let jinit_basicItem_1 (jself : Obj.t) ((itemHashMap : java_hash_map)) : unit =
 let () = java_register_constructor "BasicItem" (fun arguments -> Obj.repr (new basicItem (Obj.obj arguments)))
 let rec new_basicItem_1 ((itemHashMap : java_hash_map)) =
   let self = new basicItem () in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#sTART, (Obj.magic self), "Constructor(HashMap)"))
         end;
         self#set_itemId ((Obj.magic (itemHashMap#get (self#basicItemData#iD))));

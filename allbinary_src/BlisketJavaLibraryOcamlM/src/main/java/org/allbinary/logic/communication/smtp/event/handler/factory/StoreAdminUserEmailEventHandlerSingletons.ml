@@ -57,12 +57,12 @@ class storeAdminUserEmailEventHandlerSingletons () =
         let storeFrontInterface = Obj.repr storeFrontInterface in
         try
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#gET_INSTANCE))
         end;
         let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref (((Obj.magic (userEmailEventHandlerHashMap#get ((Obj.magic userEmailEventNameData)))) :> UserEmailEventHandler.userEmailEventHandler)) in ();
         if ((Obj.repr (!userEmailEventHandler)) == (Obj.repr ((Obj.magic 0)))) then begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Creating New Named UserEmailEventHandler", (Obj.magic self), commonStrings#gET_INSTANCE))
             end;
             let userVector : BasicArrayList.basicArrayList ref = ref ((((UserEntityFactory.getInstance ())#getStoreManagers ((Obj.magic storeFrontInterface))) :> BasicArrayList.basicArrayList)) in ();
@@ -70,7 +70,7 @@ class storeAdminUserEmailEventHandlerSingletons () =
             ignore (userEmailEventHandlerHashMap#put ((Obj.magic userEmailEventNameData), !newUserEmailEventHandler));
             raise (Java_return (Obj.repr (!newUserEmailEventHandler)))
         end else begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Returning existing UserEmailEventHandler", (Obj.magic self), commonStrings#gET_INSTANCE))
             end;
             raise (Java_return (Obj.repr (!userEmailEventHandler)))
@@ -82,9 +82,9 @@ class storeAdminUserEmailEventHandlerSingletons () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        userEmailEventHandlerHashMap <- (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map);
+        userEmailEventHandlerHashMap <- (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map);
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end

@@ -61,7 +61,7 @@ class progressMidlet ((clientInformationFactory : ClientInformationFactory.clien
     initializer
       begin
         ();
-        ignore ((Globals.getInstance ())#init (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader ((Obj.magic self))), (StringUtil.getInstance ())#eMPTY_STRING));
+        ignore ((Globals.getInstance ())#init (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#getClassClassLoader ((Obj.magic self))), (StringUtil.getInstance ())#eMPTY_STRING));
         (self#preInit ());
         abeClientInformation <- ((Obj.magic clientInformationFactory)#getInstance ())
       end

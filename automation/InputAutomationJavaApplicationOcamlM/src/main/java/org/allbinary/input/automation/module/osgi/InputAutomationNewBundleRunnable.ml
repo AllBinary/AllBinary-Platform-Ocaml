@@ -109,7 +109,7 @@ class inputAutomationNewBundleRunnable (inputAutomationBundleActivator_arg) =
     method getAllJarSymbolicNameHashMap () : java_hash_map =
         begin
         ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), "getAllJarSymbolicNameHashMap"));
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let jarFileBasicArrayList : BasicArrayList.basicArrayList ref = ref (((self#getJarModuleFileBasicArrayList ()) :> BasicArrayList.basicArrayList)) in ();
         ignore ((Obj.magic logUtil)#putF (("Jar Module Files: " ^ java_string_of (Obj.repr (!jarFileBasicArrayList))), (Obj.magic self), "getAllJarSymbolicNameHashMap"));
         let size : int ref = ref (((!jarFileBasicArrayList)#size ())) in ();

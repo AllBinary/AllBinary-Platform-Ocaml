@@ -35,7 +35,7 @@ class printLicenseInitInfo ((_options : string array)) =
         try
         begin
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#isFile (((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))) then begin
             raise (Java_return (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#read ()))))
         end else begin
             (print_endline (java_string_of (Obj.repr (("No Licence File at: " ^ ((Obj.magic (!licenseInitInfoUtil))#getFilePath ()))))));
@@ -64,7 +64,7 @@ class printLicenseInitInfo ((_options : string array)) =
     initializer
       begin
         ();
-        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath ((pATH + (PATH_GLOBALS.getInstance ())#iNIT_PATH)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#setFilePath ((pATH + (PATH_GLOBALS.getInstance ())#iNIT_PATH)))
       end
     method jvmBinaryClassName () = "org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo"
   end

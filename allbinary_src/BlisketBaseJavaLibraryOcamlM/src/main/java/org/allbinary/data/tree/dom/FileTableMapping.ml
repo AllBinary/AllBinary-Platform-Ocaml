@@ -55,7 +55,7 @@ class fileTableMapping (file_arg) =
 
     method toHashMap () : java_hash_map =
         begin
-        let filePropertyHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let filePropertyHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let pathData : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ()))))) in ();
         let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
         let rootFileName : string ref = ref (((Obj.magic (!pathData))#getNameFromPath (((!pathUtil)#getWithoutExtension (((Obj.magic file)#getPath ())))))) in ();

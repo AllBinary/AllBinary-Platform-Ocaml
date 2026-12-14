@@ -102,7 +102,7 @@ let init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
-        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Media Manager"));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ProgressCanvasFactory.getInstance" (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))))#addNormalPortion (50, "Media Manager"));
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#init ())
         end [@@warning "-20"]
 
@@ -111,7 +111,7 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         begin
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#stopAll ());
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#closeAll ());
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ())
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#gc ())
         end [@@warning "-20"]
 let () = java_register_static "AllBinaryMediaManager.init" (fun arguments -> Obj.repr (init (Obj.obj arguments)))
 let () = java_register_static "AllBinaryMediaManager.shutdown" (fun arguments -> Obj.repr (shutdown (Obj.obj arguments)))

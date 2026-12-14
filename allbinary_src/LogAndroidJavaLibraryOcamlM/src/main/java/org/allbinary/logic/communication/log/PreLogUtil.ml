@@ -33,14 +33,14 @@ let putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
         if ((Obj.repr (!actualClassName)) != (Obj.repr ((Obj.magic 0)))) then begin
             className := !actualClassName
         end;
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, functionName, specialMessage, exception_))) in ();
         ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (lABEL, !message))))
         end
 
 and putSE : 'any4. string * string * string * 'any4 -> unit = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
         let exception_ = Obj.repr exception_ in
         begin
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (className, functionName, specialMessage, exception_))) in ();
         ignore (Obj.magic (java_call_static "Log.i" (Obj.repr (className, !message))))
         end
 

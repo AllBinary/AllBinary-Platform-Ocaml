@@ -52,7 +52,7 @@ class categoryView ((categoryInterface_arg : CategoryInterface.categoryInterface
         begin
         let node : Obj.t ref = ref ((Obj.repr ((Obj.magic document)#createElement ((CategoryData.getInstance ())#nAME)))) in ();
         let childCategoryVector : BasicArrayList.basicArrayList ref = ref (((categoryInterface#getChildNodes ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF (("Number Of Children: " ^ java_string_of (Obj.repr (((!childCategoryVector)#size ())))), (Obj.magic self), "toXmlNode"))
         end;
         let size : int ref = ref (((!childCategoryVector)#size ())) in ();

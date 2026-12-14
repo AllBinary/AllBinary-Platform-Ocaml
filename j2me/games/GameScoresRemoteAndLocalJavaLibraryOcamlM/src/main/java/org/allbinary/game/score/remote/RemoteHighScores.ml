@@ -65,7 +65,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
     method addHighScore : 'any1. 'any1 -> unit = fun (newHighScore) ->
         let newHighScore = Obj.repr newHighScore in
         begin
-        ignore ((Obj.magic (java_call_static "RemoteHighScoresSubmissionProcessorFactory.getInstance" (Obj.repr ())))#process ((Obj.magic self), abeClientInformation, (Obj.magic newHighScore)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "RemoteHighScoresSubmissionProcessorFactory.getInstance" (java_call_static "RemoteHighScoresSubmissionProcessorFactory.getInstance" (Obj.repr ()))))#process ((Obj.magic self), abeClientInformation, (Obj.magic newHighScore)))
         end [@@warning "-7-20"]
     
 
@@ -125,7 +125,7 @@ class remoteHighScores ((abeClientInformation_arg : AbeClientInformationInterfac
         softwareInformation <- softwareInformation_arg;
         (self#setAscending (ascending_arg));
         if preload then begin
-            ignore ((Obj.magic (java_call_static "RemoteHighScoresProcessorFactory.getInstance" (Obj.repr ())))#process ((Obj.magic self), abeClientInformation, gameInfo))
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "RemoteHighScoresProcessorFactory.getInstance" (java_call_static "RemoteHighScoresProcessorFactory.getInstance" (Obj.repr ()))))#process ((Obj.magic self), abeClientInformation, gameInfo))
         end
       end
     method jvmBinaryClassName () = "org.allbinary.game.score.remote.RemoteHighScores"
@@ -162,6 +162,6 @@ and getInstancePreload : 'any1 'any2 'any3 'return. 'any1 * 'any2 * 'any3 * stri
 let () = java_register_static "RemoteHighScores.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "RemoteHighScores.getInstancePreload" (fun arguments -> Obj.repr (getInstancePreload (Obj.obj arguments)))
 
-let () = hashTable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+let () = hashTable_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
 
 

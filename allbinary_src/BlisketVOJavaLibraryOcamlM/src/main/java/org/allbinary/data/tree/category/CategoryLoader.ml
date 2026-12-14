@@ -67,7 +67,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Null Category")))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 (try
                     ignore ((Obj.magic categoryInterface)#log ())
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e2 -> begin
@@ -89,7 +89,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic (!document))#getChildNodes ()))))) in ();
             (Obj.magic ((self#addProperties ((Obj.magic categoryInterface), ((Obj.magic (!categoryNode))#getChildNodes ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -104,7 +104,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let categoryNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CategoryData.getInstance ())#nAME, ((Obj.magic (!document))#getChildNodes ()))))) in ();
             (Obj.magic ((self#addProperties ((Obj.magic categoryInterface), ((Obj.magic (!categoryNode))#getChildNodes ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -120,7 +120,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
             (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic (!categoryNode))#getChildNodes ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -135,7 +135,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
             (Obj.magic ((self#getAll_j1_Document ((Obj.magic !document)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -149,7 +149,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let document : Obj.t ref = ref ((Obj.repr (self#getDoc ((Obj.magic categoryInterface))))) in ();
             (Obj.magic ((self#getAll_j1_Document ((Obj.magic !document)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -165,7 +165,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
             (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic (!categoryNode))#getChildNodes ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -180,7 +180,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             let loadedCategoryInterface : CategoryInterface.categoryInterface ref = ref ((((self#categoryFactoryInterface)#getRootInstanceFromNode ((Obj.magic !categoryNode))) :> CategoryInterface.categoryInterface)) in ();
             (Obj.magic ((self#addProperties (!loadedCategoryInterface, ((Obj.magic (!categoryNode))#getChildNodes ())))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -204,7 +204,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             end;
             (Obj.magic ((Obj.magic parentCategoryInterface)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -228,7 +228,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
             end;
             (Obj.magic ((Obj.magic loadedCategoryInterface)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#fAILURE, (Obj.magic self), (self#commonStrings)#gET, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -240,7 +240,7 @@ class categoryLoader ((categoryFactoryInterface_arg : CategoryFactoryInterface.c
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)"))
         end
       end

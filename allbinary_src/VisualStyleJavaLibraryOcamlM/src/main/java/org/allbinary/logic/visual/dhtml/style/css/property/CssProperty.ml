@@ -54,7 +54,7 @@ class cssProperty () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((CssPropertyData.getInstance ())#nAME, propertyName));
         (!hashMap :> java_hash_map)
         end
@@ -64,7 +64,7 @@ class cssProperty () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("CssView HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toXmlNode()"))
         end;
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3_Document_String_String ((Obj.magic document), (CssPropertyData.getInstance ())#nAME, propertyName)))) in ();
@@ -92,7 +92,7 @@ let jinit_cssProperty_1_Node (jself : Obj.t) (node) : unit =
   let self : cssProperty = Obj.magic jself in
         let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_propertyName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !propertyNode))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), "CssProperty()"))
         end;
         let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, ((Obj.magic node)#getChildNodes ()))))) in ();
@@ -108,7 +108,7 @@ let new_cssProperty_1_Node (node) =
   let self = new cssProperty () in
         let propertyNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((DomData.get_vALUE ()), ((Obj.magic node)#getChildNodes ()))))) in ();
         self#set_propertyName ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !propertyNode))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTYLE)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Name: " ^ (self#getName ())), (Obj.magic self), "CssProperty()"))
         end;
         let propertyValuesNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNode ((CssPropertyData.getInstance ())#vALUES, ((Obj.magic node)#getChildNodes ()))))) in ();

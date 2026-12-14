@@ -69,7 +69,7 @@ class allBinaryPreloaderActivator () =
 
     method registerAsService () : unit =
         begin
-        let properties : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let properties : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         let serviceRegistration : Obj.t ref = ref ((Obj.repr ((Obj.magic !context)#registerService (cRYPT_REGISTRY_NAME, (new CryptServiceFactory.cryptServiceFactory ()), (Obj.magic !properties))))) in ();
         let serviceReference : Obj.t ref = ref ((Obj.repr ((Obj.magic (!serviceRegistration))#getReference ()))) in ();
         serviceReference := Obj.repr (((Obj.magic !context)#getServiceReference (cRYPT_REGISTRY_NAME)));

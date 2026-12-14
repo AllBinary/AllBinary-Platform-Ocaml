@@ -70,7 +70,7 @@ class inputProbability ((likelyhoodIntegerArray_arg : int array array), (repeatL
 
     method toHashtable : 'return. unit -> 'return = fun () ->
         begin
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         ignore ((Obj.magic (!hashtable))#put (!iNPUT_PROBABILITY, (Obj.magic self)));
         (Obj.magic ((Obj.magic !hashtable)))
         end

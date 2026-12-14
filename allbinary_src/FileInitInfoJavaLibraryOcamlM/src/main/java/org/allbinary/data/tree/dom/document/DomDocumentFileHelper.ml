@@ -54,7 +54,7 @@ and save : 'any1 'any2. 'any1 * 'any2 -> unit = fun (file, document) ->
                 ignore ((Obj.magic file)#delete ())
             end;
             ignore ((Obj.magic file)#createNewFile ());
-            dataOutputStream := ((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic file)));
+            dataOutputStream := ((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic file)));
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!dataOutputStream)))) in ();
             ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
             ignore ((!dataOutputStream)#flush ())

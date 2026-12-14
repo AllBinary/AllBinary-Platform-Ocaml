@@ -45,7 +45,7 @@ class transformInfoObjectFactory () =
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#putF (("Creating View: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
             end;
@@ -72,7 +72,7 @@ class transformInfoObjectFactory () =
             if ((Obj.repr ((Obj.magic transformInfoInterface))) != (Obj.repr ((Obj.magic 0)))) then begin
                 error := (!error ^ ((Obj.magic transformInfoInterface)#getName ()))
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put (!error, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;

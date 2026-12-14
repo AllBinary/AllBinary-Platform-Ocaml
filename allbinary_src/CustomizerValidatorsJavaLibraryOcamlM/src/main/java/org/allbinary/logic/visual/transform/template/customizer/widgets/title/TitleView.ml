@@ -69,7 +69,7 @@ class titleView () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((TitleData.getInstance ())#tEXT, (self#getTitle ())));
         (!hashMap :> java_hash_map)
         end
@@ -79,7 +79,7 @@ class titleView () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("TitleView HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toXmlNode()"))
         end;
         (Obj.magic ((ModDomHelper.createNameValueNodes_j3_Document_String_HashMap ((Obj.magic document), (TitleData.getInstance ())#nAME, !hashMap))))
@@ -106,13 +106,13 @@ let jinit_titleView_1_Node (jself : Obj.t) (node) : unit =
         if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
             self#set_title (nAME)
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Title: " ^ java_string_of (Obj.repr ((self#getTitle ())))), (Obj.magic self), "Consructor()"))
         end;
   ignore self [@@warning "-26-27-32"]
 let jinit_titleView_1_HashMap (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
   let self : titleView = Obj.magic jself in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         (self#getFormData (hashMap));
@@ -126,13 +126,13 @@ let new_titleView_1_Node (node) =
         if ((StringValidationUtil.getInstance ())#isEmpty (self#title)) then begin
             self#set_title (nAME)
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Title: " ^ java_string_of (Obj.repr ((self#getTitle ())))), (Obj.magic self), "Consructor()"))
         end;
   self [@@warning "-26-27"]
 let new_titleView_1_HashMap ((hashMap : java_hash_map)) =
   let self = new titleView () in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr hashMap))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         (self#getFormData (hashMap));

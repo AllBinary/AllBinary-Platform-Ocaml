@@ -57,7 +57,7 @@ class inputAutomationModuleOSGIServiceVisitor () =
             let inputAutomationModuleService : Obj.t ref = ref ((Obj.repr (Obj.magic (Obj.magic osgiServiceInterface)))) in ();
             let inputAutomationModuleInterfaceArray : InputAutomationModuleFactoryInterface.inputAutomationModuleFactoryInterface array ref = ref (((Obj.magic (!inputAutomationModuleService))#getInputAutomationModuleInterfaceArray ())) in ();
             for index = 0 to (Array.length (!inputAutomationModuleInterfaceArray)) - 1 do
-                ignore ((Obj.magic (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ())))#onAdd_j1_InputAutomationConfigurationModuleChangeEvent ((InputAutomationConfigurationUtil.getChangeEvent (!inputAutomationModuleInterfaceArray.(index)))))
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "InputAutomationJFrame.getInstance" (java_call_static "InputAutomationJFrame.getInstance" (Obj.repr ()))))#onAdd_j1_InputAutomationConfigurationModuleChangeEvent ((InputAutomationConfigurationUtil.getChangeEvent (!inputAutomationModuleInterfaceArray.(index)))))
             done;
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

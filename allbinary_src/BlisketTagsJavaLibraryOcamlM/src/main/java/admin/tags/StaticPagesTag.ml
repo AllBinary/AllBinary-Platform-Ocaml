@@ -84,12 +84,12 @@ class staticPagesTag () =
                     if (((self#getCommand ())#compareTo ((SearchData.get_gENERATESTATICPAGES ()))) == 0) then begin
                         ignore ((self#getPropertiesHashMap ())#put ((TransformInfoData.getInstance ())#tEMPLATEFILENAME, xslFile));
                         let output : string ref = ref ((self#generateStaticPages ())) in ();
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print (!output))
                         end
                     end else if (((self#getCommand ())#compareTo ((SearchData.get_mAKEPUBLIC ()))) == 0) then begin
                         let output : string ref = ref ((self#makePublic ())) in ();
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print (!output))
                         end
                     end else begin

@@ -45,7 +45,7 @@ class allBinaryJ2SEImageRotationAnimationFactory (image_arg, (width : int), (hei
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if (resizeCanvasForRotation && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
-            raise (Java_return (Obj.repr (((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageScale ((self#getImage ()), 1.44, false)))))
+            raise (Java_return (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImageScale ((self#getImage ()), 1.44, false)))))
         end else begin
             raise (Java_return (Obj.repr ((self#getImage ()))))
         end

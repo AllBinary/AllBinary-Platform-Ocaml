@@ -48,7 +48,7 @@ class allBinaryHTMLImageRotationAnimationFactory (image_arg, (width : int), (hei
         try
         begin
         let scaledImage : Obj.t ref = ref ((Obj.repr ((self#animationFactoryImageScaleUtil)#createImage ((self#getImage ()), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
-        let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic !scaledImage))))) in ();
+        let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImage ((Obj.magic !scaledImage))))) in ();
         if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedHTMLImageRotationAnimation.allBinaryAdjustedHTMLImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance ((self#getAngleIncrement ()))), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((self#animationBehaviorFactory)#getOrCreateInstance ()))))))

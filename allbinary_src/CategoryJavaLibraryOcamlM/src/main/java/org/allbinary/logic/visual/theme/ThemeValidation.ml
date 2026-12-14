@@ -157,7 +157,7 @@ class themeValidation () =
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (commonStrings#sTART, (Obj.magic self), commonStrings#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired ((java_string_of (Obj.repr categoryAbPath)), (AbSqlData.get_mINSTRING ()), (AbSqlData.get_mAXSTRING ())))) then begin
@@ -169,12 +169,12 @@ class themeValidation () =
             if (not (java_boolean_value (Obj.repr ((self#getCssStyleValidation ())#isValid ())))) then begin
                 isValid := false
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("End: " ^ java_string_of (Obj.repr (!isValid))), (Obj.magic self), commonStrings#iS_VALID))
             end;
             !isValid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
@@ -189,7 +189,7 @@ class themeValidation () =
             ignore ((!stringBuffer)#append ("Theme Validation Error"));
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
@@ -229,7 +229,7 @@ class themeValidation () =
     method toHashMap () : java_hash_map =
         begin
         let themeData : ThemeData.themeData ref = ref (((ThemeData.getInstance ()) :> ThemeData.themeData)) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((!themeData)#nAME, (self#getName ())));
         ignore ((!hashMap)#put ((!themeData)#pATH, (self#getPath ())));
         ignore ((!hashMap)#put ((!themeData)#pREVIEW_IMAGE_NAME, (self#getPreviewImageName ())));
@@ -277,7 +277,7 @@ let jinit_themeValidation_2_TransformInfoInterface_HashMap (jself : Obj.t) ((tra
         let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
         self#set_categoryAbPath (((!pathUtil)#removeNameFromPath ((java_string_of (Obj.repr (!categoryThemeAbPath))))));
         self#set_themeName (((Obj.magic (!pathData))#getNameFromPath ((java_string_of (Obj.repr (!categoryThemeAbPath))))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("CategoryThemePath: "));
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!categoryThemeAbPath)))));
@@ -322,7 +322,7 @@ let new_themeValidation_2_TransformInfoInterface_HashMap ((transformInfoInterfac
         let pathUtil : PathUtil.pathUtil ref = ref (((PathUtil.getInstance ()) :> PathUtil.pathUtil)) in ();
         self#set_categoryAbPath (((!pathUtil)#removeNameFromPath ((java_string_of (Obj.repr (!categoryThemeAbPath))))));
         self#set_themeName (((Obj.magic (!pathData))#getNameFromPath ((java_string_of (Obj.repr (!categoryThemeAbPath))))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("CategoryThemePath: "));
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (!categoryThemeAbPath)))));

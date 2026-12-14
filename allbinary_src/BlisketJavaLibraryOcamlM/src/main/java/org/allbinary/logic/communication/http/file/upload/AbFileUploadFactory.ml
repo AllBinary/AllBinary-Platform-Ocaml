@@ -52,12 +52,12 @@ class abFileUploadFactory () =
             while ((Obj.magic (!iterator))#hasNext ()) do
                 let fileItemStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (!iterator))#next ()))) in ();
                 ignore (HttpFileUploadUtil.log_j1_FileItemStream ((Obj.magic !fileItemStream)));
-                let fileItem : AbFileItem.abFileItem ref = ref (((new AbFileItem.abFileItem (((Obj.magic (!fileItemStream))#getName ()), ((Obj.magic (!fileItemStream))#getFieldName ()), ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getBytes ((Obj.magic !fileItemStream))))) :> AbFileItem.abFileItem)) in ();
+                let fileItem : AbFileItem.abFileItem ref = ref (((new AbFileItem.abFileItem (((Obj.magic (!fileItemStream))#getName ()), ((Obj.magic (!fileItemStream))#getFieldName ()), ((Obj.magic (Allbinary_java_null.java_non_null "FileItemUtil.getInstance" (java_call_static "FileItemUtil.getInstance" (Obj.repr ()))))#getBytes ((Obj.magic !fileItemStream))))) :> AbFileItem.abFileItem)) in ();
                 ignore ((Obj.magic (!items))#add (!fileItem))
             done;
             (Obj.magic ((Obj.magic !items)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "get()", e))
             end;
@@ -74,7 +74,7 @@ class abFileUploadFactory () =
             (Obj.magic (((!abFileUpload)#parseRequest ((Obj.magic httpServletRequest)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "get()", e))
             end;
             raise e

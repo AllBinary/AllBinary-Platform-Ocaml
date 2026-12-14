@@ -76,7 +76,7 @@ let () = instance_cell := lazy (Obj.repr ((new acceptableResponseUtil ())))
 
 let () = jstatic_cell := lazy (Obj.repr ((fun () ->
         begin
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic (java_call_static "AcceptableResponseFactory.getInstance" (Obj.repr ())))#hTML))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode ((Obj.magic (java_call_static "AcceptableResponseFactory.getInstance" (Obj.repr ())))#hTML))
         end) ()))
 
 

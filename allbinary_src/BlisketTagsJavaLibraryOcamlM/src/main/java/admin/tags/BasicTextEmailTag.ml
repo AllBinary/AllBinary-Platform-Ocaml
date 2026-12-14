@@ -58,7 +58,7 @@ class basicTextEmailTag () =
     method send () : string =
         begin
         (try
-            let propertiesHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let propertiesHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!propertiesHashMap)#put ("Subject", subject));
             ignore ((!propertiesHashMap)#put ("Body", body));
             let anyType : Obj.t ref = ref ((Obj.repr ((new BasicTextEmailHelperFactory.basicTextEmailHelperFactory ())#getInstance (!propertiesHashMap, (self#pageContext))))) in ();
@@ -67,7 +67,7 @@ class basicTextEmailTag () =
             "Email Sent"
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let error : string ref = ref ("Failed to Send Email.") in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "send()", e))
             end;
             !error

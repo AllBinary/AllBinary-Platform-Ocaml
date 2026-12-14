@@ -151,7 +151,7 @@ class resourceUtil () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         context <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
         resources <- (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT);
-        hashMap <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashMap <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         ();
         ()
       end

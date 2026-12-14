@@ -101,7 +101,7 @@ let getInstance : 'any1 'return. 'any1 -> 'return = fun (node) ->
         end [@@warning "-20"]
 let () = java_register_static "GenericProfileDataWorkerType.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
-let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ())))
 
 let () = sAVED_CAPTURE_cell := lazy (Obj.repr ((Obj.magic (java_call_static "SavedCaptureGenericProfileDataWorkerType.get_sAVED_CAPTURE" (Obj.repr ())))))
 

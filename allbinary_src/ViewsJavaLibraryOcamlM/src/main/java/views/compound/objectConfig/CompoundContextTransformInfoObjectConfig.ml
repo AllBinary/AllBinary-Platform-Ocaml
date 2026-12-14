@@ -64,7 +64,7 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation_arg : AbeC
         ignore ((!stringBuffer)#append ((RootTransformInfoData.get_nAME ())));
         let rootComponentInterface : TransformInterface.transformInterface ref = ref ((((TransformFactory.getInstance ())#getInstance (abeClientInformation, (java_string_of (Obj.repr (!stringBuffer))), (self#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
         let viewVector : BasicArrayList.basicArrayList ref = ref (((self#getTransformDomNodes_j0 ()) :> BasicArrayList.basicArrayList)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Root View Called with: " ^ java_string_of (Obj.repr (((!viewVector)#size ())))), (Obj.magic self), "get(transformInfoInterface)"))
         end;
         let rootView : string ref = ref (((!rootComponentInterface)#view ())) in ();
@@ -82,7 +82,7 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation_arg : AbeC
             ignore ((!stringBuffer)#append (!replacementViewString));
             ignore ((!stringBuffer)#append (!endXMLHeader));
             let templateValue : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append ("Replacing: "));
                 ignore ((!stringBuffer)#append (!templateKey));
@@ -93,7 +93,7 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation_arg : AbeC
             let replace : Replace.replace ref = ref (((Replace.new_replace_2_String_String (Obj.magic (!templateKey, !templateValue))) :> Replace.replace)) in ();
             rootView := ((!replace)#all (!rootView))
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("End: Result of a compound view: " ^ !rootView), (Obj.magic self), "get()"))
         end;
         !rootView
@@ -104,7 +104,7 @@ class compoundContextTransformInfoObjectConfig ((abeClientInformation_arg : AbeC
         begin
         let completeTemplateViewBytes : int array ref = ref ((java_string_get_bytes (self#get ()))) in ();
         let bais : java_byte_array_input_stream ref = ref (((new java_byte_array_input_stream (!completeTemplateViewBytes)) :> java_byte_array_input_stream)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Template: " ^ (Obj.obj (java_new "String" (Obj.repr (!completeTemplateViewBytes))))), (Obj.magic self), "createInputStream()"))
         end;
         (Obj.magic (!bais))

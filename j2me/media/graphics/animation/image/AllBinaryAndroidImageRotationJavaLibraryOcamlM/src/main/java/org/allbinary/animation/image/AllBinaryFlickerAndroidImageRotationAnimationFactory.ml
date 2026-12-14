@@ -44,7 +44,7 @@ class allBinaryFlickerAndroidImageRotationAnimationFactory (image_arg, (_width :
 
     method getInstance : 'return. int -> 'return = fun ((_instanceId : int)) ->
         begin
-        let image_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((self#getImage ()))))) in ();
+        let image_arg : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImage ((self#getImage ()))))) in ();
         (Obj.magic ((new AllBinaryFlickerAndroidImageRotationAnimation.allBinaryFlickerAndroidImageRotationAnimation ((self#getImage ()), (Obj.magic !image_arg), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (animationBehaviorFactory#getOrCreateInstance ())))))
         end
     

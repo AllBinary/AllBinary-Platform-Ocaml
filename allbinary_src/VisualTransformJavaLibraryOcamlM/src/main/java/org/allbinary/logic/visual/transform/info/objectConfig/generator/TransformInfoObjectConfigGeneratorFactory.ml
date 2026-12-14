@@ -42,7 +42,7 @@ class transformInfoObjectConfigGeneratorFactory () =
         try
         begin
         let type_ : string ref = ref ((Obj.magic (((Obj.magic transformInfoInterface)#getObjectConfigInterface ())#getOutputTypeName ()))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF (("Generating Instance for type: " ^ !type_), (Obj.magic self), (!commonStrings)#gET_INSTANCE))
         end;

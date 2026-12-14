@@ -55,7 +55,7 @@ class myFormUtil () =
         let displayInfo : DisplayInfoSingleton.displayInfoSingleton ref = ref (((DisplayInfoSingleton.getInstance ()) :> DisplayInfoSingleton.displayInfoSingleton)) in ();
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         let isOpenGL : bool ref = ref (((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL))) in ();
-        let tOTAL_CHAR_WIDTH : int ref = ref ((if (((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) && !isOpenGL) then 2 else 3)) in ();
+        let tOTAL_CHAR_WIDTH : int ref = ref ((if (((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) && !isOpenGL) then 2 else 3)) in ();
         let width : int ref = ref ((MyFontProcessor.defaultStringWidth ((Obj.magic !font), !tOTAL_CHAR_WIDTH))) in ();
         let pointFactory : PointFactory.pointFactory ref = ref (((PointFactory.getInstance ()) :> PointFactory.pointFactory)) in ();
         if (((!displayInfo)#getLastHeight ()) < 320) then begin

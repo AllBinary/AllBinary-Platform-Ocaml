@@ -70,12 +70,12 @@ class paymentTag () =
         begin
         (try
             if (self#isEnabled ()) then begin
-                propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+                propertiesHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
                 ignore (propertiesHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
                 if ((Obj.repr ((self#getCommand ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                     if (((self#getCommand ())#compareTo ((PaymentData.get_sELECT ()))) == 0) then begin
                         let output : string ref = ref ((self#select ())) in ();
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAGEXTRAOUTPUT)) then begin
                             ignore (((self#pageContext)#getOut ())#print ((!output ^ "<br />")))
                         end;
                         raise (Java_return (Obj.repr ((self#eVAL_BODY_INCLUDE))))

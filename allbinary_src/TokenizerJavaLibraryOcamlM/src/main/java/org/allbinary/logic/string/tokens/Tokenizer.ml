@@ -92,7 +92,7 @@ class tokenizer ((sep_arg : string)) =
     method getTokens : 'any1 'return. 'any1 -> 'return = fun (stringVector) ->
         let stringVector = Obj.repr stringVector in
         begin
-        let tokenHashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let tokenHashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         let string : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         let end_ : int ref = ref (0) in ();
         let size : int ref = ref (((Obj.magic stringVector)#size ())) in ();
@@ -110,7 +110,7 @@ class tokenizer ((sep_arg : string)) =
       begin
         endSep <- (StringUtil.getInstance ())#eMPTY_STRING;
         ();
-        if (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#compareTo (sep_arg, (StringUtil.getInstance ())#eMPTY_STRING)) = 0) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#compareTo (sep_arg, (StringUtil.getInstance ())#eMPTY_STRING)) = 0) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Sep provided is not valid")))
         end;
         sep <- sep_arg

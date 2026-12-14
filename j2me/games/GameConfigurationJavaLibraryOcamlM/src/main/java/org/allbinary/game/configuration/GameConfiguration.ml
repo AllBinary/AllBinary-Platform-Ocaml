@@ -166,7 +166,7 @@ class gameConfiguration ((name_arg : string), (defaultValue_arg : int), (minValu
         value <- (self#getDefaultValue ());
         (self#setMinValue (minValue_arg));
         (self#setMaxValue (maxValue_arg));
-        ignore (((Obj.magic (java_call_static "GameConfigurationSingleton.getInstance" (Obj.repr ())))#getHashtable ())#put ((self#getName ()), (Obj.magic self)))
+        ignore (((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationSingleton.getInstance" (java_call_static "GameConfigurationSingleton.getInstance" (Obj.repr ()))))#getHashtable ())#put ((self#getName ()), (Obj.magic self)))
       end
     method jvmBinaryClassName () = "org.allbinary.game.configuration.GameConfiguration"
   end

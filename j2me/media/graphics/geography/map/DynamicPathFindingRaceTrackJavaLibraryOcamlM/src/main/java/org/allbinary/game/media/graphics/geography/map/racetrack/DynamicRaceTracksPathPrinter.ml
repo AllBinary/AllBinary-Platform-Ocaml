@@ -43,7 +43,7 @@ class dynamicRaceTracksPathPrinter () =
         (try
             for index = 0 to size - 1 do
                 let geographicMapInterface : BasicGeographicMap.basicGeographicMap ref = ref ((((Obj.magic raceTrackGeographicMapInterfaceFactoryInterface)#getTrackInstance (((SmallIntegerSingletonFactory.getInstance ())#getAt (index)))) :> BasicGeographicMap.basicGeographicMap)) in ();
-                let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (java_call_static "PathGenerator.getInstance" (Obj.repr ())))#createList (!geographicMapInterface, (RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ()), (Obj.magic pathFindingInfo), 10)) :> BasicArrayList.basicArrayList)) in ();
+                let list : BasicArrayList.basicArrayList ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PathGenerator.getInstance" (java_call_static "PathGenerator.getInstance" (Obj.repr ()))))#createList (!geographicMapInterface, (RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance ()), (Obj.magic pathFindingInfo), 10)) :> BasicArrayList.basicArrayList)) in ();
                 (print_endline (java_string_of (Obj.repr (("Track " ^ java_string_of (Obj.repr (index)))))));
                 ignore (self#printPaths (!list))
             done

@@ -294,7 +294,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
             end;
             ignore ((!commandList)#add ((HighScoreCommands.getInstance ())#dISPLAY));
             (try
-                let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
+                let isOverScan : bool ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())#isOverScan ())) in ();
                 if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
                     ignore ((!commandList)#add ((GameInputMappingCanvas.get_dISPLAY ())))
                 end else if (not !isOverScan) then begin
@@ -367,14 +367,14 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method open_ () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface ((self#getMenuInputProcessor ())));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#addListenerInterface ((self#getMenuInputProcessor ())));
         ignore ((GameKeyEventHandler.getInstance ())#addListener ((self#getMenuInputProcessor ())))
         end [@@warning "-7"]
     
 
     method close () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#removeListener ((self#getMenuInputProcessor ())));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#removeListener ((self#getMenuInputProcessor ())));
         ignore ((GameKeyEventHandler.getInstance ())#removeListener ((self#getMenuInputProcessor ())))
         end [@@warning "-7"]
     
@@ -479,7 +479,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
     method isPausable () : bool =
         try
         begin
-        if ((Obj.repr ((Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ())))#getUsedRunnable ())) == (Obj.repr (NullWaitGameRunnable.getInstance ()))) then begin
+        if ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "CurrentDisplayableFactory.getInstance" (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))#getUsedRunnable ())) == (Obj.repr (NullWaitGameRunnable.getInstance ()))) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -761,7 +761,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
                 let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
                 ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic !demoGameRunnable_arg)));
                 ignore ((Obj.magic (!currentDisplayableFactory))#setMyCanvas ((Obj.magic self)));
-                ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ())
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLThreadUtil.getInstance" (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ()))))#onResume ())
             end;
             if (((!features)#isDefault ((!openGLFeatureFactory)#oPENGL_AS_GAME_THREAD)) || (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ())))) then begin
                 let demoGameRunnable_arg : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "DemoGameRunnable" (Obj.repr ((Obj.magic self))))))) in ();
@@ -1000,7 +1000,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
 
     method isSingleThread () : bool =
         begin
-        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
+        (((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
         end [@@warning "-7"]
     
 
@@ -1069,7 +1069,7 @@ class demoCanvas ((abeClientInformation_arg : AbeClientInformationInterface.abeC
         paintableInterface <- ((NullPaintable.getInstance ()) :> PaintableInterface.paintableInterface);
         progressPaintable <- ((Obj.magic (java_call_static "ProgressCanvasFactory.getLazyInstance" (Obj.repr ()))) :> PaintableInterface.paintableInterface);
         tempWait <- (NullWaitGameRunnable.getInstance ())#wAIT;
-        inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
+        inputToGameKeyMapping <- ((((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameRunnable <- ((NullWaitGameRunnable.getInstance ()) :> GameRunnable.gameRunnable);
         isSingleKeyRepeatableProcessing <- ((Features.getInstance ())#isFeature ((InputFeatureFactory.getInstance ())#sINGLE_KEY_REPEAT_PRESS));
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);

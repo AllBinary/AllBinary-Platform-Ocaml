@@ -32,7 +32,7 @@ let getInstance : 'return. string -> 'return = fun ((id : string)) ->
             (Obj.magic ((Obj.magic ((!orderHistoryEntityInterface)#getOrder (id)))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, "OrderHistoryFactory", (!commonStrings)#gET_INSTANCE, e))
             end;
             (Obj.magic ((Obj.magic 0)))

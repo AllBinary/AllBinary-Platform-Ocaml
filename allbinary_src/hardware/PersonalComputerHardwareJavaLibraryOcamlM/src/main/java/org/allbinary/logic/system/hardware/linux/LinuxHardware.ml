@@ -110,7 +110,7 @@ class linuxHardware () =
         (try
             (self#init_j2 ((Obj.magic !lineNumberReader), filePath))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                 ignore ((Obj.magic logUtil)#put (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
@@ -152,7 +152,7 @@ class linuxHardware () =
                 end
             end;
             if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
@@ -164,7 +164,7 @@ class linuxHardware () =
                 done with Java_break -> ());
                 while (self#isNextHardware (!nextLine)) do
                     let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                         ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                     end;
                     ignore ((!componentData)#append (!nextLine));
@@ -185,7 +185,7 @@ class linuxHardware () =
                     end
                 done
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end
             end;
@@ -227,7 +227,7 @@ class linuxHardware () =
                 end
             end;
             if ((Obj.repr ((Obj.magic !lineNumberReader))) != (Obj.repr ((Obj.magic 0)))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("PCI File Found", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 let nextLine : string ref = ref (((Obj.magic (!lineNumberReader))#readLine ())) in ();
@@ -239,7 +239,7 @@ class linuxHardware () =
                 done with Java_break -> ());
                 while (self#isNextHardware (!nextLine)) do
                     let componentData : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                         ignore ((Obj.magic logUtil)#putF (("Found Hardware Device: " ^ java_string_of (Obj.repr ((componentInterfaceVector#size ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                     end;
                     ignore ((!componentData)#append (!nextLine));
@@ -260,7 +260,7 @@ class linuxHardware () =
                     end
                 done
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Could not load PCI File", (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end
             end;
@@ -398,7 +398,7 @@ class linuxHardware () =
             ignore (cpuInterfaceVector#add (!cpu));
             ignore (componentInterfaceVector#add (!cpu))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
             ignore ((Obj.magic logUtil)#putF (("Hardware Data: " ^ (java_string_of (Obj.repr self))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
       end

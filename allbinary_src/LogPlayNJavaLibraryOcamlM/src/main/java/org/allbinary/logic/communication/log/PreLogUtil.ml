@@ -29,14 +29,14 @@ let () = java_register_static "PreLogUtil.get_lOG_SUCCESS" (fun _ -> Obj.repr (g
 
 let putS ((specialMessage : string), (className : string), (functionName : string)) : unit =
         begin
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#getS (className, functionName, specialMessage))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#getS (className, functionName, specialMessage))) in ();
         ignore ((PlayN.log ())#debug ((java_string_of (Obj.repr (lOG_SUCCESS)) ^ !message)))
         end
 
 and putSE : 'any4. string * string * string * 'any4 -> unit = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
         let exception_ = Obj.repr exception_ in
         begin
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (className, functionName, specialMessage, exception_))) in ();
         ignore ((PlayN.log ())#error ((java_string_of (Obj.repr (lOG_SUCCESS)) ^ !message), (Obj.magic exception_)))
         end
 
@@ -67,7 +67,7 @@ let put : 'any2. string * 'any2 * string -> unit = fun ((specialMessage : string
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         className := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#append (((StringUtil.getInstance ())#toString (anyType))))));
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#getS (!className, functionName, specialMessage))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#getS (!className, functionName, specialMessage))) in ();
         ignore ((PlayN.log ())#debug ((java_string_of (Obj.repr (lOG_SUCCESS)) ^ !message)))
         end
 
@@ -80,7 +80,7 @@ and putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
             className := (CommonStrings.getInstance ())#eMPTY
         end;
         className := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (!className))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#append (((StringUtil.getInstance ())#toString (anyType))))));
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, functionName, specialMessage, exception_))) in ();
         ignore ((PlayN.log ())#error ((java_string_of (Obj.repr (lOG_SUCCESS)) ^ !message), (Obj.magic exception_)))
         end
 let () = java_register_static "PreLogUtil.put" (fun arguments -> Obj.repr (put (Obj.obj arguments)))

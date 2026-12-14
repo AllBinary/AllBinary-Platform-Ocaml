@@ -62,7 +62,7 @@ class graphicItemFactory () =
         let graphicItemNodeList = Obj.repr graphicItemNodeList in
         begin
         let numberOfItems : int ref = ref (((Obj.magic graphicItemNodeList)#size ())) in ();
-        let graphicItemHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let graphicItemHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         if (LOGGING.contains ((LOGGING.get_mENUEVENT ()))) then begin
             ()
         end;
@@ -77,7 +77,7 @@ class graphicItemFactory () =
       begin
         dEFAULT <- (Obj.repr (Obj.obj (java_new "SelectionToolFactory" (Obj.repr ()))));
         ();
-        graphicItems <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+        graphicItems <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
         ignore (graphicItems#put ((Obj.magic (java_call_static "LinesGraphicItem.getStaticName" (Obj.repr ()))), (Obj.obj (java_new "LinesGraphicItemFactory" (Obj.repr ())))))
       end
     method jvmBinaryClassName () = "org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory"

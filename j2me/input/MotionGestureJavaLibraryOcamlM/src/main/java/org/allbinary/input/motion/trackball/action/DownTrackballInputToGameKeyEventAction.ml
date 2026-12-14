@@ -29,7 +29,7 @@ let () = java_register_static "DownTrackballInputToGameKeyEventAction.get_instan
 let () = java_register_static "DownTrackballInputToGameKeyEventAction.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class downTrackballInputToGameKeyEventAction () =
   object
-    inherit GameKeyCompleteMotionGestureInputEvent.gameKeyCompleteMotionGestureInputEvent ("Down Action", (TrackballMotionGestureFactory.getInstance ())#dOWN, (((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()))
+    inherit GameKeyCompleteMotionGestureInputEvent.gameKeyCompleteMotionGestureInputEvent ("Down Action", (TrackballMotionGestureFactory.getInstance ())#dOWN, (((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ())#getInputMapping ()))
     
 
     initializer

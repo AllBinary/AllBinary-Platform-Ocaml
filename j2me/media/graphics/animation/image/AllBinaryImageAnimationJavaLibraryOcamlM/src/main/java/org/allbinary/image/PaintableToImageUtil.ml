@@ -40,7 +40,7 @@ let () = java_register_constructor "PaintableToImageUtil" (fun arguments -> Obj.
 let getImage : 'any1 'return. 'any1 * int * int -> 'return = fun (paintableInterface, (width : int), (height : int)) ->
         let paintableInterface = Obj.repr paintableInterface in
         begin
-        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#get ((java_get_class (Obj.repr (Obj.magic (get_instance ())))), width, height)))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "GameFeatureImageCacheFactory.getInstance" (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ()))))#get ((java_get_class (Obj.repr (Obj.magic (get_instance ())))), width, height)))) in ();
         let graphics : Obj.t ref = ref ((Obj.repr ((Obj.magic (!image))#getGraphics ()))) in ();
         ignore ((Obj.magic paintableInterface)#paint ((Obj.magic !graphics)));
         (Obj.magic ((Obj.magic !image)))

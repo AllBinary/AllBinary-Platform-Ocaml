@@ -273,7 +273,7 @@ class myCanvas ((name_arg : string), (childNameList_arg : BasicArrayList.basicAr
         ignore (displayInfo#update ((Obj.magic self), canvasStrings#cONSTRUCTOR));
         name <- name_arg;
         childNameList <- childNameList_arg;
-        commandStack <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createStack ()))
+        commandStack <- Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createStack ()))
       end
     method jvmBinaryClassName () = "org.allbinary.graphics.displayable.MyCanvas"
   end [@@warning "-20"]

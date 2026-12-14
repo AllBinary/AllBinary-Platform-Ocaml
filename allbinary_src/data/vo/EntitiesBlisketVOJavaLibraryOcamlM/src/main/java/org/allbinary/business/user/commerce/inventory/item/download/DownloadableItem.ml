@@ -101,7 +101,7 @@ class downloadableItem () =
 
     method toHashMap () : java_hash_map =
         begin
-        let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let values : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!values)#put ((DownloadItemData.get_iD ()), (self#getId ())));
         ignore ((!values)#put ((BasicItemData.getInstance ())#iD, basicItemId));
         ignore ((!values)#put ((EntryData.getInstance ())#eNABLE, enabled));

@@ -83,14 +83,14 @@ class authenticationRequestHelper () =
         (try
             let userName : string ref = ref (((Obj.magic request)#getParameter ((WeblisketSessionData.get_rEMOVABLEUSERNAME ())))) in ();
             let email : string ref = ref (((Obj.magic request)#getParameter ((UserData.get_mAINEMAIL ())))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Generating New Password For: " ^ !userName), (Obj.magic self), "newPassword()"))
             end;
             let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
             let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (!userName)) :> UserInterface.userInterface)) in ();
             if ((String.compare ((!userInterface)#getMainEmail ()) (!email)) != 0) then begin
                 if (((Obj.repr (((!userInterface)#getSecondaryEmail ()))) != (Obj.repr ((Obj.magic 0)))) && ((String.compare ((!userInterface)#getSecondaryEmail ()) (!email)) != 0)) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Requested Email Is Not In User Profile", (Obj.magic self), "newPassword()"))
                     end;
                     raise (Java_return (Obj.repr (false)))
@@ -101,12 +101,12 @@ class authenticationRequestHelper () =
             let newPasswordHashMap : java_hash_map ref = ref ((((!userInterface)#toPasswordHashMap ()) :> java_hash_map)) in ();
             ignore ((UserEntityFactory.getInstance ())#update (!userName, !newPasswordHashMap));
             ignore ((new NewPasswordEmail.newPasswordEmail (abeClientInformation, !userInterface, !newPassword))#process ());
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Generated New Password For: " ^ !userName), (Obj.magic self), "newPassword()"))
             end;
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "newPassword()", e))
             end;
             false
@@ -123,18 +123,18 @@ class authenticationRequestHelper () =
             let passwordString : string ref = ref (((Obj.magic request)#getParameter ((WeblisketSessionData.get_rEMOVABLEPASSWORD ())))) in ();
             let newPassword : string ref = ref (((Obj.magic request)#getParameter ((WeblisketSessionData.get_rEMOVABLENEWPASSWORD ())))) in ();
             let newReenteredPassword : string ref = ref (((Obj.magic request)#getParameter ((WeblisketSessionData.get_rEMOVABLEREENTERNEWPASSWORD ())))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Changing Password For User: " ^ !userName), (Obj.magic self), "changePassword()"))
             end;
             let password : Password.password ref = ref (((new Password.password (!newPassword)) :> Password.password)) in ();
             if (not ((!password)#isValid ())) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("New Password Is Not Valid", (Obj.magic self), "changePassword()"))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end;
             if ((String.compare (!newPassword) (!newReenteredPassword)) != 0) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("New Password Fields Do Not Match", (Obj.magic self), "changePassword()"))
                 end;
                 raise (Java_return (Obj.repr (false)))
@@ -144,7 +144,7 @@ class authenticationRequestHelper () =
             let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (!userName)) :> UserInterface.userInterface)) in ();
             let login : string ref = ref (((!userEntityInterface)#login (!userName, !passwordString))) in ();
             if ((String.compare (!login) ((GLOBALS2.get_lOGINSUCCESS ()))) == 0) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Authentication Successful", (Obj.magic self), "changePassword()"))
                 end;
                 let newPasswordHashMap : java_hash_map ref = ref ((((!password)#toHashMap ((Obj.magic 0))) :> java_hash_map)) in ();
@@ -152,12 +152,12 @@ class authenticationRequestHelper () =
                 ignore ((new NewPasswordEmail.newPasswordEmail (abeClientInformation, !userInterface, !newPassword))#process ());
                 raise (Java_return (Obj.repr (true)))
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Authentication Failed", (Obj.magic self), "changePassword()"))
             end;
             false
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Authentication Failed", (Obj.magic self), "changePassword()", e))
             end;
             false
@@ -174,7 +174,7 @@ class authenticationRequestHelper () =
             let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
             let userInterface : UserInterface.userInterface ref = ref ((((!userEntityInterface)#getUser (userName)) :> UserInterface.userInterface)) in ();
             if ((Obj.repr (((!userInterface)#getRole ()))) == (Obj.repr ((Obj.magic 0)))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                     ignore ((Obj.magic logUtil)#putF (((("Role is null: " ^ java_string_of (Obj.repr (((!userInterface)#getRole ())))) ^ " Valid Roles: ") ^ (java_string_of (Obj.repr (Obj.magic roles)))), (Obj.magic self), "isRoleValid()"))
                 end;
                 raise (Java_return (Obj.repr (false)))
@@ -190,7 +190,7 @@ class authenticationRequestHelper () =
                     raise (Java_return (Obj.repr (true)))
                 end
             done;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Role is not valid: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr ((!userInterface)#getRole ())))));
@@ -200,7 +200,7 @@ class authenticationRequestHelper () =
             end;
             false
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "isRoleValid()", e))
             end;
             false

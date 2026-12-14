@@ -99,7 +99,7 @@ and getHashtable : 'return. unit -> 'return = fun () ->
 let () = java_register_static "GameConfigurationTextInput.update" (fun arguments -> Obj.repr (update (Obj.obj arguments)))
 let () = java_register_static "GameConfigurationTextInput.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
 
-let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
 
 let () = sIMULATOR_IP_cell := lazy (Obj.repr ((new gameConfigurationTextInput ("IP: ", "192.168.1.3"))))
 

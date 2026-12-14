@@ -39,7 +39,7 @@ class motionInputMappingEventListener () =
         let inputMappingEvent = Obj.repr inputMappingEvent in
         begin
         ignore ((GameKeyCompleteMotionGestureInputEventFactory.getInstance ())#updateAll ());
-        ignore ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#updateAll (((Obj.magic inputMappingEvent)#getInputToGameKeyMapping ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicTouchInputFactory.getInstance" (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ()))))#updateAll (((Obj.magic inputMappingEvent)#getInputToGameKeyMapping ())))
         end [@@warning "-20"]
 
     initializer

@@ -73,7 +73,7 @@ class licenseInitInfoUtil () =
         end;
         (try
             let tsUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ()))))) in ();
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstance (filePath, iNITFILENAME)) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstance (filePath, iNITFILENAME)) :> AbDataOutputStream.abDataOutputStream)) in ();
             let licenseIdCrypted : int array ref = ref (((Obj.magic (!tsUtil))#getByteArray (((new WeakCrypt.weakCrypt (1))#encrypt (((Obj.magic initData)#getLicenseId ())))))) in ();
             ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!licenseIdCrypted))));
             let numberOfLicenseServers : int ref = ref (((Obj.magic initData)#getNumberOfServers ())) in ();
@@ -85,7 +85,7 @@ class licenseInitInfoUtil () =
             done
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (("Command Failed: " ^ iNITFILENAME), (Obj.magic self), "write", e));
-            ignore ((Obj.magic (java_call_static "FileStreamFactory.getInstance" (Obj.repr ())))#delete (filePath, iNITFILENAME));
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "FileStreamFactory.getInstance" (java_call_static "FileStreamFactory.getInstance" (Obj.repr ()))))#delete (filePath, iNITFILENAME));
             raise e
         end)
         end [@@warning "-20"]

@@ -29,7 +29,7 @@ let () = java_register_static "UpOrientationInputToGameKeyEventAction.get_instan
 let () = java_register_static "UpOrientationInputToGameKeyEventAction.set_instance" (fun value' -> set_instance (Obj.obj value'); Obj.repr ())
 class upOrientationInputToGameKeyEventAction () =
   object
-    inherit GameKeyCompleteMotionGestureInputEvent.gameKeyCompleteMotionGestureInputEvent ("Up Action", (OrientationMotionGestureFactory.getInstance ())#uP, (((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()))
+    inherit GameKeyCompleteMotionGestureInputEvent.gameKeyCompleteMotionGestureInputEvent ("Up Action", (OrientationMotionGestureFactory.getInstance ())#uP, (((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ())#getInputMapping ()))
     
 
     initializer

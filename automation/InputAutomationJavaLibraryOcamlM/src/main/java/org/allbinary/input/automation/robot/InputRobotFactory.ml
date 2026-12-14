@@ -103,7 +103,7 @@ class inputRobotFactory () =
         let nameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!nameArray))) in ();
         for index = 0 to !size - 1 do
-            let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic (java_call_static "InputRobotFactory.getInstance" (Obj.repr ())))#get ((Obj.magic !nameArray.(index)))) :> InputRobotInterface.inputRobotInterface)) in ();
+            let inputRobotInterface : InputRobotInterface.inputRobotInterface ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "InputRobotFactory.getInstance" (java_call_static "InputRobotFactory.getInstance" (Obj.repr ()))))#get ((Obj.magic !nameArray.(index)))) :> InputRobotInterface.inputRobotInterface)) in ();
             ignore (loadLibrary (!inputRobotInterface))
         done
         end
@@ -148,7 +148,7 @@ class inputRobotFactory () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         ();
         (try
             let graphenv : Obj.t ref = ref ((Obj.repr (GraphicsEnvironment.getLocalGraphicsEnvironment ()))) in ();

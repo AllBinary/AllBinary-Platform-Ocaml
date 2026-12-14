@@ -109,7 +109,7 @@ class commandForm (_commandListener, (formTitle : string), (_backgrounBasicColor
         repaintProcessor <- (((ScreenRepaintProcessorFactory.getInstance ())#create ((Obj.magic self))) :> Processor.processor);
         ();
         (* super(...) is the inherit clause *) ();
-        commandStack <- Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createStack ()));
+        commandStack <- Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createStack ()));
         (try
             ignore (repaintProcessor#process ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

@@ -28,7 +28,7 @@ open Allbinary_java [@@warning "-33"]
 let getInstance : 'return. unit -> 'return = fun () ->
         try
         begin
-        let sDK_VERSION : int ref = ref (((Obj.magic (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ())))#getVersion ())) in ();
+        let sDK_VERSION : int ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "AndroidInfoFactory.getInstance" (java_call_static "AndroidInfoFactory.getInstance" (Obj.repr ()))))#getVersion ())) in ();
         if (!sDK_VERSION <= 4) then begin
             raise (Java_return (Obj.repr ((ActivityFractureUtilAPI1.getInstance ()))))
         end else if (!sDK_VERSION <= 15) then begin

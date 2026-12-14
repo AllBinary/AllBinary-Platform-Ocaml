@@ -163,7 +163,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
 
     method toHashMap () : java_hash_map =
         begin
-        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, (self#getValue ())));
         (!categoryHashMap :> java_hash_map)
         end
@@ -197,7 +197,7 @@ class rootStoreCategoryProperties ((transformInfoInterface_arg : TransformInfoIn
 
     method log () : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("filePath = "))#append ((java_string_of (Obj.repr fileAbPath))))#append ("\npath = "))#append ((java_string_of (Obj.repr abPath))))#append ("\ncategory = "))#append (category)))), (Obj.magic self), "log()"))
         end
         end

@@ -52,7 +52,7 @@ class storeFrontInventoryStatistics ((storeFrontInterface : StoreFrontInterface.
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((StoreFrontInventoryStatisticsData.getInstance ())#nUMBEROFITEMS, (string_of_int (self#getNumber ()))));
         ignore ((!hashMap)#put ((StoreFrontInventoryStatisticsData.getInstance ())#tOTALVALUE, (java_string_of (Obj.repr (self#getTotal ())))));
         (!hashMap :> java_hash_map)

@@ -286,9 +286,9 @@ class gameInputMappingCanvas ((abeClientInformation_arg : AbeClientInformationIn
         end;
         abeClientInformation <- abeClientInformation_arg;
         helpPaintable <- (Obj.magic helpPaintable_arg);
-        inputMapping <- ((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ());
+        inputMapping <- ((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ());
         paintable <- (new ProcessPaintable.processPaintable ());
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
+        colorFillPaintable <- ((Obj.magic (Allbinary_java_null.java_non_null "ColorFillPaintableFactory.getInstance" (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ()))))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false))
       end
     method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.GameInputMappingCanvas"
   end

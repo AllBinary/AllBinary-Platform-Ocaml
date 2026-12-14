@@ -101,7 +101,7 @@ class transformHttpRequestDocument ((searchRequest : SearchRequest.searchRequest
             ignore ((Obj.magic (!contentTypeNode))#appendChild ((Obj.magic !languageTypeNode)));
             ignore ((Obj.magic document)#appendChild ((Obj.magic !contentTypeNode)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
@@ -123,11 +123,11 @@ let jinit_transformHttpRequestDocument_2 (jself : Obj.t) (pageContext, (_weblisk
             ignore ((Obj.magic (!languageTypeNode))#appendChild ((Obj.magic !localTypeNode)));
             ignore ((Obj.magic (!contentTypeNode))#appendChild ((Obj.magic !languageTypeNode)));
             ignore ((Obj.magic self#document)#appendChild ((Obj.magic !contentTypeNode)));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((self#log ()), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put (self#commonStrings#eXCEPTION, (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
             raise e
@@ -147,11 +147,11 @@ let new_transformHttpRequestDocument_2 (pageContext, (_weblisketSession : Weblis
             ignore ((Obj.magic (!languageTypeNode))#appendChild ((Obj.magic !localTypeNode)));
             ignore ((Obj.magic (!contentTypeNode))#appendChild ((Obj.magic !languageTypeNode)));
             ignore ((Obj.magic self#document)#appendChild ((Obj.magic !contentTypeNode)));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((self#log ()), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put (self#commonStrings#eXCEPTION, (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
             raise e

@@ -71,6 +71,6 @@ let getHashtable : 'return. unit -> 'return = fun () ->
         end
 let () = java_register_static "GeographicMapCellPositionFactory.getHashtable" (fun arguments -> Obj.repr (getHashtable (Obj.obj arguments)))
 
-let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
 
 

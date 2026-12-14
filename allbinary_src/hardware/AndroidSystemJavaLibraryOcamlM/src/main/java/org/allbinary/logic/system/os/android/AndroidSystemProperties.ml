@@ -213,6 +213,6 @@ let getInstance : 'return. unit -> 'return = fun () ->
         end
 let () = java_register_static "AndroidSystemProperties.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
-let () = sINGLETON_cell := lazy (Obj.repr ((new androidSystemProperties (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))))
+let () = sINGLETON_cell := lazy (Obj.repr ((new androidSystemProperties (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getContext ())))))
 
 

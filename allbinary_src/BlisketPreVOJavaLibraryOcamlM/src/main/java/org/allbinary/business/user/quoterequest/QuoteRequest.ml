@@ -93,7 +93,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
             end;
             !valid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", (Obj.magic self), commonStrings#iS_VALID, e))
             end;
             false
@@ -125,7 +125,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
             end;
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLTAGSERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "Error Validating Form"
@@ -154,7 +154,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
     method toHashMap () : java_hash_map =
         begin
         let quoteRequestData : QuoteRequestData.quoteRequestData ref = ref (((QuoteRequestData.getInstance ()) :> QuoteRequestData.quoteRequestData)) in ();
-        let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let values : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!values)#put ((UserData.get_uSERNAME ()), userName));
         ignore ((!values)#put ((!quoteRequestData)#pROJECT_INFO, projectInfo));
         ignore ((!values)#put ((!quoteRequestData)#cUSTOMER_COMMENTS, userComments));
@@ -258,7 +258,7 @@ class quoteRequest ((hashMap : java_hash_map)) =
         (self#setBudget ((Obj.magic (hashMap#get ((!quoteRequestData)#bUDGET)))));
         (self#setTimeFrame ((Obj.magic (hashMap#get ((!quoteRequestData)#tIMEFRAME)))));
         (self#setComments ((Obj.magic (hashMap#get ((!quoteRequestData)#cOMMENTS)))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), commonStrings#cONSTRUCTOR))
         end
         end
@@ -276,7 +276,7 @@ let jinit_quoteRequest_2 (jself : Obj.t) ((userName_arg : string), request) : un
         (self#setBudget ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#bUDGET)))));
         (self#setTimeFrame ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#tIMEFRAME)))));
         (self#setComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cOMMENTS)))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
   ignore self [@@warning "-26-27-32"]
@@ -292,7 +292,7 @@ let new_quoteRequest_2 ((userName_arg : string), request) =
         (self#setBudget ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#bUDGET)))));
         (self#setTimeFrame ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#tIMEFRAME)))));
         (self#setComments ((Obj.magic ((Obj.magic request)#getParameter ((!quoteRequestData)#cOMMENTS)))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPER)) then begin
             ignore ((Obj.magic self#logUtil)#putF (("Created with: " ^ java_string_of (Obj.repr ((self#toHashMap ())))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
   self [@@warning "-26-27"]

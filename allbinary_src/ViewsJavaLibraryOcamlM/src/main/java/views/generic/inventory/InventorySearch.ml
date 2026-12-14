@@ -79,7 +79,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
                 raise (Java_return (Obj.repr (!filePath)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleStaticPage", e))
             end;
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Failed retrieve Single Product Page Static")))
@@ -94,7 +94,7 @@ class inventorySearch ((searchRequest_arg : SearchRequest.searchRequest)) =
             let str : string array ref = ref ((self#search ())) in ();
             !str.(((searchRequest#getParams ())#getStartPageInt ()))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRODUCTSEARCHLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#fAILURE, (Obj.magic self), "searchSingleDynamicPage", e))
             end;
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Failed retrieve Single Product Page Dynamically")))

@@ -39,7 +39,7 @@ class statusFactory () =
 
     method setStatusNoLog ((status : string)) : unit =
         begin
-        ignore ((Obj.magic (java_call_static "MyFrame.get_statusJLabel" (Obj.repr ())))#setText (status))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "MyFrame.get_statusJLabel" (java_call_static "MyFrame.get_statusJLabel" (Obj.repr ()))))#setText (status))
         end
     
 

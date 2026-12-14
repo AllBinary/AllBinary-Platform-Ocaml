@@ -57,7 +57,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
     method generate_j1 : 'any1 'return. 'any1 -> 'return = fun (objectConfigDocument) ->
         let objectConfigDocument = Obj.repr objectConfigDocument in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("TransformInfo: "));
             if ((Obj.repr ((self#getTransformInfoInterface ()))) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -90,11 +90,11 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
     method createHashMap : 'any1. 'any1 * string -> java_hash_map = fun (transformInfoHttpStoreInterface, (objectConfigDocumentString : string)) ->
         let transformInfoHttpStoreInterface = Obj.repr transformInfoHttpStoreInterface in
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let storeName : string ref = ref (((Obj.magic transformInfoHttpStoreInterface)#getStoreName ())) in ();
         let propertiesHashMap : java_hash_map ref = ref ((((Obj.magic transformInfoHttpStoreInterface)#getPropertiesHashMap ()) :> java_hash_map)) in ();
         let templateNameOverride : string ref = ref (((StringUtil.getInstance ())#getNonNull ((Obj.magic ((!propertiesHashMap)#get ((TransformInfoData.getInstance ())#pARTIAL)))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("TemplateNameOverride: " ^ !templateNameOverride), (Obj.magic self), "generate()"))
         end;
         let templateNameStringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
@@ -104,7 +104,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
         ignore ((!templateNameStringBuffer)#append ((RootTransformInfoData.get_nAME ())));
         let templateNameKey : string ref = ref (((TransformInfoObjectConfigData.getInstance ())#vARKEY ^ (TransformInfoData.getInstance ())#oWNER)) in ();
         if ((java_string_index_of objectConfigDocumentString (Obj.repr (!templateNameKey))) != (- 1)) then begin
-            let templateInterface : TransformTemplateInterface.transformTemplateInterface ref = ref ((((Obj.magic (java_call_static "TransformTemplateFactory.getInstance" (Obj.repr ())))#getInstance (abeClientInformation, (java_string_of (Obj.repr (!templateNameStringBuffer))), ((Obj.magic transformInfoHttpStoreInterface)#getPropertiesHashMap ()), ((Obj.magic transformInfoHttpStoreInterface)#getPageContext ()))) :> TransformTemplateInterface.transformTemplateInterface)) in ();
+            let templateInterface : TransformTemplateInterface.transformTemplateInterface ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "TransformTemplateFactory.getInstance" (java_call_static "TransformTemplateFactory.getInstance" (Obj.repr ()))))#getInstance (abeClientInformation, (java_string_of (Obj.repr (!templateNameStringBuffer))), ((Obj.magic transformInfoHttpStoreInterface)#getPropertiesHashMap ()), ((Obj.magic transformInfoHttpStoreInterface)#getPageContext ()))) :> TransformTemplateInterface.transformTemplateInterface)) in ();
             let selectedTemplate : string ref = ref (((!templateInterface)#getName ())) in ();
             ignore ((!hashMap)#put (!templateNameKey, !selectedTemplate))
         end;
@@ -116,7 +116,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
         begin
         let replace : Replace.replace ref = ref (((new Replace.replace (hashMap)) :> Replace.replace)) in ();
         let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (objectConfigDocumentString)))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
         (Obj.magic ((Obj.magic !newObjectConfigDocument)))
@@ -126,7 +126,7 @@ class genericStoreTransformInfoObjectConfig ((abeClientInformation_arg : AbeClie
         begin
         let replace : Replace.replace ref = ref (((new Replace.replace (hashMap)) :> Replace.replace)) in ();
         let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (objectConfigDocumentString)))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
         (Obj.magic ((Obj.magic !newObjectConfigDocument)))

@@ -50,7 +50,7 @@ class feature ((name_arg : string)) =
         ();
         name <- name_arg;
         ignore (Obj.magic (java_call_static "Feature.add" (Obj.repr (name_arg, (Obj.magic self)))));
-        ignore ((Obj.magic (java_call_static "ChangedGameFeatureListener.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ChangedGameFeatureListener.getInstance" (java_call_static "ChangedGameFeatureListener.getInstance" (Obj.repr ()))))#add ((Obj.magic self)))
       end
     method jvmBinaryClassName () = "org.allbinary.game.configuration.feature.Feature"
   end
@@ -69,6 +69,6 @@ and add : 'any2. string * 'any2 -> unit = fun ((name_arg : string), gameFeature)
 let () = java_register_static "Feature.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "Feature.add" (fun arguments -> Obj.repr (add (Obj.obj arguments)))
 
-let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())))
+let () = hashtable_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())))
 
 

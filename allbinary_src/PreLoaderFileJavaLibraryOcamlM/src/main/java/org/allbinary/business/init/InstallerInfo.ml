@@ -79,14 +79,14 @@ class installerInfo () =
         (try
             let newFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (!fILEABPATH)))))) in ();
             ignore ((Obj.magic (!newFile))#createNewFile ());
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let cryptedUserName : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (1))#encrypt ((self#getUserName ()))))) in ();
             let cryptedPassword : int array ref = ref ((java_string_get_bytes ((new WeakCrypt.weakCrypt (2))#encrypt ((self#getPassword ()))))) in ();
             ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedUserName))));
             ignore ((!dataOutputStream)#writeUTF ((DatabaseEncoder.encode (!cryptedPassword))));
             hasRead := false
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "write"))
             end;
             raise e
@@ -107,12 +107,12 @@ class installerInfo () =
                 (self#setUserName (((new WeakCrypt.weakCrypt (1))#decrypt (!decryptedUserName))));
                 (self#setPassword (((new WeakCrypt.weakCrypt (2))#decrypt (!decryptedPassword))))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Not a File - Failed Loading: " ^ (java_string_of (Obj.repr (!fILEABPATH)))), (Obj.magic self), "read"))
                 end
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "read"))
             end
         end)
@@ -137,7 +137,7 @@ class installerInfo () =
             hasRead := true;
             (self#read ());
             if (((Obj.repr (!userName)) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr (!password)) == (Obj.repr ((Obj.magic 0))))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Failed", (Obj.magic self), "updateIfNeeded"))
                 end
             end

@@ -249,7 +249,7 @@ class waypointRTSFormInput ((groupInterface : Group.group array), (isPrimaryWayp
         ignore ((RTSLayerUtil.getInstance ())#destroyAndClear (!list));
         ignore ((!list)#add ((Obj.magic layerInterface)));
         if isPrimaryWaypointCreator then begin
-            ignore ((Obj.magic (java_call_static "PrimaryWaypointHelper.getInstance" (Obj.repr ())))#setWaypointLayer ((Obj.magic layerInterface)))
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "PrimaryWaypointHelper.getInstance" (java_call_static "PrimaryWaypointHelper.getInstance" (Obj.repr ()))))#setWaypointLayer ((Obj.magic layerInterface)))
         end;
         ignore (wAYPOINT_EVENT#setRtsLayer ((Obj.magic layerInterface)));
         ignore ((WaypointEventHandlerFactory.getInstance (((Obj.magic layerInterface)#getGroupInterface ()).(0)))#fireEvent (wAYPOINT_EVENT))

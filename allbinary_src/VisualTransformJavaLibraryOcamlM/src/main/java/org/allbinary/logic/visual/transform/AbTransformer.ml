@@ -91,20 +91,20 @@ class abTransformer ((transformInfoInterface_arg : TransformInfoInterface.transf
     method translate ((xmlDocumentStr : string)) : string =
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xMLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("xml: \n" ^ xmlDocumentStr), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             if ((Obj.repr ((self#getURIResolver ()))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("No URIResolver")))
             end;
             let result : string ref = ref (((XslHelper.getInstance ())#translate_j3_URIResolver_StreamSource_StreamSource ((self#getURIResolver ()), (new StreamSource.streamSource ((self#getInputStream ()))), (new StreamSource.streamSource ((new StringBufferInputStream.stringBufferInputStream (xmlDocumentStr))))))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#xSLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("translated xml: " ^ !result), (Obj.magic self), "translate(String xmlDocumentStr)"))
             end;
             let transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator ref = ref ((((TransformInfoObjectConfigGeneratorFactory.getInstance ())#getInstance ((self#getTransformInfoInterface ()))) :> TransformInfoObjectConfigGenerator.transformInfoObjectConfigGenerator)) in ();
             ((!transformInfoObjectConfigGeneratorInterface)#process (!result))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((transformInfoInterface#log ()), (Obj.magic self), "translate(document)", e))
             end;
             raise e

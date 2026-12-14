@@ -68,20 +68,20 @@ class initInfoEntity () =
         try
         begin
         (try
-            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
-                ignore ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#set_j1 (!hashMap));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "InitInfo.getInstance" (java_call_static "InitInfo.getInstance" (Obj.repr ()))))#set_j1 (!hashMap));
                 raise (Java_return (Obj.repr (true)))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (nOT_IN_DB, nAME, mETHOD_GET))))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_GET, e))))
             end;
             false
@@ -94,19 +94,19 @@ class initInfoEntity () =
         try
         begin
         (try
-            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let keyAndValue : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!keyAndValue)#put (nOTHING, nOTHING));
             let hashMap : java_hash_map ref = ref (((self#getRow (!keyAndValue)) :> java_hash_map)) in ();
             if ((Obj.repr (!hashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Java_return (Obj.repr (true)))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADER)) then begin
                     ignore (Obj.magic (java_call_static "PreLogUtil.put" (Obj.repr (nOT_IN_DB, nAME, mETHOD_IS))))
                 end;
                 raise (Java_return (Obj.repr (false)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_IS, e))))
             end;
             false
@@ -117,7 +117,7 @@ class initInfoEntity () =
 
     method update () : unit =
         begin
-        ignore (self#updateWhere (nOTHING, nOTHING, ((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#toHashMap ())))
+        ignore (self#updateWhere (nOTHING, nOTHING, ((Obj.magic (Allbinary_java_null.java_non_null "InitInfo.getInstance" (java_call_static "InitInfo.getInstance" (Obj.repr ()))))#toHashMap ())))
         end [@@warning "-7"]
     
 
@@ -126,12 +126,12 @@ class initInfoEntity () =
         (try
             let values : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
             ignore ((!values)#add (nOTHING));
-            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTesting ())));
-            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getTestHtmlPath ())));
-            ignore ((!values)#add (((Obj.magic (java_call_static "InitInfo.getInstance" (Obj.repr ())))#getMainPath ())));
+            ignore ((!values)#add (((Obj.magic (Allbinary_java_null.java_non_null "InitInfo.getInstance" (java_call_static "InitInfo.getInstance" (Obj.repr ()))))#getTesting ())));
+            ignore ((!values)#add (((Obj.magic (Allbinary_java_null.java_non_null "InitInfo.getInstance" (java_call_static "InitInfo.getInstance" (Obj.repr ()))))#getTestHtmlPath ())));
+            ignore ((!values)#add (((Obj.magic (Allbinary_java_null.java_non_null "InitInfo.getInstance" (java_call_static "InitInfo.getInstance" (Obj.repr ()))))#getMainPath ())));
             ignore (self#insert (!values))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((self#commonStrings)#eXCEPTION, nAME, mETHOD_ADD, e))))
             end
         end)

@@ -87,10 +87,10 @@ class preGameSelectionGameInputProcessor ((gameCanvas_arg : AllBinaryGameCanvas.
                 end
             end else if (!key = (Obj.magic (java_call_static "Canvas.get_kEY_NUM0" (Obj.repr ())))) then begin
                 let selectedIndex : int ref = ref (((preGameSelectorPaintable#getPreGameSelectionForm ())#getSelectedIndex ())) in ();
-                if ((!selectedIndex < lockedIndex) || (not ((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()))) then begin
+                if ((!selectedIndex < lockedIndex) || (not ((Obj.magic (Allbinary_java_null.java_non_null "LockedUtil.getInstance" (java_call_static "LockedUtil.getInstance" (Obj.repr ()))))#isLocked ()))) then begin
                     if (not (abRunnable#isRunning ())) then begin
                         ignore (abRunnable#setRunning (true));
-                        ignore ((Obj.magic (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ())))#processThread (abRunnable))
+                        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ThreadObjectUtil.getInstance" (java_call_static "ThreadObjectUtil.getInstance" (Obj.repr ()))))#processThread (abRunnable))
                     end;
                     raise Java_break
                 end else begin

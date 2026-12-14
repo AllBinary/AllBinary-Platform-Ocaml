@@ -243,7 +243,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
         end else begin
             ignore ((self#logUtil)#putF ("<<<<<< Null", (Obj.magic self), pAUSE_APP_BACKGROUND))
         end;
-        ignore ((Obj.magic (java_call_static "AllBinarySensorManager.getInstance" (Obj.repr ())))#shutdown ())
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "AllBinarySensorManager.getInstance" (java_call_static "AllBinarySensorManager.getInstance" (Obj.repr ()))))#shutdown ())
         end [@@warning "-7"]
     
 
@@ -258,7 +258,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
     method unPauseAppBackground ((_background : bool)) : unit =
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), uN_PAUSE_APP_BACKGROUND));
-        ignore ((Obj.magic (java_call_static "AllBinarySensorManager.getInstance" (Obj.repr ())))#init ());
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "AllBinarySensorManager.getInstance" (java_call_static "AllBinarySensorManager.getInstance" (Obj.repr ()))))#init ());
         let gameCanvasRunnableInterface : GameCanvasRunnableInterface.gameCanvasRunnableInterface ref = ref ((allbinaryGameCanvasRunnableInterface :> GameCanvasRunnableInterface.gameCanvasRunnableInterface)) in ();
         if ((Obj.repr !gameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
             ignore ((!gameCanvasRunnableInterface)#unPause ())
@@ -688,7 +688,7 @@ class gameMidlet ((clientInformationFactory : ClientInformationFactory.clientInf
     method getCurrentStateHashtable : 'return. unit -> 'return = fun () ->
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "getCurrentStateHashtable"));
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         if ((Obj.repr allbinaryGameCanvasRunnableInterface) != (Obj.repr (NullGameCanvasRunnable.get_nULL_GAME_CANVAS_RUNNABLE ()))) then begin
             let currentHashtable : Obj.t ref = ref ((Obj.repr (allbinaryGameCanvasRunnableInterface#getCurrentStateHashtable ()))) in ();
             let enumeration : java_enumeration ref = ref ((((Obj.magic (!currentHashtable))#keys ()) :> java_enumeration)) in ();

@@ -57,7 +57,7 @@ class advertisements () =
 
     method processRandomPage () : unit =
         begin
-        if ((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LockedUtil.getInstance" (java_call_static "LockedUtil.getInstance" (Obj.repr ()))))#isLocked ()) then begin
             let size : int ref = ref ((pageList#size ())) in ();
             if (!size > 0) then begin
                 let random : int ref = ref ((myRandomFactory#getAbsoluteNextInt (!size))) in ();

@@ -42,8 +42,8 @@ class logConfigTypeFactory () =
         oS <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Operating System", nO_DESCRIPTION)))));
         fACTORYERROR <- (Obj.repr (Obj.obj (java_new "LogConfigType" (Obj.repr ("Factory Error", nO_DESCRIPTION)))));
         ();
-        ignore ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#add ((Obj.magic oS)));
-        ignore ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#add ((Obj.magic fACTORYERROR)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#add ((Obj.magic oS)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#add ((Obj.magic fACTORYERROR)))
       end
     method jvmBinaryClassName () = "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory"
   end [@@warning "-20"]

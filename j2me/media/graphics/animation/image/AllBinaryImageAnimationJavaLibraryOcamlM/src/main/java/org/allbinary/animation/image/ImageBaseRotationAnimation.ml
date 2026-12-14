@@ -84,13 +84,13 @@ class imageBaseRotationAnimation (image_arg, (angleInfo_arg : AngleInfo.angleInf
 
     method close () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ())))#disposeImage ((Obj.magic image)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "DisposalUtil.getInstance" (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))#disposeImage ((Obj.magic image)))
         end [@@warning "-7"]
     
 
     method finalize () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "DisposalUtil.getInstance" (Obj.repr ())))#disposeImage ((Obj.magic image)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "DisposalUtil.getInstance" (java_call_static "DisposalUtil.getInstance" (Obj.repr ()))))#disposeImage ((Obj.magic image)))
         end [@@warning "-7"]
 
     initializer

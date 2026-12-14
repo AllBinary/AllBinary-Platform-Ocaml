@@ -47,7 +47,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
     method view () : string =
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((self#getTransformInfoInterface ())#getName ())), (Obj.magic self), "view()"))
             end;
             let rootTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref (((Obj.magic (new TransformInfoHttp.transformInfoHttp ((Obj.magic (self#getTransformInfoInterface ()))))) :> TransformInfoInterface.transformInfoInterface)) in ();
@@ -63,7 +63,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Override Currently Not Supported")))
             end;
             let overrideObjectConfigDocument : Obj.t ref = ref ((Obj.repr (((self#getTransformInfoInterface ())#getObjectConfigInterface ())#toXmlDoc ()))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Retrieved OverrideObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !overrideObjectConfigDocument)))), (Obj.magic self), "view()"))
             end;
             let transformFactory : TransformFactory.transformFactory ref = ref (((TransformFactory.getInstance ()) :> TransformFactory.transformFactory)) in ();
@@ -72,12 +72,12 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
             let componentInterface : TransformInterface.transformInterface ref = ref ((((!transformFactory)#getInstance_j3_AbeClientInformationInterface_String_TransformInfoInterface ((self#abeClientInformation), ((!transformTemplateInterface)#getName ()), ((!rootComponentInterface)#getTransformInfoInterface ()))) :> TransformInterface.transformInterface)) in ();
             let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((TransformInfoObjectConfigAndManipulatorFactory.getInstance ())#getInstance ((self#abeClientInformation), ((!componentInterface)#getTransformInfoInterface ()), (Obj.magic !overrideObjectConfigDocument))) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
             ignore (((!componentInterface)#getTransformInfoInterface ())#setObjectConfigInterface (!transformInfoObjectConfigInterface));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Set OverrideObjectConfig: " ^ (java_string_of (Obj.repr (((!componentInterface)#getTransformInfoInterface ())#getObjectConfigInterface ())))), (Obj.magic self), "view()"))
             end;
             ((!componentInterface)#view ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ((self#commonStrings)#eXCEPTION, (Obj.magic self), "view()", e))
             end;
             raise e
@@ -89,7 +89,7 @@ class overrideObjectConfigRootContextView ((transformInfoInterface_arg : Transfo
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "OverrideObjectRootContextView()"))
         end
       end

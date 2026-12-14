@@ -95,7 +95,7 @@ class gameFeatureFormUtil () =
         for index = 0 to !size - 1 do
             let item : Obj.t ref = ref ((Obj.repr ((Obj.magic form)#get (index)))) in ();
             if (java_instanceof (Obj.repr (Obj.magic !item)) "GameConfigurationGauge") then begin
-                ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#setDefault ((Obj.magic (Obj.magic !item))))
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationUtil.getInstance" (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ()))))#setDefault ((Obj.magic (Obj.magic !item))))
             end else if (java_instanceof (Obj.repr (Obj.magic !item)) "ChoiceGroup") then begin
                 ignore ((GameFeatureUtil.getInstance ())#setDefault ((Obj.magic (Obj.magic !item))))
             end

@@ -60,18 +60,18 @@ class password ((password_arg : string)) =
         let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         (try
             let valid : bool ref = ref (true) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Password: " ^ password), (Obj.magic self), (!commonStrings)#iS_VALID))
             end;
             if (not ((StringValidationUtil.getInstance ())#isValidRequired (password, 6, (UserData.get_mAXLEN ())))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATION)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Password is invalid", (Obj.magic self), (!commonStrings)#iS_VALID))
                 end;
                 valid := false
             end;
             !valid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vALIDATIONERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate form", "Password", (!commonStrings)#iS_VALID, e))
             end;
             false
@@ -106,7 +106,7 @@ class password ((password_arg : string)) =
     method toHashMap ((secret : string)) : java_hash_map =
         begin
         password <- ((StringUtil.getInstance ())#getNonNull (password));
-        let values : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let values : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let random : int ref = ref (((Obj.obj (java_new "Random" (Obj.repr ())))#nextIntBound ((Obj.magic (java_call_static "SuperCrypt.get_kEYMAX" (Obj.repr ())))))) in ();
         ignore ((!values)#put ((EntryData.getInstance ())#eNCRYPTION, (string_of_int !random)));
         ignore ((!values)#put ((UserData.get_sECRET ()), secret));

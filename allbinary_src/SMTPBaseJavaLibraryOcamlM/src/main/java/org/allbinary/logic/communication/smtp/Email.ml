@@ -102,7 +102,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
             end;
             (self#init_j8 (server, (Obj.magic (Obj.magic 0)), [| (new InternetAddress.internetAddress (from)) |], [| (new InternetAddress.internetAddress (to_)) |], (Obj.magic (Obj.magic 0)), (Obj.magic (Obj.magic 0)), subject, (Obj.magic !mimeBodyParts)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 let commonStrings_arg : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings_arg)#eXCEPTION, (Obj.magic self), "emailConstructor", e))
             end;
@@ -124,13 +124,13 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         (try
             let hostName : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if ((StringValidationUtil.getInstance ())#isEmpty (!hostName)) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Unable to get HostName so using fake", (Obj.magic self), "init()"))
                 end;
                 ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Continuing on Exception: Unable to get HostName", (Obj.magic self), "init()", e))
             end;
             ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
@@ -171,13 +171,13 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
         (try
             let hostName : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
             if ((StringValidationUtil.getInstance ())#isEmpty (!hostName)) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Unable to get HostName so using fake", (Obj.magic self), "init()"))
                 end;
                 ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Continuing on Exception: Unable to get HostName", (Obj.magic self), "init()", e))
             end;
             ignore (properties#put (sMTP_LOCAL_HOST, "FakeHostName"))
@@ -233,7 +233,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
     method toHashMap () : java_hash_map =
         begin
         (try
-            let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             ignore ((!hashMap)#put ((EmailData.get_sERVER ()), (Obj.magic (properties#get (sMTP_HOST)))));
             let addresses : Obj.t ref = ref ((Obj.repr ((Obj.magic msg)#getFrom ()))) in ();
             if ((Obj.repr ((Obj.magic !addresses))) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -269,7 +269,7 @@ class email ((from : string), (to_ : string), (subject : string), (server : stri
             end;
             (!hashMap :> java_hash_map)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "toHashMap()", e))
             end;
             raise e

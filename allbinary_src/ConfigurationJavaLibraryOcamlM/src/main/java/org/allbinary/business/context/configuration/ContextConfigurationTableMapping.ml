@@ -33,7 +33,7 @@ class contextConfigurationTableMapping ((contextConfigurationInterface_arg : Con
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         (!hashMap :> java_hash_map)
         end
     

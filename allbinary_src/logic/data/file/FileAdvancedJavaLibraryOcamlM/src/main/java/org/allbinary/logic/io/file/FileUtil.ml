@@ -52,7 +52,7 @@ let getNewDirectory : 'any1. 'any1 -> string = fun (fromFile) ->
         begin
         let newDirectory : string ref = ref (((Obj.magic fromFile)#getPath ())) in ();
         let separatorChar : string ref = ref ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START) in ();
-        if ((Obj.magic (java_call_static "AbIOSystem.getInstance" (Obj.repr ())))#isType ("com.vobject.appengine.java.io")) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "AbIOSystem.getInstance" (java_call_static "AbIOSystem.getInstance" (Obj.repr ()))))#isType ("com.vobject.appengine.java.io")) then begin
             separatorChar := (Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR
         end;
         let lastIndex : int ref = ref ((java_string_last_index_of (!newDirectory) (Obj.repr (!separatorChar)))) in ();
@@ -97,7 +97,7 @@ class fileUtil () =
         let inputStream = Obj.repr inputStream in
         let file = Obj.repr file in
         begin
-        let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic file))) :> AbDataOutputStream.abDataOutputStream)) in ();
+        let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic file))) :> AbDataOutputStream.abDataOutputStream)) in ();
         (self#write_j2_InputStream_AbDataOutputStream ((Obj.magic inputStream), !dataOutputStream))
         end [@@warning "-20"]
 
@@ -105,7 +105,7 @@ class fileUtil () =
         let inputStream = Obj.repr inputStream in
         let file = Obj.repr file in
         begin
-        let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic file))) :> AbDataOutputStream.abDataOutputStream)) in ();
+        let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic file))) :> AbDataOutputStream.abDataOutputStream)) in ();
         (self#write_j2_InputStream_AbDataOutputStream ((Obj.magic inputStream), !dataOutputStream))
         end [@@warning "-20"]
     
@@ -190,7 +190,7 @@ class fileUtil () =
         let fixedPath : AbPath.abPath ref = ref (((new AbPath.abPath (!fixedPathString, (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
         ignore (directory#create_j1_AbPath (!fixedPath));
         let string : string ref = ref (((!fixedPath)#toFileSystemString ())) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
             ignore ((Obj.magic logUtil)#putF (!string, (Obj.magic self), "fixPath"))
         end;
         let outPath : AbPath.abPath ref = ref (((new AbPath.abPath (!string, ((Obj.magic file)#getName ()))) :> AbPath.abPath)) in ();
@@ -227,7 +227,7 @@ class fileUtil () =
             if (not (self#copyPrepare ((Obj.magic file), (Obj.magic !outFile), overwriteNewer, overwriteAll))) then begin
                 raise (Java_return (Obj.repr (())))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append ("Out File: "));
                     ignore ((!stringBuffer)#append (((Obj.magic (!outFile))#getPath ())));
@@ -237,11 +237,11 @@ class fileUtil () =
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), "copyToCloud"))
                 end
             end;
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying File File: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic file)))));
@@ -265,7 +265,7 @@ class fileUtil () =
             if (not (self#copyPrepare ((Obj.magic file), (Obj.magic !outFile), overwriteNewer, overwriteAll))) then begin
                 raise (Java_return (Obj.repr (())))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append ("Out File: "));
                     ignore ((!stringBuffer)#append (((Obj.magic (!outFile))#getPath ())));
@@ -275,11 +275,11 @@ class fileUtil () =
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), "copyToCloud"))
                 end
             end;
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying File File: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic file)))));
@@ -310,7 +310,7 @@ class fileUtil () =
             if (not (self#copyPrepare ((Obj.magic file), (Obj.magic outFile), overwriteNewer, overwriteAll))) then begin
                 raise (Java_return (Obj.repr (())))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append ("Out File: "));
                     ignore ((!stringBuffer)#append (((Obj.magic outFile)#getPath ())));
@@ -320,11 +320,11 @@ class fileUtil () =
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), "copyToCloud"))
                 end
             end;
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic outFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileLocalInputStream" (Obj.repr ((Obj.magic file))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying File File: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic file)))));
@@ -345,7 +345,7 @@ class fileUtil () =
         if ((Obj.magic toFile)#exists ()) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             if overwriteAll then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append ("Overwriting File: "));
                     ignore ((!stringBuffer)#append (((Obj.magic toFile)#getPath ())));
@@ -354,7 +354,7 @@ class fileUtil () =
                 ignore ((Obj.magic toFile)#delete ());
                 ignore ((Obj.magic toFile)#createNewFile ())
             end else if ((((Obj.magic toFile)#lastModified ()) < ((Obj.magic fromFile)#lastModified ())) && overwriteNewer) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append ("Newer by: "));
                     ignore ((!stringBuffer)#appendlong ((((Obj.magic fromFile)#lastModified ()) - ((Obj.magic toFile)#lastModified ()))));
@@ -366,7 +366,7 @@ class fileUtil () =
                 ignore ((Obj.magic toFile)#delete ());
                 ignore ((Obj.magic toFile)#createNewFile ())
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append ("File Already Exists"));
                     if overwriteNewer then begin
@@ -402,7 +402,7 @@ class fileUtil () =
         try
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Copying "));
                 ignore ((!stringBuffer)#appendlong (((Obj.magic fromFile)#length ())));
@@ -415,11 +415,11 @@ class fileUtil () =
             if (not (self#copyPrepare ((Obj.magic fromFile), (Obj.magic toFile), overwriteNewer, overwriteAll))) then begin
                 raise (Java_return (Obj.repr (())))
             end;
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic toFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic toFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic fromFile))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying File fromFile: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromFile)))));
@@ -438,7 +438,7 @@ class fileUtil () =
         try
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Copying "));
                 ignore ((!stringBuffer)#appendlong (((Obj.magic fromFile)#length ())));
@@ -451,11 +451,11 @@ class fileUtil () =
             if (not (self#copyPrepare ((Obj.magic fromFile), (Obj.magic toFile), overwriteNewer, overwriteAll))) then begin
                 raise (Java_return (Obj.repr (())))
             end;
-            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic toFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic toFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             let fileInputStream : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic fromFile))))))) in ();
             ignore (self#copy_j2_AbFileInputStream_AbDataOutputStream ((Obj.magic !fileInputStream), !dataOutputStream))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying File fromFile: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromFile)))));
@@ -494,7 +494,7 @@ class fileUtil () =
         ignore ((!stringBuffer)#appendint (!start));
         ignore ((!stringBuffer)#append (" - "));
         ignore ((!stringBuffer)#appendint (!end_));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), "copySomeFilesToDirectory()"))
         end;
         let nextFile : Obj.t ref = ref ((Obj.repr (Obj.magic 0))) in ();
@@ -521,7 +521,7 @@ class fileUtil () =
         let to_ = Obj.repr to_ in
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Copying Directory from: "));
                 ignore ((!stringBuffer)#append (((Obj.magic fromFile)#getPath ())));
@@ -536,7 +536,7 @@ class fileUtil () =
             end;
             let fileArray : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (((Obj.magic fromFile)#listFiles ()))))))) in ();
             let size : int ref = ref ((Array.length (Obj.magic (!fileArray)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Copying "));
                 ignore ((!stringBuffer)#appendint (!size));
@@ -558,7 +558,7 @@ class fileUtil () =
                 end
             done
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying Directory fromFile: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromFile)))));
@@ -577,7 +577,7 @@ class fileUtil () =
         begin
         let cOPY : string ref = ref ("copy") in ();
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Copying AbPaths from: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromAbPath)))));
@@ -597,7 +597,7 @@ class fileUtil () =
                 if ((Obj.magic (!toLocationFile))#isDirectory ()) then begin
                     let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileWithChild" (Obj.repr ((Obj.magic !toLocationFile), ((Obj.magic (!fromLocationFile))#getName ()))))))) in ();
                     (self#copyFile_j4 ((Obj.magic !fromLocationFile), (Obj.magic !file), false, false));
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore ((!stringBuffer)#append ("Copied file="));
                         ignore ((!stringBuffer)#append (((Obj.magic (!fromLocationFile))#getName ())));
@@ -609,7 +609,7 @@ class fileUtil () =
                     end
                 end else begin
                     (self#copyFile_j4 ((Obj.magic !fromLocationFile), (Obj.magic !toLocationFile), false, false));
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore ((!stringBuffer)#append ("Copied file with new name "));
                         ignore ((!stringBuffer)#append (" from: "));
@@ -621,7 +621,7 @@ class fileUtil () =
                 end
             end else if (((Obj.magic (!fromLocationFile))#isDirectory ()) && ((Obj.magic (!toLocationFile))#isDirectory ())) then begin
                 if ((Obj.repr (String.get ((Obj.magic fromAbPath)#toFileSystemString ()) (((String.length ((Obj.magic fromAbPath)#toFileSystemString ())) - 1)))) == (Obj.repr (String.get Filename.dir_sep 0))) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Copying subdirectories", (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
                     end;
                     let fileArray : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "FileWrapperUtil.wrapFiles" (Obj.repr (((Obj.magic (!fromLocationFile))#listFiles ()))))))) in ();
@@ -636,22 +636,22 @@ class fileUtil () =
                             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("File Copy Error")))
                         end
                     done;
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Copied subdirectories", (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
                     end
                 end else begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Copyinhg directory", (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
                     end;
                     (self#copyDirectory ((Obj.magic !fromLocationFile), (Obj.magic !toLocationFile)));
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILE)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Copied directory", (Obj.magic (java_call_static "FileUtil.getInstance" (Obj.repr ()))), !cOPY))
                     end
                 end
             end;
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic logConfigTypeFactory)#fILEERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Error Copying fromAbPath: "));
                 ignore ((!stringBuffer)#append ((java_string_of (Obj.repr (Obj.magic fromAbPath)))));

@@ -70,7 +70,7 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyStoreAdmin () : unit =
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Order Email", (Obj.magic self), "emailStoreAdmin"))
             end;
             let adminEmailSubject : string ref = ref ((("Order " ^ java_string_of (Obj.repr ((orderHistory#getStatus ())))) ^ " Attempt")) in ();
@@ -85,7 +85,7 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             ignore ((!storeAdminUserEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !storeAdminEmailInfo));
             ignore ((!adminUserEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !adminEmailInfo))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "emailAdmin", e))
             end
         end)
@@ -95,7 +95,7 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
     method notifyUser () : unit =
         begin
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Email User", (Obj.magic self), "notifyUser()"))
             end;
             let subject : string ref = ref ((("Order " ^ java_string_of (Obj.repr ((orderHistory#getStatus ())))) ^ " Attempt")) in ();
@@ -106,7 +106,7 @@ class orderStatusEmail ((abeClientInformation_arg : AbeClientInformationInterfac
             let userEmailEventHandler : UserEmailEventHandler.userEmailEventHandler ref = ref ((((UserEmailEventHandlerSingletons.getInstance ())#getInstance (abeClientInformation, !userEmailEventNameData, user)) :> UserEmailEventHandler.userEmailEventHandler)) in ();
             ignore ((!userEmailEventHandler)#receiveEmailInfo (!userEmailEventNameData, !emailInfo))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "notifyUser", e))
             end;
             raise e

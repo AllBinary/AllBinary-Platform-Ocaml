@@ -54,7 +54,7 @@ class logUtil () =
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-            className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))))))))))))
+            className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode (anyType))))))))))))
         end;
         let message : string ref = ref (((Obj.magic logFormatUtil)#getS (!className, functionName, specialMessage))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
@@ -76,7 +76,7 @@ class logUtil () =
         begin
         let className : string ref = ref ((CommonStrings.getInstance ())#eMPTY) in ();
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
-            let hashCodeValue : int ref = ref (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode (anyType))) in ();
+            let hashCodeValue : int ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode (anyType))) in ();
             let hexString : string ref = ref ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (!hashCodeValue)))) in ();
             className := (java_string_of (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append ((java_get_class (Obj.repr anyType))))#append ((CommonSeps.getInstance ())#cOLON))#append (!hexString)))))))
         end;

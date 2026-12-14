@@ -36,7 +36,7 @@ open Allbinary_java [@@warning "-33"]
 
 class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)) =
   object (self)
-    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name_arg, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())) as super
+    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name_arg, ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()), ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()), ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())) as super
     
     
 
@@ -77,7 +77,7 @@ class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : 
         let touchButtonStrafeLeftResourceImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageCache)#getWithKey ((!touchButtonStrafeLeftResource)#rESOURCE)))) in ();
         let touchButtonStrafeRightResourceImage : Obj.t ref = ref ((Obj.repr ((Obj.magic imageCache)#getWithKey ((!touchButtonStrafeRightResource)#rESOURCE)))) in ();
         let nullAnimationFactory : NullAnimationFactory.nullAnimationFactory ref = ref (((NullAnimationFactory.getFactoryInstance ()) :> NullAnimationFactory.nullAnimationFactory)) in ();
-        if (((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ()) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())#isOverScan ()) then begin
             ignore ((Obj.magic imageCache)#getWithKey ((TouchButtonStartResource.getInstance ())#hINT))
         end;
         ignore ((!progressCanvas)#addPortion (!portion, !loadingString, (let value = !index in index := !index + 1; value)));
@@ -117,7 +117,7 @@ class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : 
         ignore ((Obj.magic (!imageCompleteUtil))#waitForImage ((Obj.magic !touchButtonStrafeRightResourceImage), (!touchButtonStrafeRightResource)#rESOURCE));
         ignore (self#add ((!touchButtonStrafeRightResource)#rESOURCE, (OneRowSpriteIndexedAnimationFactory.createFactory ((Obj.magic !touchButtonStrafeRightResourceImage), (AnimationBehaviorFactory.getInstance ())))));
         ignore (self#add ((!touchButtonStrafeRightResource)#hINT, !nullAnimationFactory));
-        if (((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ()) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())#isOverScan ()) then begin
             let touchButtonStartHintResource : Obj.t ref = ref ((Obj.repr ((Obj.magic imageCache)#getWithKey ((TouchButtonStartResource.getInstance ())#hINT)))) in ();
             ignore (self#add ((!touchButtonStartResource)#hINT, (OneRowSpriteIndexedAnimationFactory.createFactory ((Obj.magic !touchButtonStartHintResource), (AnimationBehaviorFactory.getInstance ())))))
         end else begin

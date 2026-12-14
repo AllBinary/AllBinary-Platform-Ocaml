@@ -49,12 +49,12 @@ class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformIn
         let objectConfigDocument = Obj.repr objectConfigDocument in
         begin
         let docString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic objectConfigDocument)))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Initial ObjectConfig: " ^ !docString), (Obj.magic self), "generate()"))
         end;
         let storeName : string ref = ref (((self#getTransformInfoInterface ())#getStoreName ())) in ();
         let viewName : string ref = ref (((self#getTransformInfoInterface ())#getName ())) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let vARKEY : string ref = ref ((TransformInfoObjectConfigData.getInstance ())#vARKEY) in ();
         ignore ((!hashMap)#put ((!vARKEY ^ (StoreFrontData.getInstance ())#nAME), !storeName));
         ignore ((!hashMap)#put ((!vARKEY ^ (TransformInfoData.getInstance ())#oWNER), !viewName));
@@ -62,7 +62,7 @@ class noTemplateTransformInfoObjectConfig ((transformInfoInterface : TransformIn
         ignore ((!hashMap)#put ((!vARKEY ^ (TransformInfoData.getInstance ())#pARTIAL), !pageName));
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
         let newObjectConfigDocument : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j1_String (((!replace)#all (!docString)))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Final ObjectConfig: " ^ (XmlDocumentHelper.toString ((Obj.magic !newObjectConfigDocument)))), (Obj.magic self), "generate()"))
         end;
         (Obj.magic ((Obj.magic !newObjectConfigDocument)))

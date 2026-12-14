@@ -54,10 +54,10 @@ class multipartRequestParams () =
         let request = Obj.repr request in
         begin
         (try
-            let specialRequest : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let specialRequest : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             let multipartRequestList : Obj.t ref = ref ((Obj.repr ((AbFileUploadFactory.getInstance ())#getFileItemStreamList ((Obj.magic request))))) in ();
             if ((Obj.repr ((Obj.magic !multipartRequestList))) != (Obj.repr ((Obj.magic 0)))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF (("FileItem List Size: " ^ java_string_of (Obj.repr (((Obj.magic (!multipartRequestList))#size ())))), (Obj.magic self), "processMultipartRequest()"))
                 end;
                 let fileItemArray : Obj.t array ref = ref (((Obj.magic (!multipartRequestList))#toArray ())) in ();
@@ -71,14 +71,14 @@ class multipartRequestParams () =
                         ignore ((!specialRequest)#put (((Obj.magic (!fileItem))#getFieldName ()), (Obj.magic !fileItem)))
                     end
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Special Request Data: " ^ (java_string_of (Obj.repr (!specialRequest)))), (Obj.magic self), "processMultipartRequest()"))
                 end;
                 (self#setSpecial ());
                 ignore (self#setMap (!specialRequest))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Using Normal RequestParams", (Obj.magic self), "processMultipartRequest()"))
             end;
             ignore (super#setMap (((Obj.magic request)#getParameterMap ())))

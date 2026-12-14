@@ -131,7 +131,7 @@ class touchButtonRecognizer () =
         lastPressedTouchButtonInput <- ((Obj.magic (java_call_static "BasicTouchInputFactory.getInstance" (Obj.repr ())))#nONE :> TouchButtonInput.touchButtonInput);
         currentlyPressedTouchButtonSingleton <- ((CurrentlyPressedTouchButtonSingleton.getInstance ()) :> CurrentlyPressedTouchButtonSingleton.currentlyPressedTouchButtonSingleton);
         ();
-        if ((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isMultiTouch ()) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "TouchScreenFactory.getInstance" (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))#isMultiTouch ()) then begin
             releaseHelper <- Obj.repr ((Obj.obj (java_new "MultitouchReleaseHelper" (Obj.repr ((Obj.magic self))))))
         end else begin
             releaseHelper <- Obj.repr ((Obj.obj (java_new "ReleaseHelper" (Obj.repr ((Obj.magic self))))))

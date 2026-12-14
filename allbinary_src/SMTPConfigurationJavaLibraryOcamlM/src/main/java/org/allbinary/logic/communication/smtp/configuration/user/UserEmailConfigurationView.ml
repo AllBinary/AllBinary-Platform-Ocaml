@@ -81,7 +81,7 @@ class userEmailConfigurationView () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_userEmailConfigurationView_1_Node (jself : Obj.t) (node) : unit =
   let self : userEmailConfigurationView = Obj.magic jself in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         self#set_userEmailConfigurationInterface ((Obj.magic (new UserEmailConfiguration.userEmailConfiguration ())));
@@ -97,7 +97,7 @@ let jinit_userEmailConfigurationView_1_UserEmailConfigurationInterface (jself : 
 let () = java_register_constructor "UserEmailConfigurationView" (fun arguments -> Obj.repr (new userEmailConfigurationView (Obj.obj arguments)))
 let new_userEmailConfigurationView_1_Node (node) =
   let self = new userEmailConfigurationView () in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic self#logUtil)#putF (self#commonStrings#cONSTRUCTOR, (Obj.magic self), self#commonStrings#cONSTRUCTOR))
         end;
         self#set_userEmailConfigurationInterface ((Obj.magic (new UserEmailConfiguration.userEmailConfiguration ())));

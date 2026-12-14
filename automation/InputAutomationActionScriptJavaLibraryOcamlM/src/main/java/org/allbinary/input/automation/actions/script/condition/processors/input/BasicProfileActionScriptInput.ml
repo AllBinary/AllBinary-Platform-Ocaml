@@ -65,7 +65,7 @@ class basicProfileActionScriptInput ((label : string)) =
 
     method basicProfileActionScriptInput_toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((GenericProfileActionScriptInputData.get_tYPE ()), ((self#getInputRobotInterface ())#getName ())));
         ignore ((!hashMap)#put ((GenericProfileActionScriptInputData.get_dELAY ()), (string_of_int ((self#getTime ())))));
         ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));

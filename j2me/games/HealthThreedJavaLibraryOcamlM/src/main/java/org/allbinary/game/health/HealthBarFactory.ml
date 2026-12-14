@@ -30,7 +30,7 @@ class healthBarFactory () =
         let healthInterface = Obj.repr healthInterface in
         try
         begin
-        if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) then begin
             let featuredAnimationInterfaceFactoryInterfaceFactory : FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory ref = ref (((FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance ()) :> FeaturedAnimationInterfaceFactoryInterfaceFactory.featuredAnimationInterfaceFactoryInterfaceFactory)) in ();
             let healthBarAnimationInterfaceFactory : HealthBarAnimationInterfaceFactory.healthBarAnimationInterfaceFactory ref = ref (((Obj.magic ((!featuredAnimationInterfaceFactoryInterfaceFactory)#get ((Health.get_nAME ())))) :> HealthBarAnimationInterfaceFactory.healthBarAnimationInterfaceFactory)) in ();
             raise (Java_return (Obj.repr ((new HealthBar.healthBar ((Obj.magic layerInterface), (Obj.magic healthInterface), ((!healthBarAnimationInterfaceFactory)#getInstanceByLocation ((Obj.magic layerInterface), location)), direction)))))

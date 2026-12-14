@@ -65,7 +65,7 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((StoreFrontUsersStatisticsData.getInstance ())#nUMBEROFUSERS, (string_of_int (self#getNumberOfUsers ()))));
         let setOfUserRoles : Obj.t ref = ref ((Obj.repr (totalUsersByRoleHashMap#keySet ()))) in ();
         let nextUserRole : UserRole.userRole ref = ref (((Obj.magic 0) :> UserRole.userRole)) in ();
@@ -94,7 +94,7 @@ class storeFrontUsersStatistics ((_storeFrontInterface : StoreFrontInterface.sto
     initializer
       begin
         ();
-        totalUsersByRoleHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+        totalUsersByRoleHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
         let userEntityInterface : UserEntityInterface.userEntityInterface ref = ref (((UserEntityFactory.getInstance ()) :> UserEntityInterface.userEntityInterface)) in ();
         let userVector : BasicArrayList.basicArrayList ref = ref ((((!userEntityInterface)#getCustomers ()) :> BasicArrayList.basicArrayList)) in ();
         totalNumberOfUsers <- ((!userVector)#size ());

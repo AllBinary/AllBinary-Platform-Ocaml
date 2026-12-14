@@ -103,7 +103,7 @@ class motionGestureEvent ((source_arg : Obj.t), (id_arg : int), (motionGesture_a
         ignore ((!stringBuffer)#append (pREVIOUS));
         ignore ((!stringBuffer)#append (((!stringUtil)#toString (previousPoint))));
         ignore ((!stringBuffer)#append (hASHCODE));
-        ignore ((!stringBuffer)#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self)))));
+        ignore ((!stringBuffer)#appendint (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode ((Obj.magic self)))));
         (java_string_of (Obj.repr (!stringBuffer)))
         end [@@warning "-7"]
     

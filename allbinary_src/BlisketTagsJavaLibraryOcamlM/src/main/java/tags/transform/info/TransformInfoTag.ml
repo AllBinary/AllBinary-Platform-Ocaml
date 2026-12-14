@@ -147,7 +147,7 @@ class transformInfoTag () =
         begin
         type_ <- value;
         ignore ((self#getPropertiesHashMap ())#put ((OutputTypeData.getInstance ())#nAME, type_));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#jSPTAG)) then begin
             ignore ((Obj.magic logUtil)#putF (("TransformInfoTag type set: " ^ type_), (Obj.magic self), "setType"))
         end
         end [@@warning "-7"]

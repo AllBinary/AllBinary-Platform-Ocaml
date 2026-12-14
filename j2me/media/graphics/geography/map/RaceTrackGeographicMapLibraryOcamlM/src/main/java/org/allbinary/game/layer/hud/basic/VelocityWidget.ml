@@ -95,7 +95,7 @@ class velocityWidget ((powerOfTenVelocity_arg : int), (location_arg : int), (dir
         end;
         if (!lastVelocity <> velocity) then begin
             string <- (primitiveLongUtil#getCharArray ((velocity * 18)));
-            if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) then begin
                 totalDigits <- ((primitiveLongUtil#getCurrentTotalDigits ()) + 1)
             end else begin
                 totalDigits <- (primitiveLongUtil#getCurrentTotalDigits ())

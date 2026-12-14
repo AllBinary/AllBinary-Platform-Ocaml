@@ -131,7 +131,7 @@ class buildingRTSFormInput ((groupInterface : Group.group array), (isUnitProduce
         begin
         let factoryItem : LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem ref = ref (((Obj.magic (Obj.magic item)) :> LayerInterfaceFactoryImageItem.layerInterfaceFactoryImageItem)) in ();
         let layerInterfaceFactoryInterface : DemoLockedWithCostLayerInterfaceFactoryInterface.demoLockedWithCostLayerInterfaceFactoryInterface ref = ref (((Obj.magic ((!factoryItem)#getLayerInterfaceFactoryInterface ())) :> DemoLockedWithCostLayerInterfaceFactoryInterface.demoLockedWithCostLayerInterfaceFactoryInterface)) in ();
-        if (((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()) && ((!layerInterfaceFactoryInterface)#isDemoLocked ())) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "LockedUtil.getInstance" (java_call_static "LockedUtil.getInstance" (Obj.repr ()))))#isLocked ()) && ((!layerInterfaceFactoryInterface)#isDemoLocked ())) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))

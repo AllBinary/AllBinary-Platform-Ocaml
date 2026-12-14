@@ -38,9 +38,18 @@ rm -rf "$merged_dir"
 mkdir -p "$merged_dir"
 dependency_dirs=()
 if [ -d "$dependency_directory" ]; then
-    for candidate in "$dependency_directory"/*/META-INF/ocaml; do
-        [ -d "$candidate" ] && dependency_dirs+=("$candidate")
-    done
+    # 12-14 s12 (coordinator decision 2, Java class path order): the dependency folders in the order of the module's Maven class
+    # path. maven-dependency-plugin unpack-dependencies unpacks the project's artifacts one after the other in the resolution
+    # order that is the class path order, into a new folder each (target/ocaml-dependencies is new after clean), so the folders'
+    # creation (birth) times give that order (name order breaks a tie; the modification time when there is no birth time).
+    while IFS=$'\t' read -r _ candidate; do
+        dependency_dirs+=("$candidate")
+    done < <(for candidate in "$dependency_directory"/*/META-INF/ocaml; do
+                 [ -d "$candidate" ] || continue
+                 created="$(stat -c '%.9W' "${candidate%/META-INF/ocaml}" 2> /dev/null)"
+                 case "$created" in ''|-|0|0.000000000|\?) created="$(stat -c '%.9Y' "${candidate%/META-INF/ocaml}")" ;; esac
+                 printf '%s\t%s\n' "$created" "$candidate"
+             done | sort -s -t$'\t' -k1,1n)
     # A dependency directory with the modules directly in it
     if [ "${#dependency_dirs[@]}" -eq 0 ] && compgen -G "$dependency_directory/*.cmi" > /dev/null; then
         dependency_dirs+=("$dependency_directory")
@@ -48,19 +57,55 @@ if [ -d "$dependency_directory" ]; then
 fi
 if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     declare -A module_dirs=()
-    has_duplicates=false
     for dir in "${dependency_dirs[@]}"; do
         for cmi in "$dir"/*.cmi; do
             [ -e "$cmi" ] || continue
             module="${cmi##*/}"
             module="${module%.cmi}"
-            if [ -n "${module_dirs[$module]:-}" ]; then
-                has_duplicates=true
-            fi
             module_dirs[$module]+="$dir"$'\n'
         done
     done
-    # The interface checksum and module name of every interface each dependency module imports
+    # 12-14 s12 (coordinator decision 2): a module in more than one dependency, whose copies are the SAME JAVA CLASS (one package),
+    # is taken from the dependency FIRST ON THE MODULE'S MAVEN CLASS PATH (dependency_dirs is in class path order, so the first
+    # folder of module_dirs), like the JVM loads the first class of a name; a dependency unit compiled against another copy is
+    # dropped by the check program generator and compiled again against the winner (run check, below). Copies that are DIFFERENT
+    # Java classes with one simple name (org.allbinary.media.audio.BasicPlayer and org.microemu.midp.media.BasicPlayer: two
+    # classes in Java, one module name in OCaml's flat module names) are not a class path question: as before s12, the copy most
+    # of the using modules expect wins (checksum vote below). A copy's Java package is the "(* package .. *)" line of its source
+    # in the jar (META-INF/ocaml/sources), else the qualified name string of its object file; an unknown package counts as
+    # another class (the vote, as before).
+    java_package_of() {
+        local package_line
+        if [ -f "$1/sources/$2.ml" ]; then
+            package_line="$(grep -m 1 -E '^\(\* package [A-Za-z0-9_.]+ \*\)' "$1/sources/$2.ml")"
+            if [ -n "$package_line" ]; then
+                package_line="${package_line#(\* package }"
+                printf '%s\n' "${package_line% \*)}"
+            else
+                printf '%s\n' "(default package)"
+            fi
+        elif [ -f "$1/$2.o" ]; then
+            package_line="$(LC_ALL=C grep -aoP "[a-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)*(?=\\.$2(?![A-Za-z0-9_]))" "$1/$2.o" | head -1)"
+            printf '%s\n' "$package_line"
+        fi
+    }
+    declare -A vote_modules=()
+    has_duplicates=false
+    for module in "${!module_dirs[@]}"; do
+        case "${module_dirs[$module]%$'\n'}" in *$'\n'*) ;; *) continue ;; esac
+        mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
+        first_package=""
+        for dir in "${dirs[@]}"; do
+            package="$(java_package_of "$dir" "$module")"
+            if [ -z "$package" ] || { [ -n "$first_package" ] && [ "$package" != "$first_package" ]; }; then
+                vote_modules[$module]=1
+                has_duplicates=true
+                break
+            fi
+            first_package="$package"
+        done
+    done
+    # The interface checksum and module name of every interface each dependency module imports (only for the vote)
     imports_file="$merged_dir/.imports"
     used_file="$merged_dir/.used"
     : > "$imports_file"
@@ -129,16 +174,17 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
                 for (name in allBest) print name " " ((name in usedBest) ? usedBest[name] : allBest[name])
             }' "$imports_file")
     fi
-    # The folders of a module are read with a here-string, not a process substitution (a fork per module was slow)
     merged_files=()
     # 12-14 s11: the dependency folder each merged module came from (its sources folder is used when the run check has to
     # compile the module again, below)
     declare -A chosen_dirs=()
     for module in "${!module_dirs[@]}"; do
-        mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
-        chosen="${dirs[0]}"
-        if [ "${#dirs[@]}" -gt 1 ]; then
-            # The checksum most of the used modules expect, otherwise the one most of the dependency modules expect (counted above)
+        # The first folder on the class path (s12)
+        chosen="${module_dirs[$module]%%$'\n'*}"
+        if [ -n "${vote_modules[$module]:-}" ]; then
+            # Different Java classes with one simple name: the checksum most of the used modules expect, otherwise the one most of
+            # the dependency modules expect (counted above), as before s12
+            mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
             expected="${expected_checksums[$module]:-}"
             for dir in "${dirs[@]}"; do
                 checksum="${self_checksums[$dir/$module]:-}"
@@ -147,13 +193,14 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
                     break
                 fi
             done
+            echo "OCaml merge: $module is different Java classes in the dependencies (checksum vote, not class path order): ${chosen%/META-INF/ocaml}"
         fi
         merged_files+=("$chosen/$module".*)
         chosen_dirs[$module]="$chosen"
     done
+    rm -f "$imports_file" "$used_file"
     # One cp for the chosen files of every module (a cp per module was slow on Windows)
     [ "${#merged_files[@]}" -gt 0 ] && cp "${merged_files[@]}" "$merged_dir/"
-    rm -f "$imports_file" "$used_file"
     for dir in "${dependency_dirs[@]}"; do
         cp "$dir"/*.cmxa "$dir"/*.cma "$dir"/*.a "$merged_dir/" 2> /dev/null || true
     done
@@ -368,23 +415,52 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
                         run_failure="dependency unit $dropped_unit imports an interface this library defines with another checksum and its jar has no source to compile it again"
                     fi
                 done < <(tr -d '\r' < "$dropped_file")
+                # 12-14 s12 (coordinator decision 4, Java semantics): every dropped unit is compiled (a failure no longer stops the
+                # others); the ones that do not compile against the linked interfaces are left out of the program only when Java
+                # would never load them: the generator's --leave-out mode adds the units that import them and refuses (the module
+                # fails) when a unit that stays imports one or names one late bound. Each left out unit is listed in the output.
+                declare -A left_out=()
                 if [ -z "$run_failure" ]; then
                     if ! recompile_sorted="$(ocamldep -sort -I "$recompiled_dir" "${recompile_sources[@]}" 2> "$recompiled_dir/ocamldep.log")"; then
                         recompile_sorted="${recompile_sources[*]}"
                     fi
+                    : > "$run_dir/failed.txt"
+                    recompile_failed=0
                     for source in $recompile_sorted; do
                         module_file="$(basename "$source" .ml)"
                         if ! "$compiler" -c "${compiler_flags[@]}" "${platform_flags[@]}" -I "$recompiled_dir" "${include_flags[@]}" -o "$recompiled_dir/$module_file.$object_extension" "$source" > "$recompiled_dir/$module_file.log" 2>&1; then
-                            run_failure="dependency unit $module_file did not compile against this library's interfaces: $(head -c 2000 "$recompiled_dir/$module_file.log")"
-                            break
+                            echo "OCaml check: dependency unit ${module_file^} does not compile against the linked interfaces: $(grep -m 1 -E '^Error' "$recompiled_dir/$module_file.log")"
+                            printf '%s\n' "${module_file^}" >> "$run_dir/failed.txt"
+                            recompile_failed=$((recompile_failed + 1))
                         fi
                     done
+                    if [ "$recompile_failed" -gt 0 ]; then
+                        leave_out_output="$(java "$generator" --leave-out "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/runtime.txt")" "$(cygpath -w "$dropped_file")" "$(cygpath -w "$run_dir/failed.txt")" "$(cygpath -w "$run_dir/leftout.txt")" 2>&1 | tr -d '\r')"
+                        leave_out_status=$?
+                        printf '%s\n' "$leave_out_output"
+                        if [ "$leave_out_status" != "0" ]; then
+                            run_failure="dropped dependency units do not compile against this library's interfaces and are needed: $(printf '%s\n' "$leave_out_output" | head -c 2000) First error: $(head -c 2000 "$recompiled_dir/$(head -1 "$run_dir/failed.txt").log" 2> /dev/null)"
+                        else
+                            while IFS=$'\t' read -r left_unit left_path left_reason; do
+                                [ -n "$left_unit" ] && left_out["$(basename "$left_path" ".$object_extension")"]=1
+                            done < <(tr -d '\r' < "$run_dir/leftout.txt")
+                        fi
+                    fi
                 fi
                 if [ -z "$run_failure" ]; then
-                    link_candidates=("$output_dir"/*.cmx "$recompiled_dir"/*.cmx)
+                    link_candidates=()
+                    for cmx in "$output_dir"/*.cmx; do
+                        link_candidates+=("$cmx")
+                    done
+                    for cmx in "$recompiled_dir"/*.cmx; do
+                        [ -e "$cmx" ] || continue
+                        module_file="${cmx##*/}"
+                        [ -n "${left_out[${module_file%.cmx}]:-}" ] || link_candidates+=("$cmx")
+                    done
                     for cmx in "$merged_dir"/*.cmx; do
                         [ -e "$cmx" ] || continue
-                        [ -e "$output_dir/${cmx##*/}" ] || [ -e "$recompiled_dir/${cmx##*/}" ] || link_candidates+=("$cmx")
+                        module_file="${cmx##*/}"
+                        [ -e "$output_dir/$module_file" ] || [ -e "$recompiled_dir/$module_file" ] || [ -n "${left_out[${module_file%.cmx}]:-}" ] || link_candidates+=("$cmx")
                     done
                     mv -f "$dropped_file" "$run_dir/dropped-first.txt"
                     if ! ocamlobjinfo "${link_candidates[@]}" > "$run_dir/objinfo.txt" 2> "$run_dir/objinfo.err"; then

@@ -53,7 +53,7 @@ class webCommandProcessor () =
         begin
         (try
             let context : Obj.t ref = ref ((Obj.repr (Obj.magic (aboutCommandProcessor#getContext ())))) in ();
-            let intent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic !context), (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getClassClassLoader ((Obj.magic self)))#loadClass (wEB_VIEW_ACTIVITY)))))) in ();
+            let intent : Obj.t ref = ref ((Obj.repr (new Intent.intent ((Obj.magic !context), (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#getClassClassLoader ((Obj.magic self)))#loadClass (wEB_VIEW_ACTIVITY)))))) in ();
             ignore ((Obj.magic (!intent))#putExtra (aboutCommandProcessor#uRL, (Obj.magic (list#removeAt (0)))));
             ignore ((Obj.magic (!intent))#setFlags ((Intent.get_fLAG_ACTIVITY_NEW_TASK ())));
             ignore ((Obj.magic (!context))#startActivity ((Obj.magic !intent)))

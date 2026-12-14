@@ -165,7 +165,7 @@ class allBinaryHTMLImageRotationAnimation (originalImage_arg, image_arg, (angleI
         originalImage <- Obj.repr (originalImage_arg);
         imageToShow <- Obj.repr (image_arg);
         (Obj.magic twoImages).(0) <- image_arg;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image_arg));
+        (Obj.magic twoImages).(1) <- ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImage (image_arg));
         (Obj.magic canvasSurfaceArray).(0) <- (self#getCanvasSurface ((Obj.magic twoImages).(0)));
         (Obj.magic canvasSurfaceArray).(1) <- (self#getCanvasSurface ((Obj.magic twoImages).(1)))
       end

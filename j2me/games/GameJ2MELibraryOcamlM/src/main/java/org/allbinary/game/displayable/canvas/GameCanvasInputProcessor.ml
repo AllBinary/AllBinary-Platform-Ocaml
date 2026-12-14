@@ -118,7 +118,7 @@ class gameCanvasInputProcessor (allBinaryGameCanvas_arg) =
         upGameKeyEventHandler <- ((UpGameKeyEventHandler.getInstance ()) :> UpGameKeyEventHandler.upGameKeyEventHandler);
         downKeyEventHandler <- ((DownKeyEventHandler.getInstance ()) :> DownKeyEventHandler.downKeyEventHandler);
         smallIntegerSingletonFactory <- ((SmallIntegerSingletonFactory.getInstance ()) :> SmallIntegerSingletonFactory.smallIntegerSingletonFactory);
-        inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
+        inputToGameKeyMapping <- ((((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         nONE <- ((GameKeyFactory.getInstance ())#nONE :> GameKey.gameKey);
         gameKeyEventFactory <- ((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory);
         ();

@@ -107,7 +107,7 @@ class abeClassLoader (parent, (key_arg : string)) =
             ignore (self#resolveClass (!myClass));
             !myClass
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((!logBuffer)#logAll ());
                 ignore ((Obj.magic logUtil)#put (((("Failure loading: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))
             end;
@@ -148,7 +148,7 @@ class abeClassLoader (parent, (key_arg : string)) =
             ignore (self#resolveClass (!myClass));
             !myClass
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((!logBuffer)#logAll ());
                 ignore ((Obj.magic logUtil)#put (((("Failure loading: " ^ name) ^ "\nwith: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS, e))
             end;
@@ -169,7 +169,7 @@ class abeClassLoader (parent, (key_arg : string)) =
             let decrypted : int array ref = ref ((abCryptUtil#decrypt (!in_, key))) in ();
             raise (Java_return (Obj.repr (!decrypted)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((("(Before LogBuffer Output) Failure loading Encrypted: " ^ name) ^ " File: ") ^ !cname), "AbeClassLoader", "loadClassBytes", e))
             end;
             ignore ((StreamUtil.getInstance ())#close (!in_))
@@ -193,7 +193,7 @@ class abeClassLoader (parent, (key_arg : string)) =
                         raise (Java_return (Obj.repr (!normalClass)))
                     end
                 with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
                         ignore ((Obj.magic logUtil)#putF (((("Failed Loaded Class: " ^ name) ^ " with: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))
                     end
                 end);
@@ -208,14 +208,14 @@ class abeClassLoader (parent, (key_arg : string)) =
                 end;
                 ignore ((Obj.magic (get_classes ()))#put (name, !myClass))
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADER)) then begin
                     ignore ((Obj.magic logUtil)#putF (((("Already Loaded: " ^ name) ^ " with: ") ^ !loadedWith), (Obj.magic self), lOAD_CLASS))
                 end
             end;
             ignore (self#resolveClass (!myClass));
             !myClass
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#lOADERERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failure loading: " ^ name), "AbeClassLoader", lOAD_CLASS, e))
             end;
             (Obj.magic 0)
@@ -238,6 +238,6 @@ class abeClassLoader (parent, (key_arg : string)) =
   end [@@warning "-20"]
 let () = java_register_constructor "AbeClassLoader" (fun arguments -> Obj.repr (new abeClassLoader (Obj.obj arguments)))
 
-let () = classes_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+let () = classes_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ())))
 
 

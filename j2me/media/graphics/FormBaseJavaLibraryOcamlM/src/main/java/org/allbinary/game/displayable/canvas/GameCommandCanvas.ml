@@ -207,7 +207,7 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
     method open_ () : unit =
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), "open"));
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface ((self#getMenuInputProcessor ())));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#addListenerInterface ((self#getMenuInputProcessor ())));
         ignore ((GameKeyEventHandler.getInstance ())#addListener ((self#getMenuInputProcessor ())));
         ignore ((DisplayChangeEventHandler.getInstance ())#addListenerInterface ((Obj.magic self)))
         end [@@warning "-7"]
@@ -216,7 +216,7 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
     method close () : unit =
         begin
         ignore ((self#logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#cLOSE));
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#removeListener ((self#getMenuInputProcessor ())));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#removeListener ((self#getMenuInputProcessor ())));
         ignore ((GameKeyEventHandler.getInstance ())#removeListener ((self#getMenuInputProcessor ())));
         ignore ((DisplayChangeEventHandler.getInstance ())#removeListener ((Obj.magic self)))
         end [@@warning "-7"]
@@ -332,7 +332,7 @@ class gameCommandCanvas (cmdListener, (name_arg : string), (backgroundBasicColor
       begin
         repaintProcessor <- (((ScreenRepaintProcessorFactory.getInstance ())#create ((Obj.magic self))) :> Processor.processor);
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
-        inputToGameKeyMapping <- ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
+        inputToGameKeyMapping <- ((((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ())#getInputMapping ()) :> InputToGameKeyMapping.inputToGameKeyMapping);
         gameKeyFactory <- ((GameKeyFactory.getInstance ()) :> GameKeyFactory.gameKeyFactory);
         gameKeyEventFactory <- ((GameKeyEventFactory.getInstance ()) :> GameKeyEventFactory.gameKeyEventFactory);
         downGameKeyEventHandler <- ((DownGameKeyEventHandler.getInstance ()) :> DownGameKeyEventHandler.downGameKeyEventHandler);

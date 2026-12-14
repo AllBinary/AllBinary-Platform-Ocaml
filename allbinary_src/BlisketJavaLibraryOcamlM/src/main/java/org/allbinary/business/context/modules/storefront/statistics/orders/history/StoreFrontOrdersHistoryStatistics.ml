@@ -79,7 +79,7 @@ class storeFrontOrdersHistoryStatistics ((storeFrontInterface : StoreFrontInterf
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let storeFrontOrdersHistoryStatisticsData : StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData ref = ref (((StoreFrontOrdersHistoryStatisticsData.getInstance ()) :> StoreFrontOrdersHistoryStatisticsData.storeFrontOrdersHistoryStatisticsData)) in ();
         ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#nUMBEROFORDERS, (string_of_int (self#getNumberOfOrders ()))));
         ignore ((!hashMap)#put ((!storeFrontOrdersHistoryStatisticsData)#sUBTOTAL, (java_string_of (Obj.repr (self#getSubTotal ())))));

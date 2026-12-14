@@ -54,7 +54,7 @@ class allBinaryAndroidImageRotationAnimationFactory (image_arg, (width : int), (
         begin
         let features : Features.features ref = ref (((Features.getInstance ()) :> Features.features)) in ();
         if (resizeCanvasForRotation && (not ((!features)#isDefault ((OpenGLFeatureFactory.getInstance ())#oPENGL)))) then begin
-            raise (Java_return (Obj.repr (((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageScale ((self#getImage ()), 1.44, false)))))
+            raise (Java_return (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImageScale ((self#getImage ()), 1.44, false)))))
         end else begin
             raise (Java_return (Obj.repr ((self#getImage ()))))
         end
@@ -67,7 +67,7 @@ class allBinaryAndroidImageRotationAnimationFactory (image_arg, (width : int), (
         begin
         let canvasImage : Obj.t ref = ref ((Obj.repr (self#getCanvasImage ()))) in ();
         let scaledImage : Obj.t ref = ref ((Obj.repr ((self#animationFactoryImageScaleUtil)#createImage ((Obj.magic !canvasImage), (self#animationFactoryInitializationVisitor)#width, (self#animationFactoryInitializationVisitor)#height, (self#scaleProperties)#scaleWidth, (self#scaleProperties)#scaleHeight)))) in ();
-        let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage ((Obj.magic !scaledImage))))) in ();
+        let copyOfScaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImage ((Obj.magic !scaledImage))))) in ();
         if (((self#animationFactoryInitializationVisitor)#dx <> 0) || ((self#animationFactoryInitializationVisitor)#dy <> 0)) then begin
             ignore ((self#animationFactoryImageScaleUtil)#processAdjust ((Obj.magic self)));
             raise (Java_return (Obj.repr ((new AllBinaryAdjustedAndroidImageRotationAnimation.allBinaryAdjustedAndroidImageRotationAnimation ((Obj.magic !scaledImage), (Obj.magic !copyOfScaledImage), (AngleInfo.getInstance (angleIncrement)), (AngleFactory.getInstance ())#tOTAL_ANGLE, (self#animationFactoryInitializationVisitor)#dx, (self#animationFactoryInitializationVisitor)#dy, ((Obj.magic animationBehaviorFactory)#getOrCreateInstance ()))))))

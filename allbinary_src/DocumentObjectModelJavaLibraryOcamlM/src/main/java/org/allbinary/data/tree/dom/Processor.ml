@@ -71,7 +71,7 @@ let () = java_register_static "Processor.set_qUIXSLT" (fun value' -> set_qUIXSLT
 
 let loadFactory : 'return. string -> 'return = fun ((factoryClass : string)) ->
         begin
-        (Obj.magic ((TransformerFactory.newInstance (factoryClass, ((Obj.magic (java_call_static "Thread.currentThread" (Obj.repr ())))#getContextClassLoader ())))))
+        (Obj.magic ((TransformerFactory.newInstance (factoryClass, ((Obj.magic (Allbinary_java_null.java_non_null "Thread.currentThread" (java_call_static "Thread.currentThread" (Obj.repr ()))))#getContextClassLoader ())))))
         end
 
 let () = java_register_static "Processor.loadFactory" (fun arguments -> Obj.repr (loadFactory (Obj.obj arguments)))

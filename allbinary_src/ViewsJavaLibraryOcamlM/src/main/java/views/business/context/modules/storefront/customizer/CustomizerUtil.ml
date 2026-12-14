@@ -50,7 +50,7 @@ class customizerUtil () =
         let customizerTransformInfoInterface = Obj.repr customizerTransformInfoInterface in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic customizerTransformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoInterfaceToCustomize()"))
         end;
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
@@ -65,7 +65,7 @@ class customizerUtil () =
         let customizerTransformInfoInterface = Obj.repr customizerTransformInfoInterface in
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic customizerTransformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoObjectConfigComponentNodesToCustomize()"))
         end;
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
@@ -79,7 +79,7 @@ class customizerUtil () =
     method getTransformInfoObjectConfigComponentNodes : 'any1 'return. 'any1 -> 'return = fun (transformInfoInterface) ->
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoObjectConfigComponentNodes()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
@@ -90,7 +90,7 @@ class customizerUtil () =
     method getTransformInfoObjectConfigGroupComponentNodes : 'any1 'return. 'any1 -> 'return = fun (transformInfoInterface) ->
         let transformInfoInterface = Obj.repr transformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getTransformInfoObjectConfigComponentNodes()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
@@ -102,7 +102,7 @@ class customizerUtil () =
         let transformInfoInterface = Obj.repr transformInfoInterface in
         let domNodeInterface = Obj.repr domNodeInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "insert()"))
         end;
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
@@ -111,7 +111,7 @@ class customizerUtil () =
         ignore ((Obj.magic (!document))#appendChild (((Obj.magic domNodeInterface)#toXmlNode ((Obj.magic !document)))));
         let documentString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic !document)))) in ();
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((!stringBuffer)#append ("Total Views For Modification: "));
             ignore ((!stringBuffer)#appendint (((!allViewsToBeModified)#size ())));
             ignore ((!stringBuffer)#append (" New Xml/Data: "));
@@ -123,7 +123,7 @@ class customizerUtil () =
         for index = 0 to !size - 1 do
             let transformInfo : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allViewsToBeModified)#get (index))) :> TransformInfo.transformInfo)) in ();
             let viewNameOfViewToBeModified : string ref = ref (((!transformInfo)#getName ())) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
                 ignore ((!stringBuffer)#append (" is modifying view: "));
@@ -133,7 +133,7 @@ class customizerUtil () =
             let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (Obj.magic transformInfoInterface)) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
             let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
             if ((Obj.repr (!specifiedTransformInfoInterface)) == (Obj.repr ((Obj.magic 0)))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append (((Obj.magic transformInfoInterface)#getName ())));
                     ignore ((!stringBuffer)#append (" is unable to add data to view: "));
@@ -142,10 +142,10 @@ class customizerUtil () =
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
                 end
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((Obj.magic logUtil)#putF (((((Obj.magic transformInfoInterface)#getName ()) ^ " is adding data to view: ") ^ !viewNameOfViewToBeModified), (Obj.magic self), "insert()"))
                 end;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                     ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
                     ignore ((!stringBuffer)#append (" is changing data in "));
@@ -163,7 +163,7 @@ class customizerUtil () =
     method write : 'any1. 'any1 * string -> unit = fun (specifiedTransformInfoInterface, (documentString : string)) ->
         let specifiedTransformInfoInterface = Obj.repr specifiedTransformInfoInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic specifiedTransformInfoInterface)#getName ())), (Obj.magic self), "write()"))
         end;
         let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
@@ -176,7 +176,7 @@ class customizerUtil () =
         let transformInfoInterface = Obj.repr transformInfoInterface in
         try
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface)#getName ())), (Obj.magic self), "getViewDataForComponentsInObjectConfig()"))
         end;
         let transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((Obj.magic transformInfoInterface)#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();

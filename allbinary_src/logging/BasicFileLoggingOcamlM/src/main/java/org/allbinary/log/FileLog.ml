@@ -187,7 +187,7 @@ and put_j4 : 'any2. string * 'any2 * string * exn -> string = fun ((specialMessa
             if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
             end;
-            let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
+            let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
@@ -226,7 +226,7 @@ and put_j4_String_Object_String_Throwable : 'any2. string * 'any2 * string * exn
             if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
             end;
-            let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, !functionName, !specialMessage, exception_))) in ();
+            let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());
@@ -266,7 +266,7 @@ and put_j4_String_String_String_Exception ((specialMessage : string), (className
             if ((Obj.repr (!specialMessage)) == (Obj.repr ((Obj.magic 0)))) then begin
                 specialMessage := (java_string_of (Obj.repr (stringUtil#nULL_STRING)))
             end;
-            let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, !functionName, !specialMessage, exception_))) in ();
+            let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (className, !functionName, !specialMessage, exception_))) in ();
             ignore (!fileOut#write (!message, 0, (String.length (!message))));
             ignore (!fileOut#newLine ());
             ignore (!fileOut#flush ());

@@ -143,6 +143,6 @@ let getInstance : 'any1 'return. 'any1 * string -> 'return = fun (gameSkillType_
         end [@@warning "-20"]
 let () = java_register_static "GameSkill.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 
-let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ())))
 
 

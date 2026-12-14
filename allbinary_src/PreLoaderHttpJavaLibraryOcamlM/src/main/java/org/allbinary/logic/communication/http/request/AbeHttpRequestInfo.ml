@@ -63,7 +63,7 @@ class abeHttpRequestInfo () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put (abeHttpRequestInfoData#hTTP_USER_AGENT, httpUserAgent));
         ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_ADDRESS, remoteAddress));
         ignore ((!hashMap)#put (abeHttpRequestInfoData#rEMOTE_HOST, remoteHost));

@@ -322,97 +322,97 @@ class toolJPanel () =
 
     method dottedFillRountRectJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedFillRountRectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedFillRountRectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method dottedFillArcJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedFillArcJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedFillArcJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method dottedFillRectJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedFillRectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedFillRectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method dottedArcJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedArcJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedArcJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method dottedRectButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedRectButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedRectButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method dottedLineJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic dottedLineJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic dottedLineJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method fillRoundRectJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic fillRoundRectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic fillRoundRectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method fillRectJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic fillRectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic fillRectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method fillArcJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic fillArcJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic fillArcJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method imageJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic imageJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic imageJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method roundRectJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic roundRectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic roundRectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method charJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic charJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic charJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method stringJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic stringJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic stringJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method arcJButtonMousePressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic arcJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic arcJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method rectJButtonMouseClicked : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic rectJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic rectJButton)#getText ())))
         end [@@warning "-7-20"]
     
 
     method lineJButtonMouseClicked : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "ToolFactory.getInstance" (Obj.repr ())))#setSelectedTool (((Obj.magic lineJButton)#getText ())))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ToolFactory.getInstance" (java_call_static "ToolFactory.getInstance" (Obj.repr ()))))#setSelectedTool (((Obj.magic lineJButton)#getText ())))
         end [@@warning "-7-20"]
 
     initializer

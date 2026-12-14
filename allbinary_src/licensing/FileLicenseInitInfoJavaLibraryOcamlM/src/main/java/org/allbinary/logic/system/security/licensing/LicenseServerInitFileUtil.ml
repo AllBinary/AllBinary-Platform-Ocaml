@@ -46,8 +46,8 @@ class licenseServerInitFileUtil () =
         begin
         (try
             let filePath : string ref = ref ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#iNITFILENAME) in ();
-            ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath ((StringUtil.getInstance ())#eMPTY_STRING));
-            if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (!filePath)) then begin
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#setFilePath ((StringUtil.getInstance ())#eMPTY_STRING));
+            if ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#isFile (!filePath)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Using Existing License File", (Obj.magic self), commonStrings#iNIT))
             end else begin
                 (self#write ())

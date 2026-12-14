@@ -88,7 +88,7 @@ class gameGraphicsResourceUtil () =
             end else begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("None/Unknown Sub Image Resource Type Specified")))
             end
-        end else if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
+        end else if ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) then begin
             ignore ((!stringBuffer)#append ((CanvasStrings.getInstance ())#oBJ_MODEL))
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("None/Unknown Main Image Resource Type Specified")))

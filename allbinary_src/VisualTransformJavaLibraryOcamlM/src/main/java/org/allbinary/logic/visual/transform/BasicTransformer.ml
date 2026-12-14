@@ -67,13 +67,13 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             outputStream := (Obj.magic (streamUtil#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
             let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((Obj.magic (java_call_static "KeySpecFactory.get_dESEDE" (Obj.repr ()))), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((Obj.magic file)#getAbsolutePath ()))))))))) in ();
             let decrypted : int array ref = ref (((Obj.magic (!abCrypt))#decrypt (((!outputStream)#toByteArray ())))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Decrypted Template: \n" ^ (Obj.obj (java_new "String" (Obj.repr (!decrypted))))), (Obj.magic self), "setEncryptedTemplateFileAsInputStream(file)"))
             end;
             ignore (self#setInputStream ((Obj.magic (new java_byte_array_input_stream (!decrypted)))));
             ignore (self#setURIResolver ((Obj.magic (Obj.obj (java_new "BasicUriResolver" (Obj.repr ((TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION)))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                 ignore ((!stringBuffer)#append ("Failed to get Encrypted File: "));
                 ignore ((!stringBuffer)#append (((Obj.magic file)#getPath ())));
@@ -99,13 +99,13 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             outputStream := (Obj.magic (streamUtil#get (!inputStream, !outputStream, (Array.make (16384) 0))));
             let abCrypt : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbCrypt" (Obj.repr ((Obj.magic (java_call_static "KeySpecFactory.get_dESEDE" (Obj.repr ()))), ((AbKeys.getInstance ())#getKey (abeClientInformation, ((self#getTransformInfoInterface ())#getName ()))))))))) in ();
             let decrypted : int array ref = ref (((Obj.magic (!abCrypt))#decrypt (((!outputStream)#toByteArray ())))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Decrypted Template: \n" ^ (java_string_of (Obj.repr (!decrypted)))), (Obj.magic self), "setEncryptedTemplateAsInputStream()"))
             end;
             ignore (self#setInputStream ((Obj.magic (new java_byte_array_input_stream (!decrypted)))));
             ignore (self#setURIResolver ((Obj.magic (Obj.obj (java_new "BasicUriResolver" (Obj.repr ((TransformInfoTemplateData.getInstance ())#eNCRYPTED_EXTENSION)))))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (("Failed to set with template: " ^ java_string_of (Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ())))), (Obj.magic self), "setEncryptedTemplateFileAsInputStream()", e))
             end;
             raise e
@@ -122,7 +122,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             ignore (streamUtil#close (!outputStream));
             ignore (streamUtil#close ((Obj.magic !inputStream)))
         ) (fun () -> (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#getTransformInfoInterface ())#log ()), (Obj.magic self), "setTemplateAsInputStream()"))
             end;
             let transformInfoTemplateData : TransformInfoTemplateData.transformInfoTemplateData ref = ref (((TransformInfoTemplateData.getInstance ()) :> TransformInfoTemplateData.transformInfoTemplateData)) in ();
@@ -130,7 +130,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
             if ((Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ()))) != (Obj.repr ((Obj.magic 0)))) then begin
                 let extension : string ref = ref (((!pathUtil)#getExtensionWithAbPath (((self#getTransformInfoInterface ())#getTemplateFilePath ())))) in ();
                 let filePath : string ref = ref (((!pathUtil)#getWithoutExtensionWithAbPath (((self#getTransformInfoInterface ())#getTemplateFilePath ())))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                     ignore ((Obj.magic logUtil)#putF (((self#getTransformInfoInterface ())#log ()), (Obj.magic self), "setTemplateAsInputStream()"))
                 end;
                 if ((String.compare (!extension) ((!transformInfoTemplateData)#uNCRYPTED_EXTENSION)) == 0) then begin
@@ -139,10 +139,10 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
                     ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP));
                     ignore ((!stringBuffer)#append ((!transformInfoTemplateData)#eNCRYPTED_EXTENSION));
                     let encFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((java_string_of (Obj.repr (!stringBuffer))))))))) in ();
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                         ignore ((Obj.magic logUtil)#putF (((self#getTransformInfoInterface ())#log ()), (Obj.magic self), "setTemplateAsInputStream()"))
                     end;
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                         stringBuffer := (new StringMaker.stringMaker ());
                         ignore ((!stringBuffer)#append ("Encrypted Template File isFile="));
                         ignore ((!stringBuffer)#appendboolean (((Obj.magic (!encFile))#isFile ())));
@@ -155,17 +155,17 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
                         raise (Java_return (Obj.repr (())))
                     end else begin
                         let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (((self#getTransformInfoInterface ())#getTemplateFilePath ()))))))) in ();
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                             ignore ((Obj.magic logUtil)#putF (((self#getTransformInfoInterface ())#log ()), (Obj.magic self), "setTemplateAsInputStream()"))
                         end;
-                        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                             ignore ((Obj.magic logUtil)#putF (("Template File isFile=" ^ java_string_of (Obj.repr (((Obj.magic (!file))#isFile ())))), (Obj.magic self), "setTemplateAsInputStream()"))
                         end;
                         if ((Obj.magic (!file))#isFile ()) then begin
                             inputStream := Obj.repr ((Obj.magic (java_call_static "AbFileInputStream.createFromAbFile" (Obj.repr ((Obj.magic !file))))));
                             outputStream := (new java_byte_array_output_stream ());
                             outputStream := (Obj.magic (streamUtil#get ((Obj.magic !inputStream), !outputStream, (Array.make (16384) 0))));
-                            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
+                            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORY)) then begin
                                 ignore ((Obj.magic logUtil)#putF (("Template: " ^ (java_string_of (Obj.repr (!outputStream)))), (Obj.magic self), "getTemplateAsInputStream()"))
                             end;
                             ignore (self#setInputStream ((Obj.magic (new java_byte_array_input_stream (((!outputStream)#toByteArray ()))))));
@@ -189,7 +189,7 @@ class basicTransformer ((abeClientInformation_arg : AbeClientInformationInterfac
                 (self#setEncryptedTemplateAsInputStream ())
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAGHELPERFACTORYERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to get Template Data", (Obj.magic self), "setTemplateAsInputStream()", e))
             end;
             raise e

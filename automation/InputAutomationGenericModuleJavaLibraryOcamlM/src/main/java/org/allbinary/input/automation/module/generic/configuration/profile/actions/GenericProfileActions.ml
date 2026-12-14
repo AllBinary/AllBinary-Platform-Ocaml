@@ -176,7 +176,7 @@ class genericProfileActions (genericProfileActionsJPanel_arg, (name_arg : string
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap_arg : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap_arg : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap_arg)))), (Obj.magic self), "toHashMap()"));
         (!hashMap_arg :> java_hash_map)
         end

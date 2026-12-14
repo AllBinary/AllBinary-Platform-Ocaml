@@ -29,7 +29,7 @@ let getKey : 'any1 'any2. 'any1 * 'any2 -> Obj.t = fun (point_arg, colorDelta_ar
         let point_arg = Obj.repr point_arg in
         let colorDelta_arg = Obj.repr colorDelta_arg in
         begin
-        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic point_arg)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((java_string_of (Obj.repr ((Obj.magic colorDelta_arg)#getKey ())))))))))
+        (Obj.repr ((java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#appendint (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode ((Obj.magic point_arg)))))#append ((CommonSeps.getInstance ())#uNDERSCORE))#append ((java_string_of (Obj.repr ((Obj.magic colorDelta_arg)#getKey ())))))))))
         end [@@warning "-20"]
 
 let () = java_register_static "PixelDelta.getKey" (fun arguments -> Obj.repr (getKey (Obj.obj arguments)))

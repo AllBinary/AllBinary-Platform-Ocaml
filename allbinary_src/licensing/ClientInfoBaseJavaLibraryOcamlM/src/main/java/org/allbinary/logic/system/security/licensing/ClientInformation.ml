@@ -120,7 +120,7 @@ class clientInformation ((name_arg : string), (version_arg : string), (specialNa
         begin
         let abeClientInformationData : AbeClientInformationData.abeClientInformationData ref = ref (((AbeClientInformationData.getInstance ()) :> AbeClientInformationData.abeClientInformationData)) in ();
         let genericOperatingSystem : GenericOperatingSystem.genericOperatingSystem ref = ref (((self#getOperatingSystemInterface ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
-        let clientInfoHashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let clientInfoHashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#nAME, name));
         ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#vERSION, version));
         ignore ((Obj.magic (!clientInfoHashtable))#put ((!abeClientInformationData)#sPECIALNAME, specialName));

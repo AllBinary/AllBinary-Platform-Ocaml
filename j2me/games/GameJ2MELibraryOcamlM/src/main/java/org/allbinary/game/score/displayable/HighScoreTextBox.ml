@@ -63,7 +63,7 @@ class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface
         let cmdListener = Obj.repr cmdListener in
         begin
         ignore (self#removeAllCommands ());
-        ignore ((Obj.magic (java_call_static "PostGameCommandFactory.getInstance" (Obj.repr ())))#addCommands ((Obj.magic self)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "PostGameCommandFactory.getInstance" (java_call_static "PostGameCommandFactory.getInstance" (Obj.repr ()))))#addCommands ((Obj.magic self)));
         ignore (self#addCommand ((HighScoreUtil.get_sUBMIT_TEXTBOX_COMMAND ())));
         ignore (self#setCommandListener ((Obj.magic cmdListener)))
         end [@@warning "-7-20"]
@@ -131,9 +131,9 @@ class highScoreTextBox ((highScoresFactoryInterface : HighScoresFactoryInterface
         ();
         (* super(...) is the inherit clause *) ();
         highScoreUtil <- (new HighScoreUtil.highScoreUtil (highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name_arg, highScore));
-        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
         if ((!operatingSystemInterface)#isOverScan ()) then begin
-            let username : string ref = ref (((Obj.magic (java_call_static "InApplicationPurchaseFactory.getInstance" (Obj.repr ())))#getUserName ())) in ();
+            let username : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "InApplicationPurchaseFactory.getInstance" (java_call_static "InApplicationPurchaseFactory.getInstance" (Obj.repr ()))))#getUserName ())) in ();
             ignore ((self#getTextFieldItem ())#setString (!username))
         end
       end

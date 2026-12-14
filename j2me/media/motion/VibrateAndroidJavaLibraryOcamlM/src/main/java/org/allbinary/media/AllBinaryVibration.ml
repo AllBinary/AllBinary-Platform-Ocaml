@@ -50,7 +50,7 @@ class allBinaryVibration () =
 
     initializer
       begin
-        vibrator <- (Obj.repr (Obj.magic (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())#getSystemService ((Context.get_vIBRATOR_SERVICE ())))));
+        vibrator <- (Obj.repr (Obj.magic (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getContext ())#getSystemService ((Context.get_vIBRATOR_SERVICE ())))));
         ();
         ()
       end

@@ -118,7 +118,7 @@ class pressStartMenuPaintable () =
         timeDelayHelper <- ((new TimeDelayHelper.timeDelayHelper (1100)) :> TimeDelayHelper.timeDelayHelper);
         anchor <- (Anchor.get_tOP_LEFT ());
         ();
-        if ((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isTouch ()) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "TouchScreenFactory.getInstance" (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))#isTouch ()) then begin
             startString <- pRESS_START
         end else if (Obj.magic (java_call_static "AppletUtil.isAppletLoader" (Obj.repr ((Obj.magic self))))) then begin
             startString <- kEY_START

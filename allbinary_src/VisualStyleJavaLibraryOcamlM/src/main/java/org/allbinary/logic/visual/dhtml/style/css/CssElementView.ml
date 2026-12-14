@@ -78,7 +78,7 @@ class cssElementView () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((DomData.get_vALUE ()), value));
         ignore ((!hashMap)#put (tITLE, title));
         ignore ((!hashMap)#put (dESCRIPTION, description));
@@ -90,7 +90,7 @@ class cssElementView () =
         let document = Obj.repr document in
         begin
         let hashMap : java_hash_map ref = ref (((self#toHashMap ()) :> java_hash_map)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("CssView HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toXmlNode"))
         end;
         let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (CssElementData.getInstance ())#nAME, !hashMap)))) in ();
@@ -141,18 +141,18 @@ let jinit_cssElementView_1 (jself : Obj.t) (node) : unit =
             end else begin
                 self#set_description ((StringUtil.getInstance ())#eMPTY_STRING)
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end;
             let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Child Css Elements: " ^ java_string_of (Obj.repr (((!cssElementStyleNodeVector)#size ())))), (Obj.magic self), "CssElementView()"))
             end;
             self#set_cssElementVector ((Obj.magic (java_call_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (Obj.repr (!cssElementStyleNodeVector)))));
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
             self#set_cssPropertyVector ((CssPropertiesValidationFactory.getInstance_j1_NodeList ((Obj.magic !nodeList))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("CssElementView")))
@@ -177,18 +177,18 @@ let rec new_cssElementView_1 (node) =
             end else begin
                 self#set_description ((StringUtil.getInstance ())#eMPTY_STRING)
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR))
             end;
             let cssElementStyleNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((CssElementData.getInstance ())#nAME, ((Obj.magic node)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic self#logUtil)#putF (("Child Css Elements: " ^ java_string_of (Obj.repr (((!cssElementStyleNodeVector)#size ())))), (Obj.magic self), "CssElementView()"))
             end;
             self#set_cssElementVector ((Obj.magic (java_call_static "CssElementsValidationFactory.getInstance_j1_BasicArrayList" (Obj.repr (!cssElementStyleNodeVector)))));
             let nodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getChildNodes ()))) in ();
             self#set_cssPropertyVector ((CssPropertiesValidationFactory.getInstance_j1_NodeList ((Obj.magic !nodeList))))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic self#logUtil)#put ((java_string_of (Obj.repr (((((((new StringMaker.stringMaker ())#append ("Value: "))#append (self#value))#append ("\nTitle: "))#append (self#title))#append ("\nDescription: "))#append (self#description)))), (Obj.magic self), self#commonStrings#cONSTRUCTOR, e))
             end;
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("CssElementView")))

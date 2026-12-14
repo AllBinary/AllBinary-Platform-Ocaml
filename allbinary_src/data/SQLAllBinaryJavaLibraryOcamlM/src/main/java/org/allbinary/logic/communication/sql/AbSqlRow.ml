@@ -128,11 +128,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
             end
         end)
@@ -171,11 +171,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
             end
         end)
@@ -196,7 +196,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                 ignore ((!stringBuffer)#append ((self#commonSeps)#sPACE));
                 ignore ((!stringBuffer)#append (!columnName));
                 ignore ((!stringBuffer)#append (eQUAL_QUOTE));
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((cOLUMN_NAME_LABEL ^ !columnName), (Obj.magic self), mETHOD_UPDATE_WHERE))
                 end;
                 let columnValue : string ref = ref ((Obj.magic (updatedKeyValuePairs#get (!columnName)))) in ();
@@ -230,11 +230,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             done;
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_UPDATE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_UPDATE_WHERE, e))
             end;
             raise e
@@ -256,11 +256,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
         (try
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
             end
         end)
@@ -280,11 +280,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
         (try
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
             end
         end)
@@ -315,11 +315,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             done;
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), mETHOD_DELETE_WHERE))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), mETHOD_DELETE_WHERE, e))
             end
         end)
@@ -346,11 +346,11 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append (iNSERT_END));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
             ignore (self#executeSQLStatement (!sqlStatement));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sUCCESS_SQL_STATEMENT) ^ !sqlStatement), (Obj.magic self), (self#iNSERT)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ (java_string_of (Obj.repr (!stringBuffer)))), (Obj.magic self), iNSERT, e))
             end
         end)
@@ -381,7 +381,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                 end
             done;
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROW))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
@@ -394,17 +394,17 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     let field : string ref = ref (((Obj.magic (!rset))#getString (!columnName))) in ();
                     ignore ((!result)#put (!columnName, !field))
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), mETHOD_GET_ROW))
                 end;
                 raise (Java_return (Obj.repr (!result)))
             done;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#putF (nO_RESULTS_IN_RESULT_SET, (Obj.magic self), mETHOD_GET_ROW))
             end;
             ((Obj.magic 0) :> java_hash_map)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROW, e))
             end;
             ((Obj.magic 0) :> java_hash_map)
@@ -441,7 +441,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     ignore ((!stringBuffer)#append ((self#sqlStrings)#aND))
                 end
             done;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS))
             end;
             ignore ((!stringBuffer)#append (more));
@@ -457,14 +457,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     ignore ((!result)#put (!columnName, !field))
                 done;
                 let resultAsString : string ref = ref ((java_string_of (Obj.repr (!result)))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((gET_ROW ^ !resultAsString), (Obj.magic self), mETHOD_GET_ROWS))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -493,7 +493,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     ignore ((!stringBuffer)#append ((self#sqlStrings)#aND))
                 end
             done;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS))
             end;
             ignore ((!stringBuffer)#append (more));
@@ -509,14 +509,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     ignore ((!result)#put (!columnName, !field))
                 done;
                 let resultAsString : string ref = ref ((java_string_of (Obj.repr (!result)))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((gET_ROW ^ !resultAsString), (Obj.magic self), mETHOD_GET_ROWS))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -530,7 +530,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
         ignore ((!stringBuffer)#append ((self#sqlStrings)#sELECT_ALL_FROM));
         ignore ((!stringBuffer)#append ((self#getTableName ())));
         (try
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ALL_ROWS))
             end;
             let rows : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
@@ -545,14 +545,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     let field : string ref = ref (((Obj.magic (!rset))#getString (!columnName))) in ();
                     ignore ((!result)#put (!columnName, !field))
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((rOW_VALUES_LABEL ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), mETHOD_GET_ALL_ROWS))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ALL_ROWS, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -592,7 +592,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append (largest));
             ignore ((!stringBuffer)#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
@@ -611,14 +611,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     field := ((Obj.magic (!rset))#getString (!columnName));
                     ignore ((!result)#put (!columnName, !field))
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -657,7 +657,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append (largest));
             ignore ((!stringBuffer)#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
@@ -676,14 +676,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     field := ((Obj.magic (!rset))#getString (!columnName));
                     ignore ((!result)#put (!columnName, !field))
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -709,7 +709,7 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
             ignore ((!stringBuffer)#append (largest));
             ignore ((!stringBuffer)#append ((self#sqlStrings)#cLOSE_QUOTE));
             let sqlStatement : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (((self#sqlStrings)#sQL_STATEMENT_LABEL ^ !sqlStatement), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
             end;
             let rset : Obj.t ref = ref ((Obj.repr (self#executeSQLStatement (!sqlStatement)))) in ();
@@ -728,14 +728,14 @@ class abSqlRow ((databaseConnectionInfoInterface_arg : DbConnectionInfo.dbConnec
                     field := ((Obj.magic (!rset))#getString (!columnName));
                     ignore ((!result)#put (!columnName, !field))
                 done;
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((rOW_VALUE_LABEL ^ (java_string_of (Obj.repr (!result)))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN))
                 end;
                 ignore ((!rows)#add (!result))
             done;
             (Obj.magic (!rows))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (((self#fAILED_SQL_STATEMENT) ^ java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_GET_ROWS_WHERE_BETWEEN, e))
             end;
             (Obj.magic ((Obj.magic 0)))

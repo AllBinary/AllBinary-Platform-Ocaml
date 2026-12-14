@@ -81,7 +81,7 @@ class emailServerConfiguration () =
 
     method log () : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr self)), (Obj.magic self), "EmailServerConfiguration"))
         end
         end
@@ -96,7 +96,7 @@ class emailServerConfiguration () =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), (!commonStrings)#cONSTRUCTOR))
         end;
@@ -107,7 +107,7 @@ class emailServerConfiguration () =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_emailServerConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map)) : unit =
   let self : emailServerConfiguration = Obj.magic jself in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;
@@ -118,7 +118,7 @@ let jinit_emailServerConfiguration_1 (jself : Obj.t) ((hashMap : java_hash_map))
   ignore self [@@warning "-26-27"]
 let jinit_emailServerConfiguration_3 (jself : Obj.t) ((account : string), (password_arg : string), (server : string)) : unit =
   let self : emailServerConfiguration = Obj.magic jself in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;
@@ -130,7 +130,7 @@ let jinit_emailServerConfiguration_3 (jself : Obj.t) ((account : string), (passw
 let () = java_register_constructor "EmailServerConfiguration" (fun arguments -> Obj.repr (new emailServerConfiguration (Obj.obj arguments)))
 let rec new_emailServerConfiguration_1 ((hashMap : java_hash_map)) =
   let self = new emailServerConfiguration () in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;
@@ -141,7 +141,7 @@ let rec new_emailServerConfiguration_1 ((hashMap : java_hash_map)) =
   self
 and new_emailServerConfiguration_3 ((account : string), (password_arg : string), (server : string)) =
   let self = new emailServerConfiguration () in
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic self#logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "EmailServerConfiguration(HashMap)"))
         end;

@@ -87,7 +87,7 @@ class mouseActionScriptInput () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((MouseActionScriptInputData.get_bUTTONS ()), (string_of_int ((self#getButtonClicks ())))));
         ignore ((Obj.magic logUtil)#putF (("HashMap: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "toHashMap()"));
         (!hashMap :> java_hash_map)
@@ -100,7 +100,7 @@ class mouseActionScriptInput () =
         let node : Obj.t ref = ref ((Obj.repr (super#toXmlNode ((Obj.magic document))))) in ();
         let mouseNode : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_nAME ()), (self#toHashMap ()))))) in ();
         ignore ((Obj.magic (!node))#appendChild ((Obj.magic !mouseNode)));
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((MouseActionScriptInputData.get_mOVE_X ()), (string_of_int ((self#getPoint ())#x))));
         ignore ((!hashMap)#put ((MouseActionScriptInputData.get_mOVE_Y ()), (string_of_int ((self#getPoint ())#y))));
         ignore ((Obj.magic (!mouseNode))#appendChild ((ModDomHelper.createNodeWithValueNodes_j3_Document_String_HashMap ((Obj.magic document), (MouseActionScriptInputData.get_mOVE ()), !hashMap))));

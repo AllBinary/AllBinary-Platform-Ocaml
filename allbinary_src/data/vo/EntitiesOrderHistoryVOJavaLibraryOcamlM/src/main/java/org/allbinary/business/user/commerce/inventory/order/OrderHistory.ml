@@ -251,7 +251,7 @@ class orderHistory ((basketInterface : BasketInterface.basketInterface)) =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((UserData.get_uSERNAME ()), userName));
         ignore ((!hashMap)#put ((OrderHistoryData.get_oRDERDATE ()), orderDate));
         ignore ((!hashMap)#put ((OrderHistoryData.get_sHIPPEDDATE ()), shipDate));

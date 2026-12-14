@@ -580,7 +580,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
     method isPausable () : bool =
         try
         begin
-        if ((Obj.repr ((Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ())))#getUsedRunnable ())) == (Obj.repr (NullWaitGameRunnable.getInstance ()))) then begin
+        if ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "CurrentDisplayableFactory.getInstance" (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))#getUsedRunnable ())) == (Obj.repr (NullWaitGameRunnable.getInstance ()))) then begin
             raise (Java_return (Obj.repr (true)))
         end else begin
             raise (Java_return (Obj.repr (false)))
@@ -825,13 +825,13 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         ignore (self#addCommand ((!gameCommandsFactory)#rESTART_COMMAND));
         ignore (self#addCommand ((!myCommandsFactory)#pAUSE_COMMAND));
         ignore (self#addCommand ((!gameCommandsFactory)#qUIT_COMMAND));
-        let isOverScan : bool ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ())) in ();
+        let isOverScan : bool ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())#isOverScan ())) in ();
         if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             ()
         end else if (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))) then begin
             ()
         end else if (not !isOverScan) then begin
-            if (((Obj.magic (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ())))#isTouch ()) && ((new InGameFeatures.inGameFeatures ())#isAny ())) then begin
+            if (((Obj.magic (Allbinary_java_null.java_non_null "TouchScreenFactory.getInstance" (java_call_static "TouchScreenFactory.getInstance" (Obj.repr ()))))#isTouch ()) && ((new InGameFeatures.inGameFeatures ())#isAny ())) then begin
                 ignore (self#addCommand ((InGameOptionsForm.get_dISPLAY ())))
             end;
             ignore (self#addCommand ((!gameCommandsFactory)#sAVE));
@@ -1389,10 +1389,10 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
             let currentDisplayableFactory : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "CurrentDisplayableFactory.getInstance" (Obj.repr ()))))) in ();
             ignore ((Obj.magic (!currentDisplayableFactory))#setRunnable ((Obj.magic gameRunnable)));
             ignore ((Obj.magic (!currentDisplayableFactory))#setDisplayable ((Obj.magic self)));
-            ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ())
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLThreadUtil.getInstance" (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ()))))#onResume ())
         end else if ((!features)#isDefault (openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) then begin
             ignore ((self#logUtil)#putF ((openGLFeatureFactory#oPENGL_AND_GAME_HAVE_DIFFERENT_THREADS#getName ()), (Obj.magic self), (self#commonStrings)#rUN));
-            ignore ((Obj.magic (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ())))#onResume ());
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLThreadUtil.getInstance" (java_call_static "OpenGLThreadUtil.getInstance" (Obj.repr ()))))#onResume ());
             while (self#isRunning ()) do
                 (self#run3 ())
             done;
@@ -1852,7 +1852,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
 
     method isSingleThread () : bool =
         begin
-        (((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
+        (((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) || (Obj.magic (java_call_static "SWTUtil.get_isSWT" (Obj.repr ()))))
         end [@@warning "-7"]
     
 
@@ -1942,7 +1942,7 @@ class allBinaryGameCanvas (commandListener_arg, (gameLayerManager_arg : AllBinar
         openMenuPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         menuPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         currentTouchInputFactory <- ((NoButtonsTouchInputFactory.getInstance ()) :> BaseTouchInput.baseTouchInput);
-        colorFillPaintable <- (((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (basicColorFactory#bLACK, true)) :> ColorFillBasePaintable.colorFillBasePaintable);
+        colorFillPaintable <- (((Obj.magic (Allbinary_java_null.java_non_null "ColorFillPaintableFactory.getInstance" (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ()))))#getInstance (basicColorFactory#bLACK, true)) :> ColorFillBasePaintable.colorFillBasePaintable);
         baseGameStatistics <- ((Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ()))) :> BaseGameStatistics.baseGameStatistics);
         primaryPlayerQueue <- ((PrimaryPlayerQueueFactory.getInstance ()) :> PlayerQueue.playerQueue);
         secondaryPlayerQueue <- ((SecondaryPlayerQueueFactory.getInstance ()) :> PlayerQueue.playerQueue);

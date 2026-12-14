@@ -431,7 +431,7 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
         touchButtonsBuilderFactory <- touchButtonsBuilderFactory_arg;
         let basicColorFactory : BasicColorFactory.basicColorFactory ref = ref (((BasicColorFactory.getInstance ()) :> BasicColorFactory.basicColorFactory)) in ();
         notYoursGameNotificationEvent <- (new GameNotificationEvent.gameNotificationEvent ((Obj.magic self), (RTSGameStrings.getInstance ())#nOT_YOURS, ((SmallIntegerSingletonFactory.getInstance ())#getAt (2)), (!basicColorFactory)#pINK, (BooleanFactory.getInstance ())#fALSE));
-        ignore ((Obj.magic (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ())))#addListenerInterface ((Obj.magic self)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicMotionGesturesHandler.getInstance" (java_call_static "BasicMotionGesturesHandler.getInstance" (Obj.repr ()))))#addListenerInterface ((Obj.magic self)))
       end
     method jvmBinaryClassName () = "org.allbinary.game.input.HumanRTSPlayerGameInput"
   end [@@warning "-20"]

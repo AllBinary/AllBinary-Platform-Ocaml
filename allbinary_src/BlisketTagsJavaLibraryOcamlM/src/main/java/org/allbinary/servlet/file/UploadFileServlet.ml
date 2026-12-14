@@ -84,7 +84,7 @@ class uploadFileServlet () =
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_NOT_FOUND ())));
                 raise (Java_return (Obj.repr (())))
             end;
-            let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             let authenticationHelper : Obj.t ref = ref ((Obj.repr (Obj.magic ((new AuthenticationHelperFactory.authenticationHelperFactory ())#getInstance_j2_HashMap_HttpServletRequest (!hashMap, (Obj.magic request)))))) in ();
             if ((Obj.magic (!authenticationHelper))#isAuthenticated ()) then begin
                 if ((AuthenticationHelperUtil.getInstance ())#isAuthorized ((Obj.magic !authenticationHelper), !filePath)) then begin
@@ -100,7 +100,7 @@ class uploadFileServlet () =
                 ignore ((Obj.magic response)#sendError ((HttpServletResponse.get_sC_UNAUTHORIZED ()), "Please Login"))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "processRequest()", e))
             end;
             isError := true;
@@ -126,7 +126,7 @@ class uploadFileServlet () =
                     filePath := (!filePath ^ fileName)
                 end;
                 let file : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (((URLGLOBALS.getWebappPath ()) ^ !filePath))))))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append ("Uploaded File: "));
                     ignore ((!stringBuffer)#append (fileName));

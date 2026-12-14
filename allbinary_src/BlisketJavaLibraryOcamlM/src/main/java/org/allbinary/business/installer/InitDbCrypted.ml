@@ -165,9 +165,9 @@ class initDbCrypted ((databaseConnectionInfoInterface_arg : DatabaseConnectionIn
                 ignore ((Obj.magic logUtil)#putF (((self#uNABLE_TO_CREATE_DATABASE) ^ !lOGDB), (Obj.magic self), (self#mETHOD_ADD_DATABASES)));
                 raise (Java_return (Obj.repr (false)))
             end;
-            let file : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#getInstance (sQL_FILE)))) in ();
+            let file : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#getInstance (sQL_FILE)))) in ();
             ignore ((Obj.magic (!file))#createNewFile ());
-            let idOutData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !file))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let idOutData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !file))) :> AbDataOutputStream.abDataOutputStream)) in ();
             ignore ((!idOutData)#writeBytes ((java_string_of (Obj.repr (self#sqlCommandLog)))));
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

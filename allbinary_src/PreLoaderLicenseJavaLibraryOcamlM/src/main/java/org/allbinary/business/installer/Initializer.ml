@@ -208,10 +208,10 @@ class initializer () =
     method isJdbcDriverValid ((jdbcDriverClassPathString : string)) : bool =
         begin
         (try
-            ignore ((Obj.magic (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString))))#newInstance ());
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "Class.forName" (java_call_static "Class.forName" (Obj.repr (jdbcDriverClassPathString)))))#newInstance ());
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pRELOADERERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#iS_VALID, e))
             end;
@@ -461,7 +461,7 @@ class initializer () =
 let jinit_initializer_1_Map (jself : Obj.t) (map) : unit =
   let self : initializer = Obj.magic jself in
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
         let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!keyArray))) in ();
@@ -486,7 +486,7 @@ let () = java_register_constructor "Initializer" (fun arguments -> Obj.repr (new
 let new_initializer_1_Map (map) =
   let self = new initializer () in
         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let keys : Obj.t ref = ref ((Obj.repr ((Obj.magic map)#keySet ()))) in ();
         let keyArray : Obj.t array ref = ref (((Obj.magic (!keys))#toArray ())) in ();
         let size : int ref = ref ((Array.length (!keyArray))) in ();

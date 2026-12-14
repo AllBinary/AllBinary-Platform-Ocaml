@@ -84,7 +84,7 @@ let rec init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
-        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Media Manager"));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ProgressCanvasFactory.getInstance" (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))))#addNormalPortion (50, "Media Manager"));
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#init ())
         end [@@warning "-20"]
 
@@ -93,7 +93,7 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         begin
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#stopAll ());
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#closeAll ());
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ())
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#gc ())
         end [@@warning "-20"]
 
 and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
@@ -103,7 +103,7 @@ and createPlayer : 'return. string -> 'return = fun ((resource : string)) ->
             raise (Java_return (Obj.repr ((createPlayerFromInputStream ((new java_byte_array_input_stream ((NullUtil.getInstance ())#nULL_BYTE_ARRAY)), ((AudioContentTypeDataFactory.getInstance ())#mIME_AUDIO_TONE#getName ()))))))
         end else if ((Features.getInstance ())#isFeature ((GameFeatureFactory.getInstance ())#sOUND)) then begin
             (try
-                let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getResourceAsStream (resource)))) in ();
+                let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getResourceAsStream (resource)))) in ();
                 let bufferedInputStream : Allbinary_java_util.java_buffered_input_stream ref = ref (((new Allbinary_java_util.java_buffered_input_stream (Obj.repr ((Obj.magic !inputStream)))) :> Allbinary_java_util.java_buffered_input_stream)) in ();
                 raise (Java_return (Obj.repr ((new PCClipWavPlayer.pCClipWavPlayer (!bufferedInputStream)))))
             with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

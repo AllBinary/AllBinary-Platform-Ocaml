@@ -48,7 +48,7 @@ let toString : 'any1. 'any1 -> string = fun (document) ->
             let domSource : Obj.t ref = ref ((Obj.repr (new DOMSource.dOMSource ((Obj.magic document))))) in ();
             let byteArrayOutputStream : java_byte_array_output_stream ref = ref ((new java_byte_array_output_stream ())) in ();
             let streamResult : Obj.t ref = ref ((Obj.repr (new StreamResult.streamResult (!byteArrayOutputStream)))) in ();
-            let copyTransformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "XslHelper.getInstance" (Obj.repr ())))#newTransformerFactory ()))) in ();
+            let copyTransformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "XslHelper.getInstance" (java_call_static "XslHelper.getInstance" (Obj.repr ()))))#newTransformerFactory ()))) in ();
             let copyTransformer : Obj.t ref = ref ((Obj.repr ((Obj.magic (!copyTransformerFactory))#newTransformer ()))) in ();
             ignore ((Obj.magic (!copyTransformer))#transform ((Obj.magic !domSource), (Obj.magic !streamResult)));
             (java_string_of (Obj.repr (!byteArrayOutputStream)))
@@ -85,7 +85,7 @@ class xmlDocumentHelper () =
     method createTransformer : 'return. int * bool -> 'return = fun ((indent_arg : int), (ignoreDeclaration_arg : bool)) ->
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        let transformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "XslHelper.getInstance" (Obj.repr ())))#newTransformerFactory ()))) in ();
+        let transformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "XslHelper.getInstance" (java_call_static "XslHelper.getInstance" (Obj.repr ()))))#newTransformerFactory ()))) in ();
         (try
             ignore ((Obj.magic (!transformerFactory))#setAttribute (iNDENT_NUMBER, indent_arg))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
@@ -101,7 +101,7 @@ class xmlDocumentHelper () =
     method createTransformer_j2 : 'return. int * bool -> 'return = fun ((indent_arg : int), (ignoreDeclaration_arg : bool)) ->
         begin
         let booleanFactory : BooleanFactory.booleanFactory ref = ref (((BooleanFactory.getInstance ()) :> BooleanFactory.booleanFactory)) in ();
-        let transformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "XslHelper.getInstance" (Obj.repr ())))#newTransformerFactory ()))) in ();
+        let transformerFactory : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "XslHelper.getInstance" (java_call_static "XslHelper.getInstance" (Obj.repr ()))))#newTransformerFactory ()))) in ();
         (try
             ignore ((Obj.magic (!transformerFactory))#setAttribute (iNDENT_NUMBER, indent_arg))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

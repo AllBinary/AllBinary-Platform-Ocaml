@@ -105,7 +105,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
 
     method savePage ((file : string), (data : string)) : unit =
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Creating File: " ^ file), (Obj.magic self), "generateAll()"))
         end;
         let newFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr (file)))))) in ();
@@ -114,11 +114,11 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
         end;
         ignore ((Obj.magic (!newFile))#createNewFile ());
         if ((Obj.magic (!newFile))#exists ()) then begin
-            let idOutData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+            let idOutData : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !newFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
             ignore ((!idOutData)#writeBytes (data));
             ignore ((!idOutData)#flush ());
             ignore ((StreamUtil.getInstance ())#close (!idOutData));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Wrote Total Bytes: " ^ java_string_of (Obj.repr (((Obj.magic (!newFile))#length ())))), (Obj.magic self), "generateAll()"))
             end
         end else begin
@@ -147,7 +147,7 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
             if ((Obj.repr (!productListingPages.(index))) == (Obj.repr ((Obj.magic 0)))) then begin
                 raise Java_break
             end;
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Saving Listing: " ^ java_string_of (Obj.repr (index))), (Obj.magic self), "generateAll()"))
             end;
             let indexStr : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
@@ -199,13 +199,13 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
             ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             ignore ((!stringBuffer)#append (((!storeFront)#getStaticPath ())));
             let staticPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Store Static Pages Path: " ^ java_string_of (Obj.repr (!staticPath))), (Obj.magic self), "generateAll()"))
             end;
             let keywordHashSet : java_hash_set ref = ref (((self#getHashSet (!storeFront)) :> java_hash_set)) in ();
             let keywordArray : Obj.t array ref = ref (((!keywordHashSet)#toArray ())) in ();
             let size : int ref = ref ((Array.length (!keywordArray))) in ();
-            let keywordFilenameHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let keywordFilenameHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             if (!size = 0) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append ("Products For "));
@@ -246,13 +246,13 @@ class productListing ((searchRequest_arg : SearchRequest.searchRequest)) =
             ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             ignore ((!stringBuffer)#append (((!storeFront)#getStaticPath ())));
             let staticPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING)) :> AbPath.abPath)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sTATICPAGEGENERATIONLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Store Static Pages Path: " ^ java_string_of (Obj.repr (!staticPath))), (Obj.magic self), "generateAll()"))
             end;
             let keywordHashSet : java_hash_set ref = ref (((self#getHashSet (!storeFront)) :> java_hash_set)) in ();
             let keywordArray : Obj.t array ref = ref (((!keywordHashSet)#toArray ())) in ();
             let size : int ref = ref ((Array.length (!keywordArray))) in ();
-            let keywordFilenameHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let keywordFilenameHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             if (!size = 0) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append ("Products For "));

@@ -102,8 +102,8 @@ let rec init : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
         let commonString : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#sTART, tHIS, (!commonString)#iNIT));
         ignore (shutdown ((Obj.magic soundsFactoryInterface)));
-        ignore ((Obj.magic (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ())))#addNormalPortion (50, "Media Manager"));
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ());
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "ProgressCanvasFactory.getInstance" (java_call_static "ProgressCanvasFactory.getInstance" (Obj.repr ()))))#addNormalPortion (50, "Media Manager"));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#gc ());
         ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#init ());
         ignore ((Obj.magic (!logUtil))#putF ((!commonString)#eND, tHIS, (!commonString)#iNIT))
         end [@@warning "-20"]
@@ -135,7 +135,7 @@ and shutdown : 'any1. 'any1 -> unit = fun (soundsFactoryInterface) ->
                 end
             done;
             ignore ((Obj.obj (java_new "Sounds" (Obj.repr ((Obj.magic soundsFactoryInterface)))))#closeAll ());
-            ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#gc ());
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#gc ());
             ignore ((Obj.magic soundsFactoryInterface)#setInitialized (false));
             mostUsedTotal := 0
         end;

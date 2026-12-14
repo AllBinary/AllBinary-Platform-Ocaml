@@ -98,7 +98,7 @@ class logUtil () =
                 if (((Obj.repr (anyType)) != (Obj.repr ((Obj.magic 0)))) && ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0))))) then begin
                     className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
                 end;
-                let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
+                let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, functionName, specialMessage, exception_))) in ();
                 (try
                     (print_endline (java_string_of (Obj.repr ("Eeeek"))));
                     if ((Obj.repr (abeClientInformation)) == (Obj.repr ((Obj.magic 0)))) then begin

@@ -142,7 +142,7 @@ class gameInfo ((gameType_arg : GameType.gameType), (gameMode_arg : GameMode.gam
 
     method toHashtable : 'return. unit -> 'return = fun () ->
         begin
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         ignore ((Obj.magic (!hashtable))#put (gameInfoData#gAME_TYPE, (java_string_of (Obj.repr (self#getGameType ())))));
         ignore ((Obj.magic (!hashtable))#put (gameInfoData#gAME_MODE, (java_string_of (Obj.repr gameMode))));
         ignore ((Obj.magic (!hashtable))#put (gameInfoData#pLAYER_TYPE, (java_string_of (Obj.repr playerType))));

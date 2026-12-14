@@ -108,7 +108,7 @@ class features () =
             (self#addDefault ((Obj.magic (Obj.magic (!inputFeatureFactory)))#rEMOVE_DUPLICATE_KEY_PRESSES));
             (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#sCREEN_SHAKE));
             (self#addDefault ((Obj.magic (Obj.magic (!gameFeatureFactory)))#pOST_IMAGE_LOADING_MODIFICATION));
-            let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+            let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
             if ((!operatingSystemInterface)#isOverScan ()) then begin
                 (self#addDefault ((Obj.magic (Obj.magic (!sensorFeatureFactory)))#nO_ORIENTATION));
                 (self#addDefault ((Obj.magic (Obj.magic (!touchFeatureFactory)))#hIDE_SCREEN_BUTTONS))

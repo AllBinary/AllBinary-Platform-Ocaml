@@ -166,7 +166,7 @@ class allBinaryNoFlickerAndroidImageRotationAnimation (originalImage_arg, image_
         increment <- (java_to_int (Obj.repr (((((self#angleInfo)#getAngleIncrementInfo ())#getAngleIncrement ())))));
         imageToShow <- Obj.repr (image_arg);
         (Obj.magic twoImages).(0) <- image_arg;
-        (Obj.magic twoImages).(1) <- ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImage (image_arg))
+        (Obj.magic twoImages).(1) <- ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImage (image_arg))
       end
     method jvmBinaryClassName () = "org.allbinary.animation.image.AllBinaryNoFlickerAndroidImageRotationAnimation"
   end [@@warning "-20"]

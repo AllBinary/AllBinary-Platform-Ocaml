@@ -348,7 +348,7 @@ class openGLConfiguration () =
         versionSelector <- ((OpenGLFeatureFactory.getInstance ())#oPENGL_AUTO_SELECT :> OpenGLFeature.openGLFeature);
         ();
         (try
-            if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile (fILE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#isFile (fILE)) then begin
                 (self#read ())
             end else begin
                 (self#write ())

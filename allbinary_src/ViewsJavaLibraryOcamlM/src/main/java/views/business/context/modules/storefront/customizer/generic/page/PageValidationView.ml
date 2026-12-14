@@ -52,20 +52,20 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         begin
         (try
             let isValid : bool ref = ref (true) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF ((self#commonStrings)#sTART, (Obj.magic self), (self#commonStrings)#iS_VALID))
             end;
             let transformInfoEntityInterface : TransformInfoEntity.transformInfoEntity ref = ref (((TransformInfoEntityBuilder.getInstance ()) :> TransformInfoEntity.transformInfoEntity)) in ();
             let pageObjectConfigInterface : TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface ref = ref ((((self#getTransformInfoInterface ())#getObjectConfigInterface ()) :> TransformInfoObjectConfigInterface.transformInfoObjectConfigInterface)) in ();
             let allViewsToBeModifiedVector : BasicArrayList.basicArrayList ref = ref ((((!pageObjectConfigInterface)#getGroupTransforms ()) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Views To Be Modified: " ^ java_string_of (Obj.repr (((!allViewsToBeModifiedVector)#size ())))), (Obj.magic self), "get(transformInfoInterface)"))
             end;
             let size : int ref = ref (((!allViewsToBeModifiedVector)#size ())) in ();
             for index = 0 to !size - 1 do
                 let transformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
                 let viewNameOfViewToBeModified : string ref = ref (((!transformInfoInterface)#getName ())) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append (((self#getTransformInfoInterface ())#getName ())));
                     ignore ((!stringBuffer)#append (" is modifying view: "));
@@ -74,14 +74,14 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                 end;
                 let httpTransformInfoInterface : TransformInfoHttpInterface.transformInfoHttpInterface ref = ref (((Obj.magic (self#getTransformInfoInterface ())) :> TransformInfoHttpInterface.transformInfoHttpInterface)) in ();
                 let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                     let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                     ignore ((!stringBuffer)#append (((self#getTransformInfoInterface ())#getName ())));
                     ignore ((!stringBuffer)#append (" is adding data to view: "));
                     ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "insert()"))
                 end;
-                let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+                let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
                 let title : string ref = ref ((String.sub ((!specifiedTransformInfoInterface)#getName ()) ((((self#getTransformInfoInterface ())#getStoreName ())#length ())) (String.length ((!specifiedTransformInfoInterface)#getName ()) - ((((self#getTransformInfoInterface ())#getStoreName ())#length ()))))) in ();
                 if ((String.compare (!title) ("index")) == 0) then begin
                     ignore ((!hashMap)#put ((TitleData.getInstance ())#tEXT, (java_string_of (Obj.repr (((self#getTransformInfoInterface ())#getStoreName ()))) ^ " - Home Page")))
@@ -96,7 +96,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                     let document : Obj.t ref = ref ((Obj.repr (DomDocumentHelper.create_j0 ()))) in ();
                     ignore ((Obj.magic (!document))#appendChild (((!pageValidation)#toXmlNode ((Obj.magic !document)))));
                     let documentString : string ref = ref ((XmlDocumentHelper.toString ((Obj.magic !document)))) in ();
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                         let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
                         ignore ((!stringBuffer)#append (!viewNameOfViewToBeModified));
                         ignore ((!stringBuffer)#append (" is changing data in "));
@@ -110,7 +110,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
             done;
             !isValid
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to validate", (Obj.magic self), (self#commonStrings)#iS_VALID, e))
             end;
             false
@@ -131,7 +131,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
                 let transformInfoInterface : TransformInfo.transformInfo ref = ref (((Obj.magic ((!allViewsToBeModifiedVector)#get (index))) :> TransformInfo.transformInfo)) in ();
                 let viewNameOfViewToBeModified : string ref = ref (((!transformInfoInterface)#getName ())) in ();
                 let specifiedTransformInfoInterface : TransformInfoInterface.transformInfoInterface ref = ref ((((!transformInfoEntityInterface)#get (!viewNameOfViewToBeModified, ((!httpTransformInfoInterface)#getPropertiesHashMap ()), ((!httpTransformInfoInterface)#getPageContext ()))) :> TransformInfoInterface.transformInfoInterface)) in ();
-                let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+                let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
                 let title : string ref = ref ((String.sub ((!specifiedTransformInfoInterface)#getName ()) ((((self#getTransformInfoInterface ())#getStoreName ())#length ())) (String.length ((!specifiedTransformInfoInterface)#getName ()) - ((((self#getTransformInfoInterface ())#getStoreName ())#length ()))))) in ();
                 if ((String.compare (!title) ("index")) == 0) then begin
                     ignore ((!hashMap)#put ((TitleData.getInstance ())#tEXT, (java_string_of (Obj.repr (((self#getTransformInfoInterface ())#getStoreName ()))) ^ " - Home Page")))
@@ -147,7 +147,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
             done;
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Failed to generate validation error info", (Obj.magic self), "validationInfo()", e))
             end;
             "An auto generated page name was invalid."
@@ -177,7 +177,7 @@ class pageValidationView ((transformInfoInterface_arg : TransformInfoInterface.t
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("View Name: " ^ ((Obj.magic transformInfoInterface_arg)#getName ())), (Obj.magic self), "PageViewValidation()"))
         end
       end

@@ -89,12 +89,12 @@ class taxFactory () =
                     let className : string ref = ref ((DomNodeHelper.getTextNodeValue_j1 ((Obj.magic !classNameNode)))) in ();
                     raise (Java_return (Obj.repr ((Obj.magic ((AbeFactory.getInstance ())#getInstance ((Obj.magic abeClientInformation), !className))))))
                 end else begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
                         ignore ((Obj.magic logUtil)#putF ("Class Node Null", (Obj.magic self), commonStrings#gET_INSTANCE))
                     end
                 end
             end else begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#tAX)) then begin
                     ignore ((Obj.magic logUtil)#putF ("Tax Name Node Node Children", (Obj.magic self), commonStrings#gET_INSTANCE))
                 end
             end

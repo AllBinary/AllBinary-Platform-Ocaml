@@ -114,7 +114,7 @@ class categoryProperties () =
             ignore ((!pathStringBuffer)#append ((Obj.magic ((!list)#get (index)))))
         done;
         ignore ((!pathStringBuffer)#append ((Obj.magic (Obj.magic (!abPathData)))#sEPARATOR));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             ignore ((Obj.magic logUtil)#putF (("path = " ^ (java_string_of (Obj.repr (!pathStringBuffer)))), (Obj.magic self), "getPath"))
         end;
         (Obj.magic ((new AbPath.abPath ((java_string_of (Obj.repr (!pathStringBuffer))), (StringUtil.getInstance ())#eMPTY_STRING))))
@@ -151,7 +151,7 @@ class categoryProperties () =
 
     method toHashMap () : java_hash_map =
         begin
-        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, category));
         (!categoryHashMap :> java_hash_map)
         end

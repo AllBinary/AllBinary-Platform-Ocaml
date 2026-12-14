@@ -236,7 +236,7 @@ class rTSFormInput ((groupInterfaceArray_arg : Group.group array)) =
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         groupCommonFactory <- ((GroupCommonFactory.getInstance ()) :> GroupCommonFactory.groupCommonFactory);
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         newUnconstructedRTSLayerInterfaceArray <- (Array.make (7) (Obj.magic 0));
         selectedGeographicCellPosition <- ((SimpleGeographicMapCellPositionFactory.get_nULL_GEOGRAPHIC_MAP_CELL_POSITION ()) :> GeographicMapCellPosition.geographicMapCellPosition);
         selectedStickyItem <- (Obj.repr (Obj.magic (java_call_static "ABCustomItem.getNullInstance" (Obj.repr ()))));

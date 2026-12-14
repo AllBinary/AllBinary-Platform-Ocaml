@@ -84,7 +84,7 @@ class resourceUtil () =
         if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;
-        inputStream := Obj.repr ((((Obj.magic (java_call_static "Thread.currentThread" (Obj.repr ())))#getContextClassLoader ())#getResourceAsStream (!resourcePath)));
+        inputStream := Obj.repr ((((Obj.magic (Allbinary_java_null.java_non_null "Thread.currentThread" (java_call_static "Thread.currentThread" (Obj.repr ()))))#getContextClassLoader ())#getResourceAsStream (!resourcePath)));
         if ((Obj.repr ((Obj.magic !inputStream))) != (Obj.repr ((Obj.magic 0)))) then begin
             raise (Java_return (Obj.repr ((Obj.magic !inputStream))))
         end;

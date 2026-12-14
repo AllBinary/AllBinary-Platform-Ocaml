@@ -56,7 +56,7 @@ class licenseClientAndServerTest ((options : string array)) =
                 (try
                     let licenseInitInfo : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))) in ();
                     ignore ((Obj.magic (!licenseInitInfo))#addServer (!serverName));
-                    ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !licenseInitInfo)));
+                    ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#write ((Obj.magic !licenseInitInfo)));
                     let abeClientInformation : AbeClientInformationInterface.abeClientInformationInterface ref = ref (((AbeClientInformationInterfaceFactory.getInstance ()) :> AbeClientInformationInterface.abeClientInformationInterface)) in ();
                     let xmlRpcAbeLicenseClient : XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient ref = ref (((new XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient (!abeClientInformation)) :> XmlRpcAbeLicenseRetrievalClient.xmlRpcAbeLicenseRetrievalClient)) in ();
                     let abeLicenseInterface : AbeLicenseInterface.abeLicenseInterface ref = ref (((Obj.magic ((!xmlRpcAbeLicenseClient)#get ((Obj.magic 0)))) :> AbeLicenseInterface.abeLicenseInterface)) in ();
@@ -83,7 +83,7 @@ class licenseClientAndServerTest ((options : string array)) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
         for index = 1 to (Array.length options) - 1 do
             ignore (vector#add (options.(index)))
         done;

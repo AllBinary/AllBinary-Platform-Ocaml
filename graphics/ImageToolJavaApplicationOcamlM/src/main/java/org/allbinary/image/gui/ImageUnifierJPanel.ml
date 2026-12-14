@@ -164,7 +164,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 let newWidth : int ref = ref (52) in ();
                 let oldRatio : float ref = ref ((!width /. !height)) in ();
                 let newHeight : int ref = ref ((int_of_float ((((float_of_int (!newWidth)) /. !oldRatio))))) in ();
-                let iconBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(index), !newWidth, !newHeight, true)))) in ();
+                let iconBufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageUtil.getInstance" (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))#createBufferedImage ((Obj.magic !bufferedImageArray).(index), !newWidth, !newHeight, true)))) in ();
                 (Obj.magic icon).(index) <- (new ImageIconUnique.imageIconUnique ((Obj.magic !iconBufferedImage), index));
                 ignore ((Obj.magic (!defaultListModel))#addElement ((Obj.magic icon).(index)))
             done;
@@ -183,7 +183,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
             let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)))) in ();
             for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
                 let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic imageJList)#getModel ())#getElementAt (index))))) in ();
-                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
+                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageUtil.getInstance" (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
                 (Obj.magic !tempBufferedImageArray).(index) <- (Obj.magic !bufferedImage)
             done;
             let totalImages : int ref = ref (((imageUnifierProperties#getRows ()) * (imageUnifierProperties#getColumns ()))) in ();
@@ -213,7 +213,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
             let tempBufferedImageArray : Obj.t ref = ref ((Obj.repr (Array.make ((Array.length (Obj.magic (!bufferedImageArray)))) (Obj.magic 0)))) in ();
             for index = 0 to (Array.length (Obj.magic (!bufferedImageArray))) - 1 do
                 let indexedImageIcon : Obj.t ref = ref ((Obj.repr (Obj.magic (((Obj.magic imageJList)#getModel ())#getElementAt (index))))) in ();
-                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
+                let bufferedImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageUtil.getInstance" (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))#createBufferedImage ((Obj.magic !bufferedImageArray).(((Obj.magic (!indexedImageIcon))#getId ())), ((imageUnifierProperties#getImageUnifierCell ())#getWidth ()), ((imageUnifierProperties#getImageUnifierCell ())#getHeight ()), false)))) in ();
                 (Obj.magic !tempBufferedImageArray).(index) <- (Obj.magic !bufferedImage)
             done;
             let totalImages : int ref = ref (((imageUnifierProperties#getRows ()) * (imageUnifierProperties#getColumns ()))) in ();

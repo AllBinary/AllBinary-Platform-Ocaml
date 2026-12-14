@@ -74,7 +74,7 @@ class basicCrypt ((keyAsString : string)) =
         ();
         let key_arg : int array ref = ref ((NullUtil.getInstance ())#nULL_BYTE_ARRAY) in ();
         (try
-            key_arg := ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#getByteArray (keyAsString))
+            key_arg := ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#getByteArray (keyAsString))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((!commonStrings)#eXCEPTION, (Obj.magic self), "AbCrypt(alg,key)", e))))

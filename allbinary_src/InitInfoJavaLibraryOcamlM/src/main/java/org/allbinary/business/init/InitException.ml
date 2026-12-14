@@ -40,5 +40,10 @@ let jinit_initException_1 (jself : Obj.t) ((msg : string)) : unit =
   let self : initException = Obj.magic jself in
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "InitException" (fun arguments -> Obj.repr (new initException (Obj.obj arguments)))
+let new_initException_1 jarguments =
+  let self = new initException () in
+  jinit_initException_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "InitException:1" (fun arguments -> Obj.repr (new_initException_1 (Obj.obj arguments)))
 
 

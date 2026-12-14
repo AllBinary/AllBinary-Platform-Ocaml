@@ -155,7 +155,7 @@ class inputMappingHelpPaintable ((gameInputMappingArray_arg : GameInputMapping.g
         begin
         let stringMaker : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((!stringMaker)#append ((CommonLabels.getInstance ())#sTART_LABEL))#append ("selected GameKey: "))#append ((stringUtil#toString ((Obj.magic selectedGameKey)))))#append (" Input: "))#append ((stringUtil#toString ((Obj.magic selectedInput))))))), (Obj.magic self), commonStrings#uPDATE));
-        let gameKeyMapping : PersistentInputMapping.persistentInputMapping ref = ref ((((Obj.magic (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ())))#getPersistentInputMappingInstance ()) :> PersistentInputMapping.persistentInputMapping)) in ();
+        let gameKeyMapping : PersistentInputMapping.persistentInputMapping ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "PlatformInputMappingFactory.getInstance" (java_call_static "PlatformInputMappingFactory.getInstance" (Obj.repr ()))))#getPersistentInputMappingInstance ()) :> PersistentInputMapping.persistentInputMapping)) in ();
         let size : int ref = ref ((Array.length gameInputMappingArray)) in ();
         let keyInfo : string array ref = ref ((Array.make (!size) (Obj.magic 0))) in ();
         let keyMappingArray_arg : BasicArrayList.basicArrayList array ref = ref ((Array.make (!size) (Obj.magic 0))) in ();

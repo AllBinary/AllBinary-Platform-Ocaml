@@ -99,7 +99,7 @@ class gameKeyCompleteMotionGestureInputEvent ((name_arg : string), (motionGestur
         ();
         (* super(...) is the inherit clause *) ();
         inputToGameKeyMapping <- inputToGameKeyMapping_arg;
-        ignore ((Obj.magic (java_call_static "GameKeyCompleteMotionGestureInputEventFactory.getInstance" (Obj.repr ())))#add ((Obj.magic self)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameKeyCompleteMotionGestureInputEventFactory.getInstance" (java_call_static "GameKeyCompleteMotionGestureInputEventFactory.getInstance" (Obj.repr ()))))#add ((Obj.magic self)));
         (self#update ())
       end
     method jvmBinaryClassName () = "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent"

@@ -112,6 +112,6 @@ and toHashMap () : java_hash_map =
 let () = java_register_static "MediaData.get" (fun arguments -> Obj.repr (get (Obj.obj arguments)))
 let () = java_register_static "MediaData.toHashMap" (fun arguments -> Obj.repr (toHashMap (Obj.obj arguments)))
 
-let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ())))
+let () = hashMap_cell := lazy (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ())))
 
 

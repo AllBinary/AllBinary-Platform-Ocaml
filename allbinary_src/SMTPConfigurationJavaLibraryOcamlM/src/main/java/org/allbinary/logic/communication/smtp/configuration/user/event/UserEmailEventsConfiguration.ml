@@ -45,8 +45,8 @@ class userEmailEventsConfiguration () =
 
     method init () : unit =
         begin
-        emailEventHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        emailEventHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), " Constructor"))
         end
         end
@@ -61,7 +61,7 @@ class userEmailEventsConfiguration () =
     method addUserEmailEventConfiguration : 'any1. 'any1 -> unit = fun (userEmailEventConfigurationInterface) ->
         let userEmailEventConfigurationInterface = Obj.repr userEmailEventConfigurationInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Adding: " ^ ((Obj.magic userEmailEventConfigurationInterface)#log ())), (Obj.magic self), "addUserEmailEventConfiguration"))
         end;
         ignore (emailEventHashMap#put (((Obj.magic userEmailEventConfigurationInterface)#getName ()), (Obj.magic userEmailEventConfigurationInterface)))

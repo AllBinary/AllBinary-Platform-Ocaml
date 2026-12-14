@@ -39,7 +39,7 @@ class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.
     method paint : 'any1. 'any1 * int * int * int -> unit = fun (graphics, (_currentIndex : int), (_x : int), (_y : int)) ->
         let graphics = Obj.repr graphics in
         begin
-        if (((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()) && (((self#getPaintableForm ())#getSelectedIndex ()) >= (self#getLockedIndex ()))) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "LockedUtil.getInstance" (java_call_static "LockedUtil.getInstance" (Obj.repr ()))))#isLocked ()) && (((self#getPaintableForm ())#getSelectedIndex ()) >= (self#getLockedIndex ()))) then begin
             ignore ((self#getAnimation ())#paintXY ((Obj.magic graphics), (((self#getPaintableForm ())#getDx ()) - halfWidth), (((self#getPaintableForm ())#getDy ()) + 34)))
         end
         end [@@warning "-7-20"]
@@ -55,7 +55,7 @@ class preGameLockablePaintable ((paintableForm_arg : ScrollCurrentSelectionForm.
         ();
         (* super(...) is the inherit clause *) ();
         paintableForm <- paintableForm_arg;
-        halfWidth <- ((((Obj.magic (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ())))#getWithKey ((LockedResources.getInstance ())#lOCKED_DEMO_GAME_FEATURE_RESOURCE))#getWidth ()) / 2)
+        halfWidth <- ((((Obj.magic (Allbinary_java_null.java_non_null "GameFeatureImageCacheFactory.getInstance" (java_call_static "GameFeatureImageCacheFactory.getInstance" (Obj.repr ()))))#getWithKey ((LockedResources.getInstance ())#lOCKED_DEMO_GAME_FEATURE_RESOURCE))#getWidth ()) / 2)
       end
     method jvmBinaryClassName () = "org.allbinary.game.displayable.canvas.PreGameLockablePaintable"
   end

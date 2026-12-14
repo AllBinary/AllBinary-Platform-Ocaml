@@ -33,7 +33,7 @@ class ftpConfigurationMapping ((ftpConfigurationInterface_arg : FtpConfiguration
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((FtpConfigurationData.get_sERVER ()), (ftpConfigurationInterface#getServer ())));
         ignore ((!hashMap)#put ((FtpConfigurationData.get_uSERNAME ()), (ftpConfigurationInterface#getUserName ())));
         ignore ((!hashMap)#put ((FtpConfigurationData.get_pASSWORD ()), (ftpConfigurationInterface#getPassword ())));

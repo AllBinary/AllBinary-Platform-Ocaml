@@ -68,8 +68,8 @@ class sensorGameUpdateProcessor () =
 
     method setNoSensors () : unit =
         begin
-        ignore ((Obj.magic (java_call_static "GyroSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))));
-        ignore ((Obj.magic (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ())))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "GyroSensorFactory.getInstance" (java_call_static "GyroSensorFactory.getInstance" (Obj.repr ()))))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "AccelerometerSensorFactory.getInstance" (java_call_static "AccelerometerSensorFactory.getInstance" (Obj.repr ()))))#setCompleteMotionGestureInputEventListener ((Obj.magic (java_call_static "NoCompleteMotionGestureInputEventListener.getInstance" (Obj.repr ())))));
         (self#setInputSensor ((NoAllBinarySensor.getInstance ())))
         end
 

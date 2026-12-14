@@ -62,7 +62,7 @@ class shippingMethods ((abeClientInformation : AbeClientInformationInterface.abe
             end
         done;
         let error : string ref = ref (("Error Finding Shipping: " ^ name)) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sHIPPINGERROR)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sHIPPINGERROR)) then begin
             ignore ((Obj.magic logUtil)#putF (commonStrings#eXCEPTION, (Obj.magic self), "getShippingInterface(String name)"))
         end;
         raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (!error)))

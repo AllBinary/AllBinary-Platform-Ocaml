@@ -34,7 +34,7 @@ class threadObjectUtil () =
     method waitObjectFor : 'any1. 'any1 * int -> unit = fun (anyType, (delay : int)) ->
         let anyType = Obj.repr anyType in
         begin
-        ignore ((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#waitFor (anyType, delay))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#waitFor (anyType, delay))
         end
     
 

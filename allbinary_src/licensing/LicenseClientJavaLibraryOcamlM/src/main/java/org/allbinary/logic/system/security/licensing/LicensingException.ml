@@ -43,5 +43,10 @@ let jinit_licensingException_1 (jself : Obj.t) ((msg : string)) : unit =
   let self : licensingException = Obj.magic jself in
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "LicensingException" (fun arguments -> Obj.repr (new licensingException (Obj.obj arguments)))
+let new_licensingException_1 jarguments =
+  let self = new licensingException () in
+  jinit_licensingException_1 (Obj.repr self) jarguments;
+  self
+let () = java_register_constructor "LicensingException:1" (fun arguments -> Obj.repr (new_licensingException_1 (Obj.obj arguments)))
 
 

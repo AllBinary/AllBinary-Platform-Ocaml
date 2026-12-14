@@ -62,7 +62,7 @@ class actualRotationAnimation (jcaptured : (string * Obj.t) list) (lazyImageRota
     method paintXY : 'any1. 'any1 * int * int -> unit = fun (_graphics, (_x : int), (_y : int)) ->
         begin
         (try
-            ignore ((Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ())))#insertFirst ((Obj.magic self)));
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "ImageCacheFactory.getInstance" (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ()))))#insertFirst ((Obj.magic self)));
             ignore ((Obj.magic lazyImageRotationAnimation)#set_animation ((Obj.magic lazyImageRotationAnimation)#nULL_INDEX_ANIMATION))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();
@@ -74,7 +74,7 @@ class actualRotationAnimation (jcaptured : (string * Obj.t) list) (lazyImageRota
     method paintThreedXYZ : 'any1. 'any1 * int * int * int -> unit = fun (_graphics, (_x : int), (_y : int), (_z : int)) ->
         begin
         (try
-            ignore ((Obj.magic (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ())))#insertFirst ((Obj.magic self)));
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "ImageCacheFactory.getInstance" (java_call_static "ImageCacheFactory.getInstance" (Obj.repr ()))))#insertFirst ((Obj.magic self)));
             ignore ((Obj.magic lazyImageRotationAnimation)#set_animation ((Obj.magic lazyImageRotationAnimation)#nULL_INDEX_ANIMATION))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let logUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))))) in ();

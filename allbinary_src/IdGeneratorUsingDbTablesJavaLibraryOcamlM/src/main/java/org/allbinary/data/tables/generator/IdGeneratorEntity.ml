@@ -49,7 +49,7 @@ class idGeneratorEntity () =
 
     method get ((name : string)) : int =
         begin
-        let keysAndValues : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let keysAndValues : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!keysAndValues)#put (nAME, name));
         let hashMap : java_hash_map ref = ref (((super#getRow (!keysAndValues)) :> java_hash_map)) in ();
         if ((((Obj.magic ((!hashMap)#get (nAME))))#compareTo (name)) != 0) then begin
@@ -85,7 +85,7 @@ class idGeneratorEntity () =
 
     method update_j2 ((name : string), (value : int)) : unit =
         begin
-        let map : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let map : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!map)#put (nAME, name));
         ignore ((!map)#put (vALUE, (string_of_int value)));
         (self#update_j1 (!map))

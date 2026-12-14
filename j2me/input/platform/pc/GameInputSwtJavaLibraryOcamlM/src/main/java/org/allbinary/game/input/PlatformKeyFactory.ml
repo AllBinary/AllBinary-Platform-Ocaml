@@ -37,56 +37,56 @@ class platformKeyFactory () =
     method isSubmission : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isSubmission ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isSubmission ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isDelete : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isDelete ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isDelete ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isBackSpace : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isBackSpace ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isBackSpace ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isUp : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isUp ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isUp ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isDown : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isDown ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isDown ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isEnter : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isEnter ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isEnter ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isLeft : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isLeft ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isLeft ((Obj.magic input)))
         end [@@warning "-20"]
     
 
     method isRight : 'any1. 'any1 -> bool = fun (input) ->
         let input = Obj.repr input in
         begin
-        ((Obj.magic (java_call_static "PCKeyFactory.getInstance" (Obj.repr ())))#isRight ((Obj.magic input)))
+        ((Obj.magic (Allbinary_java_null.java_non_null "PCKeyFactory.getInstance" (java_call_static "PCKeyFactory.getInstance" (Obj.repr ()))))#isRight ((Obj.magic input)))
         end [@@warning "-20"]
 
     initializer

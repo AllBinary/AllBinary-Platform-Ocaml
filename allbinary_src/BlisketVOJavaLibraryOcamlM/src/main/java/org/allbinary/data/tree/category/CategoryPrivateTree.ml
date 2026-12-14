@@ -43,13 +43,13 @@ class categoryPrivateTree ((categoryFactoryInterface_arg : CategoryFactoryInterf
     method save : 'any1. 'any1 -> unit = fun (categoryInterface) ->
         let categoryInterface = Obj.repr categoryInterface in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Saving Category File: " ^ java_string_of (Obj.repr (((Obj.magic categoryInterface)#getFilePath ())))), (Obj.magic self), "save()"))
         end;
         let document : Obj.t ref = ref ((Obj.repr ((new CategoryComponent.categoryComponent ((Obj.magic categoryInterface)))#toXmlDoc ()))) in ();
         let cryptFileWriter : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "CryptFileWriter" (Obj.repr ((CategoryData.getInstance ())#uNCRYPTED_EXTENSION, (CategoryData.getInstance ())#eNCRYPTED_EXTENSION)))))) in ();
         ignore ((Obj.magic (!cryptFileWriter))#write (((Obj.magic categoryInterface)#getFilePath ()), (Obj.magic !document)));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF ("end", (Obj.magic self), "save()"))
         end
         end [@@warning "-20"]
@@ -61,12 +61,12 @@ class categoryPrivateTree ((categoryFactoryInterface_arg : CategoryFactoryInterf
         if ((Obj.magic categoryInterface)#isLeaf ()) then begin
             let categoryFile : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "AbFile.createAbFileFromAbPath" (Obj.repr (((Obj.magic categoryInterface)#getFilePath ()))))))) in ();
             if ((Obj.magic (!categoryFile))#delete ()) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF (("Removed: " ^ java_string_of (Obj.repr (((Obj.magic categoryInterface)#getFilePath ())))), (Obj.magic self), "delete(CategoryInterface)"))
                 end
             end
         end else begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ("Not a leaf unable to remove", (Obj.magic self), "delete(CategoryInterface)"))
             end
         end
@@ -76,7 +76,7 @@ class categoryPrivateTree ((categoryFactoryInterface_arg : CategoryFactoryInterf
       begin
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#cATEGORY)) then begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
             ignore ((Obj.magic logUtil)#putF ((!commonStrings)#sTART, (Obj.magic self), "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)"))
         end;

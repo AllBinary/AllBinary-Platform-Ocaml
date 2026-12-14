@@ -61,7 +61,7 @@ class imageUtil () =
 
     method create : 'return. int * int -> 'return = fun ((width : int), (height : int)) ->
         begin
-        let display : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "BareMain.get_shell" (Obj.repr ())))#getDisplay ()))) in ();
+        let display : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "BareMain.get_shell" (java_call_static "BareMain.get_shell" (Obj.repr ()))))#getDisplay ()))) in ();
         (Obj.magic ((EclipseImage.new_eclipseImage_3_EclipseDevice_int_int (Obj.magic ((Obj.magic !display), width, height)))))
         end
     
@@ -152,7 +152,7 @@ class imageUtil () =
             dy := ((((float_of_int (newHeight)) -. !height)) /. 2.);
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append ("Translate dx: "))#appendfloat (!dx))#append (" dy: "))#appendfloat (!dy)))), (Obj.magic self), cREATE_BUFFERED_IMAGE))
         end;
-        let newBufferedImage : Obj.t ref = ref ((Obj.repr (EclipseImage.new_eclipseImage_3_EclipseDevice_int_int (Obj.magic (((Obj.magic (java_call_static "BareMain.get_shell" (Obj.repr ())))#getDisplay ()), newWidth, newHeight))))) in ();
+        let newBufferedImage : Obj.t ref = ref ((Obj.repr (EclipseImage.new_eclipseImage_3_EclipseDevice_int_int (Obj.magic (((Obj.magic (Allbinary_java_null.java_non_null "BareMain.get_shell" (java_call_static "BareMain.get_shell" (Obj.repr ()))))#getDisplay ()), newWidth, newHeight))))) in ();
         let gc : Obj.t ref = ref ((Obj.repr (GC.new_gC_1 ((Obj.magic !newBufferedImage))))) in ();
         let affineTransform : Obj.t ref = ref ((Obj.repr (Transform.new_transform_1 (((Obj.magic (!gc))#getDevice ()))))) in ();
         ignore ((Obj.magic (!affineTransform))#scale (!ratioX, !ratioY));

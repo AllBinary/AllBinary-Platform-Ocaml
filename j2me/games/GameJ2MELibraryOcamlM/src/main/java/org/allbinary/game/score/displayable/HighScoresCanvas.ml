@@ -218,7 +218,7 @@ class highScoresCanvas (commandListener_arg, (allBinaryGameLayerManager : AllBin
         gameInfo <- gameInfo_arg;
         ignore (waitPaintable#setBasicColorP (((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())));
         ignore ((self#getHighScoresPaintable ())#setBasicColorP (((Obj.magic allBinaryGameLayerManager)#getForegroundBasicColor ())));
-        colorFillPaintable <- ((Obj.magic (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ())))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false));
+        colorFillPaintable <- ((Obj.magic (Allbinary_java_null.java_non_null "ColorFillPaintableFactory.getInstance" (java_call_static "ColorFillPaintableFactory.getInstance" (Obj.repr ()))))#getInstance (((Obj.magic allBinaryGameLayerManager)#getBackgroundBasicColor ()), false));
         if ((Array.length (highScoresHelper#getHighScoresArray ())) = (Array.length (NoHighScoresFactory.getInstance ())#nO_HIGH_SCORES)) then begin
             (self#setPaintable (waitPaintable))
         end else begin

@@ -50,7 +50,7 @@ class userEmailEventListenerModule ((userInterface_arg : UserInterface.userInter
     method onEmailSendRequest : 'any1. 'any1 -> unit = fun (emailEvent) ->
         let emailEvent = Obj.repr emailEvent in
         begin
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#eMAILLOGGING)) then begin
             ignore ((Obj.magic logUtil)#putF (("Add Email To Que For Sending: " ^ (java_string_of (Obj.repr (Obj.magic emailEvent)))), (Obj.magic self), "onEmailSendRequest"))
         end;
         let to_ : string ref = ref ((userInterface#getMainEmail ())) in ();

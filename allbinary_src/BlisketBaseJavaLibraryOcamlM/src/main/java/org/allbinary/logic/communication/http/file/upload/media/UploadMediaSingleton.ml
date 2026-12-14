@@ -113,8 +113,8 @@ class uploadMediaSingleton () =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         ();
-        readerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
-        writerFileTypesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+        readerFileTypesHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
+        writerFileTypesHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
         let hashMap : java_hash_map ref = ref (((MediaData.toHashMap ()) :> java_hash_map)) in ();
         let set : Obj.t ref = ref ((Obj.repr ((!hashMap)#keySet ()))) in ();
         let mediaDataNameArray : Obj.t array ref = ref (((Obj.magic (!set))#toArray ())) in ();
@@ -134,7 +134,7 @@ class uploadMediaSingleton () =
         for index = 0 to (Array.length (!writerFileTypes)) - 1 do
             ignore (writerFileTypesHashMap#put (!writerFileTypes.(index), !rESIZABLE_MEDIA))
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Supported Media Readers: "));
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr readerFileTypesHashMap))));

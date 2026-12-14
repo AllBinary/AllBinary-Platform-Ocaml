@@ -70,7 +70,7 @@ class abPathUtilOld () =
         end;
         let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("FileExtension: " ^ !extension), (Obj.magic self), "getExtension()"))
         end;
         !extension
@@ -83,7 +83,7 @@ class abPathUtilOld () =
         end;
         let beginIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let extension : string ref = ref ((String.sub filePath ((!beginIndex + 1)) (String.length filePath - ((!beginIndex + 1))))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("FileExtension: " ^ !extension), (Obj.magic self), "getExtension()"))
         end;
         !extension
@@ -111,7 +111,7 @@ class abPathUtilOld () =
         end;
         let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("FileWithoutExtension: " ^ !pathWithoutExtension), (Obj.magic self), "getWithoutExtension()"))
         end;
         !pathWithoutExtension
@@ -124,7 +124,7 @@ class abPathUtilOld () =
         end;
         let endIndex : int ref = ref (((String.length filePath) - mIN)) in ();
         let pathWithoutExtension : string ref = ref ((String.sub filePath (0) ((!endIndex) - (0)))) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("FileWithoutExtension: " ^ !pathWithoutExtension), (Obj.magic self), "getWithoutExtension()"))
         end;
         !pathWithoutExtension

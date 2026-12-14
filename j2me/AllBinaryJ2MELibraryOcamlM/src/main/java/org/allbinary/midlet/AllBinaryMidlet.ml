@@ -93,7 +93,7 @@ class allBinaryMidlet () =
 
     method getCurrentDisplayable : 'return. unit -> 'return = fun () ->
         begin
-        (Obj.magic (((Obj.magic (java_call_static "Display.getDisplay" (Obj.repr ((Obj.magic self)))))#getCurrent ())))
+        (Obj.magic (((Obj.magic (Allbinary_java_null.java_non_null "Display.getDisplay" (java_call_static "Display.getDisplay" (Obj.repr ((Obj.magic self))))))#getCurrent ())))
         end [@@warning "-7"]
     
 
@@ -175,7 +175,7 @@ class allBinaryMidlet () =
         sETTING_ <- "Setting: ";
         _DISPLAY_ <- " Display: ";
         sETTING_NO_TITLE <- "Setting: No Title, Display: ";
-        hashtable <- (Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+        hashtable <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
         ();
         ignore ((Obj.magic logUtil)#putF (commonStrings#cONSTRUCTOR, (Obj.magic self), "AllBinaryMidlet::AllBinaryMidlet"))
       end

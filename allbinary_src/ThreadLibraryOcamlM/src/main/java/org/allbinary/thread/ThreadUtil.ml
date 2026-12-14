@@ -48,7 +48,7 @@ class threadUtil () =
 
     method join ((thread : java_thread)) : unit =
         begin
-        if ((Obj.magic (java_call_static "ThreadUtil.getInstance" (Obj.repr ())))#isRunning (thread)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "ThreadUtil.getInstance" (java_call_static "ThreadUtil.getInstance" (Obj.repr ()))))#isRunning (thread)) then begin
             ignore ((Obj.magic logUtil)#putF ("Waiting for Thread To Join/End", (Obj.magic self), jOIN));
             ignore (thread#join ())
         end

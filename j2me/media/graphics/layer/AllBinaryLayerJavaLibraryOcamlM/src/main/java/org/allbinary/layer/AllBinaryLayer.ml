@@ -234,7 +234,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
 
     method implementsThreedInterface () : bool =
         begin
-        ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ())
+        ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ())
         end [@@warning "-7"]
     
 
@@ -292,7 +292,7 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         ();
         (* super(...) is the inherit clause *) ();
         let localName : string ref = ref ("") in ();
-        localName := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (name_arg))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (java_call_static "TsUtil.getInstance" (Obj.repr ())))#hashCode ((Obj.magic self))))))))));
+        localName := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (name_arg))#append ((CommonSeps.getInstance ())#cOLON))#append ((Printf.sprintf "%x" (Allbinary_java_util.java_character_code (((Obj.magic (Allbinary_java_null.java_non_null "TsUtil.getInstance" (java_call_static "TsUtil.getInstance" (Obj.repr ()))))#hashCode ((Obj.magic self))))))))));
         name <- !localName;
         let point : GPoint.gPoint ref = ref ((((Obj.magic rectangle)#getPoint ()) :> GPoint.gPoint)) in ();
         (self#setPosition (((!point)#getX ()), ((!point)#getY ()), ((!point)#getZ ())));

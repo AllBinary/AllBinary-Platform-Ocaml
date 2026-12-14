@@ -54,7 +54,7 @@ class touchButtonAndroidResources () =
             !rESOURCE_ARRAY.(6) <- (!androidResources)#raw#touch_button_turn_right_arrow_128_by_128;
             !rESOURCE_ARRAY.(7) <- (!androidResources)#raw#touch_button_strafe_left_arrow_128_by_128;
             !rESOURCE_ARRAY.(8) <- (!androidResources)#raw#touch_button_strafe_right_arrow_128_by_128;
-            if (((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ())#isOverScan ()) then begin
+            if (((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ())#isOverScan ()) then begin
                 ignore ((Obj.magic (!resourceUtil))#addResource (!rESOURCE_STRING_ARRAY.(2)#hINT, ((!androidResources)#raw#ouya_o)))
             end
         end else begin

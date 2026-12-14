@@ -85,14 +85,14 @@ class paymentTransactionInterfaceRequestFactory () =
                 ignore ((!orderPaymentInfo)#setTransactionType ((java_string_of (Obj.repr (TransactionTypeFactory.getInstance ())#sALE))));
                 ignore ((!orderPaymentInfo)#setTenderType ((java_string_of (Obj.repr (TenderTypeFactory.getInstance ())#cREDITCARD))));
                 ignore ((!orderReview)#setPaymentInfo (!orderPaymentInfo));
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENT)) then begin
                     ignore ((Obj.magic logUtil)#putF (((!orderReview)#getId ()), (Obj.magic self), "getPaymentTransactionInterface()"))
                 end;
                 let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((PaymentTransactionInterfaceFactory.getInstance ())#getInstance (!orderReview)) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
                 raise (Java_return (Obj.repr (!paymentTransactionInterface)))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getPaymentTransactionInterface()", e))
             end;
             raise e
@@ -165,7 +165,7 @@ class paymentTransactionInterfaceRequestFactory () =
             let paymentTransactionInterface : PaymentTransactionInterface.paymentTransactionInterface ref = ref ((((PaymentTransactionInterfaceFactory.getInstance ())#getInstance (!orderReview)) :> PaymentTransactionInterface.paymentTransactionInterface)) in ();
             (Obj.magic (!paymentTransactionInterface))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#pAYMENTERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "generatePaymentTransactionInterfaceFromTestData()", e))
             end;
             raise e

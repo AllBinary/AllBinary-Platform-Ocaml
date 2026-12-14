@@ -47,7 +47,7 @@ class gameFeatureItemCommandListener (gameOptionsForm_arg) =
             let itemLabel : string ref = ref (((Obj.magic item)#getLabel ())) in ();
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ((CommonLabels.getInstance ())#iTEM_LABEL))#append (!itemLabel)))), (Obj.magic self), (MidletStrings.getInstance ())#cOMMAND_ACTION));
             if (java_instanceof (Obj.repr (Obj.magic item)) "GameConfigurationGauge") then begin
-                ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#change ((Obj.magic gameOptionsForm), (Obj.magic (Obj.magic item))))
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationUtil.getInstance" (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ()))))#change ((Obj.magic gameOptionsForm), (Obj.magic (Obj.magic item))))
             end
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();

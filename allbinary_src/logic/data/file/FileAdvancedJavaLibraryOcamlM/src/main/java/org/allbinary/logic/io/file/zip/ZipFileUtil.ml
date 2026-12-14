@@ -120,7 +120,7 @@ class zipFileUtil () =
                     ignore ((!stringBuffer)#append (" getParent: "));
                     ignore ((!stringBuffer)#append (((Obj.magic (!entryFile))#getParent ())));
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "unzip"));
-                    let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ())))#getInstanceForAbFile ((Obj.magic !entryFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
+                    let dataOutputStream : AbDataOutputStream.abDataOutputStream ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "DataOutputStreamFactory.getInstance" (java_call_static "DataOutputStreamFactory.getInstance" (Obj.repr ()))))#getInstanceForAbFile ((Obj.magic !entryFile))) :> AbDataOutputStream.abDataOutputStream)) in ();
                     ignore ((!fileUtil)#write_j3 ((Obj.magic !inputStream), !dataOutputStream, !buffer))
                 end;
                 ignore ((Obj.magic (!inputStream))#closeEntry ())

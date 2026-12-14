@@ -224,7 +224,7 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
         self#set_dimension ((new IntegerDimension.integerDimension (0, 0)));
         let name : string ref = ref (((Obj.magic canvasNode)#getNodeName ())) in ();
         if ((String.compare (!name) (fRAME)) == 0) then begin
-            self#set_graphicItemHashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
+            self#set_graphicItemHashMap (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()));
             let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let angleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!angleNode))#getFirstChild ()))) in ();
             let angle_arg : float ref = ref (((Obj.magic (!angleTextNode))#getNodeValue ())) in ();
@@ -257,7 +257,7 @@ let jinit_canvasDom_1_Node (jself : Obj.t) (canvasNode) : unit =
             self#grid#set_isGridPossible (((Obj.magic (!possibleTextNode))#getNodeValue ()));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
-                self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
+                self#set_graphicItemHashMap (((Obj.magic (Allbinary_java_null.java_non_null "GraphicItemFactory.getInstance" (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ()))))#getInstance (!graphicItemNodeList)))
             end
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Frame Element Not Found but Found: " ^ !name))))
@@ -279,7 +279,7 @@ let new_canvasDom_1_Node (canvasNode) =
         self#set_dimension ((new IntegerDimension.integerDimension (0, 0)));
         let name : string ref = ref (((Obj.magic canvasNode)#getNodeName ())) in ();
         if ((String.compare (!name) (fRAME)) == 0) then begin
-            self#set_graphicItemHashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
+            self#set_graphicItemHashMap (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()));
             let angleNode : Obj.t ref = ref ((Obj.repr ((DomHelper.getInstance ())#searchNodeList (rOTATE, ((Obj.magic canvasNode)#getChildNodes ()))))) in ();
             let angleTextNode : Obj.t ref = ref ((Obj.repr ((Obj.magic (!angleNode))#getFirstChild ()))) in ();
             let angle_arg : float ref = ref (((Obj.magic (!angleTextNode))#getNodeValue ())) in ();
@@ -312,7 +312,7 @@ let new_canvasDom_1_Node (canvasNode) =
             self#grid#set_isGridPossible (((Obj.magic (!possibleTextNode))#getNodeValue ()));
             let graphicItemNodeList : BasicArrayList.basicArrayList ref = ref ((((DomHelper.getInstance ())#getChildrenWithoutTextNodes (gRAPHICITEMS, ((Obj.magic canvasNode)#getChildNodes ()))) :> BasicArrayList.basicArrayList)) in ();
             if ((Obj.repr (!graphicItemNodeList)) != (Obj.repr ((Obj.magic 0)))) then begin
-                self#set_graphicItemHashMap (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (!graphicItemNodeList)))
+                self#set_graphicItemHashMap (((Obj.magic (Allbinary_java_null.java_non_null "GraphicItemFactory.getInstance" (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ()))))#getInstance (!graphicItemNodeList)))
             end
         end else begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Frame Element Not Found but Found: " ^ !name))))

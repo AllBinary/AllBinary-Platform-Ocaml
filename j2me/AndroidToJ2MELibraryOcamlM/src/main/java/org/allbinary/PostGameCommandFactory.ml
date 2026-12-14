@@ -35,12 +35,12 @@ class postGameCommandFactory () =
     method addCommands : 'any1. 'any1 -> unit = fun (canvas) ->
         let canvas = Obj.repr canvas in
         begin
-        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
         let gameCommandsFactory : GameCommandsFactory.gameCommandsFactory ref = ref (((GameCommandsFactory.getInstance ()) :> GameCommandsFactory.gameCommandsFactory)) in ();
         if (not ((!operatingSystemInterface)#isOverScan ())) then begin
             ignore ((Obj.magic canvas)#addCommand ((!gameCommandsFactory)#tOGGLE_KEYBOARD))
         end;
-        ignore ((Obj.magic (java_call_static "MultiPlayerGameFeatureFactory.getInstance" (Obj.repr ())))#addCommands ((Obj.magic canvas)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "MultiPlayerGameFeatureFactory.getInstance" (java_call_static "MultiPlayerGameFeatureFactory.getInstance" (Obj.repr ()))))#addCommands ((Obj.magic canvas)))
         end [@@warning "-20"]
 
     initializer

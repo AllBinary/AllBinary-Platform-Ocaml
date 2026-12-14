@@ -137,7 +137,7 @@ class workAreaJPanel (workAreaDom, dimension) =
 
     method getCanvasHashMap () : java_hash_map =
         begin
-        let canvasJPanelHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let canvasJPanelHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let size : int ref = ref ((canvasJPanelList#size ())) in ();
         for index = 0 to !size - 1 do
             let canvasJPanel : Obj.t ref = ref ((Obj.repr (Obj.magic (canvasJPanelList#get (index))))) in ();
@@ -412,19 +412,19 @@ class workAreaJPanel (workAreaDom, dimension) =
 
     method innerJPanelKeyReleased : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Key Pressed1"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Key Pressed1"))
         end [@@warning "-7-20"]
     
 
     method innerJPanelKeyPressed : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Key Pressed2"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Key Pressed2"))
         end [@@warning "-7-20"]
     
 
     method innerJPanelKeyTyped : 'any1. 'any1 -> unit = fun (_evt) ->
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Key Pressed3"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Key Pressed3"))
         end [@@warning "-7-20"]
     
 
@@ -471,7 +471,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         let evt = Obj.repr evt in
         begin
         (self#select_j1 (((Obj.magic evt)#getTreeNode ())));
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Frame Selected"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Frame Selected"))
         end [@@warning "-7-20"]
     
 
@@ -486,7 +486,7 @@ class workAreaJPanel (workAreaDom, dimension) =
             ignore ((Obj.magic (!canvasJPanel))#addAngle (((Obj.magic evt)#getAngle ())));
             (self#select_j1_int ((!frameInt)))
         end;
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Canvas Rotated"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Canvas Rotated"))
         end [@@warning "-7-20"]
     
 

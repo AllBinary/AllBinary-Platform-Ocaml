@@ -52,7 +52,7 @@ class templatesCache (resolver_arg) =
     method get : 'any1 'return. 'any1 -> 'return = fun (stylesheet) ->
         let stylesheet = Obj.repr stylesheet in
         begin
-        let selected : Processor.processor ref = ref ((((Obj.magic (java_call_static "XslHelper.getInstance" (Obj.repr ())))#getProcessor ()) :> Processor.processor)) in ();
+        let selected : Processor.processor ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "XslHelper.getInstance" (java_call_static "XslHelper.getInstance" (Obj.repr ()))))#getProcessor ()) :> Processor.processor)) in ();
         if (((Obj.repr ((Obj.magic templates))) == (Obj.repr ((Obj.magic 0)))) || ((Obj.repr processor) != (Obj.repr !selected))) then begin
             let factory : Obj.t ref = ref ((Obj.repr ((!selected)#newTransformerFactory ()))) in ();
             ignore ((Obj.magic (!factory))#setURIResolver ((Obj.magic resolver)));

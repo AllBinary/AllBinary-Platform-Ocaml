@@ -71,7 +71,7 @@ let () = java_register_constructor "FileStreamFactory" (fun arguments -> Obj.rep
 let getInstance : 'return. unit -> 'return = fun () ->
         begin
         if ((Obj.repr !sINGLETON) == (Obj.repr (NullUtil.getInstance ())#nULL_OBJECT)) then begin
-            sINGLETON := (Obj.repr ((new fileStreamFactory (((Obj.magic (java_call_static "ResourceUtil.getInstance" (Obj.repr ())))#getContext ())))))
+            sINGLETON := (Obj.repr ((new fileStreamFactory (((Obj.magic (Allbinary_java_null.java_non_null "ResourceUtil.getInstance" (java_call_static "ResourceUtil.getInstance" (Obj.repr ()))))#getContext ())))))
         end;
         (Obj.magic ((Obj.magic !sINGLETON)))
         end

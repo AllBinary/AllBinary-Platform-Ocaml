@@ -100,7 +100,7 @@ let () = java_register_constructor "TerrainEventHandler" (fun arguments -> Obj.r
 
 let init () : unit =
         begin
-        set_hashtable (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))
+        set_hashtable (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))
         end
 
 and getInstance : 'any1 'return. 'any1 -> 'return = fun (anyType) ->

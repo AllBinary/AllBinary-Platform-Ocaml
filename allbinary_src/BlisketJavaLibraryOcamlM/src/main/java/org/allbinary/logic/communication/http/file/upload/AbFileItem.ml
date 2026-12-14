@@ -104,9 +104,9 @@ class abFileItem ((name_arg : string), (fieldName_arg : string), (byteArray_arg 
     method getString_j0 () : string =
         begin
         (try
-            ((Obj.magic (java_call_static "FileItemUtil.getInstance" (Obj.repr ())))#getString_j1_byteArr (byteArray))
+            ((Obj.magic (Allbinary_java_null.java_non_null "FileItemUtil.getInstance" (java_call_static "FileItemUtil.getInstance" (Obj.repr ()))))#getString_j1_byteArr (byteArray))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "getString", e))
             end;
             (StringUtil.getInstance ())#eMPTY_STRING

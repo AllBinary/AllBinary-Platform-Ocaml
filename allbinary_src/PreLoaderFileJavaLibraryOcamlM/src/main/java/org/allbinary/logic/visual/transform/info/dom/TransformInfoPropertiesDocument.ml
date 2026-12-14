@@ -50,11 +50,11 @@ class transformInfoPropertiesDocument ((filePath : string)) =
     method toTransformInfoPropertiesHashMap () : java_hash_map =
         begin
         (try
-            let transformInfoPropertiesHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+            let transformInfoPropertiesHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             let transformInfosNode : Obj.t ref = ref ((Obj.repr (((Obj.magic document)#getElementsByTagName ((TransformInfosData.getInstance ())#nAME))#item (0)))) in ();
             let transformInfosChildNodeList : Obj.t ref = ref ((Obj.repr ((Obj.magic (!transformInfosNode))#getChildNodes ()))) in ();
             let transformInfoNodeVector : BasicArrayList.basicArrayList ref = ref (((DomSearchHelper.getAllNodes ((TransformInfoData.getInstance ())#nAME, (Obj.magic !transformInfosChildNodeList))) :> BasicArrayList.basicArrayList)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Size: " ^ java_string_of (Obj.repr (((!transformInfoNodeVector)#size ())))), (Obj.magic self), "toTransformInfoPropertiesHashMap()"))
             end;
             let size : int ref = ref (((!transformInfoNodeVector)#size ())) in ();
@@ -67,7 +67,7 @@ class transformInfoPropertiesDocument ((filePath : string)) =
             done;
             (!transformInfoPropertiesHashMap :> java_hash_map)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEWERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), "toTransformInfoPropertiesHashMap()", e))
             end;

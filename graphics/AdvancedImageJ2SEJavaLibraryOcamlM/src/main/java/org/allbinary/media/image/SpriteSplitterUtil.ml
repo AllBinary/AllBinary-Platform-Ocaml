@@ -128,7 +128,7 @@ class spriteSplitterUtil () =
                         x := (!cellWidth * index3);
                         (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (!bufferedImage))#getSubimage ((!x + widthReduction), (!y + heightReduction), (!cellWidth - ((widthReduction * 2))), (!cellHeight - ((heightReduction * 2)))));
                         if ((increaseWidth <> 0) || (increaseHeight <> 0)) then begin
-                            (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (java_call_static "ImageUtil.getInstance" (Obj.repr ())))#createBufferedImageAllowTranslate ((Obj.magic !generatedBufferedImageArray).(index2).(index3), (!cellWidth + increaseWidth), (!cellHeight + increaseHeight), false, true))
+                            (Obj.magic !generatedBufferedImageArray).(index2).(index3) <- ((Obj.magic (Allbinary_java_null.java_non_null "ImageUtil.getInstance" (java_call_static "ImageUtil.getInstance" (Obj.repr ()))))#createBufferedImageAllowTranslate ((Obj.magic !generatedBufferedImageArray).(index2).(index3), (!cellWidth + increaseWidth), (!cellHeight + increaseHeight), false, true))
                         end;
                         nameEnding := (java_string_of (Obj.repr ((((new StringMaker.stringMaker ())#append (commonStrings#dIRECTION_NAME.(index2)))#append (commonSeps#uNDERSCORE))#appendint (index3))));
                         ignore ((Obj.magic visitor)#visit ((Obj.magic !generatedBufferedImageArray).(index2).(index3), !nameEnding, index))

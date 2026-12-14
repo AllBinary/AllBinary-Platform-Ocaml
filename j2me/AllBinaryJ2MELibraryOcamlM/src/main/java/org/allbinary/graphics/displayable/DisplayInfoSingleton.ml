@@ -208,7 +208,7 @@ class displayInfoSingleton () =
         let aFullHeight : int ref = ref (!aLastHeight) in ();
         ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((((((!stringMaker)#append (fULL_WIDTH))#appendint (!aFullWidth))#append (fULL_HEIGHT))#appendint (!aFullHeight))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), sET_LAST_SIZE_METHOD_NAME));
-        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+        let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
         if ((!operatingSystemInterface)#isOverScan ()) then begin
             aLastWidth := ((!aLastWidth * ((!operatingSystemInterface)#getOverScanXPercent ())) / 100);
             aLastHeight := ((!aLastHeight * ((!operatingSystemInterface)#getOverScanYPercent ())) / 100)
@@ -254,7 +254,7 @@ class displayInfoSingleton () =
         lastHalf.(wIDTH) <- ((last.(wIDTH) asr 1));
         last.(hEIGHT) <- !aLastHeight;
         lastHalf.(hEIGHT) <- ((last.(hEIGHT) asr 1));
-        ignore ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#setCustom (!aLastWidth, !aLastHeight, ratio));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#setCustom (!aLastWidth, !aLastHeight, ratio));
         (self#add (sET_LAST_SIZE_METHOD_NAME))
         end
     
@@ -329,7 +329,7 @@ class displayInfoSingleton () =
             if (((not ((!features)#isDefault ((!openGLFeatureFactory)#oPENGL))) || (last.(wIDTH) <> !aLastWidth)) || (last.(hEIGHT) <> !aLastHeight)) then begin
                 ignore ((!stringMaker)#delete (0, ((!stringMaker)#length ())));
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr ((!stringMaker)#append (uPDATE_FROM_ORIENTATION_CHANGE)))), (Obj.magic self), commonStrings#uPDATE));
-                let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ())))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
+                let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "OperatingSystemFactory.getInstance" (java_call_static "OperatingSystemFactory.getInstance" (Obj.repr ()))))#getOperatingSystemInstance ()) :> GenericOperatingSystem.genericOperatingSystem)) in ();
                 if ((!operatingSystemInterface)#isOverScan ()) then begin
                     aLastWidth := ((!aLastWidth * ((!operatingSystemInterface)#getOverScanXPercent ())) / 100);
                     aLastHeight := ((!aLastHeight * ((!operatingSystemInterface)#getOverScanYPercent ())) / 100)
@@ -375,7 +375,7 @@ class displayInfoSingleton () =
                 lastHalf.(wIDTH) <- ((last.(wIDTH) asr 1));
                 last.(hEIGHT) <- !aLastHeight;
                 lastHalf.(hEIGHT) <- ((last.(hEIGHT) asr 1));
-                ignore ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#setCustom (!aLastWidth, !aLastHeight, ratio));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#setCustom (!aLastWidth, !aLastHeight, ratio));
                 (self#add (commonStrings#uPDATE))
             end
         end

@@ -48,7 +48,7 @@ class toolFactory () =
     method setSelectedTool ((tool_arg : string)) : unit =
         begin
         (try
-            ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ((sELECTED_LABEL ^ tool_arg)));
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ((sELECTED_LABEL ^ tool_arg)));
             tool <- tool_arg
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), "setSelectionTool", e))
@@ -59,9 +59,9 @@ class toolFactory () =
     method getSelectedToolFactory : 'return. unit -> 'return = fun () ->
         try
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus (("Tool In Use: " ^ tool)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus (("Tool In Use: " ^ tool)));
         if ((Obj.repr (tool)) != (Obj.repr ((Obj.magic 0)))) then begin
-            selectedTool <- Obj.repr (((Obj.magic (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ())))#getInstance (tool)));
+            selectedTool <- Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "GraphicItemFactory.getInstance" (java_call_static "GraphicItemFactory.getInstance" (Obj.repr ()))))#getInstance (tool)));
             ignore ((Obj.magic logUtil)#putF (("New Tool: " ^ java_string_of (Obj.repr ((Obj.magic selectedTool)))), (Obj.magic self), "getSelectedToolFactory"));
             raise (Java_return (Obj.repr ((Obj.magic selectedTool))))
         end else begin

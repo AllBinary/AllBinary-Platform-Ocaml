@@ -76,7 +76,7 @@ class xmlRpcAbeLicenseRetrievalClient ((clientInfo_arg : AbeClientInformationInt
             (Obj.repr (!abeLicenseInterface))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             ignore ((Obj.magic logUtil)#put (eXCEPTION_IN_CLIENT, (Obj.magic self), (self#commonStrings)#gET, e));
-            ignore ((Obj.magic logUtil)#putF ((tRYING_OTHER_SERVERS ^ java_string_of (Obj.repr (((Obj.magic (java_call_static "ExceptionUtil.getInstance" (Obj.repr ())))#getStackTrace (e))))), (Obj.magic self), (self#commonStrings)#gET));
+            ignore ((Obj.magic logUtil)#putF ((tRYING_OTHER_SERVERS ^ java_string_of (Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "ExceptionUtil.getInstance" (java_call_static "ExceptionUtil.getInstance" (Obj.repr ()))))#getStackTrace (e))))), (Obj.magic self), (self#commonStrings)#gET));
             if (not ((Allbinary_java_exception.java_exception_message e)#startsWith (hOST_NOT_RESOLVED))) then begin
                 raise (Java_return (Obj.repr ((self#tryAnother (anyType)))))
             end else begin

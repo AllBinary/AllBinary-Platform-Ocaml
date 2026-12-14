@@ -131,7 +131,7 @@ class abSqlTableUtil () =
         begin
         (try
             let fileName : string ref = ref ((tableName ^ eXTENSION)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((sAVING ^ tableName), (Obj.magic self), mETHOD_GET_OUTPUT_STREAM))
             end;
             let backupFilePath : AbPath.abPath ref = ref (((new AbPath.abPath (backupPath, !fileName)) :> AbPath.abPath)) in ();
@@ -144,7 +144,7 @@ class abSqlTableUtil () =
             let outputStream : Obj.t ref = ref ((Obj.repr (Obj.obj (java_new "AbFileOutputStream" (Obj.repr ((Obj.magic !backupFile))))))) in ();
             (Obj.magic ((Obj.magic !outputStream)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Create File", (Obj.magic self), mETHOD_GET_OUTPUT_STREAM, e))
             end;
             (Obj.magic ((Obj.magic 0)))
@@ -165,7 +165,7 @@ class abSqlTableUtil () =
             ignore ((!stringBuffer)#append ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#sEPARATOR));
             ignore ((!stringBuffer)#append (!time));
             let backupAbPath : AbPath.abPath ref = ref (((new AbPath.abPath ((java_string_of (Obj.repr (!stringBuffer))))) :> AbPath.abPath)) in ();
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
                 ignore ((!stringBuffer)#append (sAVING_BACKUP_PATH));
                 ignore ((!stringBuffer)#append (((!backupAbPath)#toFileSystemString ())));
@@ -179,7 +179,7 @@ class abSqlTableUtil () =
             ignore ((FileUtil.getInstance ())#copy_j2_AbPath_AbPath ((Obj.magic path), !backupAbPath));
             true
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put (commonStrings#eXCEPTION, (Obj.magic self), mETHOD_BACKUP_FILE, e))
             end;
             false
@@ -219,7 +219,7 @@ class abSqlTableUtil () =
             let sqlStatement : string ref = ref ((sqlStrings#sELECT_ALL_FROM ^ !tableName)) in ();
             let path : string ref = ref (((URLGLOBALS.getMainPath ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#bACKUP_PATH)))) in ();
             if (not (Directory.create ((new AbPath.abPath (!path))))) then begin
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((eRROR_CREATING ^ !path), (Obj.magic self), mETHOD_BACKUP_TABLE))
                 end
             end;
@@ -240,7 +240,7 @@ class abSqlTableUtil () =
                 ignore ((!stringBuffer)#append (((Obj.magic (!rset))#getString (!colNum))));
                 ignore ((!stringBuffer)#append (eND));
                 let sqlStatementLine : string ref = ref ((java_string_of (Obj.repr (!stringBuffer)))) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                     ignore ((Obj.magic logUtil)#putF ((aPPENDING ^ !sqlStatementLine), (Obj.magic self), mETHOD_BACKUP_TABLE))
                 end;
                 ignore ((Obj.magic (!outputStream))#write ((java_string_get_bytes (!sqlStatementLine))))
@@ -248,7 +248,7 @@ class abSqlTableUtil () =
             ignore ((StreamUtil.getInstance ())#close ((Obj.magic !outputStream)));
             ((tABLE_LABEL ^ !tableName) ^ bACKUP_SUCCESS)
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Backup Table Failed\nSQL Statement", (Obj.magic self), mETHOD_BACKUP_TABLE, e))
             end;
             ((tABLE_LABEL ^ !tableName) ^ " Backup Failed")
@@ -266,7 +266,7 @@ class abSqlTableUtil () =
             let current : int ref = ref (((Obj.magic portion)#getCurrent ())) in ();
             if (!current = 0) then begin
                 if (Directory.create ((new AbPath.abPath (!path)))) then begin
-                    if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+                    if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                         ignore ((Obj.magic logUtil)#putF ((eRROR_CREATING ^ !path), (Obj.magic self), mETHOD_RESTORE_TABLE))
                     end
                 end
@@ -287,7 +287,7 @@ class abSqlTableUtil () =
             ignore ((!stringBuffer)#append (!start));
             ignore ((!stringBuffer)#append (dASH));
             ignore ((!stringBuffer)#append (!end_));
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin
                 ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), mETHOD_RESTORE_TABLE))
             end;
             ignore ((Obj.magic (!bufferedLineReader))#readUpToLines (!start));
@@ -304,7 +304,7 @@ class abSqlTableUtil () =
             ignore ((!stringBuffer)#append (pORTION_RESTORED));
             (java_string_of (Obj.repr (!stringBuffer)))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGINGERROR)) then begin
                 ignore ((Obj.magic logUtil)#put ("Restore Table Failed\nSQL Statement", (Obj.magic self), mETHOD_RESTORE_TABLE, e))
             end;
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();

@@ -89,7 +89,7 @@ class colorAtActionScriptCondition () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_lOCATION_X ()), (string_of_int ((self#getPoint ())#x))));
         ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_lOCATION_Y ()), (string_of_int ((self#getPoint ())#y))));
         ignore ((!hashMap)#put ((ColorAtActionScriptConditionData.get_mIN_RED ()), (string_of_int (((self#getColorRangeInterface ())#getMinRed ())))));

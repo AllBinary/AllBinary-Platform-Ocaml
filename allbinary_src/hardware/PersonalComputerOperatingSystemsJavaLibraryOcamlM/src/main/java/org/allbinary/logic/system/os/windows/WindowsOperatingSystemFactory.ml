@@ -43,7 +43,7 @@ class windowsOperatingSystemFactory () =
         begin
         (try
             let operatingSystems : OperatingSystems.operatingSystems ref = ref (((OperatingSystems.getInstance ()) :> OperatingSystems.operatingSystems)) in ();
-            let osName : string ref = ref (((Obj.magic (java_call_static "SystemProperties.getInstance" (Obj.repr ())))#getName ())) in ();
+            let osName : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "SystemProperties.getInstance" (java_call_static "SystemProperties.getInstance" (Obj.repr ()))))#getName ())) in ();
             let operatingSystemInterface : GenericOperatingSystem.genericOperatingSystem ref = ref (((Obj.magic 0) :> GenericOperatingSystem.genericOperatingSystem)) in ();
             if ((String.compare (!osName) ((!operatingSystems)#wINDOWS_NT)) == 0) then begin
                 operatingSystemInterface := ((new WindowsOS.windowsOS ()) :> GenericOperatingSystem.genericOperatingSystem)
@@ -66,7 +66,7 @@ class windowsOperatingSystemFactory () =
             end;
             (Obj.magic (!operatingSystemInterface))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#fACTORYERROR)) then begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ();
                 ignore ((Obj.magic logUtil)#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#gET_INSTANCE, e))
             end;

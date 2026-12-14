@@ -116,7 +116,7 @@ class replace ((hashMap_arg : java_hash_map)) =
             done with Java_break -> ())
         done;
         if (!totalNumberOfReplaces > 0) then begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
                 ignore ((Obj.magic logUtil)#putF (("Total Number Of Replaces: " ^ java_string_of (Obj.repr (!totalNumberOfReplaces))), (Obj.magic self), aLL))
             end
         end;
@@ -155,7 +155,7 @@ class replace ((hashMap_arg : java_hash_map)) =
                 end
             done with Java_break -> ())
         done;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#rEPLACE)) then begin
             ignore ((Obj.magic logUtil)#putF (("Total Number Of Replaces: " ^ java_string_of (Obj.repr (!totalNumberOfReplaces))), (Obj.magic self), aLL))
         end;
         !replace
@@ -179,12 +179,12 @@ class replace ((hashMap_arg : java_hash_map)) =
 (* Java overloaded constructors: an OCaml class has one constructor *)
 let jinit_replace_2_String_String (jself : Obj.t) ((key : string), (value : string)) : unit =
   let self : replace = Obj.magic jself in
-        self#set_hashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
+        self#set_hashMap (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()));
         ignore (self#hashMap#put ([| key |], [| value |]));
   ignore self [@@warning "-26-27-32"]
 let jinit_replace_2_StringArr_StringArr (jself : Obj.t) ((keys : string array), (values : string array)) : unit =
   let self : replace = Obj.magic jself in
-        self#set_hashMap (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()));
+        self#set_hashMap (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()));
         ignore (self#hashMap#put (keys, values));
   ignore self [@@warning "-26-27-32"]
 let () = java_register_constructor "Replace" (fun arguments -> Obj.repr (new replace (Obj.obj arguments)))

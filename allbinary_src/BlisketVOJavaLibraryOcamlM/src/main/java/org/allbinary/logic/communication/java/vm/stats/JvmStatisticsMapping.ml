@@ -31,7 +31,7 @@ class jvmStatisticsMapping () =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((JvmStatisticsData.get_fREE_MEMORY_BYTES ()), (self#getFreeMemoryBytesString ())));
         ignore ((!hashMap)#put ((JvmStatisticsData.get_fREE_MEMORY_KILOBYTES ()), (self#getFreeMemoryKilobytesString ())));
         ignore ((!hashMap)#put ((JvmStatisticsData.get_fREE_MEMORY_MEGABYTES ()), (self#getFreeMemoryMegabytesString ())));

@@ -317,7 +317,7 @@ class imageCache () =
     method creatImage : 'return. string -> 'return = fun ((key : string)) ->
         begin
         let inputStream : Obj.t ref = ref ((Obj.repr ((Obj.magic resourceUtil)#getResourceAsStream (key)))) in ();
-        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageFactory.getInstance" (Obj.repr ())))#createImageFromInputStream_j1 ((Obj.magic !inputStream))))) in ();
+        let image : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageFactory.getInstance" (java_call_static "ImageFactory.getInstance" (Obj.repr ()))))#createImageFromInputStream_j1 ((Obj.magic !inputStream))))) in ();
         ignore ((Obj.magic (!image))#setName (key));
         (Obj.magic ((Obj.magic !image)))
         end [@@warning "-7"]

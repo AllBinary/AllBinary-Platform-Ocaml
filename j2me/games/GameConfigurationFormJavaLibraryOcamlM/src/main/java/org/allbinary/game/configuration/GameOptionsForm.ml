@@ -131,13 +131,13 @@ class gameOptionsForm (commandListener, (title_arg : string), (backgrounBasicCol
         for index = 0 to !size - 1 do
             item := Obj.repr ((self#get (index)));
             if (java_instanceof (Obj.repr (Obj.magic !item)) "GameConfigurationGauge") then begin
-                ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#update ((Obj.magic (Obj.magic !item))))
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationUtil.getInstance" (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ()))))#update ((Obj.magic (Obj.magic !item))))
             end else if (java_instanceof (Obj.repr (Obj.magic !item)) "TextField") then begin
                 ignore (GameConfigurationTextInput.update ((Obj.magic (Obj.magic !item))))
             end
         done;
-        ignore ((Obj.magic (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ())))#updateCompetitionValue ());
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "GameConfigurationUtil.getInstance" (java_call_static "GameConfigurationUtil.getInstance" (Obj.repr ()))))#updateCompetitionValue ());
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         let sCALE : GameConfiguration.gameConfiguration ref = ref (((GameConfigurationCentral.getInstance ())#sCALE :> GameConfiguration.gameConfiguration)) in ();
         ignore ((Obj.magic (!hashtable))#put (((!sCALE)#getName ()), (string_of_int (((!sCALE)#getValue ())))));
         let keyValuePersistance : Obj.t ref = ref ((Obj.repr (GameConfigurationPersistanceSingleton.getInstance ()))) in ();

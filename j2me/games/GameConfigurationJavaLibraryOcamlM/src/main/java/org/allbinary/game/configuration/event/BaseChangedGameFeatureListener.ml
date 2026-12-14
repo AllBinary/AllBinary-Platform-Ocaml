@@ -91,7 +91,7 @@ class baseChangedGameFeatureListener () =
         ignore ((!stringBuffer)#append ("GameFeature: "));
         ignore ((!stringBuffer)#append (((StringUtil.getInstance ())#toString ((Obj.magic gameFeature)))));
         ignore ((!stringBuffer)#append (" isFeature: "));
-        ignore ((!stringBuffer)#appendboolean (((Obj.magic (java_call_static "Features.getInstance" (Obj.repr ())))#isFeature ((Obj.magic gameFeature)))));
+        ignore ((!stringBuffer)#appendboolean (((Obj.magic (Allbinary_java_null.java_non_null "Features.getInstance" (java_call_static "Features.getInstance" (Obj.repr ()))))#isFeature ((Obj.magic gameFeature)))));
         ignore ((!stringBuffer)#append (" isChanged: "));
         ignore ((!stringBuffer)#appendboolean (!isChanged));
         ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (!stringBuffer))), (Obj.magic self), "isChanged"));

@@ -151,7 +151,7 @@ class openGLESImage (image, bitmapFactory, (textureFactory_arg : PlatformTexture
         (* super(...) is the inherit clause *) ();
         openGLBitmap <- Obj.repr (((Obj.magic bitmapFactory)#createBitmap (image)));
         textureFactory <- textureFactory_arg;
-        ignore ((Obj.magic (java_call_static "OpenGLImageCacheFactory.getInstance" (Obj.repr ())))#init ((Obj.magic self)));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLImageCacheFactory.getInstance" (java_call_static "OpenGLImageCacheFactory.getInstance" (Obj.repr ()))))#init ((Obj.magic self)));
         (self#set_platformImage) ((OpenGLESPostLoadPlatformImage.getInstance ()))
       end
     method jvmBinaryClassName () = "org.allbinary.image.opengles.OpenGLESImage"

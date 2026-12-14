@@ -670,7 +670,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
 
     method toHashMap ((isEncrypted : bool)) : java_hash_map =
         begin
-        let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
@@ -727,7 +727,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
 
     method toHashMap_j1 ((isEncrypted : bool)) : java_hash_map =
         begin
-        let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));

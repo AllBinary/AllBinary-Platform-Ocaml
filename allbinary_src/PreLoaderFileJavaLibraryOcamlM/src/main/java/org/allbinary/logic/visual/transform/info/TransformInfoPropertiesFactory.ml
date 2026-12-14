@@ -49,7 +49,7 @@ class transformInfoPropertiesFactory () =
         let attributes : Obj.t ref = ref ((Obj.repr ((Obj.magic node)#getAttributes ()))) in ();
         let attrNode : Obj.t ref = ref ((Obj.repr (Obj.magic ((Obj.magic (!attributes))#getNamedItem ((!transformInfoData)#nAME))))) in ();
         let name : string ref = ref (((Obj.magic (!attrNode))#getValue ())) in ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF ((((CommonLabels.getInstance ())#nEXT ^ " View Name: ") ^ !name), (Obj.magic self), "toTransformInfoPropertiesHashMap()"))
         end;
         let labelNode : Obj.t ref = ref ((Obj.repr (DomSearchHelper.getNodeNoThrow ((!transformInfoData)#lABEL, (Obj.magic !transformInfoChildNodeList))))) in ();

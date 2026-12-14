@@ -188,7 +188,7 @@ class rTSLayerUtil () =
     method createFakeRTSLayerHashtable : 'any1 'return. 'any1 -> 'return = fun (baseRaceTrackGeographicMap) ->
         let baseRaceTrackGeographicMap = Obj.repr baseRaceTrackGeographicMap in
         begin
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         let layerManager : FakeLayerManager.fakeLayerManager ref = ref (((new FakeLayerManager.fakeLayerManager ((GameInfo.get_nONE ()))) :> FakeLayerManager.fakeLayerManager)) in ();
         ignore ((!layerManager)#setGeographicMapInterface ([| (Obj.magic baseRaceTrackGeographicMap) |]));
         ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), !layerManager));

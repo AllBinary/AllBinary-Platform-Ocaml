@@ -49,7 +49,7 @@ class basicPaymentType ((paymentMethod : string)) =
 
     method init ((paymentMethod : string)) : unit =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let uNDERSCORE : string ref = ref ("_") in ();
         ignore ((!hashMap)#put ((CommonSeps.getInstance ())#sPACE, !uNDERSCORE));
         ignore ((!hashMap)#put ((Obj.magic (java_call_static "AbPathData.getInstance" (Obj.repr ())))#eXTENSION_SEP, !uNDERSCORE));
@@ -57,7 +57,7 @@ class basicPaymentType ((paymentMethod : string)) =
         let replace : Replace.replace ref = ref (((new Replace.replace (!hashMap)) :> Replace.replace)) in ();
         name <- ((!replace)#all (paymentMethod));
         value <- paymentMethod;
-        ignore ((Obj.magic (java_call_static "BasicPaymentTypeUtil.getInstance" (Obj.repr ())))#add ((Obj.magic self)))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "BasicPaymentTypeUtil.getInstance" (java_call_static "BasicPaymentTypeUtil.getInstance" (Obj.repr ()))))#add ((Obj.magic self)))
         end
     
 
@@ -108,7 +108,7 @@ class basicPaymentType ((paymentMethod : string)) =
 
     method toHashMap () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), name));
         ignore ((!hashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_vALUE ()))), value));
         (!hashMap :> java_hash_map)

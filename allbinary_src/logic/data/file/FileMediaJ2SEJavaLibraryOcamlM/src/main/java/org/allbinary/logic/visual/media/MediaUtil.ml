@@ -24,7 +24,7 @@ let () = java_register_static "MediaUtil.set_instance" (fun value' -> set_instan
 let getImageBufferPropertyHashMap : 'any1. 'any1 -> java_hash_map = fun (bufferedImage) ->
         let bufferedImage = Obj.repr bufferedImage in
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let propertyStringArray : string array ref = ref (((Obj.magic bufferedImage)#getPropertyNames ())) in ();
         if ((Obj.repr (!propertyStringArray)) != (Obj.repr ((Obj.magic 0)))) then begin
             for index = 0 to (Array.length (!propertyStringArray)) - 1 do
@@ -55,7 +55,7 @@ class mediaUtil () =
         if ((Obj.repr ((Obj.magic !bufferedImage))) == (Obj.repr ((Obj.magic 0)))) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to find ImageReader for this file.")))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let hashMap : java_hash_map ref = ref (((self#getImageBufferPropertyHashMap ((Obj.magic !bufferedImage))) :> java_hash_map)) in ();
             ignore ((Obj.magic logUtil)#putF (("Image Properties: " ^ (java_string_of (Obj.repr (!hashMap)))), (Obj.magic self), "saveImageFile()"))
         end;
@@ -67,7 +67,7 @@ class mediaUtil () =
         if (not !isWritten) then begin
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Unable to write.")))
         end;
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let commonLabels : CommonLabels.commonLabels ref = ref (((CommonLabels.getInstance ()) :> CommonLabels.commonLabels)) in ();
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Get Path: "));

@@ -27,7 +27,7 @@ open Allbinary_java [@@warning "-33"]
 
 class touchButtonResourceAnimationInterfaceFactoryInterfaceFactory ((name_arg : string)) =
   object (self)
-    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name_arg, ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()), ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ())) as super
+    inherit BaseResourceAnimationInterfaceFactoryInterfaceFactory.baseResourceAnimationInterfaceFactoryInterfaceFactory (name_arg, ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()), ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()), ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ())) as super
     
     
 

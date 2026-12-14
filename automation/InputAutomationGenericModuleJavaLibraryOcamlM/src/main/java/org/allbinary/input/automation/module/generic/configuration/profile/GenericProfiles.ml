@@ -150,7 +150,7 @@ class genericProfiles ((fileName_arg : string)) =
         ();
         fileName <- fileName_arg;
         profilesDefaultListModelHelper <- (new DefaultListModelHelper.defaultListModelHelper ());
-        hashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+        hashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
         if ((new java_file (Obj.repr (fileName_arg)))#isFile ()) then begin
             let bytes : int array ref = ref ((Array.make (100000) 0)) in ();
             let idFile : java_file_input_stream ref = ref (((new java_file_input_stream (Obj.repr (fileName_arg))) :> java_file_input_stream)) in ();

@@ -254,7 +254,7 @@ class unitLayer (remoteInfo, (parentLayer_arg : PathFindingLayerInterface.pathFi
     method updateWaypointBehavior : 'any1. 'any1 -> unit = fun (geographicMapInterface) ->
         let geographicMapInterface = Obj.repr geographicMapInterface in
         begin
-        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()))) in ();
+        let hashtable : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()))) in ();
         ignore ((Obj.magic (!hashtable))#put (groupCommonFactory#iD, (self#getGroupInterface ())));
         ignore ((Obj.magic (!hashtable))#put ((Layer.get_iD ()), (Obj.magic self)));
         ignore ((Obj.magic (!hashtable))#put ((AllBinaryGameLayerManager.get_iD ()), (self#allBinaryGameLayerManagerP)));

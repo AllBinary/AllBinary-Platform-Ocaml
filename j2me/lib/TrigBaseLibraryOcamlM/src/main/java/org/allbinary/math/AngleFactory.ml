@@ -148,7 +148,7 @@ and main ((_args : string array)) : unit =
         for index = 0 to 360 - 1 do
             ignore (((((!stringMaker)#appendint (index))#append ((CommonSeps.getInstance ())#fORWARD_SLASH))#appendshort ((java_to_int (Obj.repr ((((Obj.magic (!angleFactory))#getClosestDirection (index))#getValue ()))))))#append ((CommonSeps.getInstance ())#nEW_LINE))
         done;
-        ignore ((Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ())))#putF ((java_string_of (Obj.repr (!stringMaker))), "main", "main"))
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LogUtil.getInstance" (java_call_static "LogUtil.getInstance" (Obj.repr ()))))#putF ((java_string_of (Obj.repr (!stringMaker))), "main", "main"))
         end
 let () = java_register_static "AngleFactory.getInstance" (fun arguments -> Obj.repr (getInstance (Obj.obj arguments)))
 let () = java_register_static "AngleFactory.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

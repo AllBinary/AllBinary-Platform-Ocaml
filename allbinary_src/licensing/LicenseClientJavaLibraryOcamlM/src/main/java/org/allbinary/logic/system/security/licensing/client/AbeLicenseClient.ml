@@ -60,10 +60,10 @@ class abeLicenseClient () =
                 isBetterServerList := true
             end;
             if (!isBetterServerList || !isNewLicenseId) then begin
-                let initInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ()))) in ();
+                let initInfo : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#read ()))) in ();
                 ignore ((Obj.magic (!initInfo))#setLicenseId (!licenseId));
                 ignore ((Obj.magic (!initInfo))#setServerList (!servers));
-                ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !initInfo)));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#write ((Obj.magic !initInfo)));
                 ignore ((Obj.magic abeClientInformation)#init ())
             end;
             ignore ((Obj.magic logUtil)#putF (commonStrings#eND, (Obj.magic self), commonStrings#gET));

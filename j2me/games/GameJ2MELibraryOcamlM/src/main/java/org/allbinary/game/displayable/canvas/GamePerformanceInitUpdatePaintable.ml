@@ -67,7 +67,7 @@ class gamePerformanceInitUpdatePaintable () =
 
     method update () : unit =
         begin
-        baseRefreshHelperCharArray <- ((Obj.magic (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ())))#to2DCharArray ())
+        baseRefreshHelperCharArray <- ((Obj.magic (Allbinary_java_null.java_non_null "GameStatisticsFactory.getInstance" (java_call_static "GameStatisticsFactory.getInstance" (Obj.repr ()))))#to2DCharArray ())
         end [@@warning "-7"]
     
 

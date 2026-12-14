@@ -28,7 +28,7 @@ let () = java_register_static "PreLogUtil.get_lOG_SUCCESS" (fun _ -> Obj.repr (g
 let putSE : 'any4. string * string * string * 'any4 -> unit = fun ((specialMessage : string), (className : string), (functionName : string), exception_) ->
         let exception_ = Obj.repr exception_ in
         begin
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (className, functionName, specialMessage, exception_))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
         (print_endline (java_string_of (Obj.repr (!message))))
         end
@@ -68,7 +68,7 @@ and putOE : 'any2 'any4. string * 'any2 * string * 'any4 -> unit = fun ((special
         if ((Obj.repr ((java_get_class (Obj.repr anyType)))) != (Obj.repr ((Obj.magic 0)))) then begin
             className := (java_string_of (Obj.repr ((java_get_class (Obj.repr anyType)))))
         end;
-        let message : string ref = ref (((Obj.magic (java_call_static "LogFormatUtil.getInstance" (Obj.repr ())))#get (!className, functionName, specialMessage, exception_))) in ();
+        let message : string ref = ref (((Obj.magic (Allbinary_java_null.java_non_null "LogFormatUtil.getInstance" (java_call_static "LogFormatUtil.getInstance" (Obj.repr ()))))#get (!className, functionName, specialMessage, exception_))) in ();
         (print_string (java_string_of (Obj.repr (lOG_SUCCESS))));
         (print_endline (java_string_of (Obj.repr (!message))))
         end

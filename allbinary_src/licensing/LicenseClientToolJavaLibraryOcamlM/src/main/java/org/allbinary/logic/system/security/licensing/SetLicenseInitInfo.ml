@@ -45,7 +45,7 @@ class setLicenseInitInfo ((options : string array)) =
         try
         begin
         let licenseInitInfoUtil : Obj.t ref = ref ((Obj.repr (Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))) in ();
-        if ((Obj.magic (java_call_static "FileFactory.getInstance" (Obj.repr ())))#isFile ((Obj.magic (Obj.magic (!licenseInitInfoUtil)))#iNITFILENAME)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "FileFactory.getInstance" (java_call_static "FileFactory.getInstance" (Obj.repr ()))))#isFile ((Obj.magic (Obj.magic (!licenseInitInfoUtil)))#iNITFILENAME)) then begin
             raise (Java_return (Obj.repr (((Obj.magic (!licenseInitInfoUtil))#read ()))))
         end else begin
             raise (Java_return (Obj.repr ((Obj.obj (java_new "LicenseInitInfo" (Obj.repr ()))))))
@@ -70,8 +70,8 @@ class setLicenseInitInfo ((options : string array)) =
             while ((Obj.magic (!lineNumberReader))#ready ()) do
                 ignore ((Obj.magic (!licenseInitInfo))#addServer (((Obj.magic (!lineNumberReader))#readLine ())))
             done;
-            ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#write ((Obj.magic !licenseInitInfo)));
-            ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#read ())
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#write ((Obj.magic !licenseInitInfo)));
+            ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#read ())
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
             (print_string (java_string_of (Obj.repr (("Error: " ^ java_string_of (Obj.repr (e)))))));
             ignore (prerr_endline (Allbinary_java_exception.java_exception_string e))
@@ -82,7 +82,7 @@ class setLicenseInitInfo ((options : string array)) =
       begin
         vector <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         ();
-        ignore ((Obj.magic (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ())))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "LicenseInitInfoUtil.getInstance" (java_call_static "LicenseInitInfoUtil.getInstance" (Obj.repr ()))))#setFilePath (((PrintLicenseInitInfo.get_pATH ()) ^ java_string_of (Obj.repr ((PATH_GLOBALS.getInstance ())#iNIT_PATH)))));
         for index = 1 to (Array.length options) - 1 do
             ignore (vector#add (options.(index)))
         done

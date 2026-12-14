@@ -91,7 +91,7 @@ class collidableCompositeLayer ((name_arg : string), (layerInfo : Rectangle.rect
 
     initializer
       begin
-        collidableInferface <- (Obj.repr ((Obj.magic (java_call_static "CollidableNeverCollideBehaviorFactory.getInstance" (Obj.repr ())))#createBehavior ()));
+        collidableInferface <- (Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "CollidableNeverCollideBehaviorFactory.getInstance" (java_call_static "CollidableNeverCollideBehaviorFactory.getInstance" (Obj.repr ()))))#createBehavior ()));
         ();
         (* super(...) is the inherit clause *) ();
         if ((Obj.repr collidableBaseBehaviorFactory) != (Obj.repr (Obj.magic (java_call_static "CollidableNeverCollideBehaviorFactory.getInstance" (Obj.repr ()))))) then begin

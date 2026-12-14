@@ -96,7 +96,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
         end;
         bORDER <- !bORDER_arg;
         heightOffset <- ((rectangle#getHeight ()) - ((((Obj.magic (!font))#getHeight ()) * (String.length nAME))));
-        if ((Obj.magic (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ())))#isAnyThreed ()) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "OpenGLFeatureUtil.getInstance" (java_call_static "OpenGLFeatureUtil.getInstance" (Obj.repr ()))))#isAnyThreed ()) then begin
             heightOffset <- (heightOffset - (((Obj.magic (!font))#getHeight ()) + 2));
             if (Obj.magic (java_call_static "AndroidUtil.isAndroid" (Obj.repr ()))) then begin
                 heightOffset <- ((Obj.magic (!font))#getHeight ())
@@ -104,7 +104,7 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
                 heightOffset <- (heightOffset - (((Obj.magic (!font))#getHeight ()) + 2))
             end
         end;
-        offset <- (((heightOffset asr 1)) + ((if ((Obj.magic (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ())))#isJOGL ()) then 4 else 0)));
+        offset <- (((heightOffset asr 1)) + ((if ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) then 4 else 0)));
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     

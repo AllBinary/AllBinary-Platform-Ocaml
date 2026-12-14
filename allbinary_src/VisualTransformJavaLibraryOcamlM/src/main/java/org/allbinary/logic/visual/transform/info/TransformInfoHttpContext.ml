@@ -78,7 +78,7 @@ class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext
         ();
         if not jskip then begin ();
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             ignore ((Obj.magic logUtil)#putF (("Properties HashMap: " ^ (java_string_of (Obj.repr propertiesHashMap))), (Obj.magic self), (self#commonStrings)#cONSTRUCTOR))
         end;
         ignore (self#setStoreName ((StringUtil.getInstance ())#eMPTY_STRING))
@@ -90,7 +90,7 @@ class transformInfoHttpContext ((propertiesHashMap : java_hash_map), pageContext
 let jinit_transformInfoHttpContext_3 (jself : Obj.t) ((databaseHashMap : java_hash_map), (propertiesHashMap : java_hash_map), pageContext) : unit =
   let self : transformInfoHttpContext = Obj.magic jself in
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Database HashMap: "));
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr databaseHashMap))));
@@ -105,7 +105,7 @@ let new_transformInfoHttpContext_3 ((databaseHashMap : java_hash_map), (properti
   jskip_transformInfoHttpContext := true;
   let self = new transformInfoHttpContext ((Obj.magic propertiesHashMap), (Obj.magic pageContext)) in
         (* super(...) is the inherit clause *) ();
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#vIEW)) then begin
             let stringBuffer : StringMaker.stringMaker ref = ref (((new StringMaker.stringMaker ()) :> StringMaker.stringMaker)) in ();
             ignore ((!stringBuffer)#append ("Database HashMap: "));
             ignore ((!stringBuffer)#append ((java_string_of (Obj.repr databaseHashMap))));

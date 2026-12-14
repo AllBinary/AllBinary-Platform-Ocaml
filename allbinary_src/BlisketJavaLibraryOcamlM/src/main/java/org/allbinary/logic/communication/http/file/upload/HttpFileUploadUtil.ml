@@ -88,7 +88,7 @@ and log : 'any1. 'any1 -> unit = fun (fileItem) ->
         ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((!stringBuffer)#append ("Size:"));
         ignore ((!stringBuffer)#append (" Not Calculated Yet"));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
             ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]
@@ -111,7 +111,7 @@ and log_j1_FileItemStream : 'any1. 'any1 -> unit = fun (fileItem) ->
         ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((!stringBuffer)#append ("Size:"));
         ignore ((!stringBuffer)#append (" Not Calculated Yet"));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTP)) then begin
             ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]
@@ -135,7 +135,7 @@ and log_j1_FileItem : 'any1. 'any1 -> unit = fun (fileItem) ->
         ignore ((!stringBuffer)#append ((!commonSeps)#nEW_LINE));
         ignore ((!stringBuffer)#append ("Size:"));
         ignore ((!stringBuffer)#appendlong ((java_to_int (Obj.repr (((Obj.magic fileItem)#getSize ()))))));
-        if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
+        if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#hTTPREQUEST)) then begin
             ignore ((Obj.magic (!logUtil_arg))#putF ((java_string_of (Obj.repr (!stringBuffer))), (getInstance ()), "log()"))
         end
         end [@@warning "-20"]

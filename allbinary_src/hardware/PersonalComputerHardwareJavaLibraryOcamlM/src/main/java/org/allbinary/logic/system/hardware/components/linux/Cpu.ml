@@ -59,7 +59,7 @@ class cpu () =
         (try
             (self#init_j2 ((Obj.magic !lineNumberReader), filePath))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin
-            if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+            if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                 ignore ((Obj.magic logUtil)#put ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu Data: "))#append ((java_string_of (Obj.repr self)))))), (Obj.magic self), commonStrings#cONSTRUCTOR, e))
             end;
             raise e
@@ -78,10 +78,10 @@ class cpu () =
         ) (fun () -> (try
             let fileReader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
-            cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+            cpuHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
             if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search_j2_String_AbFile (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint (((!fileVector)#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 if (not ((!fileVector)#isEmpty ())) then begin
@@ -139,10 +139,10 @@ class cpu () =
         ) (fun () -> (try
             let fileReader : java_file_reader ref = ref (((new java_file_reader (Obj.repr (filePath))) :> java_file_reader)) in ();
             lineNumberReader := Obj.repr ((new LineNumberReader.lineNumberReader (!fileReader)));
-            cpuHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+            cpuHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
             if ((Obj.repr ((Obj.magic !lineNumberReader))) == (Obj.repr ((Obj.magic 0)))) then begin
                 let fileVector : BasicArrayList.basicArrayList ref = ref ((((SubDirectory.getInstance ())#search_j2_String_AbFile (filePath, (Obj.magic (java_call_static "AbFile.createAbFile" (Obj.repr ((Obj.magic (java_call_static "FilePathData.getInstance" (Obj.repr ())))#pATH_START)))))) :> BasicArrayList.basicArrayList)) in ();
-                if ((Obj.magic (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ())))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
+                if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#oS)) then begin
                     ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((new StringMaker.stringMaker ())#append ("Cpu File BasicArrayList Size: "))#appendint (((!fileVector)#size ()))))), (Obj.magic self), commonStrings#cONSTRUCTOR))
                 end;
                 if (not ((!fileVector)#isEmpty ())) then begin

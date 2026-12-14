@@ -233,7 +233,7 @@ class order ((basket_arg : BasketInterface.basketInterface)) =
 
     method toHashMapOrder () : java_hash_map =
         begin
-        let hashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!hashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
         ignore ((!hashMap)#put ((ShippingMethodData.get_nAME ()), shippingType));
         ignore ((!hashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));

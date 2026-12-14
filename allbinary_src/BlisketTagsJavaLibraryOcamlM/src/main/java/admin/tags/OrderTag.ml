@@ -96,7 +96,7 @@ class orderTag () =
         begin
         (try
             if ((Obj.repr (command)) != (Obj.repr ((Obj.magic 0)))) then begin
-                propertiesHashMap <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+                propertiesHashMap <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
                 ignore (propertiesHashMap#put ((StoreFrontData.getInstance ())#nAME, storeName));
                 if ((String.compare command ((GLOBALS2.get_pROCESS ()))) == 0) then begin
                     ignore (self#process ())

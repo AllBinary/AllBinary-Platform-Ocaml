@@ -54,7 +54,7 @@ class inputPersistance ((name : string)) =
             id := ((Obj.magic (!recordEnum))#nextRecordId ());
             ignore ((!stringBuffer)#delete (0, ((!stringBuffer)#length ())));
             ignore ((self#logUtil)#putF ((java_string_of (Obj.repr (((!stringBuffer)#append ((self#persistanceStrings)#lOADING_ID))#appendint (!id)))), (Obj.magic self), (self#persistanceStrings)#lOAD_ALL));
-            hashtable := Obj.repr (((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashtable ()));
+            hashtable := Obj.repr (((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashtable ()));
             ignore ((self#valueList)#add ((Obj.magic !hashtable)));
             ignore ((self#idList)#add (((!smallIntegerSingletonFactory)#getAt (!id))))
         done;

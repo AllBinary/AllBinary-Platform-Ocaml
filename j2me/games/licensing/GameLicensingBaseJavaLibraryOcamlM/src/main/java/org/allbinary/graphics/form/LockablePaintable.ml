@@ -38,7 +38,7 @@ class lockablePaintable ((lockedIndex_arg : int)) =
     method paint : 'any1. 'any1 * int * int * int -> unit = fun (graphics, (currentIndex : int), (x : int), (y : int)) ->
         let graphics = Obj.repr graphics in
         begin
-        if (((Obj.magic (java_call_static "LockedUtil.getInstance" (Obj.repr ())))#isLocked ()) && (currentIndex >= (self#getLockedIndex ()))) then begin
+        if (((Obj.magic (Allbinary_java_null.java_non_null "LockedUtil.getInstance" (java_call_static "LockedUtil.getInstance" (Obj.repr ()))))#isLocked ()) && (currentIndex >= (self#getLockedIndex ()))) then begin
             ignore ((self#getAnimation ())#paintXY ((Obj.magic graphics), x, y))
         end
         end [@@warning "-7-20"]

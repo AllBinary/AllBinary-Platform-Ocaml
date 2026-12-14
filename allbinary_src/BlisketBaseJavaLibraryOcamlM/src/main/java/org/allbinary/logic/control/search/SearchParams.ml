@@ -208,7 +208,7 @@ class searchParams (request) =
     initializer
       begin
         ();
-        columnsAndSearchValues <- ((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ());
+        columnsAndSearchValues <- ((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ());
         (self#setLength (((Obj.magic request)#getParameter ((SearchData.get_lENGTH ())))));
         (self#setOrder (((Obj.magic request)#getParameter ((SearchData.get_oRDER ())))));
         let page : string ref = ref (((Obj.magic request)#getParameter ((SearchData.get_pAGE ())))) in ();

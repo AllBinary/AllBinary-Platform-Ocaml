@@ -118,7 +118,7 @@ class rootCategoryPropertiesAbstract () =
 
     method toHashMap () : java_hash_map =
         begin
-        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (java_call_static "StdUtil.getInstance" (Obj.repr ())))#createHashMap ()) :> java_hash_map)) in ();
+        let categoryHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!categoryHashMap)#put ((CategoryData.getInstance ())#nAME, category));
         (!categoryHashMap :> java_hash_map)
         end

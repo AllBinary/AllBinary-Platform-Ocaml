@@ -44,7 +44,7 @@ class imageJ2MEScaleUtil () =
     method scale : 'any1 'return. 'any1 * int * int -> 'return = fun (image, (width : int), (height : int)) ->
         let image = Obj.repr image in
         begin
-        let scaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ())))#createImageWH ((Obj.magic image), width, height, true)))) in ();
+        let scaledImage : Obj.t ref = ref ((Obj.repr ((Obj.magic (Allbinary_java_null.java_non_null "ImageCopyUtil.getInstance" (java_call_static "ImageCopyUtil.getInstance" (Obj.repr ()))))#createImageWH ((Obj.magic image), width, height, true)))) in ();
         (Obj.magic ((Obj.magic !scaledImage)))
         end [@@warning "-20"]
 

@@ -122,7 +122,7 @@ class linesGraphicItem () =
 
     method translate ((x : int), (y : int)) : unit =
         begin
-        ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus (("Translating: " ^ java_string_of (Obj.repr (((Obj.magic points)#getPoints ()))))));
+        ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus (("Translating: " ^ java_string_of (Obj.repr (((Obj.magic points)#getPoints ()))))));
         let basicGraphicsPipeline : BasicGraphicsPipeline.basicGraphicsPipeline ref = ref (((new BasicGraphicsPipeline.basicGraphicsPipeline (((Obj.magic points)#getPoints ()))) :> BasicGraphicsPipeline.basicGraphicsPipeline)) in ();
         ignore ((!basicGraphicsPipeline)#translate (x, y));
         points <- Obj.repr ((new Points.points ()));
@@ -312,7 +312,7 @@ class linesGraphicItem () =
     method toDom : 'any1 'return. 'any1 -> 'return = fun (canvasDom) ->
         let canvasDom = Obj.repr canvasDom in
         begin
-        (Obj.magic (((Obj.magic (java_call_static "PointsDomUtil.getInstance" (Obj.repr ())))#toDom ((Obj.magic canvasDom), ((Obj.magic points)#getPoints ())))))
+        (Obj.magic (((Obj.magic (Allbinary_java_null.java_non_null "PointsDomUtil.getInstance" (java_call_static "PointsDomUtil.getInstance" (Obj.repr ()))))#toDom ((Obj.magic canvasDom), ((Obj.magic points)#getPoints ())))))
         end [@@warning "-20"]
     
 
@@ -355,10 +355,10 @@ class linesGraphicItem () =
             let mousePoint : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY (((Obj.magic mouseEvent)#getPoint ())#x, ((Obj.magic mouseEvent)#getPoint ())#y)) :> GPoint.gPoint)) in ();
             if ((Obj.repr ((((Obj.magic mouseEvent)#getModifiers ()) land (Obj.magic mouseEvent)#bUTTON1_MASK))) == (Obj.repr (Obj.magic mouseEvent)#bUTTON1_MASK)) then begin
                 let point : GPoint.gPoint ref = ref ((((PointFactory.getInstance ())#createXY ((((!mousePoint)#getX ()) / x), (((!mousePoint)#getY ()) / y))) :> GPoint.gPoint)) in ();
-                ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus (("Line Point Added: " ^ (java_string_of (Obj.repr (!point))))));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus (("Line Point Added: " ^ (java_string_of (Obj.repr (!point))))));
                 (self#addPoint_j1_GPoint (!point))
             end else if ((Obj.repr ((((Obj.magic mouseEvent)#getModifiers ()) land (Obj.magic mouseEvent)#bUTTON3_MASK))) == (Obj.repr (Obj.magic mouseEvent)#bUTTON3_MASK)) then begin
-                ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Line Point Removed"));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Line Point Removed"));
                 ignore (self#removePoint ())
             end;
             currentMousePoint <- !mousePoint
@@ -417,7 +417,7 @@ class linesGraphicItem () =
         (try
             let keyCode : int ref = ref (((Obj.magic keyEvent)#getKeyCode ())) in ();
             if (!keyCode = (Obj.magic keyEvent)#vK_ESCAPE) then begin
-                ignore ((Obj.magic (java_call_static "StatusFactory.getInstance" (Obj.repr ())))#setStatus ("Deactivated"));
+                ignore ((Obj.magic (Allbinary_java_null.java_non_null "StatusFactory.getInstance" (java_call_static "StatusFactory.getInstance" (Obj.repr ()))))#setStatus ("Deactivated"));
                 (self#deactivate ())
             end else if (!keyCode = (Obj.magic keyEvent)#vK_UP) then begin
                 (self#translate (0, (- 1)))
