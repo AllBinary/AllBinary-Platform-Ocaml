@@ -202,7 +202,7 @@ class imageToolJFrame () =
         ignore ((Obj.magic greenJLabel)#setText ("Green:"));
         ignore ((Obj.magic blueJLabel)#setText ("Blue:"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -211,7 +211,7 @@ class imageToolJFrame () =
                 begin
                 (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let analysisActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic analysisActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic analysisActionJDialog)#getContentPane ())#setLayout ((Obj.magic !analysisActionJDialogLayout)));
         ignore ((Obj.magic (!analysisActionJDialogLayout))#setHorizontalGroup ((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (((((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((Obj.magic blueJLabel)))#add ((Obj.magic greenJLabel)))#add ((Obj.magic redJLabel)))#add ((Obj.magic colorRangeJLabel)))))#add (29, 29, 29))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((GroupLayout.get_tRAILING ()), (Obj.magic minJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 58, 32767))#add (((((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ()), false))#add ((GroupLayout.get_lEADING ()), (Obj.magic minBlueJTextField)))#add ((GroupLayout.get_lEADING ()), (Obj.magic minGreenJTextField)))#add ((GroupLayout.get_lEADING ()), (Obj.magic minRedJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 42, 32767))#add ((GroupLayout.get_lEADING ()), (Obj.magic okJButton)))))))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ())))#add ((GroupLayout.get_lEADING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_tRAILING ()), false))#add ((GroupLayout.get_lEADING ()), (Obj.magic maxRedJTextField)))#add ((GroupLayout.get_lEADING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add (1, 1, 1))#add (((((Obj.magic (!analysisActionJDialogLayout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((Obj.magic maxBlueJTextField)))#add ((Obj.magic maxGreenJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 43, (GroupLayout.get_pREFERRED_SIZE ())))))))))#addPreferredGap ((LayoutStyle.get_rELATED ()), 17, 32767))))#add ((GroupLayout.get_lEADING ()), (Obj.magic maxJLabel), (GroupLayout.get_dEFAULT_SIZE ()), 61, 32767))))#addContainerGap ())))#add ((GroupLayout.get_tRAILING ()), ((((Obj.magic (!analysisActionJDialogLayout))#createSequentialGroup ())#add ((Obj.magic titleJLabel)))#add (25, 25, 25))))))))));
@@ -221,7 +221,7 @@ class imageToolJFrame () =
         ignore ((Obj.magic jPanel1)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((self#getContentPane ())#add ((Obj.magic jPanel1)));
         ignore ((Obj.magic fileJMenu)#setText ("File"));
-        ignore ((Obj.magic fileJMenu)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic fileJMenu)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -230,9 +230,9 @@ class imageToolJFrame () =
                 begin
                 (outer_self#fileJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic openImageJMenuItem)#setText ("Open"));
-        ignore ((Obj.magic openImageJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic openImageJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -241,11 +241,11 @@ class imageToolJFrame () =
                 begin
                 (outer_self#openImageJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic openImageJMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic fileJMenu)));
         ignore ((Obj.magic processingJMenu)#setText ("Processing"));
-        ignore ((Obj.magic processingJMenu)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic processingJMenu)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -254,9 +254,9 @@ class imageToolJFrame () =
                 begin
                 (outer_self#processingJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic analyzeJMenuItem)#setText ("Image Analyze"));
-        ignore ((Obj.magic analyzeJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic analyzeJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -265,10 +265,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#analyzeJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic analyzeJMenuItem)));
         ignore ((Obj.magic generateMirrorSpriteMenuItem)#setText ("Mirror Sprite Generator"));
-        ignore ((Obj.magic generateMirrorSpriteMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateMirrorSpriteMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -277,10 +277,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#generateMirrorSpriteMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateMirrorSpriteMenuItem)));
         ignore ((Obj.magic generateRotationSpriteJMenuItem)#setText ("Rotation Sprite Generator"));
-        ignore ((Obj.magic generateRotationSpriteJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateRotationSpriteJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -289,10 +289,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#generateRotationSpriteJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateRotationSpriteJMenuItem)));
         ignore ((Obj.magic generateSpriteSplitterMenuItem)#setText ("Sprite Splitter Generator"));
-        ignore ((Obj.magic generateSpriteSplitterMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateSpriteSplitterMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -301,10 +301,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#generateSpriteSplitterMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateSpriteSplitterMenuItem)));
         ignore ((Obj.magic generateRotationMenuItem)#setText ("Rotate Image Generator"));
-        ignore ((Obj.magic generateRotationMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateRotationMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -313,10 +313,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#generateRotationMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic generateRotationMenuItem)));
         ignore ((Obj.magic createStripImageJMenuItem)#setText ("Multi Image Unifier"));
-        ignore ((Obj.magic createStripImageJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic createStripImageJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -325,10 +325,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#createStripImageJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic createStripImageJMenuItem)));
         ignore ((Obj.magic mirrorJMenuItem)#setText ("Mirror Image(s)"));
-        ignore ((Obj.magic mirrorJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic mirrorJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -337,10 +337,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#mirrorJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic mirrorJMenuItem)));
         ignore ((Obj.magic scaleImagesJMenuItem)#setText ("Scale Image(s)"));
-        ignore ((Obj.magic scaleImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic scaleImagesJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -349,10 +349,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#scaleImagesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic scaleImagesJMenuItem)));
         ignore ((Obj.magic canvasImagesJMenuItem)#setText ("Canvas Image(s)"));
-        ignore ((Obj.magic canvasImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic canvasImagesJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -361,10 +361,10 @@ class imageToolJFrame () =
                 begin
                 (outer_self#canvasImagesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic canvasImagesJMenuItem)));
         ignore ((Obj.magic createIconImagesJMenuItem)#setText ("Create Icon Image(s)"));
-        ignore ((Obj.magic createIconImagesJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic createIconImagesJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -373,7 +373,7 @@ class imageToolJFrame () =
                 begin
                 (outer_self#createIconsJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic createIconImagesJMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic processingJMenu)));
         ignore (self#setJMenuBar ((Obj.magic mainJMenuBar)));

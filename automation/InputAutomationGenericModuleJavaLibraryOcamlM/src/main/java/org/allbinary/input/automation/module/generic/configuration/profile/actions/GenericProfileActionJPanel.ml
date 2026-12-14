@@ -127,7 +127,7 @@ class genericProfileActionJPanel () =
         ignore ((Obj.magic genericProfileActionScriptJScrollPane)#setViewportView ((Obj.magic blankProfileActionScriptJPanel)));
         ignore ((Obj.magic ifJLabel)#setText ("Conditions:"));
         ignore ((Obj.magic newColorAtJButton)#setText ("Color Range At"));
-        ignore ((Obj.magic newColorAtJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic newColorAtJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -136,9 +136,9 @@ class genericProfileActionJPanel () =
                 begin
                 (outer_self#newColorAtJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic newTimeIntervalJButton)#setText ("Time Interval"));
-        ignore ((Obj.magic newTimeIntervalJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic newTimeIntervalJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -147,9 +147,9 @@ class genericProfileActionJPanel () =
                 begin
                 (outer_self#newTimeIntervalJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic newAlwaysJButton)#setText ("Always On/Off"));
-        ignore ((Obj.magic newAlwaysJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic newAlwaysJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -158,7 +158,7 @@ class genericProfileActionJPanel () =
                 begin
                 (outer_self#newAlwaysJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
         ignore ((Obj.magic (!layout))#setHorizontalGroup (((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((Obj.magic (!layout))#createSequentialGroup ())#addComponent ((Obj.magic ifJLabel)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newColorAtJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newTimeIntervalJButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic newAlwaysJButton)))#addContainerGap (61, 32767))))#addComponent ((Obj.magic genericProfileActionScriptJScrollPane), (GroupLayout.get_dEFAULT_SIZE ()), 440, 32767))));

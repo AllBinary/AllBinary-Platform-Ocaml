@@ -114,7 +114,7 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
         ignore ((Obj.magic alwaysActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 150))));
         ignore ((Obj.magic titleJLabel)#setText ("Always Condition Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -123,7 +123,7 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
                 begin
                 (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel2)#setText ("On:"));
         ignore ((Obj.magic alwaysJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| "true"; "false" |]))));
         let alwaysActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic alwaysActionJDialog)#getContentPane ()))))) in ();
@@ -132,7 +132,7 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
         ignore ((Obj.magic (!alwaysActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!alwaysActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic (!alwaysActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic (!alwaysActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic alwaysJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic alwaysActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic alwaysActionJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic alwaysActionJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -141,7 +141,7 @@ class alwaysActionScriptConditionJPanel ((alwaysActionScriptConditionInterface_a
                 begin
                 (outer_self#alwaysActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Always:"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));

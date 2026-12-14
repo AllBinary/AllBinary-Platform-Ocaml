@@ -57,7 +57,7 @@ class fileJDialog () =
         begin
         jFileChooser1 <- Obj.repr ((new JFileChooser.jFileChooser ()));
         ignore (self#setDefaultCloseOperation ((WindowConstants.get_dISPOSE_ON_CLOSE ())));
-        ignore ((Obj.magic jFileChooser1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jFileChooser1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -66,7 +66,7 @@ class fileJDialog () =
                 begin
                 (outer_self#jFileChooser1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
         ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add ((GroupLayout.get_tRAILING ()), (((((Obj.magic (!layout))#createSequentialGroup ())#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))#add ((Obj.magic jFileChooser1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ())))));
@@ -132,7 +132,7 @@ let () = java_register_constructor "FileJDialog:2" (fun arguments -> Obj.repr (n
 
 let main ((_args : string array)) : unit =
         begin
-        ignore (EventQueue.invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((Obj.magic (object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -140,7 +140,7 @@ let main ((_args : string array)) : unit =
                 begin
                 ignore ((new_fileJDialog_2 ((new JFrame.jFrame ()), true))#setVisible (true))
                 end
-        end)))
+        end))))
         end
 let () = java_register_static "FileJDialog.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

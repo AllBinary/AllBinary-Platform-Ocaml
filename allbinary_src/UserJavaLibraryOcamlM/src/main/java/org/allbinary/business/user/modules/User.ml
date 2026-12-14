@@ -648,10 +648,12 @@ let new_user_1_HttpServletRequest (request) =
         (self#getFormData (((RequestParams.new_requestParams_1_HttpServletRequest (request))#toHashMap ())));
         self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
   self [@@warning "-26-27"]
+let () = java_register_constructor "User:1_HttpServletRequest" (fun arguments -> Obj.repr (new_user_1_HttpServletRequest (Obj.obj arguments)))
 let new_user_1_HashMap ((userHashMap : java_hash_map)) =
   let self = new user () in
         (self#getFormData (userHashMap));
         self#set_userConfigurationInterface ((UserConfigurationInterfaceFactory.getInstance_j1 ((self#getRole ()))));
   self [@@warning "-26-27"]
+let () = java_register_constructor "User:1_HashMap" (fun arguments -> Obj.repr (new_user_1_HashMap (Obj.obj arguments)))
 
 

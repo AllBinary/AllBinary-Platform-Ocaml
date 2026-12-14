@@ -162,7 +162,7 @@ class mirrorImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         ignore ((Obj.magic verticleJCheckBox)#setText ("Verticle"));
         ignore ((Obj.magic verticleJCheckBox)#setEnabled (false));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -171,9 +171,9 @@ class mirrorImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic renameJRadioButton)#setText ("Save As filename_mirror"));
-        ignore ((Obj.magic renameJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic renameJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -182,7 +182,7 @@ class mirrorImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#renameJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic writeOverOriginalJRadioButton)#setText ("Write Over Original"));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();
         ignore ((Obj.magic jPanel2)#setLayout ((Obj.magic !jPanel2Layout)));

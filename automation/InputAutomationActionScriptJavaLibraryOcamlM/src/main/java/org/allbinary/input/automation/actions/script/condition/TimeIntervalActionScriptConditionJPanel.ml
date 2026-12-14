@@ -118,7 +118,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
         ignore ((Obj.magic timeIntervalActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 150))));
         ignore ((Obj.magic titleJLabel)#setText ("Time Interval Condition Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -127,7 +127,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
                 begin
                 (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel2)#setText ("Time (ms):"));
         let timeIntervalActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic timeIntervalActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic timeIntervalActionJDialog)#getContentPane ())#setLayout ((Obj.magic !timeIntervalActionJDialogLayout)));
@@ -135,7 +135,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
         ignore ((Obj.magic (!timeIntervalActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!timeIntervalActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((((((Obj.magic (!timeIntervalActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic titleJLabel)))#addGap (20, 20, 20))#addGroup (((((Obj.magic (!timeIntervalActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic timeIntervalJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addGap (15, 15, 15))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic timeIntervalActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic timeIntervalActionJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic timeIntervalActionJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -144,7 +144,7 @@ class timeIntervalActionScriptConditionJPanel ((timeIntervalActionScriptConditio
                 begin
                 (outer_self#timeIntervalActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Time Interval:"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));

@@ -194,20 +194,24 @@ let new_transformInfoDomNode_1_Node (node) =
             self#set_mappedName (((self#getTransformInfoInterface ())#getName ()))
         end;
   self [@@warning "-26-27"]
+let () = java_register_constructor "TransformInfoDomNode:1_Node" (fun arguments -> Obj.repr (new_transformInfoDomNode_1_Node (Obj.obj arguments)))
 let new_transformInfoDomNode_1_TransformInfoInterface ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface)) =
   let self = new transformInfoDomNode () in
         self#set_transformInfoInterface (transformInfoInterface_arg);
         self#set_mappedName (((Obj.magic transformInfoInterface_arg)#getName ()));
   self [@@warning "-26-27"]
+let () = java_register_constructor "TransformInfoDomNode:1_TransformInfoInterface" (fun arguments -> Obj.repr (new_transformInfoDomNode_1_TransformInfoInterface (Obj.obj arguments)))
 let new_transformInfoDomNode_2_TransformInfoInterface_String ((transformInfoInterface_arg : TransformInfoInterface.transformInfoInterface), (mappedName_arg : string)) =
   let self = new transformInfoDomNode () in
         self#set_transformInfoInterface (transformInfoInterface_arg);
         self#set_mappedName (mappedName_arg);
   self [@@warning "-26-27"]
+let () = java_register_constructor "TransformInfoDomNode:2_TransformInfoInterface_String" (fun arguments -> Obj.repr (new_transformInfoDomNode_2_TransformInfoInterface_String (Obj.obj arguments)))
 let new_transformInfoDomNode_2_String_String ((name : string), (mappedName_arg : string)) =
   let self = new transformInfoDomNode () in
         self#set_transformInfoInterface (((Obj.obj (java_new "TransformInfo:1" (Obj.repr (name)))) :> TransformInfoInterface.transformInfoInterface));
         self#set_mappedName (mappedName_arg);
   self [@@warning "-26-27"]
+let () = java_register_constructor "TransformInfoDomNode:2_String_String" (fun arguments -> Obj.repr (new_transformInfoDomNode_2_String_String (Obj.obj arguments)))
 
 

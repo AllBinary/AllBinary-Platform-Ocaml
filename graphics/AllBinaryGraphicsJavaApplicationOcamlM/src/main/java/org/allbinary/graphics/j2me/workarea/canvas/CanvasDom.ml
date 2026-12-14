@@ -318,6 +318,7 @@ let new_canvasDom_1_Node (canvasNode) =
             raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr (("Frame Element Not Found but Found: " ^ !name))))
         end;
   self [@@warning "-26-27"]
+let () = java_register_constructor "CanvasDom:1_Node" (fun arguments -> Obj.repr (new_canvasDom_1_Node (Obj.obj arguments)))
 let new_canvasDom_1_CanvasJPanel (canvasJPanel) =
   let self = new canvasDom () in
         self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
@@ -326,5 +327,6 @@ let new_canvasDom_1_CanvasJPanel (canvasJPanel) =
         self#set_grid ((Grid.new_grid_1 (((Obj.magic canvasJPanel)#getGrid ()))));
         self#set_angle (((Obj.magic canvasJPanel)#getAngle ()));
   self [@@warning "-26-27"]
+let () = java_register_constructor "CanvasDom:1_CanvasJPanel" (fun arguments -> Obj.repr (new_canvasDom_1_CanvasJPanel (Obj.obj arguments)))
 
 

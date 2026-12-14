@@ -72,7 +72,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
 
     method initComponents () : unit =
         begin
-        ignore (self#addWindowListener ((let outer_self = self in object (self)
+        ignore (self#addWindowListener ((Obj.magic (let outer_self = self in object (self)
             inherit WindowAdapter.windowAdapter () as super
             
 
@@ -81,7 +81,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
                 begin
                 (outer_self#closeDialog ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore (self#pack ())
         end [@@warning "-7"]
     
@@ -104,7 +104,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
             nameJTextField <- Obj.repr ((new JTextField.jTextField (newName)));
             dimension <- Obj.repr (dimension_arg);
             let submitButton : Obj.t ref = ref ((Obj.repr (new JButton.jButton ("Ok")))) in ();
-            ignore ((Obj.magic (!submitButton))#addActionListener ((let outer_self = self in object (self)
+            ignore ((Obj.magic (!submitButton))#addActionListener ((Obj.magic (let outer_self = self in object (self)
                 inherit ActionListener.actionListener () as super
                 
 
@@ -116,7 +116,7 @@ class newWorkAreaJDialog (parent_arg, (modal : bool), dimension_arg, (newName : 
                         ()
                     end)
                     end [@@warning "-20"]
-            end)));
+            end))));
             ignore (self#setSize (150, 100));
             ignore ((self#getContentPane ())#setLayout ((new GridLayout.gridLayout (5, 2))));
             ignore ((self#getContentPane ())#add ((new JLabel.jLabel ("Please enter"))));

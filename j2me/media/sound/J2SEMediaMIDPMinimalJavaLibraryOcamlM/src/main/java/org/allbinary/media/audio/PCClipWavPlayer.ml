@@ -52,7 +52,7 @@ class pCClipWavPlayer (inputStream) =
 
     method close () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((Obj.magic (let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -64,7 +64,7 @@ class pCClipWavPlayer (inputStream) =
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
-        end)))
+        end))))
         end [@@warning "-7"]
     
 
@@ -84,7 +84,7 @@ class pCClipWavPlayer (inputStream) =
 
     method start () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((Obj.magic (let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -96,7 +96,7 @@ class pCClipWavPlayer (inputStream) =
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
-        end)))
+        end))))
         end [@@warning "-7"]
     
 
@@ -121,7 +121,7 @@ class pCClipWavPlayer (inputStream) =
 
     method stop () : unit =
         begin
-        ignore ((MusicThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
+        ignore ((MusicThreadPool.getInstance ())#runTask ((Obj.magic (let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -133,7 +133,7 @@ class pCClipWavPlayer (inputStream) =
                     ignore (Obj.magic (java_call_static "PreLogUtil.putOE" (Obj.repr ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), (Obj.magic commonStrings)#pROCESS, e))))
                 end)
                 end
-        end)))
+        end))))
         end [@@warning "-7"]
     
 

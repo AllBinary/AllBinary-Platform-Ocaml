@@ -26,7 +26,7 @@ open Allbinary_java [@@warning "-33"]
 
 let main ((_args : string array)) : unit =
         begin
-        ignore (EventQueue.invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((Obj.magic (object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -41,7 +41,7 @@ let main ((_args : string array)) : unit =
                     ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings)#eXCEPTION, (Obj.magic self), (!commonStrings)#rUN, e))
                 end)
                 end
-        end)))
+        end))))
         end
 
 let () = java_register_static "ImageTool.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))

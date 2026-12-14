@@ -243,7 +243,7 @@ class inputAutomationJFrame () =
         ignore (self#setDefaultCloseOperation ((WindowConstants.get_eXIT_ON_CLOSE ())));
         ignore (self#setMinimumSize ((new Dimension.dimension (325, 215))));
         ignore (self#setResizable (false));
-        ignore (self#addWindowFocusListener ((let outer_self = self in object (self)
+        ignore (self#addWindowFocusListener ((Obj.magic (let outer_self = self in object (self)
             inherit WindowFocusListener.windowFocusListener () as super
             
 
@@ -259,8 +259,8 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#formWindowLostFocus ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
-        ignore (self#addFocusListener ((let outer_self = self in object (self)
+        end))));
+        ignore (self#addFocusListener ((Obj.magic (let outer_self = self in object (self)
             inherit FocusAdapter.focusAdapter () as super
             
 
@@ -276,10 +276,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#formFocusLost ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic gameRobotJTabbedPane)#setMinimumSize ((new Dimension.dimension (320, 200))));
         ignore ((Obj.magic inputAutomationModuleJList)#setMinimumSize ((new Dimension.dimension (200, 0))));
-        ignore ((Obj.magic inputAutomationModuleJList)#addListSelectionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic inputAutomationModuleJList)#addListSelectionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ListSelectionListener.listSelectionListener () as super
             
 
@@ -288,7 +288,7 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#inputAutomationModuleJListValueChanged ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic inputAutomationModuleJList)));
         let inputAutomationModuleJPanelLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic inputAutomationModuleJPanel))))) in ();
         ignore ((Obj.magic inputAutomationModuleJPanel)#setLayout ((Obj.magic !inputAutomationModuleJPanelLayout)));
@@ -303,7 +303,7 @@ class inputAutomationJFrame () =
         ignore ((Obj.magic processingJMenu)#setText ("Processing"));
         ignore ((Obj.magic processingJMenu)#setToolTipText ("Set module processing state"));
         ignore ((Obj.magic startJMenuItem)#setText (commonStrings#sTART));
-        ignore ((Obj.magic startJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic startJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -312,10 +312,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#startJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic startJMenuItem)));
         ignore ((Obj.magic stopJMenuItem)#setText ("Stop"));
-        ignore ((Obj.magic stopJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic stopJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -324,11 +324,11 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#stopJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic processingJMenu)#add ((Obj.magic stopJMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic processingJMenu)));
         ignore ((Obj.magic optionsJMenu)#setText ("Options"));
-        ignore ((Obj.magic optionsJMenu)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic optionsJMenu)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -337,11 +337,11 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#optionsJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic stopOnFocusJCheckBoxMenuItem)#setSelected (true));
         ignore ((Obj.magic stopOnFocusJCheckBoxMenuItem)#setEnabled (false));
         ignore ((Obj.magic stopOnFocusJCheckBoxMenuItem)#setLabel ("Stop Module On Focus"));
-        ignore ((Obj.magic stopOnFocusJCheckBoxMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic stopOnFocusJCheckBoxMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -350,12 +350,12 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#stopOnFocusJCheckBoxMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic optionsJMenu)#add ((Obj.magic stopOnFocusJCheckBoxMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic optionsJMenu)));
         ignore ((Obj.magic toolsJMenu)#setText ("Help"));
         ignore ((Obj.magic helpJMenuItem)#setText ("Help"));
-        ignore ((Obj.magic helpJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic helpJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -364,10 +364,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#helpJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic toolsJMenu)#add ((Obj.magic helpJMenuItem)));
         ignore ((Obj.magic updatesJMenuItem)#setText ("Updates"));
-        ignore ((Obj.magic updatesJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic updatesJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -376,10 +376,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#updatesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic toolsJMenu)#add ((Obj.magic updatesJMenuItem)));
         ignore ((Obj.magic subscriptionJMenuItem)#setText ("Subscription"));
-        ignore ((Obj.magic subscriptionJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic subscriptionJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -388,10 +388,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#subscriptionJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic toolsJMenu)#add ((Obj.magic subscriptionJMenuItem)));
         ignore ((Obj.magic modulesJMenuItem)#setText ("Module Manager"));
-        ignore ((Obj.magic modulesJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic modulesJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -400,10 +400,10 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#modulesJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic toolsJMenu)#add ((Obj.magic modulesJMenuItem)));
         ignore ((Obj.magic aboutJMenuItem)#setText ("About"));
-        ignore ((Obj.magic aboutJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic aboutJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -412,7 +412,7 @@ class inputAutomationJFrame () =
                 begin
                 (outer_self#aboutJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic toolsJMenu)#add ((Obj.magic aboutJMenuItem)));
         ignore ((Obj.magic mainJMenuBar)#add ((Obj.magic toolsJMenu)));
         ignore (self#setJMenuBar ((Obj.magic mainJMenuBar)));
@@ -689,7 +689,7 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
         ignore ((!appUrlGlobals)#setWebappPath ("G:/mnt/bc/mydev/work_automation/automation/run/"));
         ignore (URLGLOBALS.init (!appUrlGlobals));
         ignore (WebappClassLoaderInfo.setLoader ((Obj.magic java_null)));
-        ignore (EventQueue.invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((Obj.magic (object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -710,7 +710,7 @@ let rec create : 'any1. 'any1 -> unit = fun (inputAutomationBundleActivatorListe
                     ignore ((Obj.magic (!logUtil_arg))#put ((!commonStrings_arg)#eXCEPTION, (Obj.magic self), (!commonStrings_arg)#rUN, e))
                 end)
                 end
-        end)))
+        end))))
         end [@@warning "-20"]
 
 and main ((_args : string array)) : unit =

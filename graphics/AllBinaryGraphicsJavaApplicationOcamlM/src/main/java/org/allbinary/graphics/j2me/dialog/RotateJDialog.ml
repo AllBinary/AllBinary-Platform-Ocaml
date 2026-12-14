@@ -83,7 +83,7 @@ class rotateJDialog (parent, (modal : bool)) =
         ignore ((Obj.magic totalRotationJTextField)#setText ("360"));
         ignore ((Obj.magic jLabel2)#setText ("Total Angular Rotation:"));
         ignore ((Obj.magic jButton1)#setText ("OK"));
-        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -92,7 +92,7 @@ class rotateJDialog (parent, (modal : bool)) =
                 begin
                 (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
         ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addGap (62, 62, 62))#addComponent ((Obj.magic jButton1)))#addContainerGap (62, 32767))))));
@@ -132,14 +132,14 @@ let () = java_register_constructor "RotateJDialog" (fun arguments -> Obj.repr (n
 
 let main ((_args : string array)) : unit =
         begin
-        ignore (EventQueue.invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((Obj.magic (object (self)
             inherit ARunnable.aRunnable () as super
             
 
             method run () : unit =
                 begin
                 let dialog : Obj.t ref = ref ((Obj.repr (new rotateJDialog ((new JFrame.jFrame ()), true)))) in ();
-                ignore ((Obj.magic (!dialog))#addWindowListener ((object (self)
+                ignore ((Obj.magic (!dialog))#addWindowListener ((Obj.magic (object (self)
                     inherit WindowAdapter.windowAdapter () as super
                     
 
@@ -147,10 +147,10 @@ let main ((_args : string array)) : unit =
                         begin
                         ignore (exit (0))
                         end [@@warning "-20"]
-                end)));
+                end))));
                 ignore ((Obj.magic (!dialog))#setVisible (true))
                 end
-        end)))
+        end))))
         end
 let () = java_register_static "RotateJDialog.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

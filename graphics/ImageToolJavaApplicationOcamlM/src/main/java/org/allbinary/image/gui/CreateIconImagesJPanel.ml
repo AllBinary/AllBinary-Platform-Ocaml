@@ -123,7 +123,7 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
         begin
         aboveJButton <- Obj.repr ((new JButton.jButton ()));
         ignore ((Obj.magic aboveJButton)#setText ("Process"));
-        ignore ((Obj.magic aboveJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic aboveJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -132,7 +132,7 @@ class createIconImagesJPanel ((imageProcessorInput_arg : ImageProcessorInput.ima
                 begin
                 (outer_self#aboveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));
         ignore ((Obj.magic (!layout))#setHorizontalGroup ((((Obj.magic (!layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!layout))#createSequentialGroup ())#addComponent ((Obj.magic aboveJButton)))#addGap (0, 335, 32767))))));

@@ -154,7 +154,7 @@ class mirrorSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.im
         ignore ((Obj.magic imageHeightIsFrameSizeJCheckBox)#setSelected (true));
         ignore ((Obj.magic imageHeightIsFrameSizeJCheckBox)#setText ("Image Height Is Frame Size"));
         ignore ((Obj.magic imageHeightIsFrameSizeJCheckBox)#setEnabled (false));
-        ignore ((Obj.magic imageHeightIsFrameSizeJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic imageHeightIsFrameSizeJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -163,7 +163,7 @@ class mirrorSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.im
                 begin
                 (outer_self#imageHeightIsFrameSizeJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic horizontalJCheckBox)#setSelected (true));
         ignore ((Obj.magic horizontalJCheckBox)#setText ("Horizontal"));
         ignore ((Obj.magic horizontalJCheckBox)#setEnabled (false));
@@ -171,7 +171,7 @@ class mirrorSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.im
         ignore ((Obj.magic verticleJCheckBox)#setEnabled (false));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -180,7 +180,7 @@ class mirrorSpriteImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.im
                 begin
                 (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();
         ignore ((Obj.magic jPanel2)#setLayout ((Obj.magic !jPanel2Layout)));
         ignore ((Obj.magic (!jPanel2Layout))#setHorizontalGroup ((((Obj.magic (!jPanel2Layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (((((((((((((Obj.magic (!jPanel2Layout))#createSequentialGroup ())#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))#add ((Obj.magic verticleJCheckBox)))#addPreferredGap ((LayoutStyle.get_uNRELATED ())))#add ((Obj.magic horizontalJCheckBox)))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add ((Obj.magic imageHeightIsFrameSizeJCheckBox)))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add ((Obj.magic writeOverOriginalJCheckBox)))#addPreferredGap ((LayoutStyle.get_rELATED ())))#add ((Obj.magic generateJButton)))))));

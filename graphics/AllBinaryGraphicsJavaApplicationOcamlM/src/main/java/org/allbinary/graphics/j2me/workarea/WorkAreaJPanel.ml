@@ -382,7 +382,7 @@ class workAreaJPanel (workAreaDom, dimension) =
         begin
         innerJPanel <- Obj.repr ((new JPanel.jPanel ()));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 1))));
-        ignore ((Obj.magic innerJPanel)#addKeyListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic innerJPanel)#addKeyListener ((Obj.magic (let outer_self = self in object (self)
             inherit KeyAdapter.keyAdapter () as super
             
 
@@ -405,7 +405,7 @@ class workAreaJPanel (workAreaDom, dimension) =
                 begin
                 (outer_self#innerJPanelKeyReleased ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore (self#add ((Obj.magic innerJPanel)))
         end [@@warning "-7"]
     

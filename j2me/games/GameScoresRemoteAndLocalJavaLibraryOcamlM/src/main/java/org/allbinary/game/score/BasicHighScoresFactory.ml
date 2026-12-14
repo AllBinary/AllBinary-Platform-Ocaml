@@ -87,7 +87,7 @@ class basicHighScoresFactory ((abeClientInformation_arg : AbeClientInformationIn
         let gameInfo = Obj.repr gameInfo in
         let highScoresResultsListener = Obj.repr highScoresResultsListener in
         begin
-        ignore ((SecondaryThreadPool.getInstance ())#runTask ((let outer_self = self in object (self)
+        ignore ((SecondaryThreadPool.getInstance ())#runTask ((Obj.magic (let outer_self = self in object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -113,7 +113,7 @@ class basicHighScoresFactory ((abeClientInformation_arg : AbeClientInformationIn
                     ignore ((Obj.magic (!logUtil_arg))#put ((Obj.magic commonStrings)#eXCEPTION, (Obj.magic self), fETCH, e))
                 end)
                 end
-        end)))
+        end))))
         end [@@warning "-7-20"]
     
 

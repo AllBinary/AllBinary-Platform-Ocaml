@@ -65,7 +65,7 @@ class basicTextJDialog ((text : string)) =
         textJLabel <- Obj.repr ((new JLabel.jLabel ()));
         ignore (self#setDefaultCloseOperation ((WindowConstants.get_dISPOSE_ON_CLOSE ())));
         ignore ((Obj.magic jButton1)#setText ("OK"));
-        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -74,7 +74,7 @@ class basicTextJDialog ((text : string)) =
                 begin
                 (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic textJLabel)#setText ("No Text Set"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((self#getContentPane ()))))) in ();
         ignore ((self#getContentPane ())#setLayout ((Obj.magic !layout)));
@@ -122,7 +122,7 @@ let () = java_register_constructor "BasicTextJDialog:3" (fun arguments -> Obj.re
 
 let main ((_args : string array)) : unit =
         begin
-        ignore (EventQueue.invokeLater ((object (self)
+        ignore (EventQueue.invokeLater ((Obj.magic (object (self)
             inherit ARunnable.aRunnable () as super
             
 
@@ -130,7 +130,7 @@ let main ((_args : string array)) : unit =
                 begin
                 ignore ((new_basicTextJDialog_3 ((new JFrame.jFrame ()), true, "Test"))#setVisible (true))
                 end
-        end)))
+        end))))
         end
 let () = java_register_static "BasicTextJDialog.main" (fun arguments -> Obj.repr (main (Obj.obj arguments)))
 

@@ -171,7 +171,7 @@ class imageUtil () =
         let parent = Obj.repr parent in
         begin
         let imageCanvas : Obj.t ref = ref ((Obj.repr (EclipseCanvas.new_eclipseCanvas_2 ((Obj.magic parent), (SWT.get_nONE ()))))) in ();
-        ignore ((Obj.magic (!imageCanvas))#addPaintListener ((object (self)
+        ignore ((Obj.magic (!imageCanvas))#addPaintListener ((Obj.magic (object (self)
             inherit PaintListener.paintListener as super
             
 
@@ -185,7 +185,7 @@ class imageUtil () =
                 ignore ((Obj.magic (!gc))#setInterpolation ((SWT.get_hIGH ())));
                 ignore ((Obj.magic (!gc))#drawImage_j9 ((Obj.magic image), 0, 0, ((Obj.magic image)#getBounds ())#width, ((Obj.magic image)#getBounds ())#height, 0, 0, width, height))
                 end [@@warning "-20"]
-        end)));
+        end))));
         (Obj.magic ((Obj.magic !imageCanvas)))
         end [@@warning "-20"]
     

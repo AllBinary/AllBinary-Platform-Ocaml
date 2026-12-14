@@ -164,7 +164,7 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
         heightReductionTextField1 <- Obj.repr ((new JTextField.jTextField ()));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setSelected (true));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
-        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -173,13 +173,13 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#writeOverOriginalJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
         ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 0, 32767))));
         ignore ((Obj.magic (!jPanel1Layout))#setVerticalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGap (0, 196, 32767))));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -188,11 +188,11 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel4)#setText ("Results:"));
         ignore ((Obj.magic jLabel5)#setText ("Right:"));
         ignore ((Obj.magic widthReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic widthReductionTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic widthReductionTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -201,11 +201,11 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#widthReductionTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel6)#setText ("Bottom"));
         ignore ((Obj.magic heightReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
         ignore ((Obj.magic widthReductionTextField1)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic widthReductionTextField1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic widthReductionTextField1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -214,7 +214,7 @@ class canvasImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePro
                 begin
                 (outer_self#widthReductionTextField1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel7)#setText ("Top"));
         ignore ((Obj.magic jLabel8)#setText ("Left:"));
         ignore ((Obj.magic heightReductionTextField1)#setText ((CommonPhoneStrings.getInstance ())#zERO));

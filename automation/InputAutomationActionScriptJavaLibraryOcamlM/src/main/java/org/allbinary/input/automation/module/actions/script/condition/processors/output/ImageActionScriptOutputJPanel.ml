@@ -162,7 +162,7 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         ignore ((Obj.magic capturedImageActionJDialog)#setMinimumSize ((new Dimension.dimension (250, 250))));
         ignore ((Obj.magic titleJLabel)#setText ("Image Output Options"));
         ignore ((Obj.magic okJButton)#setText ("OK"));
-        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -171,14 +171,14 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
                 begin
                 (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic saveJCheckBox)#setText ("Save To File"));
         ignore ((Obj.magic saveJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic saveJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
         ignore ((Obj.magic displayJCheckBox)#setText ("Display"));
         ignore ((Obj.magic displayJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic displayJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic displayJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic displayJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -187,8 +187,8 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
                 begin
                 (outer_self#displayJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
-        ignore ((Obj.magic itemTypesJList)#setModel ((object (self)
+        end))));
+        ignore ((Obj.magic itemTypesJList)#setModel ((Obj.magic (object (self)
             inherit AbstractListModel.abstractListModel () as super
             val mutable strings : string array = (Obj.magic 0)
             method strings = strings
@@ -206,7 +206,7 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
                 (Obj.repr (strings.(i)))
                 end
             initializer begin strings <- [| "Item 1"; "Item 2"; "Item 3"; "Item 4"; "Item 5" |]; () end
-        end)));
+        end))));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic itemTypesJList)));
         let capturedImageActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic capturedImageActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic capturedImageActionJDialog)#getContentPane ())#setLayout ((Obj.magic !capturedImageActionJDialogLayout)));
@@ -214,7 +214,7 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
         ignore ((Obj.magic (!capturedImageActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!capturedImageActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((Obj.magic (!capturedImageActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addGap (5, 5, 5))#addComponent ((Obj.magic jScrollPane1), (GroupLayout.get_dEFAULT_SIZE ()), 105, 32767))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic saveJCheckBox)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic displayJCheckBox)))#addGap (9, 9, 9))#addComponent ((Obj.magic okJButton)))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic capturedImageActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic capturedImageActionJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic capturedImageActionJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -223,7 +223,7 @@ class imageActionScriptOutputJPanel (capturedImageActionScriptOutputInterface_ar
                 begin
                 (outer_self#capturedImageActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Capture Image:"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));

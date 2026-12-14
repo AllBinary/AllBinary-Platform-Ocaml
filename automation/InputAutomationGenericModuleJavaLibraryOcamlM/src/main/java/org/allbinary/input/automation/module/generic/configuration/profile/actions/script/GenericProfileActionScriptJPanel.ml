@@ -98,7 +98,7 @@ class genericProfileActionScriptJPanel () =
         actionScriptJTree <- Obj.repr ((new JTree.jTree ()));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic actionScriptJTree)#setPreferredSize ((new Dimension.dimension (500, 500))));
-        ignore ((Obj.magic actionScriptJTree)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic actionScriptJTree)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -114,7 +114,7 @@ class genericProfileActionScriptJPanel () =
                 begin
                 (outer_self#actionScriptJTreeMouseReleased ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic actionScriptJTree)));
         ignore (self#add ((Obj.magic jScrollPane1)))
         end [@@warning "-7"]

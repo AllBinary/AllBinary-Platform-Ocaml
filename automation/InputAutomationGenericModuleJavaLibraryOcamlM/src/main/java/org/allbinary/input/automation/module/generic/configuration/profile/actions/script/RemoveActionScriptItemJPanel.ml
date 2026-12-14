@@ -50,7 +50,7 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
         removeJButton <- Obj.repr ((new JButton.jButton ()));
         ignore (self#setLayout ((new GridLayout.gridLayout ())));
         ignore ((Obj.magic removeJButton)#setText ("Remove"));
-        ignore ((Obj.magic removeJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic removeJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -59,7 +59,7 @@ class removeActionScriptItemJPanel ((genericProfileActionJPanel_arg : GenericPro
                 begin
                 (outer_self#removeJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore (self#add ((Obj.magic removeJButton)))
         end [@@warning "-7"]
     

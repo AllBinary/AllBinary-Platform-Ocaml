@@ -307,7 +307,7 @@ class myFrame () =
         autoSheildMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         autoShrinkJMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         jMenu1 <- Obj.repr ((new JMenu.jMenu ()));
-        ignore (self#addWindowListener ((let outer_self = self in object (self)
+        ignore (self#addWindowListener ((Obj.magic (let outer_self = self in object (self)
             inherit WindowAdapter.windowAdapter () as super
             
 
@@ -316,9 +316,9 @@ class myFrame () =
                 begin
                 (outer_self#exitForm ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jButton2)#setText ("New"));
-        ignore ((Obj.magic jButton2)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton2)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -327,10 +327,10 @@ class myFrame () =
                 begin
                 (outer_self#jButton2ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic jButton2)));
         ignore ((Obj.magic saveJButton)#setText ("Save"));
-        ignore ((Obj.magic saveJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic saveJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -339,10 +339,10 @@ class myFrame () =
                 begin
                 (outer_self#saveJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic saveJButton)));
         ignore ((Obj.magic jButton1)#setText ("Export"));
-        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -351,10 +351,10 @@ class myFrame () =
                 begin
                 (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic jButton1)));
         ignore ((Obj.magic openJButton)#setText ("Open"));
-        ignore ((Obj.magic openJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic openJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -363,7 +363,7 @@ class myFrame () =
                 begin
                 (outer_self#openJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic openJButton)));
         ignore ((Obj.magic jButton3)#setText ("Copy"));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic jButton3)));
@@ -376,7 +376,7 @@ class myFrame () =
         ignore ((Obj.magic animateJButton)#setText ("AnimateEdit"));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic animateJButton)));
         ignore ((Obj.magic playJButton)#setText ("Play"));
-        ignore ((Obj.magic playJButton)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic playJButton)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -385,10 +385,10 @@ class myFrame () =
                 begin
                 (outer_self#playJButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic playJButton)));
         ignore ((Obj.magic stopJjButton)#setText ("Stop"));
-        ignore ((Obj.magic stopJjButton)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic stopJjButton)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -397,13 +397,13 @@ class myFrame () =
                 begin
                 (outer_self#stopJjButtonMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jToolBar1)#add ((Obj.magic stopJjButton)));
         ignore ((self#getContentPane ())#add ((Obj.magic jToolBar1), (BorderLayout.get_nORTH ())));
         ignore ((Obj.magic jPanel1)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic mainJPanel)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic jTabbedPane)#setMinimumSize ((new Dimension.dimension (550, 400))));
-        ignore ((Obj.magic jTabbedPane)#addChangeListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jTabbedPane)#addChangeListener ((Obj.magic (let outer_self = self in object (self)
             inherit ChangeListener.changeListener () as super
             
 
@@ -412,7 +412,7 @@ class myFrame () =
                 begin
                 (outer_self#jTabbedPaneStateChanged ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic mainJPanel)#add ((Obj.magic jTabbedPane)));
         ignore ((Obj.magic jPanel1)#add ((Obj.magic mainJPanel)));
         ignore ((self#getContentPane ())#add ((Obj.magic jPanel1), (BorderLayout.get_cENTER ())));
@@ -421,7 +421,7 @@ class myFrame () =
         ignore ((Obj.magic statusJPanel)#add ((Obj.magic !statusJLabel)));
         ignore ((self#getContentPane ())#add ((Obj.magic statusJPanel), (BorderLayout.get_sOUTH ())));
         ignore ((Obj.magic fileJMenu)#setText ("File"));
-        ignore ((Obj.magic fileJMenu)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic fileJMenu)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -430,9 +430,9 @@ class myFrame () =
                 begin
                 (outer_self#fileJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic newJMenuItem)#setText ("New"));
-        ignore ((Obj.magic newJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic newJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -441,10 +441,10 @@ class myFrame () =
                 begin
                 (outer_self#newJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic newJMenuItem)));
         ignore ((Obj.magic openJMenuItem)#setText ("Open"));
-        ignore ((Obj.magic openJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic openJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -453,10 +453,10 @@ class myFrame () =
                 begin
                 (outer_self#openJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic openJMenuItem)));
         ignore ((Obj.magic saveJMenuItem)#setText ("Save"));
-        ignore ((Obj.magic saveJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic saveJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -465,12 +465,12 @@ class myFrame () =
                 begin
                 (outer_self#saveJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic saveJMenuItem)));
         ignore ((Obj.magic saveAsJMenuItem)#setText ("SaveAs"));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic saveAsJMenuItem)));
         ignore ((Obj.magic exportJMenuItem1)#setText ("Export"));
-        ignore ((Obj.magic exportJMenuItem1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic exportJMenuItem1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -479,10 +479,10 @@ class myFrame () =
                 begin
                 (outer_self#exportJMenuItem1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic exportJMenuItem1)));
         ignore ((Obj.magic exitJMenuItem)#setText ("Exit"));
-        ignore ((Obj.magic exitJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic exitJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -491,12 +491,12 @@ class myFrame () =
                 begin
                 (outer_self#exitJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fileJMenu)#add ((Obj.magic exitJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic fileJMenu)));
         ignore ((Obj.magic viewJMenu)#setText ("View"));
         ignore ((Obj.magic zoomInJMenuItem)#setText ("Zoom In"));
-        ignore ((Obj.magic zoomInJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic zoomInJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -505,10 +505,10 @@ class myFrame () =
                 begin
                 (outer_self#zoomInJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic viewJMenu)#add ((Obj.magic zoomInJMenuItem)));
         ignore ((Obj.magic zoomOutJMenuItem)#setText ("Zoom Out"));
-        ignore ((Obj.magic zoomOutJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic zoomOutJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -517,12 +517,12 @@ class myFrame () =
                 begin
                 (outer_self#zoomOutJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic viewJMenu)#add ((Obj.magic zoomOutJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic viewJMenu)));
         ignore ((Obj.magic objectJMenu)#setText ("Objects"));
         ignore ((Obj.magic explodeAllJMenuItem)#setText ("Explode All"));
-        ignore ((Obj.magic explodeAllJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic explodeAllJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -531,11 +531,11 @@ class myFrame () =
                 begin
                 (outer_self#explodeAllJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic objectJMenu)#add ((Obj.magic explodeAllJMenuItem)));
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic objectJMenu)));
         ignore ((Obj.magic frameJMenu)#setText ("Frame"));
-        ignore ((Obj.magic frameJMenu)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic frameJMenu)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -544,7 +544,7 @@ class myFrame () =
                 begin
                 (outer_self#frameJMenuActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic previousFrameJMenuItem)#setText ("Previous"));
         ignore ((Obj.magic frameJMenu)#add ((Obj.magic previousFrameJMenuItem)));
         ignore ((Obj.magic nextFrameJMenuItem)#setText ((CommonLabels.getInstance ())#nEXT));
@@ -560,7 +560,7 @@ class myFrame () =
         ignore ((Obj.magic menuJMenuBar)#add ((Obj.magic frameJMenu)));
         ignore ((Obj.magic generateJMenu)#setText ("Generate"));
         ignore ((Obj.magic centerJMenuItem)#setText ("Center"));
-        ignore ((Obj.magic centerJMenuItem)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic centerJMenuItem)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -569,12 +569,12 @@ class myFrame () =
                 begin
                 (outer_self#centerJMenuItemActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic centerJMenuItem)));
         ignore ((Obj.magic autoDamageJMenuItem)#setText ("Damage"));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoDamageJMenuItem)));
         ignore ((Obj.magic autoExplodeJMenuItem)#setText ("Explode"));
-        ignore ((Obj.magic autoExplodeJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic autoExplodeJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -583,12 +583,12 @@ class myFrame () =
                 begin
                 (outer_self#autoExplodeJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoExplodeJMenuItem)));
         ignore ((Obj.magic autoGrowJMenuItem)#setText ("Grow"));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoGrowJMenuItem)));
         ignore ((Obj.magic jMenuItem1)#setText ("Mirror"));
-        ignore ((Obj.magic jMenuItem1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jMenuItem1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -597,10 +597,10 @@ class myFrame () =
                 begin
                 (outer_self#jMenuItem1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic jMenuItem1)));
         ignore ((Obj.magic autoRotateGenerationJMenuItem)#setText ("Rotate"));
-        ignore ((Obj.magic autoRotateGenerationJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic autoRotateGenerationJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -609,7 +609,7 @@ class myFrame () =
                 begin
                 (outer_self#autoRotateGenerationJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoRotateGenerationJMenuItem)));
         ignore ((Obj.magic autoSheildMenuItem)#setText ("Shield"));
         ignore ((Obj.magic generateJMenu)#add ((Obj.magic autoSheildMenuItem)));

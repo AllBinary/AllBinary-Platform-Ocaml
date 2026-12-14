@@ -155,7 +155,7 @@ class genericModuleConfigurationJPanel () =
         ignore ((Obj.magic newProfileJDialog)#setMinimumSize ((new Dimension.dimension (250, 150))));
         ignore ((Obj.magic newProfileJDialog)#setResizable (false));
         ignore ((Obj.magic okNewProfileJButton)#setText ("Ok"));
-        ignore ((Obj.magic okNewProfileJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okNewProfileJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -164,7 +164,7 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#okNewProfileJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic newProfileNameJLabel)#setText ("New Profile Name"));
         let newProfileJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic newProfileJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic newProfileJDialog)#getContentPane ())#setLayout ((Obj.magic !newProfileJDialogLayout)));
@@ -177,7 +177,7 @@ class genericModuleConfigurationJPanel () =
         ignore ((Obj.magic genericJTabbedPane)#setMinimumSize ((new Dimension.dimension (800, 600))));
         ignore ((Obj.magic genericProfilesJPanel)#setMinimumSize ((new Dimension.dimension (400, 300))));
         ignore ((Obj.magic genericProfilesJPanel)#setPreferredSize ((new Dimension.dimension (0, 0))));
-        ignore ((Obj.magic genericProfilesJList)#addListSelectionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic genericProfilesJList)#addListSelectionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ListSelectionListener.listSelectionListener () as super
             
 
@@ -186,11 +186,11 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#genericProfilesJListValueChanged ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic genericProfilesJScrollPane)#setViewportView ((Obj.magic genericProfilesJList)));
         ignore ((Obj.magic newProfileJButton)#setText ("New"));
         ignore ((Obj.magic newProfileJButton)#setToolTipText ("Creates a new profile"));
-        ignore ((Obj.magic newProfileJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic newProfileJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -199,10 +199,10 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#newProfileJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic deleteProfileJButton)#setText ("Delete"));
         ignore ((Obj.magic deleteProfileJButton)#setToolTipText ("Deletes the selected profile"));
-        ignore ((Obj.magic deleteProfileJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic deleteProfileJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -211,13 +211,13 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#deleteProfileJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jPanel1)#setPreferredSize ((new Dimension.dimension (1000, 100))));
         ignore ((Obj.magic screenCaptureJRadioButton)#setText ("Screen Captures"));
         ignore ((Obj.magic screenCaptureJRadioButton)#setToolTipText ("Records the screen into memory for logical processing"));
         ignore ((Obj.magic screenCaptureJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic screenCaptureJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic screenCaptureJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic screenCaptureJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -226,14 +226,14 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#screenCaptureJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Profile Options"));
         ignore ((Obj.magic jLabel2)#setText ("Process From:"));
         ignore ((Obj.magic savedCaptureJRadioButton)#setText ("Saved Images"));
         ignore ((Obj.magic savedCaptureJRadioButton)#setToolTipText ("Loads images from files for logical processing.  Usually for debugging your profile actions"));
         ignore ((Obj.magic savedCaptureJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic savedCaptureJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic savedCaptureJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic savedCaptureJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -242,12 +242,12 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#savedCaptureJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic captureMotionAnalysisJCheckBox)#setText ("Motion Analysis"));
         ignore ((Obj.magic captureMotionAnalysisJCheckBox)#setToolTipText ("Uses image comparison and contraints to locate moving objects"));
         ignore ((Obj.magic captureMotionAnalysisJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic captureMotionAnalysisJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic captureMotionAnalysisJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic captureMotionAnalysisJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -256,12 +256,12 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#captureMotionAnalysisJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic captureComparisonJCheckBox)#setText ("Comparison"));
         ignore ((Obj.magic captureComparisonJCheckBox)#setToolTipText ("Compares the last two input images for multi image logic"));
         ignore ((Obj.magic captureComparisonJCheckBox)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic captureComparisonJCheckBox)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic captureComparisonJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic captureComparisonJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -270,7 +270,7 @@ class genericModuleConfigurationJPanel () =
                 begin
                 (outer_self#captureComparisonJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel3)#setText ("Image Processing:"));
         ignore ((Obj.magic jLabel3)#setToolTipText ("Turns on/off various extended image processing"));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();

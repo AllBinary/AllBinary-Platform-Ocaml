@@ -135,7 +135,7 @@ class rotationImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageP
         ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (0, 436, 32767))));
         ignore ((Obj.magic (!jPanel1Layout))#setVerticalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_lEADING ())))#add (0, 227, 32767))));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -144,9 +144,9 @@ class rotationImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageP
                 begin
                 (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic totalAngleJComboBox)#setModel ((new DefaultComboBoxModel.defaultComboBoxModel ([| commonStrings#uP; commonStrings#dOWN; "-90"; "90" |]))));
-        ignore ((Obj.magic totalAngleJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic totalAngleJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -155,7 +155,7 @@ class rotationImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.imageP
                 begin
                 (outer_self#totalAngleJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel3)#setText ("Total Angle:"));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();

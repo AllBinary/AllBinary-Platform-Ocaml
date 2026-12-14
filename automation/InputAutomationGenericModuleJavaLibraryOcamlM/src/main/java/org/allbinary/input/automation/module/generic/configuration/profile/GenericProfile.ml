@@ -153,10 +153,12 @@ let new_genericProfile_1_Node (node) =
             end
         done;
   self [@@warning "-26-27"]
+let () = java_register_constructor "GenericProfile:1_Node" (fun arguments -> Obj.repr (new_genericProfile_1_Node (Obj.obj arguments)))
 let new_genericProfile_1_String ((name_arg : string)) =
   let self = new genericProfile () in
         (self#setName (name_arg));
         self#set_vector (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList));
   self [@@warning "-26-27"]
+let () = java_register_constructor "GenericProfile:1_String" (fun arguments -> Obj.repr (new_genericProfile_1_String (Obj.obj arguments)))
 
 

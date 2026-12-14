@@ -91,7 +91,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
     method updateTree () : unit =
         begin
         workAreaJTree <- Obj.repr ((new JTree.jTree ((Obj.magic rootTreeNode))));
-        ignore ((Obj.magic workAreaJTree)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic workAreaJTree)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -100,7 +100,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#workAreaJTreeMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic workAreaPropertiesJPanel)#removeAll ());
         ignore ((Obj.magic workAreaPropertiesJPanel)#add ((Obj.magic workAreaJTree)))
         end [@@warning "-7"]
@@ -285,7 +285,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
         rotateJMenuItem <- Obj.repr ((new JMenuItem.jMenuItem ()));
         itemJScrollPane1 <- Obj.repr ((new JScrollPane.jScrollPane ()));
         workAreaPropertiesJPanel <- Obj.repr ((new JPanel.jPanel ()));
-        ignore ((Obj.magic itemJPopupMenu)#addPopupMenuListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic itemJPopupMenu)#addPopupMenuListener ((Obj.magic (let outer_self = self in object (self)
             inherit PopupMenuListener.popupMenuListener () as super
             
 
@@ -307,9 +307,9 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#itemJPopupMenuPopupMenuWillBecomeVisible ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic deleteJMenuItem)#setText ("Delete"));
-        ignore ((Obj.magic deleteJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic deleteJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -318,10 +318,10 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#deleteJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic deleteJMenuItem)));
         ignore ((Obj.magic copyJMenuItem)#setText ("Copy"));
-        ignore ((Obj.magic copyJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic copyJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -330,10 +330,10 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#copyJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic copyJMenuItem)));
         ignore ((Obj.magic rotateJMenuItem)#setText ("Rotate 45*"));
-        ignore ((Obj.magic rotateJMenuItem)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic rotateJMenuItem)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -342,10 +342,10 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#rotateJMenuItemMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic itemJPopupMenu)#add ((Obj.magic rotateJMenuItem)));
         ignore (self#setLayout ((new GridLayout.gridLayout (1, 1))));
-        ignore ((Obj.magic workAreaPropertiesJPanel)#addMouseListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic workAreaPropertiesJPanel)#addMouseListener ((Obj.magic (let outer_self = self in object (self)
             inherit MouseAdapter.mouseAdapter () as super
             
 
@@ -354,7 +354,7 @@ class workAreaJTreeJPanel ((workAreaName : string)) =
                 begin
                 (outer_self#workAreaPropertiesJPanelMousePressed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic workAreaPropertiesJPanel)#setLayout ((new GridLayout.gridLayout (1, 0))));
         ignore ((Obj.magic itemJScrollPane1)#setViewportView ((Obj.magic workAreaPropertiesJPanel)));
         (self#add ((Obj.magic itemJScrollPane1)))

@@ -214,7 +214,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
         ignore ((Obj.magic titleJLabel)#setHorizontalAlignment ((SwingConstants.get_cENTER ())));
         ignore ((Obj.magic titleJLabel)#setText ("Keyboard Input Options"));
         ignore ((Obj.magic addKeyJLabel)#setText ("Add Key:"));
-        ignore ((Obj.magic keyNameJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic keyNameJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -223,7 +223,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#keyNameJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic timeJTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
         ignore ((Obj.magic holdTimeJLabel)#setText ("Hold Time (ms):"));
         ignore ((Obj.magic inputTypeJLabel)#setText ("Input Type:"));
@@ -234,7 +234,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
         ignore ((Obj.magic pressJRadioButton)#setText ("Press"));
         ignore ((Obj.magic pressJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic pressJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic pressJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic pressJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -243,11 +243,11 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#pressJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic releaseJRadioButton)#setText ("Release"));
         ignore ((Obj.magic releaseJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic releaseJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic releaseJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic releaseJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -256,12 +256,12 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#releaseJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic normalJRadioButton)#setSelected (true));
         ignore ((Obj.magic normalJRadioButton)#setText ("Normal"));
         ignore ((Obj.magic normalJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic normalJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic normalJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic normalJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -270,12 +270,12 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#normalJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic simultaneousJRadioButton)#setSelected (true));
         ignore ((Obj.magic simultaneousJRadioButton)#setText ("Simultaneous"));
         ignore ((Obj.magic simultaneousJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic simultaneousJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic simultaneousJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic simultaneousJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -284,11 +284,11 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#simultaneousJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic sequenceJRadioButton)#setText ("Sequence"));
         ignore ((Obj.magic sequenceJRadioButton)#setBorder ((BorderFactory.createEmptyBorder (0, 0, 0, 0))));
         ignore ((Obj.magic sequenceJRadioButton)#setMargin ((new Insets.insets (0, 0, 0, 0))));
-        ignore ((Obj.magic sequenceJRadioButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic sequenceJRadioButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -297,10 +297,10 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#sequenceJRadioButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic okJButton)#setText ("OK"));
         ignore ((Obj.magic okJButton)#setHorizontalTextPosition ((SwingConstants.get_cENTER ())));
-        ignore ((Obj.magic okJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic okJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -309,9 +309,9 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#okJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jPanel1)#add ((Obj.magic okJButton)));
-        ignore ((Obj.magic keyIntegerJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic keyIntegerJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -320,14 +320,14 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#keyIntegerJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let keyActionJDialogLayout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout (((Obj.magic keyActionJDialog)#getContentPane ()))))) in ();
         ignore (((Obj.magic keyActionJDialog)#getContentPane ())#setLayout ((Obj.magic !keyActionJDialogLayout)));
         ignore ((Obj.magic (!keyActionJDialogLayout))#setHorizontalGroup ((((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addContainerGap ())#addGroup (((((((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING, false))#addComponent ((Obj.magic addKeyJLabel), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), 32767))#addComponent ((Obj.magic inputTypeJLabel), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), 32767))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic inputAutomationTypeJComboBox), 0, 148, 32767))#addComponent ((Obj.magic textJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 148, 32767))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic keyNameJComboBox), 0, 101, 32767))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic keyIntegerJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 41, (GroupLayout.get_pREFERRED_SIZE ())))))))))#addComponent ((Obj.magic testJLabel), (GroupLayout.get_pREFERRED_SIZE ()), 60, (GroupLayout.get_pREFERRED_SIZE ())))#addGroup (((((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic normalJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic pressJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic releaseJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 48, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic holdTimeJLabel)))#addGap (22, 22, 22))#addComponent ((Obj.magic timeJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 113, 32767))))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic delayBetweenJLabel)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 15, 32767))#addComponent ((Obj.magic delayJTextField), (GroupLayout.get_pREFERRED_SIZE ()), 68, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic simultaneousJRadioButton)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic sequenceJRadioButton)))))))#addContainerGap ())))#addComponent ((Obj.magic titleJLabel), (GroupLayout.get_alignment ())#tRAILING, (GroupLayout.get_dEFAULT_SIZE ()), 229, 32767))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_dEFAULT_SIZE ()), 229, 32767))));
         ignore ((Obj.magic (!keyActionJDialogLayout))#setVerticalGroup ((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((((((((((((((((((Obj.magic (!keyActionJDialogLayout))#createSequentialGroup ())#addComponent ((Obj.magic titleJLabel)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic inputTypeJLabel)))#addComponent ((Obj.magic inputAutomationTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic addKeyJLabel)))#addComponent ((Obj.magic keyIntegerJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic keyNameJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic testJLabel)))#addComponent ((Obj.magic textJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup ((((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic pressJRadioButton)))#addComponent ((Obj.magic normalJRadioButton)))#addComponent ((Obj.magic releaseJRadioButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic holdTimeJLabel)))#addComponent ((Obj.magic timeJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic delayBetweenJLabel)))#addComponent ((Obj.magic delayJTextField), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!keyActionJDialogLayout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic simultaneousJRadioButton)))#addComponent ((Obj.magic sequenceJRadioButton)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jPanel1), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ())))));
         ignore (self#setMinimumSize ((new Dimension.dimension (100, 0))));
         ignore ((Obj.magic keyActionJButton)#setText ("Edit"));
-        ignore ((Obj.magic keyActionJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic keyActionJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -336,7 +336,7 @@ class keyboardActionScriptInputJPanel (keyActionScriptInputInterface_arg) =
                 begin
                 (outer_self#keyActionJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Key:"));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
         ignore (self#setLayout ((Obj.magic !layout)));

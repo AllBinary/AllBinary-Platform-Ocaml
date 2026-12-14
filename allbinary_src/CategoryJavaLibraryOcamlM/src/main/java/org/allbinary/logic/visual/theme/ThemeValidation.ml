@@ -334,6 +334,7 @@ let new_themeValidation_2_TransformInfoInterface_HashMap ((transformInfoInterfac
         end;
         (self#init_j0 ());
   self [@@warning "-26-27"]
+let () = java_register_constructor "ThemeValidation:2_TransformInfoInterface_HashMap" (fun arguments -> Obj.repr (new_themeValidation_2_TransformInfoInterface_HashMap (Obj.obj arguments)))
 let new_themeValidation_2_StoreThemeCategoryInterface_Node (storeThemeCategoryInterface, node) =
   let self = new themeValidation () in
         self#set_transformInfoInterface (((Obj.magic storeThemeCategoryInterface)#getTransformInfoInterface ()));
@@ -347,5 +348,6 @@ let new_themeValidation_2_StoreThemeCategoryInterface_Node (storeThemeCategoryIn
         self#set_webAppAbPath (((Obj.magic storeThemeCategoryInterface)#getWebAppPath ()));
         (self#init_j1 (storeThemeCategoryInterface));
   self [@@warning "-26-27"]
+let () = java_register_constructor "ThemeValidation:2_StoreThemeCategoryInterface_Node" (fun arguments -> Obj.repr (new_themeValidation_2_StoreThemeCategoryInterface_Node (Obj.obj arguments)))
 
 

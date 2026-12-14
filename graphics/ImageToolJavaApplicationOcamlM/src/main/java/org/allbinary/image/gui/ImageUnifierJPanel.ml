@@ -296,7 +296,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
         ignore ((Obj.magic imageJList)#setMinimumSize ((new Dimension.dimension (50, 0))));
         ignore ((Obj.magic jScrollPane1)#setViewportView ((Obj.magic imageJList)));
         ignore ((Obj.magic jButton1)#setText ("Save"));
-        ignore ((Obj.magic jButton1)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton1)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -305,9 +305,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#jButton1ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic upJButton)#setText ("Up"));
-        ignore ((Obj.magic upJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic upJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -316,9 +316,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#upJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic downJButton)#setText ("Down"));
-        ignore ((Obj.magic downJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic downJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -327,9 +327,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#downJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic fudgeItJButton)#setText ("Fudge It!"));
-        ignore ((Obj.magic fudgeItJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic fudgeItJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -338,10 +338,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#fudgeItJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel2)#setText ("Columns:"));
         ignore ((Obj.magic columnsJTextField)#setText ((!commonPhoneStrings)#tWO));
-        ignore ((Obj.magic columnsJTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic columnsJTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -350,8 +350,8 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#columnsJTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
-        ignore ((Obj.magic columnsJTextField)#addPropertyChangeListener ((let outer_self = self in object (self)
+        end))));
+        ignore ((Obj.magic columnsJTextField)#addPropertyChangeListener ((Obj.magic (let outer_self = self in object (self)
             inherit PropertyChangeListener.propertyChangeListener () as super
             
 
@@ -360,8 +360,8 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#columnsJTextFieldPropertyChange ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
-        ignore ((Obj.magic columnsJTextField)#addKeyListener ((let outer_self = self in object (self)
+        end))));
+        ignore ((Obj.magic columnsJTextField)#addKeyListener ((Obj.magic (let outer_self = self in object (self)
             inherit KeyAdapter.keyAdapter () as super
             
 
@@ -377,10 +377,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#columnsJTextFieldKeyTyped ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Rows:"));
         ignore ((Obj.magic rowsJTextField)#setText ((!commonPhoneStrings)#tWO));
-        ignore ((Obj.magic rowsJTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic rowsJTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -389,10 +389,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#rowsJTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel3)#setText ("Cell Width:"));
         ignore ((Obj.magic cellWidthJTextField)#setText ("200"));
-        ignore ((Obj.magic cellWidthJTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic cellWidthJTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -401,10 +401,10 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#cellWidthJTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel4)#setText ("Cell Height:"));
         ignore ((Obj.magic cellHeightJTextField)#setText ("150"));
-        ignore ((Obj.magic cellHeightJTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic cellHeightJTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -413,13 +413,13 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#cellHeightJTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel5)#setText ("Cell Ratio:"));
         ignore ((Obj.magic cellRatioJTextField)#setEditable (false));
         ignore ((Obj.magic jLabel6)#setText ("Avg Image Ratio:"));
         ignore ((Obj.magic avgRatioJTextField)#setEditable (false));
         ignore ((Obj.magic jButton2)#setText (commonStrings#uPDATE));
-        ignore ((Obj.magic jButton2)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButton2)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -428,9 +428,9 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#jButton2ActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jButtonOrder)#setText ("Order"));
-        ignore ((Obj.magic jButtonOrder)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic jButtonOrder)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -439,7 +439,7 @@ class imageUnifierJPanel ((imageProcessorInput_arg : ImageProcessorInput.imagePr
                 begin
                 (outer_self#jButtonOrderActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
         ignore ((Obj.magic jPanel1)#setLayout ((Obj.magic !jPanel1Layout)));
         ignore ((Obj.magic (!jPanel1Layout))#setHorizontalGroup ((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addContainerGap ())#addGroup (((((((((((((((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#tRAILING))#addComponent ((Obj.magic jButton1), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic upJButton), (GroupLayout.get_pREFERRED_SIZE ()), 71, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 10, 32767))#addComponent ((Obj.magic downJButton), (GroupLayout.get_pREFERRED_SIZE ()), 70, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic fudgeItJButton), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 99, (GroupLayout.get_pREFERRED_SIZE ())))))#addGroup ((GroupLayout.get_alignment ())#lEADING, ((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic jLabel4)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED, 96, (GroupLayout.get_pREFERRED_SIZE ())))))#addComponent ((Obj.magic avgRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel6), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellRatioJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jLabel5), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellHeightJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic cellWidthJTextField), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addComponent ((Obj.magic jButton2), (GroupLayout.get_alignment ())#lEADING, (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))#addGroup ((GroupLayout.get_alignment ())#lEADING, (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic jLabel1)))))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addGroup (((((Obj.magic (!jPanel1Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addComponent ((Obj.magic rowsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 103, 32767))#addGroup (((((Obj.magic (!jPanel1Layout))#createSequentialGroup ())#addComponent ((Obj.magic columnsJTextField), (GroupLayout.get_dEFAULT_SIZE ()), 102, 32767))#addGap (1, 1, 1))))))))#addComponent ((Obj.magic jButtonOrder), (GroupLayout.get_dEFAULT_SIZE ()), 151, 32767))))#addContainerGap ())))));

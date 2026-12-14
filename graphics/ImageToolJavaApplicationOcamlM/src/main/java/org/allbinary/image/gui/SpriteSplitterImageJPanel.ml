@@ -198,7 +198,7 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         jLabel8 <- Obj.repr ((new JLabel.jLabel ()));
         increaseHeightTextField <- Obj.repr ((new JTextField.jTextField ()));
         ignore ((Obj.magic writeOverOriginalJCheckBox)#setText ("Write Over Original"));
-        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic writeOverOriginalJCheckBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -207,9 +207,9 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#writeOverOriginalJCheckBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic widthReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic widthReductionTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic widthReductionTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -218,7 +218,7 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#widthReductionTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel5)#setText ("Less Width:"));
         ignore ((Obj.magic jLabel4)#setText ("Results:"));
         let jPanel1Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel1))))) in ();
@@ -228,7 +228,7 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
         ignore ((Obj.magic jLabel6)#setText ("Less Height:"));
         ignore ((Obj.magic heightReductionTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
         ignore ((Obj.magic generateJButton)#setText ("Generate"));
-        ignore ((Obj.magic generateJButton)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic generateJButton)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -237,10 +237,10 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#generateJButtonActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel1)#setText ("Row Total:"));
         ignore ((Obj.magic totalFramesJComboBox)#setSelectedIndex (1));
-        ignore ((Obj.magic totalFramesJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic totalFramesJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -249,10 +249,10 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#totalFramesJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel2)#setText ("Column Total :"));
         ignore ((Obj.magic totalAnimationsJComboBox)#setSelectedIndex (3));
-        ignore ((Obj.magic totalAnimationsJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic totalAnimationsJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -261,9 +261,9 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#totalAnimationsJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel3)#setText ("Type:"));
-        ignore ((Obj.magic spriteTypeJComboBox)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic spriteTypeJComboBox)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -272,14 +272,14 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#spriteTypeJComboBoxActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         let jPanel2Layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic jPanel2))))) in ();
         ignore ((Obj.magic jPanel2)#setLayout ((Obj.magic !jPanel2Layout)));
         ignore ((Obj.magic (!jPanel2Layout))#setHorizontalGroup ((((Obj.magic (!jPanel2Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup ((GroupLayout.get_alignment ())#tRAILING, (((((((((((((((Obj.magic (!jPanel2Layout))#createSequentialGroup ())#addContainerGap ())#addComponent ((Obj.magic jLabel1)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic totalFramesJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 48, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel2)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic totalAnimationsJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 39, (GroupLayout.get_pREFERRED_SIZE ())))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic jLabel3)))#addPreferredGap ((LayoutStyle.get_componentPlacement ())#rELATED))#addComponent ((Obj.magic spriteTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), 172, (GroupLayout.get_pREFERRED_SIZE ())))#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))))));
         ignore ((Obj.magic (!jPanel2Layout))#setVerticalGroup ((((Obj.magic (!jPanel2Layout))#createParallelGroup ((GroupLayout.get_alignment ())#lEADING))#addGroup (((((Obj.magic (!jPanel2Layout))#createSequentialGroup ())#addContainerGap ((GroupLayout.get_dEFAULT_SIZE ()), 32767))#addGroup (((((((((Obj.magic (!jPanel2Layout))#createParallelGroup ((GroupLayout.get_alignment ())#bASELINE))#addComponent ((Obj.magic jLabel1)))#addComponent ((Obj.magic totalFramesJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel2)))#addComponent ((Obj.magic totalAnimationsJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))#addComponent ((Obj.magic jLabel3)))#addComponent ((Obj.magic spriteTypeJComboBox), (GroupLayout.get_pREFERRED_SIZE ()), (GroupLayout.get_dEFAULT_SIZE ()), (GroupLayout.get_pREFERRED_SIZE ())))))))));
         ignore ((Obj.magic jLabel7)#setText ("More Width:"));
         ignore ((Obj.magic increaseWidthTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
-        ignore ((Obj.magic increaseWidthTextField)#addActionListener ((let outer_self = self in object (self)
+        ignore ((Obj.magic increaseWidthTextField)#addActionListener ((Obj.magic (let outer_self = self in object (self)
             inherit ActionListener.actionListener () as super
             
 
@@ -288,7 +288,7 @@ class spriteSplitterImageJPanel ((imageProcessorInput_arg : ImageProcessorInput.
                 begin
                 (outer_self#increaseWidthTextFieldActionPerformed ((Obj.magic evt)))
                 end [@@warning "-20"]
-        end)));
+        end))));
         ignore ((Obj.magic jLabel8)#setText ("More Height:"));
         ignore ((Obj.magic increaseHeightTextField)#setText ((CommonPhoneStrings.getInstance ())#zERO));
         let layout : Obj.t ref = ref ((Obj.repr (new GroupLayout.groupLayout ((Obj.magic self))))) in ();
