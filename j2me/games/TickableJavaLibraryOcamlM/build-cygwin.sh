@@ -131,6 +131,9 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     fi
     # The folders of a module are read with a here-string, not a process substitution (a fork per module was slow)
     merged_files=()
+    # 12-14 s11: the dependency folder each merged module came from (its sources folder is used when the run check has to
+    # compile the module again, below)
+    declare -A chosen_dirs=()
     for module in "${!module_dirs[@]}"; do
         mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
         chosen="${dirs[0]}"
@@ -146,6 +149,7 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
             done
         fi
         merged_files+=("$chosen/$module".*)
+        chosen_dirs[$module]="$chosen"
     done
     # One cp for the chosen files of every module (a cp per module was slow on Windows)
     [ "${#merged_files[@]}" -gt 0 ] && cp "${merged_files[@]}" "$merged_dir/"
@@ -203,6 +207,13 @@ done
 
 if [ "${#library_objects[@]}" -gt 0 ]; then
     "$compiler" -a -o "$output_dir/$library_name.$archive_extension" "${library_objects[@]}" || failures+=("archive $library_name.$archive_extension")
+fi
+
+# 12-14 s11: the library's sources go in its jar (META-INF/ocaml/sources, not read by the merge) so a library that defines a
+# class of this one again, which wins like the first class on a Java class path, can compile the units of this library that
+# use that class again for its run check (below)
+if [ "${#sources[@]}" -gt 0 ]; then
+    mkdir -p "$output_dir/sources" && cp -f "${sources[@]}" "$output_dir/sources/" || failures+=("copy of the sources into $output_dir/sources")
 fi
 
 echo "OCaml modules compiled: $compiled of ${#sources[@]}"
@@ -325,8 +336,71 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
         # so a line printed by library code (a fake count line before a System.exit(0)) can not pass.
         run_key="k$(date +%s%N)r${RANDOM}${RANDOM}p$$"
         expected_count=""
+        # 12-14 OCaml integration s11 (coordinator decision, option a): like the first class on a Java class path, a class this
+        # library defines wins over a dependency's class of the same name (that dependency unit is not linked, as before). A
+        # dependency unit compiled against the other version of such a class (it imports that interface with another checksum,
+        # like TempMIDP's OpenGLESGraphics against TempMIDP's stand-in lcdui Graphics in the integration midp) can not be linked
+        # with this library ("make inconsistent assumptions over interface"): the generator lists those units and the units that
+        # import theirs in dropped.txt (exit 5). Each is compiled again here from the source its dependency's jar carries
+        # (META-INF/ocaml/sources) against this library's interfaces, listed in the build output, and the generator runs again on
+        # the units with the compiled ones in place of the dropped ones. A dropped unit without a source, one that does not
+        # compile, or a second drop list fails the library. No dropped unit: the same program as before.
+        dropped_file="$run_dir/dropped.txt"
+        generator_status=0
         if [ -z "$run_failure" ]; then
-            if ! generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" "$run_key" 2>&1 | tr -d '\r')"; then
+            generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" "$run_key" "$(cygpath -w "$dropped_file")" 2>&1 | tr -d '\r')"
+            generator_status=$?
+            if [ "$generator_status" = "5" ] && [ -f "$dropped_file" ]; then
+                echo "$generated"
+                recompiled_dir="$run_dir/recompiled"
+                mkdir -p "$recompiled_dir"
+                recompile_sources=()
+                while IFS=$'\t' read -r dropped_unit dropped_path dropped_reason; do
+                    [ -n "$dropped_unit" ] || continue
+                    dropped_module="$(basename "$dropped_path" ".$object_extension")"
+                    dropped_dir="${chosen_dirs[$dropped_module]:-}"
+                    if [ -n "$dropped_dir" ] && [ -f "$dropped_dir/sources/$dropped_module.ml" ]; then
+                        echo "OCaml check: dependency unit $dropped_unit dropped ($dropped_reason), compiled again from $dropped_dir/sources/$dropped_module.ml against this library's interfaces"
+                        cp -f "$dropped_dir/sources/$dropped_module.ml" "$recompiled_dir/"
+                        recompile_sources+=("$recompiled_dir/$dropped_module.ml")
+                    else
+                        echo "OCaml check: dependency unit $dropped_unit dropped ($dropped_reason), no source in ${dropped_dir:-its dependency}/sources"
+                        run_failure="dependency unit $dropped_unit imports an interface this library defines with another checksum and its jar has no source to compile it again"
+                    fi
+                done < <(tr -d '\r' < "$dropped_file")
+                if [ -z "$run_failure" ]; then
+                    if ! recompile_sorted="$(ocamldep -sort -I "$recompiled_dir" "${recompile_sources[@]}" 2> "$recompiled_dir/ocamldep.log")"; then
+                        recompile_sorted="${recompile_sources[*]}"
+                    fi
+                    for source in $recompile_sorted; do
+                        module_file="$(basename "$source" .ml)"
+                        if ! "$compiler" -c "${compiler_flags[@]}" "${platform_flags[@]}" -I "$recompiled_dir" "${include_flags[@]}" -o "$recompiled_dir/$module_file.$object_extension" "$source" > "$recompiled_dir/$module_file.log" 2>&1; then
+                            run_failure="dependency unit $module_file did not compile against this library's interfaces: $(head -c 2000 "$recompiled_dir/$module_file.log")"
+                            break
+                        fi
+                    done
+                fi
+                if [ -z "$run_failure" ]; then
+                    link_candidates=("$output_dir"/*.cmx "$recompiled_dir"/*.cmx)
+                    for cmx in "$merged_dir"/*.cmx; do
+                        [ -e "$cmx" ] || continue
+                        [ -e "$output_dir/${cmx##*/}" ] || [ -e "$recompiled_dir/${cmx##*/}" ] || link_candidates+=("$cmx")
+                    done
+                    mv -f "$dropped_file" "$run_dir/dropped-first.txt"
+                    if ! ocamlobjinfo "${link_candidates[@]}" > "$run_dir/objinfo.txt" 2> "$run_dir/objinfo.err"; then
+                        run_failure="ocamlobjinfo failed after compiling the dropped units again (see $run_dir/objinfo.err)"
+                    else
+                        generated="$(java "$generator" "$(cygpath -w "$run_dir/objinfo.txt")" "$(cygpath -w "$run_dir/classes.txt")" "$(cygpath -w "$run_dir/jcheck_main.ml")" "$(cygpath -w "$run_dir/link.txt")" "$(cygpath -w "$run_dir/runtime.txt")" "$run_key" "$(cygpath -w "$dropped_file")" 2>&1 | tr -d '\r')"
+                        generator_status=$?
+                        if [ "$generator_status" = "5" ]; then
+                            run_failure="dependency units still import interfaces this library defines with another checksum after compiling the dropped units again: $(tr '\t\r\n' '  ;' < "$dropped_file")"
+                        fi
+                    fi
+                fi
+            fi
+        fi
+        if [ -z "$run_failure" ]; then
+            if [ "$generator_status" != "0" ]; then
                 run_failure="check program generator failed: $generated"
             else
                 echo "$generated"
