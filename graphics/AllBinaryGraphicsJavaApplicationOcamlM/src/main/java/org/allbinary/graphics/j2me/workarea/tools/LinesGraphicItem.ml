@@ -452,7 +452,7 @@ class linesGraphicItem () =
         gameInputStrings <- ((GameInputStrings.getInstance ()) :> GameInputStrings.gameInputStrings);
         active <- false;
         theta <- 0.;
-        color <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE)))))));
+        color <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#wHITE#intValue ()))))));
         ();
         points <- Obj.repr ((new Points.points ()));
         (try

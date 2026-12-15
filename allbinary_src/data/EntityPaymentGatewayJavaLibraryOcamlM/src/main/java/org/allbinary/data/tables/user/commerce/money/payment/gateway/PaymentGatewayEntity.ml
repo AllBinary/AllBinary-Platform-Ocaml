@@ -87,7 +87,7 @@ class paymentGatewayEntity () =
             let time : string ref = ref ((java_string_of (Obj.repr ((string_of_int ((!calendar)#getTimeInMillis ())))))) in ();
             ignore ((Obj.magic paymentGatewayInterface)#setLastModified (!time));
             let whereKeyValuePairs : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
-            ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), ((Obj.magic paymentGatewayInterface)#getStoreName ())));
+            ignore ((!whereKeyValuePairs)#put ((StoreFrontData.getInstance ())#nAME, ((Obj.magic paymentGatewayInterface)#getStoreName ())));
             ignore ((!whereKeyValuePairs)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentGatewayInterface)#getName ())));
             if ((Obj.repr (((!whereKeyValuePairs)#get ((EntryData.getInstance ())#tIMECREATED)))) != (Obj.repr ((Obj.magic 0)))) then begin
                 raise (Allbinary_java_exception.java_exception "Exception" (Obj.repr ("Don't update TimeCreated for update")))
@@ -112,7 +112,7 @@ class paymentGatewayEntity () =
         (try
             let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
             let whereKeyAndValue : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
-            ignore ((!whereKeyAndValue)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+            ignore ((!whereKeyAndValue)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             ignore ((!whereKeyAndValue)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentType)#getName ())));
             paymentGatewayHashMap := (super#getRow (!whereKeyAndValue));
             if ((Obj.repr (!paymentGatewayHashMap)) != (Obj.repr ((Obj.magic 0)))) then begin
@@ -162,7 +162,7 @@ class paymentGatewayEntity () =
         begin
         (try
             let paymentGatewayNameVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
-            paymentGatewayNameVector := (super#getColumnWhere ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+            paymentGatewayNameVector := (super#getColumnWhere ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (StoreFrontData.getInstance ())#nAME, storeName));
             if ((Obj.repr (!paymentGatewayNameVector)) != (Obj.repr ((Obj.magic 0)))) then begin
                 let paymentGatewayVector : BasicArrayList.basicArrayList ref = ref (((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList)) in ();
                 let size : int ref = ref (((!paymentGatewayNameVector)#size ())) in ();
@@ -193,7 +193,7 @@ class paymentGatewayEntity () =
         begin
         (try
             let whereHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
-            ignore ((!whereHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+            ignore ((!whereHashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
             ignore ((!whereHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), ((Obj.magic paymentType)#getName ())));
             ignore (super#deleteWhere_j1 (!whereHashMap));
             if ((Obj.magic (Allbinary_java_null.java_non_null "LogConfigTypes.get_lOGGING" (java_call_static "LogConfigTypes.get_lOGGING" (Obj.repr ()))))#contains ((Obj.magic (java_call_static "LogConfigTypeFactory.getInstance" (Obj.repr ())))#sQLLOGGING)) then begin

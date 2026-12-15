@@ -138,7 +138,7 @@ class multipleScrollSelectionHorizontalForm ((title : string), items, (formPaint
       begin
         rectPaintable <- ((NullPaintable.getInstance ()) :> Paintable.paintable);
         multipleScrollSelectionHorizontalFormTypeItemIndexPaintable <- ((ItemIndexPaintable.getInstance ()) :> ItemIndexPaintable.itemIndexPaintable);
-        backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#tRANSPARENT_GREY));
+        backgroundColor <- ((BasicColorFactory.getInstance ())#tRANSPARENT_GREY#intValue ());
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         logged <- false;
         fontHeight <- 0;

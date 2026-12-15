@@ -48,7 +48,7 @@ class preGameSelectorPaintable ((title_arg : string), (preGameScrollSelectionFor
     method paint : 'any1. 'any1 -> unit = fun (graphics) ->
         let graphics = Obj.repr graphics in
         begin
-        ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE))));
+        ignore ((Obj.magic graphics)#setColor (((BasicColorFactory.getInstance ())#wHITE#intValue ())));
         ignore (canvasDrawLineString#paint ((Obj.magic graphics), title, 0));
         ignore ((self#getPreGameSelectionForm ())#paint ((Obj.magic graphics)))
         end [@@warning "-7-20"]

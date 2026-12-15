@@ -100,7 +100,7 @@ class metaValidation (_document) =
         begin
         let hashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         let htmlMetaAttributeDataFactory : HtmlMetaAttributeDataFactory.htmlMetaAttributeDataFactory ref = ref (((HtmlMetaAttributeDataFactory.getInstance ()) :> HtmlMetaAttributeDataFactory.htmlMetaAttributeDataFactory)) in ();
-        ignore ((!hashMap)#put ((java_string_of (Obj.repr (HtmlMetaData.getInstance ())#lABEL)), label));
+        ignore ((!hashMap)#put ((HtmlMetaData.getInstance ())#lABEL, label));
         ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#nAME)), name));
         ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#hTTP_EQUIV)), httpEquiv));
         ignore ((!hashMap)#put ((java_string_of (Obj.repr (!htmlMetaAttributeDataFactory)#cONTENT)), content));
@@ -111,7 +111,7 @@ class metaValidation (_document) =
     method toXmlNode : 'any1 'return. 'any1 -> 'return = fun (document) ->
         let document = Obj.repr document in
         begin
-        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (java_string_of (Obj.repr (HtmlMetaData.getInstance ())#nAME)), (self#toHashMap ()))))) in ();
+        let node : Obj.t ref = ref ((Obj.repr (ModDomHelper.createNameValueNodes_j3 ((Obj.magic document), (HtmlMetaData.getInstance ())#nAME, (self#toHashMap ()))))) in ();
         (Obj.magic ((Obj.magic !node)))
         end [@@warning "-7-20"]
 

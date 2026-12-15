@@ -328,7 +328,7 @@ class selectionTool (canvasJPanel_arg) =
         logUtil <- (Obj.repr (Obj.magic (java_call_static "LogUtil.getInstance" (Obj.repr ()))));
         commonStrings <- ((CommonStrings.getInstance ()) :> CommonStrings.commonStrings);
         active <- true;
-        rectColor <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED)))))));
+        rectColor <- (Obj.repr (Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#rED#intValue ()))))));
         startPoint <- ((PointFactory.getInstance ())#zERO_ZERO :> GPoint.gPoint);
         endPoint <- (startPoint :> GPoint.gPoint);
         ();

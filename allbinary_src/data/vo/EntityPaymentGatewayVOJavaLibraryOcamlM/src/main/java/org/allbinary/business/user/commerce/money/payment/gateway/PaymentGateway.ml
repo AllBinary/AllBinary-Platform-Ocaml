@@ -139,9 +139,9 @@ class paymentGateway ((hashMap : java_hash_map)) =
         begin
         let stringUtil : StringUtil.stringUtil ref = ref (((StringUtil.getInstance ()) :> StringUtil.stringUtil)) in ();
         let empty : string ref = ref ((!stringUtil)#eMPTY_STRING) in ();
-        storeName <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)))));
+        storeName <- (Obj.magic (hashMap#get ((StoreFrontData.getInstance ())#nAME)));
         name <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))))));
-        enable <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#eNABLE)))))));
+        enable <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((EntryData.getInstance ())#eNABLE)))));
         paymentMethod <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((PaymentData.get_mETHOD ()))))));
         mode <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))))))));
         testProtocol <- ((!stringUtil)#getNonNull ((Obj.magic (hashMap#get ((java_string_of (Obj.repr (PaymentGatewayData.get_tESTPROTOCOL ()))))))));
@@ -243,11 +243,11 @@ class paymentGateway ((hashMap : java_hash_map)) =
         if ((Obj.repr (special9)) == (Obj.repr ((Obj.magic 0)))) then begin
             special9 <- !empty
         end;
-        lastModified <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)))));
+        lastModified <- (Obj.magic (hashMap#get ((EntryData.getInstance ())#lASTMODIFIED)));
         if ((Obj.repr (lastModified)) == (Obj.repr ((Obj.magic 0)))) then begin
             lastModified <- !empty
         end;
-        timeEntered <- (Obj.magic (hashMap#get ((java_string_of (Obj.repr (EntryData.getInstance ())#tIMECREATED)))));
+        timeEntered <- (Obj.magic (hashMap#get ((EntryData.getInstance ())#tIMECREATED)));
         if ((Obj.repr (timeEntered)) == (Obj.repr ((Obj.magic 0)))) then begin
             timeEntered <- !empty
         end
@@ -672,7 +672,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
         begin
         let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
-        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+        ignore ((!paymentGatewayHashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
         ignore ((!paymentGatewayHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
@@ -721,7 +721,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
             ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
             ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
         end;
-        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
+        ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, lastModified));
         (!paymentGatewayHashMap :> java_hash_map)
         end
 
@@ -729,7 +729,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
         begin
         let paymentGatewayHashMap : java_hash_map ref = ref ((((Obj.magic (Allbinary_java_null.java_non_null "StdUtil.getInstance" (java_call_static "StdUtil.getInstance" (Obj.repr ()))))#createHashMap ()) :> java_hash_map)) in ();
         ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#eNABLE, enable));
-        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (StoreFrontData.getInstance ())#nAME)), storeName));
+        ignore ((!paymentGatewayHashMap)#put ((StoreFrontData.getInstance ())#nAME, storeName));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_nAME ()))), (self#getName ())));
         ignore ((!paymentGatewayHashMap)#put ((PaymentData.get_mETHOD ()), paymentMethod));
         ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_mODE ()))), mode));
@@ -778,7 +778,7 @@ class paymentGateway ((hashMap : java_hash_map)) =
             ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL8 ()))), special8));
             ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (PaymentGatewayData.get_sPECIAL9 ()))), special9))
         end;
-        ignore ((!paymentGatewayHashMap)#put ((java_string_of (Obj.repr (EntryData.getInstance ())#lASTMODIFIED)), lastModified));
+        ignore ((!paymentGatewayHashMap)#put ((EntryData.getInstance ())#lASTMODIFIED, lastModified));
         (!paymentGatewayHashMap :> java_hash_map)
         end
     

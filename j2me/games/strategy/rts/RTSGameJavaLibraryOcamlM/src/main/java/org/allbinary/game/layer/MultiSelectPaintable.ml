@@ -112,7 +112,7 @@ class multiSelectPaintable () =
         totalCharArray <- (NullUtil.getInstance ())#nULL_CHAR_ARRAY;
         rootNamesString <- (StringUtil.getInstance ())#eMPTY_STRING;
         tOTAL <- "Total Selected: ";
-        backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
+        backgroundColor <- ((BasicColorFactory.getInstance ())#gREY#intValue ());
         ();
         ()
       end

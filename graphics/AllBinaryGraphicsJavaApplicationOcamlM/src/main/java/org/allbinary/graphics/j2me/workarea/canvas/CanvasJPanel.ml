@@ -791,8 +791,8 @@ let new_canvasJPanel_4 ((workAreaJTreeJPanel_arg : WorkAreaJTreeJPanel.workAreaJ
   self [@@warning "-26-27"]
 let () = java_register_constructor "CanvasJPanel:4" (fun arguments -> Obj.repr (new_canvasJPanel_4 (Obj.obj arguments)))
 
-let () = gridColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#wHITE))))))))
+let () = gridColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#wHITE#intValue ())))))))
 
-let () = backgroundColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#cLEAR_COLOR))))))))
+let () = backgroundColor_cell := lazy (Obj.repr ((Obj.obj (java_new "Color" (Obj.repr (((BasicColorFactory.getInstance ())#cLEAR_COLOR#intValue ())))))))
 
 

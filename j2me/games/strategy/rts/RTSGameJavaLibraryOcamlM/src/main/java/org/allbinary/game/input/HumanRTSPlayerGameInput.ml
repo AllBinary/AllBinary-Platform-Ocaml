@@ -366,7 +366,7 @@ class humanRTSPlayerGameInput ((gameCanvas_arg : AllBinaryGameCanvas.allBinaryGa
         begin
         ignore (super#paint ((Obj.magic graphics)));
         if (((Obj.repr startPoint) != (Obj.repr (PointFactory.getInstance ())#zERO_ZERO)) && ((Obj.repr endPoint) != (Obj.repr (PointFactory.getInstance ())#zERO_ZERO))) then begin
-            ignore ((Obj.magic graphics)#setColor ((java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED))));
+            ignore ((Obj.magic graphics)#setColor (((BasicColorFactory.getInstance ())#rED#intValue ())));
             let rectX1 : int ref = ref ((startPoint#getX ())) in ();
             let rectY1 : int ref = ref ((startPoint#getY ())) in ();
             let rectX2 : int ref = ref ((endPoint#getX ())) in ();

@@ -215,7 +215,7 @@ class selectionHudPaintable () =
         basicColor <- ((BasicColorFactory.getInstance ())#bLACK :> BasicColor.basicColor);
         name <- (StringUtil.getInstance ())#eMPTY_STRING;
         animationInterface <- (((NullAnimationFactory.getFactoryInstance ())#getInstance (0)) :> Animation.animation);
-        backgroundColor <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#gREY));
+        backgroundColor <- ((BasicColorFactory.getInstance ())#gREY#intValue ());
         ();
         (self#update ());
         primitiveLongUtil <- (PrimitiveLongUtil.createPowerOfTen (10000))

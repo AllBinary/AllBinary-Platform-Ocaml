@@ -354,7 +354,7 @@ class geographicMapCellHistory () =
         myFontProcessor <- ((new UpdateMyFontProcessor.updateMyFontProcessor ((Obj.magic self))) :> MyFontProcessor.myFontProcessor);
         halfWidth <- 0;
         fontHeight <- 0;
-        rED <- (java_int_value (Obj.repr (BasicColorFactory.getInstance ())#rED));
+        rED <- ((BasicColorFactory.getInstance ())#rED#intValue ());
         ();
         list <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
         visitedList <- ((new BasicArrayListD.basicArrayListD ()) :> BasicArrayList.basicArrayList);
