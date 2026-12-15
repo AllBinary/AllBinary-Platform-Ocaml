@@ -89,6 +89,25 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
             printf '%s\n' "$package_line"
         fi
     }
+    # 12-15 s13 (speed only, the same packages): the package lines of a dependency's sources are read by one grep per dependency
+    # folder (java_package_of started 3 processes for every copy of every duplicate module, ~2.5 min of a late module's build);
+    # java_package_of is only called for a copy without a source in the jar.
+    declare -A source_packages=()
+    for dir in "${dependency_dirs[@]}"; do
+        package_sources=("$dir"/sources/*.ml)
+        [ -e "${package_sources[0]}" ] || continue
+        for package_source in "${package_sources[@]}"; do
+            package_source="${package_source##*/}"
+            source_packages["$dir/${package_source%.ml}"]="(default package)"
+        done
+        while IFS= read -r package_line; do
+            package_source="${package_line%%:*}"
+            package_source="${package_source##*/}"
+            package_line="${package_line#*:(\* package }"
+            source_packages["$dir/${package_source%.ml}"]="${package_line%% \*)*}"
+        done < <(grep -m 1 -HE '^\(\* package [A-Za-z0-9_.]+ \*\)' "${package_sources[@]}")
+    done
+    # vote_modules: "classes" = copies of different Java packages, "unknown" = a copy without a Java package (the runtime modules)
     declare -A vote_modules=()
     has_duplicates=false
     for module in "${!module_dirs[@]}"; do
@@ -96,9 +115,15 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
         mapfile -t dirs <<< "${module_dirs[$module]%$'\n'}"
         first_package=""
         for dir in "${dirs[@]}"; do
-            package="$(java_package_of "$dir" "$module")"
-            if [ -z "$package" ] || { [ -n "$first_package" ] && [ "$package" != "$first_package" ]; }; then
-                vote_modules[$module]=1
+            package="${source_packages[$dir/$module]:-}"
+            [ -n "$package" ] || package="$(java_package_of "$dir" "$module")"
+            if [ -z "$package" ]; then
+                vote_modules[$module]="unknown"
+                has_duplicates=true
+                break
+            fi
+            if [ -n "$first_package" ] && [ "$package" != "$first_package" ]; then
+                vote_modules[$module]="classes"
                 has_duplicates=true
                 break
             fi
@@ -178,6 +203,7 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
     # 12-14 s11: the dependency folder each merged module came from (its sources folder is used when the run check has to
     # compile the module again, below)
     declare -A chosen_dirs=()
+    unknown_votes=()
     for module in "${!module_dirs[@]}"; do
         # The first folder on the class path (s12)
         chosen="${module_dirs[$module]%%$'\n'*}"
@@ -193,11 +219,22 @@ if [ "${#dependency_dirs[@]}" -gt 0 ]; then
                     break
                 fi
             done
-            echo "OCaml merge: $module is different Java classes in the dependencies (checksum vote, not class path order): ${chosen%/META-INF/ocaml}"
+            # 12-15 s13 (coordinator): a vote that decides between different Java classes is listed with every class and the chosen
+            # one; the modules without a Java package in the jars (the runtime modules every jar carries) are listed in one line
+            if [ "${vote_modules[$module]}" = "classes" ]; then
+                echo "OCaml merge: VOTE between different Java classes with the module name $module (checksum vote, not class path order), chosen ${source_packages[$chosen/$module]:-unknown package}.$module of ${chosen%/META-INF/ocaml}"
+                for dir in "${dirs[@]}"; do
+                    dependency_name="${dir%/META-INF/ocaml}"
+                    echo "OCaml merge:   $module candidate ${source_packages[$dir/$module]:-unknown package}.$module checksum ${self_checksums[$dir/$module]:-unknown} in ${dependency_name##*/}"
+                done
+            else
+                unknown_votes+=("$module")
+            fi
         fi
         merged_files+=("$chosen/$module".*)
         chosen_dirs[$module]="$chosen"
     done
+    [ "${#unknown_votes[@]}" -gt 0 ] && echo "OCaml merge: ${#unknown_votes[@]} modules without a Java package in the jars (runtime modules) taken by the checksum vote: ${unknown_votes[*]}"
     rm -f "$imports_file" "$used_file"
     # One cp for the chosen files of every module (a cp per module was slow on Windows)
     [ "${#merged_files[@]}" -gt 0 ] && cp "${merged_files[@]}" "$merged_dir/"
@@ -239,7 +276,8 @@ fi
 platform_flags=(-no-keep-locs -opaque)
 
 for source in $sorted_sources; do
-    module_file="$(basename "$source" .ml)"
+    module_file="${source##*/}"
+    module_file="${module_file%.ml}"
     if "$compiler" -c "${compiler_flags[@]}" "${platform_flags[@]}" "${include_flags[@]}" -o "$output_dir/$module_file.$object_extension" "$source"; then
         for library_source in "${sources[@]}"; do
             if [ "$library_source" = "$source" ]; then
@@ -367,14 +405,18 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
         fi
         ocamlobjinfo "${link_candidates[@]}" > "$run_dir/objinfo.txt" 2> "$run_dir/objinfo.err" || run_failure="ocamlobjinfo failed (see $run_dir/objinfo.err)"
         : > "$run_dir/classes.txt"
-        for source in "${sources[@]}"; do
-            module_file="$(basename "$source" .ml)"
-            printf '%s\t%s\n' "${module_file^}" "$(cygpath -w "$source")" >> "$run_dir/classes.txt"
+        # 12-15 s13 (speed only): one cygpath for all sources
+        mapfile -t windows_sources < <(printf '%s\n' "${sources[@]}" | cygpath -w -f -)
+        for source_index in "${!sources[@]}"; do
+            module_file="${sources[$source_index]##*/}"
+            module_file="${module_file%.ml}"
+            printf '%s\t%s\n' "${module_file^}" "${windows_sources[$source_index]%$'\r'}" >> "$run_dir/classes.txt"
         done
         # The runtime modules are linked first (their registrations of the Java library classes come before any static code)
         : > "$run_dir/runtime.txt"
         for source in "${dependency_sources[@]}"; do
-            module_file="$(basename "$source" .ml)"
+            module_file="${source##*/}"
+            module_file="${module_file%.ml}"
             printf '%s\n' "${module_file^}" >> "$run_dir/runtime.txt"
         done
         # 12-12 check strength s9 (XD Pascal / Mach precedent): a run key new for every build. The generator prints "OCaml static
@@ -447,10 +489,56 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
                         fi
                     fi
                 fi
+                # 12-15 s13: the library's own units that were compiled against a dropped unit keep the interface checksums that unit
+                # assumed (javase-swt BareMain imports the root AllBinaryMidlet and with it the 2.0.4 MIDlet checksum): the generator
+                # lists them in dropped.txt.own; each is compiled again from the library's source after the dropped units, for the
+                # program only (the library's output is unchanged), and listed. One that does not compile fails the library.
+                declare -A own_again=()
+                own_again_dir="$run_dir/recompiled-own"
+                if [ -z "$run_failure" ] && [ -s "$dropped_file.own" ]; then
+                    mkdir -p "$own_again_dir"
+                    own_again_sources=()
+                    while IFS=$'\t' read -r own_unit own_path own_reason; do
+                        [ -n "$own_unit" ] || continue
+                        own_module="${own_path##*/}"
+                        own_module="${own_module%.$object_extension}"
+                        own_source=""
+                        for source in "${sources[@]}"; do
+                            source_module="${source##*/}"
+                            [ "${source_module%.ml}" = "$own_module" ] && own_source="$source"
+                        done
+                        if [ -n "$own_source" ]; then
+                            echo "OCaml check: library unit $own_unit compiled again for the program ($own_reason)"
+                            cp -f "$own_source" "$own_again_dir/"
+                            own_again_sources+=("$own_again_dir/$own_module.ml")
+                            own_again[$own_module]=1
+                        else
+                            run_failure="library unit $own_unit has to be compiled again for the program ($own_reason) but its source was not found"
+                        fi
+                    done < <(tr -d '\r' < "$dropped_file.own")
+                    if [ -z "$run_failure" ] && [ "${#own_again_sources[@]}" -gt 0 ]; then
+                        if ! own_again_sorted="$(ocamldep -sort -I "$own_again_dir" -I "$recompiled_dir" "${own_again_sources[@]}" 2> "$own_again_dir/ocamldep.log")"; then
+                            own_again_sorted="${own_again_sources[*]}"
+                        fi
+                        for source in $own_again_sorted; do
+                            module_file="${source##*/}"
+                            module_file="${module_file%.ml}"
+                            if ! "$compiler" -c "${compiler_flags[@]}" "${platform_flags[@]}" -I "$own_again_dir" -I "$recompiled_dir" "${include_flags[@]}" -o "$own_again_dir/$module_file.$object_extension" "$source" > "$own_again_dir/$module_file.log" 2>&1; then
+                                run_failure="library unit ${module_file^} does not compile again against the compiled dropped units: $(grep -m 1 -A 3 -E '^Error' "$own_again_dir/$module_file.log")"
+                                break
+                            fi
+                        done
+                    fi
+                fi
                 if [ -z "$run_failure" ]; then
                     link_candidates=()
                     for cmx in "$output_dir"/*.cmx; do
-                        link_candidates+=("$cmx")
+                        module_file="${cmx##*/}"
+                        if [ -n "${own_again[${module_file%.cmx}]:-}" ]; then
+                            link_candidates+=("$own_again_dir/$module_file")
+                        else
+                            link_candidates+=("$cmx")
+                        fi
                     done
                     for cmx in "$recompiled_dir"/*.cmx; do
                         [ -e "$cmx" ] || continue
@@ -513,12 +601,23 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
             link_dir="$run_dir/l"
             mkdir -p "$link_dir"
             link_names=()
+            link_files=()
             for link_unit in "${link_units[@]}"; do
-                link_base="$(basename "$link_unit" .cmx)"
-                ln -f "$link_unit" "$link_dir/$link_base.cmx" 2>/dev/null || cp -f "$link_unit" "$link_dir/$link_base.cmx" || run_failure="link unit $link_unit not found"
-                ln -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" 2>/dev/null || cp -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" || run_failure="link object of $link_unit not found"
+                link_base="${link_unit##*/}"
+                link_base="${link_base%.cmx}"
+                link_files+=("$link_unit" "${link_unit%.cmx}.o")
                 link_names+=("$link_base.cmx")
             done
+            # 12-15 s13 (speed only, the same links): one ln for all units (4 processes per unit took ~4 min for 1000 units); one
+            # ln per unit as before, or a copy, when it fails
+            if ! ln -f "${link_files[@]}" "$link_dir/" 2>/dev/null; then
+                for link_unit in "${link_units[@]}"; do
+                    link_base="${link_unit##*/}"
+                    link_base="${link_base%.cmx}"
+                    ln -f "$link_unit" "$link_dir/$link_base.cmx" 2>/dev/null || cp -f "$link_unit" "$link_dir/$link_base.cmx" || run_failure="link unit $link_unit not found"
+                    ln -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" 2>/dev/null || cp -f "${link_unit%.cmx}.o" "$link_dir/$link_base.o" || run_failure="link object of $link_unit not found"
+                done
+            fi
             link_stubs=()
             for stub_object in "${stub_objects[@]}"; do
                 cp -f "$stub_object" "$link_dir/" && link_stubs+=("$(basename "$stub_object")")
