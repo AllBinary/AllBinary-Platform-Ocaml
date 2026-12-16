@@ -622,9 +622,21 @@ if [ "${#sources[@]}" -gt 0 ] && [ "${#failures[@]}" -eq 0 ]; then
             for stub_object in "${stub_objects[@]}"; do
                 cp -f "$stub_object" "$link_dir/" && link_stubs+=("$(basename "$stub_object")")
             done
+            # 12-16 s15 (coordinator decision 2): the main unit reads the interfaces of the units it is linked with: the library's own
+            # units compiled again (recompiled-own) and the dependency units compiled again (recompiled) come first, as for their own
+            # compiles (ImageCacheLazyJ2ME main read the stale output ImageCache.cmi, which imports the old Screen). No dropped unit:
+            # neither folder exists and the command is the same as before.
+            main_include_flags=()
+            if [ -n "${own_again_dir:-}" ] && [ -d "$own_again_dir" ]; then
+                main_include_flags+=(-I "$own_again_dir")
+            fi
+            if [ -n "${recompiled_dir:-}" ] && [ -d "$recompiled_dir" ]; then
+                main_include_flags+=(-I "$recompiled_dir")
+            fi
+            main_include_flags+=("${include_flags[@]}")
             if [ -n "$run_failure" ]; then
                 :
-            elif ! "$compiler" -c -w -a "${platform_flags[@]}" "${include_flags[@]}" -o "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.ml" > "$run_dir/main.log" 2>&1; then
+            elif ! "$compiler" -c -w -a "${platform_flags[@]}" "${main_include_flags[@]}" -o "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.ml" > "$run_dir/main.log" 2>&1; then
                 run_failure="check main unit did not compile: $(head -c 2000 "$run_dir/main.log")"
             elif ! cp -f "$run_dir/jcheck_main.cmx" "$run_dir/jcheck_main.o" "$link_dir/" || ! (cd "$link_dir" && "$compiler" -o "$run_dir/jcheck.exe" -I +threads unix.cmxa threads.cmxa "${link_stubs[@]}" "${link_names[@]}" jcheck_main.cmx > "$run_dir/link.log" 2>&1); then
                 run_failure="link failed: $(head -c 3000 "$run_dir/link.log")"

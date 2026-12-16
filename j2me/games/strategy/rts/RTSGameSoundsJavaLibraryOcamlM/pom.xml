@@ -73,27 +73,6 @@
         </dependency>
         <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
         <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135Ocaml</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-javase-nullOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>TempMIDPJavaLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ProgressJ2MEJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
@@ -103,6 +82,20 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NullCustomUIPreJavaLibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotOcaml</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-javase-nullOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -124,6 +117,13 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ThreadJ2MELibraryOcaml</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -171,50 +171,8 @@
         </dependency>
         <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
         <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-javase-swingOcaml</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>GameConfigurationJavaLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary.media.image</groupId>
-            <artifactId>ImageJ2SEJavaLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>OpenGLNoneOtherJavaLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>ImageCacheJ2MEJavaLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>PCResourceLibraryOcaml</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.allbinary.game</groupId>
-            <artifactId>GameResourceNoneJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -230,6 +188,13 @@
             <groupId>org.allbinary</groupId>
             <artifactId>GameConfigurationJ2MEJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- OCaml integration s15 (coordinator decision 3, Teal/integration precedent): optional provider of the late bound javax.microedition.media Player/Manager classes (UpgradeSound/WorkSound soundInterface) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxOcaml</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
     </dependencies>

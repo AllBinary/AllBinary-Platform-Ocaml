@@ -330,7 +330,7 @@
         <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
         <dependency>
             <groupId>org.allbinary.media.image</groupId>
-            <artifactId>ImageJ2SEJavaLibraryOcaml</artifactId>
+            <artifactId>ImageJ2MEJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -420,13 +420,6 @@
         </dependency>
         <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
         <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135Ocaml</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoSWTJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
@@ -458,13 +451,6 @@
             <groupId>org.allbinary</groupId>
             <artifactId>YourSecurityJavaLibraryOcaml</artifactId>
             <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
-        <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-javase-swingOcaml</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
         <!-- OCaml check s2: optional provider of classes a dependency uses late bound (linked OCaml check program) -->
