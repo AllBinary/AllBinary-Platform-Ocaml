@@ -410,6 +410,13 @@
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
+        <!-- OCaml integration s16 (coordinator decision, same as decision 3): optional provider of the late bound javax.microedition.media Player/Manager classes (WaypointBase / RTSGameSounds soundInterface) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxOcaml</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
         
 
