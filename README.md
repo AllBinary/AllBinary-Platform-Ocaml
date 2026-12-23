@@ -26,3 +26,12 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/XavierLeroy_OCaml.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/XavierLeroy_OCaml.png" width="310" alt="Xavier Leroy — OCaml"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/DidierRemy_OCaml.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/DidierRemy_OCaml.png" width="310" alt="Didier Rémy — OCaml"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JeromeVouillon_OCaml.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JeromeVouillon_OCaml.png" width="310" alt="Jérôme Vouillon — OCaml"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/DamienDoligez_OCaml.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/DamienDoligez_OCaml.png" width="310" alt="Damien Doligez — OCaml"></a>
+<!-- /polyglot-cards -->
