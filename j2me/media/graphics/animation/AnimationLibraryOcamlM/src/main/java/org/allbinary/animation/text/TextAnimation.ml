@@ -31,6 +31,24 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.util.BasicArrayList *)
 (* import org.allbinary.util.BasicArrayListD *)
 
+let fontTextureOffset : bool ref = ref (true)
+let get_fontTextureOffset () = !fontTextureOffset
+let set_fontTextureOffset value' = fontTextureOffset := value'
+let () = java_register_static "TextAnimation.get_fontTextureOffset" (fun _ -> Obj.repr (get_fontTextureOffset ()))
+let () = java_register_static "TextAnimation.set_fontTextureOffset" (fun value' -> set_fontTextureOffset (Obj.obj value'); Obj.repr ())
+
+let isFontTextureOffset () : bool =
+        begin
+        !fontTextureOffset
+        end
+
+and setFontTextureOffset ((fontTextureOffset_arg : bool)) : unit =
+        begin
+        fontTextureOffset := fontTextureOffset_arg
+        end
+
+let () = java_register_static "TextAnimation.isFontTextureOffset" (fun arguments -> Obj.repr (isFontTextureOffset (Obj.obj arguments)))
+let () = java_register_static "TextAnimation.setFontTextureOffset" (fun arguments -> Obj.repr (setFontTextureOffset (Obj.obj arguments)))
 class textAnimation ((text : string), (animationBehavior : AnimationBehavior.animationBehavior)) =
   object (self)
     inherit IndexedAnimation.indexedAnimation (animationBehavior)
@@ -64,7 +82,7 @@ class textAnimation ((text : string), (animationBehavior : AnimationBehavior.ani
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         fontHeight <- ((Obj.magic (!font))#getHeight ());
         let adjustedFontHeight : int ref = ref ((int_of_float ((-. (((float_of_int (fontHeight)) *. 2.00)))))) in ();
-        offsetY <- (if ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) then !adjustedFontHeight else 0);
+        offsetY <- (if (!fontTextureOffset && ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ())) then !adjustedFontHeight else 0);
         ignore (textChangeListener#onMeasure ());
         textChangeListener <- (TextChangeListener.getInstance ());
         myFontProcessor <- (MyFontProcessor.getInstance ())

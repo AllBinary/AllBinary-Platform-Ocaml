@@ -135,6 +135,12 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         end [@@warning "-7-20"]
     
 
+    method release () : unit =
+        begin
+        ()
+        end [@@warning "-7"]
+    
+
     method getX2 () : int =
         begin
         ((self#getXP ()) + (self#getWidth ()))
@@ -296,8 +302,8 @@ class allBinaryLayer ((name_arg : string), (rectangle : Rectangle.rectangle), (v
         name <- !localName;
         let point : GPoint.gPoint ref = ref ((((Obj.magic rectangle)#getPoint ()) :> GPoint.gPoint)) in ();
         (self#setPosition (((!point)#getX ()), ((!point)#getY ()), ((!point)#getZ ())));
-        (self#setHalfWidth ((((self#getWidth ()) asr 1))));
-        (self#setHalfHeight ((((self#getHeight ()) asr 1))));
+        (self#setHalfWidth (((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((self#getWidth ()))) ((1) land 31))))));
+        (self#setHalfHeight (((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((self#getHeight ()))) ((1) land 31))))));
         viewPosition <- viewPosition_arg;
         ignore (viewPosition#setAllbinaryLayer ((Obj.magic self)))
       end

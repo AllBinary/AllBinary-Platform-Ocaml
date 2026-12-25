@@ -78,10 +78,13 @@ class allBinaryMidlet () =
         let title : string ref = ref ((StringUtil.getInstance ())#eMPTY_STRING) in ();
         if ((Obj.repr (Obj.magic newDisplay)) != (Obj.repr (Obj.magic (java_call_static "NullCanvas.get_nULL_CANVAS" (Obj.repr ()))))) then begin
             title := ((Obj.magic newDisplay)#getTitle ());
+            if ((Obj.repr (!title)) == (Obj.repr ((Obj.magic 0)))) then begin
+                title := (StringUtil.getInstance ())#eMPTY_STRING
+            end;
             ignore ((Obj.magic logUtil)#putF ((java_string_of (Obj.repr (((((new StringMaker.stringMaker ())#append (sETTING_))#append (!title))#append (_DISPLAY_))#append (((StringUtil.getInstance ())#toString ((Obj.magic newDisplay))))))), (Obj.magic self), sET_DISPLAY))
         end;
         let display : Obj.t ref = ref ((Obj.repr (self#getDisplay ()))) in ();
-        ignore ((Obj.magic (!display))#setCurrent ((Obj.magic newDisplay)))
+        ignore ((Obj.magic (!display))#setCurrent_j1 ((Obj.magic newDisplay)))
         end [@@warning "-7-20"]
     
 

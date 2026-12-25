@@ -61,7 +61,8 @@ class destroyedLayerProcessor () =
                 layerInterface := (Obj.magic !layerInterfaceCanBeNull);
                 ignore ((Obj.magic allBinaryLayerManager)#remove (!layerInterface));
                 destroyedEvent := ((!destroyEventCircularStaticPool)#getInstanceForLayer (!layerInterface));
-                ignore ((!destroyedEventHandler)#fireEvent (!destroyedEvent))
+                ignore ((!destroyedEventHandler)#fireEvent (!destroyedEvent));
+                ignore ((!layerInterface)#release ())
             end else begin
                 let commonStrings : CommonStrings.commonStrings ref = ref (((CommonStrings.getInstance ()) :> CommonStrings.commonStrings)) in ()
             end

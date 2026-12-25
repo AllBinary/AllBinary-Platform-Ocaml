@@ -30,15 +30,39 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.graphics.form.item.CommandTextItem *)
 (* import org.allbinary.graphics.form.item.ABCustomItem *)
 
-class commandCurrentSelectionForm ((title : string), items, (border_arg : int), (moveForSmallScreen_arg : bool), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
+let bUTTON_GAP : int = 3
+let get_bUTTON_GAP () = bUTTON_GAP
+let () = java_register_static "CommandCurrentSelectionForm.get_bUTTON_GAP" (fun _ -> Obj.repr (get_bUTTON_GAP ()))
+class commandCurrentSelectionForm ((title_arg : string), items_arg, (border_arg : int), (moveForSmallScreen_arg : bool), (backgroundBasicColor : BasicColor.basicColor), (foregroundBasicColor : BasicColor.basicColor)) =
   object (self)
-    inherit ScrollCurrentSelectionForm.scrollCurrentSelectionForm (title, items, (ItemPaintableFactory.getInstance ()), border_arg, (- 3), moveForSmallScreen_arg, backgroundBasicColor, foregroundBasicColor) as super
+    inherit ScrollCurrentSelectionForm.scrollCurrentSelectionForm (title_arg, items_arg, (ItemPaintableFactory.getInstance ()), border_arg, (- 3), moveForSmallScreen_arg, backgroundBasicColor, foregroundBasicColor) as super
     val mutable selectedAnimationArray : Animation.animation array = (Obj.magic 0)
     method selectedAnimationArray = selectedAnimationArray
     method set_selectedAnimationArray value' = selectedAnimationArray <- value'
     val mutable unSelectedAnimationArray : Animation.animation array = (Obj.magic 0)
     method unSelectedAnimationArray = unSelectedAnimationArray
     method set_unSelectedAnimationArray value' = unSelectedAnimationArray <- value'
+    
+
+    method centeredLeft ((width : int)) : int =
+        begin
+        (((((self#rectangle)#getMaxX ()) - width)) / 2)
+        end [@@warning "-7"]
+    
+
+    method getXVerticalForm : 'any2. int * 'any2 * int * int -> int = fun ((_index : int), item, (dx : int), (_dy : int)) ->
+        let item = Obj.repr item in
+        begin
+        let buttonWidth : int ref = ref (((((Obj.magic item)#getMinimumWidth ()) + (self#border)) - bUTTON_GAP)) in ();
+        ((((self#centeredLeft (!buttonWidth)) - dx) + (self#halfBorder)) + bUTTON_GAP)
+        end [@@warning "-7-20"]
+    
+
+    method getSelectedIndexForPointVerticalDx : 'any2. int * 'any2 * int * int -> int = fun ((_index : int), item, (_dx : int), (_dy : int)) ->
+        let item = Obj.repr item in
+        begin
+        (self#centeredLeft ((((Obj.magic item)#getMinimumWidth ()) + (self#border))))
+        end [@@warning "-7-20"]
     
     
 
@@ -82,7 +106,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         let selectedButtonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
         let width : int ref = ref (((Obj.magic item)#getMinimumWidth ())) in ();
         let height : int ref = ref (((Obj.magic item)#getMinimumHeight ())) in ();
-        let adjustedBorder : int ref = ref (3) in ();
+        let adjustedBorder : int ref = ref (bUTTON_GAP) in ();
         let offset : int ref = ref ((- (((self#halfBorder) + !adjustedBorder)))) in ();
         let rectWidth : int ref = ref (((!width + (self#border)) - !adjustedBorder)) in ();
         let rectHeight : int ref = ref (((!height + (self#border)) - !adjustedBorder)) in ();
@@ -120,7 +144,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         let selectedButtonColor : BasicColor.basicColor ref = ref (((!basicColorFactory)#tRANSPARENT_RED :> BasicColor.basicColor)) in ();
         let width : int ref = ref (((Obj.magic item)#getMinimumWidth ())) in ();
         let height : int ref = ref (((Obj.magic item)#getMinimumHeight ())) in ();
-        let adjustedBorder : int ref = ref (3) in ();
+        let adjustedBorder : int ref = ref (bUTTON_GAP) in ();
         let offset : int ref = ref ((- (((self#halfBorder) + !adjustedBorder)))) in ();
         let rectWidth : int ref = ref (((!width + (self#border)) - !adjustedBorder)) in ();
         let rectHeight : int ref = ref (((!height + (self#border)) - !adjustedBorder)) in ();
@@ -234,7 +258,7 @@ class commandCurrentSelectionForm ((title : string), items, (border_arg : int), 
         ();
         (* super(...) is the inherit clause *) ();
         (self#initAnimations ());
-        (self#addAll (items))
+        (self#addAll (items_arg))
       end
     method jvmBinaryClassName () = "org.allbinary.graphics.form.CommandCurrentSelectionForm"
   end

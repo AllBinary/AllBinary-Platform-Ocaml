@@ -322,7 +322,8 @@ class diveAndDirectionalTrackingAI ((ownerLayerInterface_arg : AllBinaryLayer.al
         begin
         if ((Obj.repr (self#getOwnerLayerInterface ())) == (Obj.repr ((Obj.magic destroyedEvent)#getLayerInterface ()))) then begin
             ignore ((TrackingEventHandler.getInstance ())#removeListener ((Obj.magic self)));
-            ignore ((DestroyedEventHandler.getInstance ())#removeListener ((Obj.magic self)))
+            ignore ((DestroyedEventHandler.getInstance ())#removeListener ((Obj.magic self)));
+            ignore (list#clear ())
         end
         end [@@warning "-7-20"]
     

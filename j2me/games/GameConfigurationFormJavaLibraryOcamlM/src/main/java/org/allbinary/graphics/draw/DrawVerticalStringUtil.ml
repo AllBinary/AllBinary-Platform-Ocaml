@@ -21,6 +21,7 @@ open Allbinary_java [@@warning "-33"]
 (* import javax.microedition.lcdui.Graphics *)
 (* import org.allbinary.AndroidUtil *)
 (* import org.allbinary.J2MEUtil *)
+(* import org.allbinary.animation.text.TextAnimation *)
 (* import org.allbinary.graphics.Anchor *)
 (* import org.allbinary.graphics.opengles.OpenGLFeatureUtil *)
 (* import org.allbinary.logic.NullUtil *)
@@ -59,7 +60,10 @@ class drawVerticalStringUtil () =
         let font : Obj.t ref = ref ((Obj.repr ((Obj.magic graphics)#getFont ()))) in ();
         charHeight <- ((Obj.magic (!font))#getHeight ());
         offsetY <- 0;
-        if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
+        let isExact : bool ref = ref ((not (TextAnimation.isFontTextureOffset ()))) in ();
+        if !isExact then begin
+            ()
+        end else if (Obj.magic (java_call_static "J2MEUtil.isHTML" (Obj.repr ()))) then begin
             charHeight <- (charHeight + 1)
         end else if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
             charHeight <- (charHeight + 2);
@@ -74,7 +78,9 @@ class drawVerticalStringUtil () =
         let offsetXArray_arg : int array ref = ref ((Array.make (!size) 0)) in ();
         for index = (!size - 1) downto 0 do
             aChar := (String.get string (index));
-            if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
+            if !isExact then begin
+                !offsetXArray_arg.(index) <- (- ((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int (((Obj.magic (!font))#charWidth (!aChar)))) ((1) land 31)))))
+            end else if ((Obj.magic (!openGLFeatureUtil))#isAnyThreed ()) then begin
                 !offsetXArray_arg.(index) <- (((Obj.magic (!font))#charWidth (!aChar)) / 2)
             end
         done;
@@ -97,7 +103,7 @@ class drawVerticalStringUtil () =
     method drawCenterString : 'any1. 'any1 * string * int * int * int * int -> unit = fun (graphics, (string : string), (offset : int), (length : int), (x : int), (y : int)) ->
         let graphics = Obj.repr graphics in
         begin
-        let width : int ref = ref ((((((Obj.magic graphics)#getFont ())#substringWidth (string, offset, length)) asr 1))) in ();
+        let width : int ref = ref (((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((((Obj.magic graphics)#getFont ())#substringWidth (string, offset, length)))) ((1) land 31))))) in ();
         (try
             ignore ((Obj.magic graphics)#drawSubstring (string, offset, length, (x - !width), y, anchor))
         with Java_return jreturn -> raise (Java_return jreturn) | Java_break -> raise Java_break | Java_continue -> raise Java_continue | e -> begin

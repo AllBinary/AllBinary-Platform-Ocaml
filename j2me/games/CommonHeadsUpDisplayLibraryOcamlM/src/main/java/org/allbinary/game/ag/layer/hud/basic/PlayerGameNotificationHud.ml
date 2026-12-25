@@ -155,13 +155,14 @@ class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (b
     method setAndRemove () : unit =
         begin
         string <- (Obj.magic (gameNotification#stringList#removeAt (0)));
-        processor <- setAndRemoveProcessor
+        processor <- setAndRemoveProcessor;
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7"]
     
 
     method setAndRemoveProcess () : unit =
         begin
-        ignore (self#setX (((((displayInfo#getLastWidth ()) - width)) asr 1)));
+        ignore (self#setX ((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((((displayInfo#getLastWidth ()) - width)))) ((1) land 31)))));
         ignore (point#setX ((self#getX ())));
         ignore (point#setY ((self#getY ())));
         let time : int ref = ref ((Obj.magic (gameNotification#timeList#removeAt (0)))) in ();
@@ -178,14 +179,15 @@ class playerGameNotificationHud ((location_arg : int), (direction_arg : int), (b
         begin
         let index : int ref = ref ((circularIndexUtil#getIndex ())) in ();
         string <- (Obj.magic permanentGameNotification#stringList#objectArray.(!index));
-        processor <- nextUnremoveableProcessor
+        processor <- nextUnremoveableProcessor;
+        (self#set_myFontProcessor) (Obj.magic ((self#updateMyFontProcessor)))
         end [@@warning "-7"]
     
 
     method setNextUnremoveableProcess () : unit =
         begin
         let index : int ref = ref ((circularIndexUtil#getIndex ())) in ();
-        ignore (self#setX (((((displayInfo#getLastWidth ()) - width)) asr 1)));
+        ignore (self#setX ((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((((displayInfo#getLastWidth ()) - width)))) ((1) land 31)))));
         ignore (point#setX ((self#getX ())));
         ignore (point#setY ((self#getY ())));
         let time : int ref = ref ((Obj.magic permanentGameNotification#timeList#objectArray.(!index))) in ();

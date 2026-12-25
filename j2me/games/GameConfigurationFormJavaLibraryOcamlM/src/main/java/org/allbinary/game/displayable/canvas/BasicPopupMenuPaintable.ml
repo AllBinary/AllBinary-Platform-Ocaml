@@ -23,6 +23,7 @@ open Allbinary_java [@@warning "-33"]
 (* import org.allbinary.J2MEUtil *)
 (* import org.allbinary.animation.Animation *)
 (* import org.allbinary.animation.NullAnimationFactory *)
+(* import org.allbinary.animation.text.TextAnimation *)
 (* import org.allbinary.animation.vector.RectangleFilledAnimation *)
 (* import org.allbinary.game.configuration.feature.Features *)
 (* import org.allbinary.game.layer.SWTUtil *)
@@ -104,7 +105,11 @@ class basicPopupMenuPaintable ((rectangle_arg : Rectangle.rectangle), (_backgrou
                 heightOffset <- (heightOffset - (((Obj.magic (!font))#getHeight ()) + 2))
             end
         end;
-        offset <- (((heightOffset asr 1)) + ((if ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) then 4 else 0)));
+        offset <- (((Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int (heightOffset)) ((1) land 31)))) + ((if ((Obj.magic (Allbinary_java_null.java_non_null "SWTJOGLProcessor.getInstance" (java_call_static "SWTJOGLProcessor.getInstance" (Obj.repr ()))))#isJOGL ()) then 4 else 0)));
+        if (not (TextAnimation.isFontTextureOffset ())) then begin
+            bORDER <- (Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((rectangle#getWidth ()))) ((1) land 31)));
+            offset <- (Stdlib.Int32.to_int (Stdlib.Int32.shift_right (Stdlib.Int32.of_int ((((rectangle#getHeight ()) - ((((Obj.magic (!font))#getHeight ()) * (String.length label))))))) ((1) land 31)))
+        end;
         myFontProcessor <- (MyFontProcessor.getInstance ())
         end [@@warning "-7-20"]
     
